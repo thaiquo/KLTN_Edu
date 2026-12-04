@@ -12,8 +12,8 @@ const schedules = [{ dayOfWeek: 6, startTime: '15:00', endTime: '16:30' }];
 const session = { sequenceNumber: 2, sessionDate: '2026-10-02', startTime: '15:00', endTime: '16:30', status: 'SCHEDULED' };
 const check = (options = {}) => isClassLiveNow({ currentDate, schedules, ...options }).isLive;
 
-test('cancelled or closed class never becomes live from its weekly schedule', () => {
-  for (const classStatus of ['CANCELLED', 'CLOSED']) assert.equal(check({ classStatus }), false);
+test('terminal class never becomes live from its weekly schedule', () => {
+  for (const classStatus of ['COMPLETED', 'CANCELLED', 'CLOSED']) assert.equal(check({ classStatus }), false);
 });
 test('concrete sessions override recurring schedule even when empty or finished', () => {
   assert.equal(check({ sessions: [] }), false);
@@ -49,7 +49,7 @@ test('class schedule occupancy uses one explicit status policy', () => {
     'LOCKED'
   ]);
   for (const status of BLOCKING_CLASS_STATUSES) assert.equal(blocksTutorSchedule(status), true);
-  for (const status of ['DRAFT', 'REJECTED', 'CLOSED', 'CANCELLED']) {
+  for (const status of ['DRAFT', 'REJECTED', 'COMPLETED', 'CLOSED', 'CANCELLED']) {
     assert.equal(blocksTutorSchedule(status), false);
   }
 });

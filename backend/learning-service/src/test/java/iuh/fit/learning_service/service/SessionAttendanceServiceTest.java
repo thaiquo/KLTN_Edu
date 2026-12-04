@@ -59,6 +59,9 @@ class SessionAttendanceServiceTest {
     private RollingSessionService rollingSessionService;
 
     @Mock
+    private ClassroomLifecycleService classroomLifecycleService;
+
+    @Mock
     private SessionAccessControl sessionAccessControl;
 
     @Mock
@@ -249,6 +252,7 @@ class SessionAttendanceServiceTest {
 
         assertThat(session.isSettlementDispatched()).isFalse();
         verifyNoInteractions(contractServiceDispatcher);
+        verify(classroomLifecycleService).completeCourseIfFinished(100L);
     }
 
     @Test

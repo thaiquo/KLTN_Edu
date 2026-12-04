@@ -120,7 +120,7 @@ export function isClassLiveNow({
   const now = currentDate instanceof Date ? currentDate : new Date(currentDate);
   const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
   const normalizedStatus = String(classStatus || '').toUpperCase();
-  if (['CANCELLED', 'CLOSED', 'DRAFT', 'REJECTED', 'PENDING_APPROVAL'].includes(normalizedStatus)) return { isLive: false };
+  if (['COMPLETED', 'CANCELLED', 'CLOSED', 'DRAFT', 'REJECTED', 'PENDING_APPROVAL'].includes(normalizedStatus)) return { isLive: false };
   if ((startDate && today < startDate) || (endDate && today > endDate)) return { isLive: false };
   const nowMinutes = now.getHours() * 60 + now.getMinutes();
 

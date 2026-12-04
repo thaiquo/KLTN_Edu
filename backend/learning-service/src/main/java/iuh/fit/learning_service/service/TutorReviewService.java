@@ -5,6 +5,7 @@ import iuh.fit.learning_service.entity.ClassRoom;
 import iuh.fit.learning_service.entity.TutorAuthorizationState;
 import iuh.fit.learning_service.entity.TutorReview;
 import iuh.fit.learning_service.enums.AttendanceOutcome;
+import iuh.fit.learning_service.enums.ClassRoomStatus;
 import iuh.fit.learning_service.enums.ClassSessionStatus;
 import iuh.fit.learning_service.enums.EnrollmentRequestStatus;
 import iuh.fit.learning_service.exception.BadRequestException;
@@ -58,13 +59,13 @@ public class TutorReviewService {
     @Transactional(readOnly = true)
     public TutorReviewDtos.MyReviewStatusResponse getMyReviewStatus(Long classRoomId, Long studentId) {
         requireStudentId(studentId);
-        classRoomRepository.findById(classRoomId)
+        ClassRoom classRoom = classRoomRepository.findById(classRoomId)
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy lớp học."));
         TutorReviewDtos.ReviewResponse review = tutorReviewRepository
                 .findByStudentIdAndClassRoomId(studentId, classRoomId)
                 .map(this::toResponse)
                 .orElse(null);
-        Eligibility eligibility = checkEligibility(classRoomId, studentId);
+        Eligibility eligibility = checkEligibility(classRoom, studentId);
         return new TutorReviewDtos.MyReviewStatusResponse(
                 eligibility.canReview(),
                 review != null,
@@ -78,7 +79,7 @@ public class TutorReviewService {
         validatePayload(request);
         ClassRoom classRoom = classRoomRepository.findByIdWithDetails(classRoomId)
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy lớp học."));
-        Eligibility eligibility = checkEligibility(classRoomId, studentId);
+        Eligibility eligibility = checkEligibility(classRoom, studentId);
         if (!eligibility.canReview()) {
             throw new ForbiddenException(eligibility.reason());
         }
@@ -155,7 +156,11 @@ public class TutorReviewService {
         );
     }
 
-    private Eligibility checkEligibility(Long classRoomId, Long studentId) {
+    private Eligibility checkEligibility(ClassRoom classRoom, Long studentId) {
+        Long classRoomId = classRoom.getId();
+        if (classRoom.getStatus() != ClassRoomStatus.COMPLETED) {
+            return new Eligibility(false, "Bạn có thể đánh giá gia sư sau khi khóa học hoàn thành.");
+        }
         boolean enrolled = enrollmentRequestRepository
                 .findFirstByClassRoomIdAndStudentIdAndStatusInOrderByCreatedAtDesc(
                         classRoomId,
@@ -163,7 +168,7 @@ public class TutorReviewService {
                         List.of(EnrollmentRequestStatus.ENROLLED))
                 .isPresent();
         if (!enrolled) {
-            return new Eligibility(false, "Bạn chưa đủ điều kiện đánh giá gia sư.");
+            return new Eligibility(false, "Bạn không thuộc danh sách học viên hoàn thành khóa học này.");
         }
         long attendedCompletedSession = sessionAttendanceRepository.countCompletedOutcomeForStudent(
                 classRoomId,
@@ -172,7 +177,7 @@ public class TutorReviewService {
                 AttendanceOutcome.BOTH_PRESENT
         );
         if (attendedCompletedSession < 1) {
-            return new Eligibility(false, "Bạn có thể đánh giá gia sư sau khi hoàn thành ít nhất một buổi học.");
+            return new Eligibility(false, "Bạn cần có ít nhất một buổi học hoàn tất với kết quả cùng có mặt để đánh giá.");
         }
         return new Eligibility(true, "Bạn đủ điều kiện đánh giá gia sư.");
     }

@@ -40,8 +40,9 @@ public class RollingSessionService {
                 .orElseThrow(() -> new IllegalArgumentException("ClassRoom not found: " + classroomId));
         if (classRoom.getStatus() == ClassRoomStatus.CANCELLED
                 || classRoom.getStatus() == ClassRoomStatus.CLOSED
+                || classRoom.getStatus() == ClassRoomStatus.COMPLETED
                 || classRoom.getTerminationCutoffSession() != null) {
-            log.info("ClassRoom {} is CANCELLED, CLOSED, or terminating. Skipping initial generation.", classroomId);
+            log.info("ClassRoom {} is terminal or terminating. Skipping initial generation.", classroomId);
             return Collections.emptyList();
         }
 
@@ -81,8 +82,9 @@ public class RollingSessionService {
                 .orElseThrow(() -> new IllegalArgumentException("ClassRoom not found: " + classroomId));
         if (classRoom.getStatus() == ClassRoomStatus.CANCELLED
                 || classRoom.getStatus() == ClassRoomStatus.CLOSED
+                || classRoom.getStatus() == ClassRoomStatus.COMPLETED
                 || classRoom.getTerminationCutoffSession() != null) {
-            log.info("ClassRoom {} is CANCELLED, CLOSED, or terminating. Skipping next batch generation.", classroomId);
+            log.info("ClassRoom {} is terminal or terminating. Skipping next batch generation.", classroomId);
             return Collections.emptyList();
         }
 

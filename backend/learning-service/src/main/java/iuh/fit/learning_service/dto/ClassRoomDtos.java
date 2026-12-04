@@ -273,6 +273,7 @@ public final class ClassRoomDtos {
             long privateCount,
             long publishedCount,
             long lockedCount,
+            long completedCount,
             long closedCount,
             long rejectedCount,
             long draftCount

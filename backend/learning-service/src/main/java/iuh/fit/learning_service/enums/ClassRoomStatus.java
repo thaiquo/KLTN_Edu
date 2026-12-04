@@ -8,6 +8,7 @@ public enum ClassRoomStatus {
     PUBLISHED,
     LOCKED,
     REJECTED,
+    COMPLETED,
     CLOSED,
     CANCELLED
 }

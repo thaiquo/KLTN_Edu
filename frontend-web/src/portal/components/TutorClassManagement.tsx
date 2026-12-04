@@ -73,7 +73,7 @@ interface ClassRoomItem {
   syllabusFileSize?: number;
   joinMode?: "OPEN_REQUEST" | "INVITE_KEY";
   joinKey?: string;
-  status: "DRAFT" | "PENDING_APPROVAL" | "ACTIVE" | "PRIVATE" | "PUBLISHED" | "LOCKED" | "REJECTED" | "CLOSED" | "CANCELLED";
+  status: "DRAFT" | "PENDING_APPROVAL" | "ACTIVE" | "PRIVATE" | "PUBLISHED" | "LOCKED" | "REJECTED" | "COMPLETED" | "CLOSED" | "CANCELLED";
   rejectReason?: string;
   schedules: Array<{ id: number; dayOfWeek: number; startTime: string; endTime: string }>;
   chapters: Array<{ id: number; title: string; description: string; expectedSessions: number; orderIndex: number }>;
@@ -230,7 +230,7 @@ export function TutorClassManagement({ onNavigate }: TutorClassManagementProps) 
   };
 
   useRealtimeRefresh(
-    ["CLASS_REVIEWED", "CLASS_MUTATED", "CLASS_STATUS_CHANGED", "CLASSROOM_STATUS_CHANGED"],
+    ["CLASS_REVIEWED", "CLASS_MUTATED", "CLASS_STATUS_CHANGED", "CLASSROOM_STATUS_CHANGED", "CLASS_COMPLETED"],
     () => loadClasses(true)
   );
 
@@ -456,6 +456,7 @@ export function TutorClassManagement({ onNavigate }: TutorClassManagementProps) 
     privateCount: classes.filter(c => c.status === "PRIVATE").length,
     pending: classes.filter(c => c.status === "PENDING_APPROVAL").length,
     locked: classes.filter(c => c.status === "LOCKED").length,
+    completed: classes.filter(c => c.status === "COMPLETED").length,
     closed: classes.filter(c => c.status === "CLOSED").length,
     cancelled: classes.filter(c => c.status === "CANCELLED").length,
     rejected: classes.filter(c => c.status === "REJECTED").length
@@ -516,6 +517,12 @@ export function TutorClassManagement({ onNavigate }: TutorClassManagementProps) 
         return (
           <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-zinc-100 text-zinc-600 border border-zinc-300 flex items-center gap-1">
             <XCircle className="w-3 h-3 text-zinc-500" /> Đã Đóng Lớp (Tự động)
+          </span>
+        );
+      case "COMPLETED":
+        return (
+          <span className="px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
+            <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Đã Hoàn Thành
           </span>
         );
       case "CANCELLED":
@@ -654,6 +661,7 @@ export function TutorClassManagement({ onNavigate }: TutorClassManagementProps) 
             { id: "PUBLISHED", label: `Đang mở bán (${stats.published})` },
             { id: "PRIVATE", label: `Tạm ngưng (${stats.privateCount})` },
             { id: "LOCKED", label: `Đã khóa (${stats.locked})` },
+            { id: "COMPLETED", label: `Hoàn thành (${stats.completed})` },
             { id: "CLOSED", label: `Đã đóng (${stats.closed})` },
             { id: "CANCELLED", label: `Đã hủy (${stats.cancelled})` },
             { id: "PENDING_APPROVAL", label: `Chờ duyệt (${stats.pending})` },
@@ -1141,6 +1149,18 @@ export function TutorClassManagement({ onNavigate }: TutorClassManagementProps) 
                   </div>
                 )}
 
+                {detailModalClass.status === "COMPLETED" && (
+                  <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-900 space-y-1">
+                    <span className="font-black text-xs flex items-center gap-1.5 text-emerald-800">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                      Khóa học đã hoàn thành
+                    </span>
+                    <p className="text-[11px] font-semibold text-emerald-700">
+                      Tất cả buổi học đã hoàn tất. Lịch dạy định kỳ đã được giải phóng; lịch sử lớp và điểm danh vẫn được lưu để tra cứu.
+                    </p>
+                  </div>
+                )}
+
                 {detailModalClass.status === "CLOSED" && (
                   <div className="p-3 bg-zinc-100 border border-zinc-300 rounded-2xl text-zinc-800 space-y-1">
                     <span className="font-black text-xs flex items-center gap-1.5 text-zinc-700">
@@ -1232,7 +1252,7 @@ export function TutorClassManagement({ onNavigate }: TutorClassManagementProps) 
                   </label>
                   <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
                     {detailModalClass.learningMode === "ONLINE" ? (
-                      detailModalClass.meetingLink && !["CANCELLED", "CLOSED"].includes(detailModalClass.status) ? (
+                      detailModalClass.meetingLink && !["COMPLETED", "CANCELLED", "CLOSED"].includes(detailModalClass.status) ? (
                         <a href={detailModalClass.meetingLink} target="_blank" rel="noreferrer" className="text-brand-primary hover:underline flex items-center gap-1">
                           <Video className="w-3.5 h-3.5" /> {detailModalClass.meetingLink}
                         </a>
@@ -1291,7 +1311,7 @@ export function TutorClassManagement({ onNavigate }: TutorClassManagementProps) 
                     t => t.request.classroomId === detailModalClass.id && t.request.wholeClass && !["REJECTED", "COMPLETED"].includes(t.request.status)
                   );
                   const activeAgreements = classAgreements.filter(isActiveTerminationAgreement);
-                  if (!currentPendingTerm && activeAgreements.length > 0 && detailModalClass.status !== "CANCELLED" && detailModalClass.status !== "CLOSED") {
+                  if (!currentPendingTerm && activeAgreements.length > 0 && !["COMPLETED", "CANCELLED", "CLOSED"].includes(detailModalClass.status)) {
                     return (
                       <div className="p-4 bg-gradient-to-br from-rose-50/80 via-white to-amber-50/50 border border-rose-200 rounded-2xl space-y-3 pt-3">
                         <div className="flex items-start justify-between gap-4 flex-wrap">
@@ -1332,7 +1352,7 @@ export function TutorClassManagement({ onNavigate }: TutorClassManagementProps) 
                     Đóng
                   </button>
                   <div className="flex items-center gap-2">
-                    {!["CANCELLED", "CLOSED"].includes(detailModalClass.status) && (
+                    {!["COMPLETED", "CANCELLED", "CLOSED"].includes(detailModalClass.status) && (
                       <button
                         type="button"
                         onClick={() => setModalTab("EDIT")}

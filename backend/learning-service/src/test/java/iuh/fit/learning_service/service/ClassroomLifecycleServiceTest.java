@@ -175,6 +175,52 @@ class ClassroomLifecycleServiceTest {
         verify(rollingSessionService, never()).generateInitialWeekSessions(anyLong());
     }
 
+    @Test
+    void allPlannedSessionsCompletedMarksCourseCompletedAndNotifiesParticipants() {
+        LocalDate today = LocalDate.of(2026, 11, 3);
+        ClassRoom room = classroom(7L, ClassRoomStatus.LOCKED, today);
+        room.setTotalSessions(2);
+        ClassSession first = session(701L, room, ClassSessionStatus.COMPLETED, today.minusDays(2));
+        ClassSession second = session(702L, room, ClassSessionStatus.COMPLETED, today.minusDays(1));
+        EnrollmentRequest enrolled = new EnrollmentRequest();
+        enrolled.setClassRoom(room);
+        enrolled.setStudentEmail("student@example.com");
+        enrolled.setStatus(EnrollmentRequestStatus.ENROLLED);
+
+        when(classRoomRepository.findByIdForUpdate(7L)).thenReturn(Optional.of(room));
+        when(classSessionRepository.findByClassRoomIdOrderBySequenceNumberAsc(7L))
+                .thenReturn(List.of(first, second));
+        when(enrollmentRequestRepository.findByClassRoomIdAndStatus(7L, EnrollmentRequestStatus.ENROLLED))
+                .thenReturn(List.of(enrolled));
+
+        boolean completed = lifecycleService.completeCourseIfFinished(7L);
+
+        assertThat(completed).isTrue();
+        assertThat(room.getStatus()).isEqualTo(ClassRoomStatus.COMPLETED);
+        verify(classRoomRepository).save(room);
+        verify(realtimeEventHub).publishToUser(eq("tutor@example.com"), eq("CLASS_COMPLETED"), eq(7L), any());
+        verify(realtimeEventHub).publishToUser(eq("student@example.com"), eq("CLASS_COMPLETED"), eq(7L), any());
+        assertThat(enrolled.getStatus()).isEqualTo(EnrollmentRequestStatus.ENROLLED);
+    }
+
+    @Test
+    void courseRemainsLockedUntilEveryPlannedSessionIsCompleted() {
+        LocalDate today = LocalDate.of(2026, 11, 3);
+        ClassRoom room = classroom(8L, ClassRoomStatus.LOCKED, today);
+        room.setTotalSessions(2);
+        ClassSession completed = session(801L, room, ClassSessionStatus.COMPLETED, today.minusDays(1));
+        ClassSession scheduled = session(802L, room, ClassSessionStatus.SCHEDULED, today);
+
+        when(classRoomRepository.findByIdForUpdate(8L)).thenReturn(Optional.of(room));
+        when(classSessionRepository.findByClassRoomIdOrderBySequenceNumberAsc(8L))
+                .thenReturn(List.of(completed, scheduled));
+
+        assertThat(lifecycleService.completeCourseIfFinished(8L)).isFalse();
+        assertThat(room.getStatus()).isEqualTo(ClassRoomStatus.LOCKED);
+        verify(classRoomRepository, never()).save(room);
+        verify(realtimeEventHub, never()).publishToUser(any(), eq("CLASS_COMPLETED"), any(), any());
+    }
+
     private ClassRoom classroom(Long id, ClassRoomStatus status, LocalDate startDate) {
         ClassRoom room = new ClassRoom();
         ReflectionTestUtils.setField(room, "id", id);

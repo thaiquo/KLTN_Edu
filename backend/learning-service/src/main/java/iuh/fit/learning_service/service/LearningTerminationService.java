@@ -451,7 +451,9 @@ public class LearningTerminationService {
     @Transactional
     public void requireCanAttend(ClassSession session, Long studentId) {
         var room = rooms.findByIdForUpdate(session.getClassRoom().getId()).orElseThrow();
-        if (room.getStatus() == ClassRoomStatus.CANCELLED || room.getStatus() == ClassRoomStatus.CLOSED) {
+        if (room.getStatus() == ClassRoomStatus.CANCELLED
+                || room.getStatus() == ClassRoomStatus.CLOSED
+                || room.getStatus() == ClassRoomStatus.COMPLETED) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Lop da ket thuc; khong the diem danh");
         }
         if (room.getTerminationCutoffSession() != null && session.getSequenceNumber() > room.getTerminationCutoffSession()) {
@@ -465,7 +467,9 @@ public class LearningTerminationService {
 
     public boolean isWholeClassSessionStopped(ClassSession session) {
         var room = session.getClassRoom();
-        if (room == null || room.getStatus() == ClassRoomStatus.CANCELLED || room.getStatus() == ClassRoomStatus.CLOSED) {
+        if (room == null || room.getStatus() == ClassRoomStatus.CANCELLED
+                || room.getStatus() == ClassRoomStatus.CLOSED
+                || room.getStatus() == ClassRoomStatus.COMPLETED) {
             return true;
         }
         Integer cutoff = room.getTerminationCutoffSession();
@@ -474,7 +478,9 @@ public class LearningTerminationService {
 
     public boolean isAttendanceStopped(ClassSession session, Long studentId) {
         var room = session.getClassRoom();
-        return room.getStatus() == ClassRoomStatus.CANCELLED || room.getStatus() == ClassRoomStatus.CLOSED
+        return room.getStatus() == ClassRoomStatus.CANCELLED
+                || room.getStatus() == ClassRoomStatus.CLOSED
+                || room.getStatus() == ClassRoomStatus.COMPLETED
                 || isWholeClassSessionStopped(session)
                 || (studentId != null && stops.findByClassroomIdAndStudentId(room.getId(), studentId).stream()
                     .anyMatch(stop -> session.getSequenceNumber() > stop.getCutoffSession()));

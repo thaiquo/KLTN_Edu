@@ -101,13 +101,17 @@ class RollingSessionServiceTest {
     }
 
     @Test
-    void cancelledOrClosedClassroomNeverGeneratesInitialOrNextBatchSessions() {
+    void terminalClassroomNeverGeneratesInitialOrNextBatchSessions() {
         ClassRoom r = room();
         r.setStatus(iuh.fit.learning_service.enums.ClassRoomStatus.CANCELLED);
         assertThat(service.generateInitialWeekSessions(1L)).isEmpty();
         assertThat(service.generateNextBatchIfNeeded(1L)).isEmpty();
 
         r.setStatus(iuh.fit.learning_service.enums.ClassRoomStatus.CLOSED);
+        assertThat(service.generateInitialWeekSessions(1L)).isEmpty();
+        assertThat(service.generateNextBatchIfNeeded(1L)).isEmpty();
+
+        r.setStatus(iuh.fit.learning_service.enums.ClassRoomStatus.COMPLETED);
         assertThat(service.generateInitialWeekSessions(1L)).isEmpty();
         assertThat(service.generateNextBatchIfNeeded(1L)).isEmpty();
 

@@ -5,6 +5,7 @@ import iuh.fit.learning_service.entity.ClassRoom;
 import iuh.fit.learning_service.entity.TutorAuthorizationState;
 import iuh.fit.learning_service.entity.TutorReview;
 import iuh.fit.learning_service.enums.AttendanceOutcome;
+import iuh.fit.learning_service.enums.ClassRoomStatus;
 import iuh.fit.learning_service.enums.ClassSessionStatus;
 import iuh.fit.learning_service.enums.EnrollmentRequestStatus;
 import iuh.fit.learning_service.exception.BadRequestException;
@@ -53,6 +54,7 @@ class TutorReviewServiceTest {
         classRoom = new ClassRoom();
         classRoom.setId(100L);
         classRoom.setTutorProfileId(20L);
+        classRoom.setStatus(ClassRoomStatus.COMPLETED);
         tutorState = new TutorAuthorizationState();
         tutorState.setUserId(900L);
         tutorState.setTutorProfileId(20L);
@@ -69,6 +71,19 @@ class TutorReviewServiceTest {
         assertThatThrownBy(() -> tutorReviewService.createReview(100L, 501L,
                 new TutorReviewDtos.ReviewRequest(5, "Gia sư dạy rất dễ hiểu.")))
                 .isInstanceOf(ForbiddenException.class);
+        verify(tutorReviewRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("student cannot review before the course is completed")
+    void createRejectsActiveCourse() {
+        classRoom.setStatus(ClassRoomStatus.LOCKED);
+        when(classRoomRepository.findByIdWithDetails(100L)).thenReturn(Optional.of(classRoom));
+
+        assertThatThrownBy(() -> tutorReviewService.createReview(100L, 501L,
+                new TutorReviewDtos.ReviewRequest(5, "Gia sư dạy rất dễ hiểu.")))
+                .isInstanceOf(ForbiddenException.class)
+                .hasMessageContaining("khóa học hoàn thành");
         verify(tutorReviewRepository, never()).save(any());
     }
 

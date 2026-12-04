@@ -141,10 +141,12 @@ public class ClassRoomService {
         long privateCount = classRoomRepository.countByTutorEmailIgnoreCaseAndStatus(tutorEmail, ClassRoomStatus.PRIVATE);
         long publishedCount = classRoomRepository.countByTutorEmailIgnoreCaseAndStatus(tutorEmail, ClassRoomStatus.PUBLISHED);
         long lockedCount = classRoomRepository.countByTutorEmailIgnoreCaseAndStatus(tutorEmail, ClassRoomStatus.LOCKED);
+        long completedCount = classRoomRepository.countByTutorEmailIgnoreCaseAndStatus(tutorEmail, ClassRoomStatus.COMPLETED);
         long closedCount = classRoomRepository.countByTutorEmailIgnoreCaseAndStatus(tutorEmail, ClassRoomStatus.CLOSED);
         long rejected = classRoomRepository.countByTutorEmailIgnoreCaseAndStatus(tutorEmail, ClassRoomStatus.REJECTED);
         long draft = classRoomRepository.countByTutorEmailIgnoreCaseAndStatus(tutorEmail, ClassRoomStatus.DRAFT);
-        return new ClassRoomDtos.ClassRoomStatsResponse(total, active, pending, privateCount, publishedCount, lockedCount, closedCount, rejected, draft);
+        return new ClassRoomDtos.ClassRoomStatsResponse(total, active, pending, privateCount, publishedCount,
+                lockedCount, completedCount, closedCount, rejected, draft);
     }
 
     @Transactional(readOnly = true)
@@ -204,7 +206,9 @@ public class ClassRoomService {
             throw new ForbiddenException("You do not have access to this classroom");
         }
 
-        if (classRoom.getStatus() == ClassRoomStatus.CANCELLED || classRoom.getStatus() == ClassRoomStatus.CLOSED) {
+        if (classRoom.getStatus() == ClassRoomStatus.CANCELLED
+                || classRoom.getStatus() == ClassRoomStatus.CLOSED
+                || classRoom.getStatus() == ClassRoomStatus.COMPLETED) {
             throw new BadRequestException("Lớp đã kết thúc; không thể sửa nội dung và phòng học");
         }
         validateSyllabus(request.syllabusMode(), request.syllabusFileUrl(), request.chapters());
@@ -239,7 +243,10 @@ public class ClassRoomService {
         ClassRoom classRoom = classRoomRepository.findByIdForUpdate(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Classroom not found: " + id));
         if (classRoom.getTerminationCutoffSession() != null || classRoom.getStatus() == ClassRoomStatus.CANCELLED
-                || classRoom.getStatus() == ClassRoomStatus.CLOSED) throw new BadRequestException("Classroom is terminating or closed");
+                || classRoom.getStatus() == ClassRoomStatus.CLOSED
+                || classRoom.getStatus() == ClassRoomStatus.COMPLETED) {
+            throw new BadRequestException("Classroom is terminating or finished");
+        }
         if (!classRoom.getTutorEmail().equalsIgnoreCase(tutorEmail)) {
             throw new ForbiddenException("You do not have access to this classroom");
         }
@@ -695,10 +702,12 @@ public class ClassRoomService {
         long privateCount = countVisibleClasses(ClassRoomStatus.PRIVATE, staffScopeEmail);
         long publishedCount = countVisibleClasses(ClassRoomStatus.PUBLISHED, staffScopeEmail);
         long lockedCount = countVisibleClasses(ClassRoomStatus.LOCKED, staffScopeEmail);
+        long completedCount = countVisibleClasses(ClassRoomStatus.COMPLETED, staffScopeEmail);
         long closedCount = countVisibleClasses(ClassRoomStatus.CLOSED, staffScopeEmail);
         long rejected = countVisibleClasses(ClassRoomStatus.REJECTED, staffScopeEmail);
         long draft = countVisibleClasses(ClassRoomStatus.DRAFT, staffScopeEmail);
-        return new ClassRoomDtos.ClassRoomStatsResponse(total, active, pending, privateCount, publishedCount, lockedCount, closedCount, rejected, draft);
+        return new ClassRoomDtos.ClassRoomStatsResponse(total, active, pending, privateCount, publishedCount,
+                lockedCount, completedCount, closedCount, rejected, draft);
     }
 
     private long countVisibleClasses(ClassRoomStatus status, String staffScopeEmail) {

@@ -166,8 +166,8 @@ Operational Reporting API:
 | `POST` | `/api/public/classes/{id}/verify-key` | Verify join key. |
 | `GET` | `/api/public/classes/semantic-source` | Public-safe class source for AI indexing/validation. |
 | `POST` | `/api/classes/{classId}/enroll` | Student enroll/request join; a successful `PENDING` request immediately reserves the recurring slot. Returns `409` with code `STUDENT_SCHEDULE_CONFLICT` when it overlaps another `PENDING`/`ACCEPTED`/`ENROLLED` reservation. |
-| `GET` | `/api/student/classes` | Student classes. |
-| `GET` | `/api/student/schedule` | Student schedule, including safe recurring reservations with `enrollmentStatus=PENDING/ACCEPTED/ENROLLED`; concrete sessions remain limited to enrolled/history flows. |
+| `GET` | `/api/student/classes` | Authenticated Student classes, including `COMPLETED` history that is intentionally unavailable through public class detail. |
+| `GET` | `/api/student/schedule` | Student schedule, including safe recurring reservations with `enrollmentStatus=PENDING/ACCEPTED/ENROLLED`; `COMPLETED/CLOSED/CANCELLED` classrooms no longer emit recurring reservations, while concrete completed sessions remain available in history. |
 | `GET` | `/api/enrollment-requests/my-requests` | Student request list. |
 | `POST` | `/api/enrollment-requests/{requestId}/cancel` | Cancel request. |
 | `POST` | `/api/enrollment-requests/{requestId}/accept` | Tutor accept; rechecks the Student schedule and returns `409 STUDENT_SCHEDULE_CONFLICT` on a stale/concurrent conflict. |
@@ -344,7 +344,7 @@ Admin knowledge maintenance currently exists under `/api/ai/admin/chatbot-knowle
 - Learning source: `GET /api/tutor/statistics/source`, owned by Learning Service, provides class/session/student workload and public review aggregates.
 - Income source: `GET /api/contracts/tutor/statistics/source`, owned by Contract Service, provides settlement-derived released and pending Tutor amounts. Legacy-excluded agreements are omitted.
 - Partial failure: each source is returned as `SUCCESS` or `UNAVAILABLE`. An unavailable source has `data: null`; the Gateway does not substitute financial or academic zeros.
-- `completedClasses` is currently `null` because the Learning class lifecycle has no authoritative `COMPLETED` state. Completed sessions remain supported.
+- `completedClasses` is the authoritative count of Learning classrooms in `COMPLETED`; completed-session count remains a separate metric.
 - Responses are bounded to recent class/review/session rows; this endpoint does not return unbounded history.
 
 The two source endpoints are implementation-facing aggregation sources and enforce the same active Tutor identity. Frontend code should call the Gateway endpoint, not join owner-service data itself.
