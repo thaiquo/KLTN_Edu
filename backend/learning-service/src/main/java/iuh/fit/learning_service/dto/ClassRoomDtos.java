@@ -181,7 +181,10 @@ public final class ClassRoomDtos {
             List<ChapterResponse> chapters,
             LocalDateTime createdAt,
             LocalDateTime updatedAt,
-            Integer terminationCutoffSession
+            Integer terminationCutoffSession,
+            Long generatedSessionCount,
+            Long completedSessionCount,
+            Long cancelledSessionCount
     ) {}
 
     public record PublicClassCardResponse(
@@ -276,7 +279,8 @@ public final class ClassRoomDtos {
             long completedCount,
             long closedCount,
             long rejectedCount,
-            long draftCount
+            long draftCount,
+            long cancelledCount
     ) {}
 
     public record TutorClassReadinessResponse(

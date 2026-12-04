@@ -1,6 +1,7 @@
 package iuh.fit.learning_service.service;
 
 import iuh.fit.learning_service.entity.ClassRoom;
+import iuh.fit.learning_service.entity.ClassSession;
 import iuh.fit.learning_service.entity.CatalogCategory;
 import iuh.fit.learning_service.entity.CatalogLevel;
 import iuh.fit.learning_service.entity.CatalogSubject;
@@ -10,6 +11,7 @@ import iuh.fit.learning_service.entity.TutorAvailability;
 import iuh.fit.learning_service.entity.TutorSubjectRegistration;
 import iuh.fit.learning_service.dto.ClassRoomDtos;
 import iuh.fit.learning_service.enums.ClassRoomStatus;
+import iuh.fit.learning_service.enums.ClassSessionStatus;
 import iuh.fit.learning_service.enums.DurationUnit;
 import iuh.fit.learning_service.enums.EnrollmentRequestStatus;
 import iuh.fit.learning_service.enums.LearningMode;
@@ -22,6 +24,7 @@ import iuh.fit.learning_service.exception.ResourceNotFoundException;
 import iuh.fit.learning_service.messaging.LearningEventPublisher;
 import iuh.fit.learning_service.repository.CatalogLevelRepository;
 import iuh.fit.learning_service.repository.ClassRoomRepository;
+import iuh.fit.learning_service.repository.ClassSessionRepository;
 import iuh.fit.learning_service.repository.EnrollmentRequestRepository;
 import iuh.fit.learning_service.repository.TutorAuthorizationStateRepository;
 import iuh.fit.learning_service.repository.TutorAvailabilityRepository;
@@ -71,6 +74,9 @@ class ClassRoomServiceTest {
 
     @Mock
     private EnrollmentRequestRepository enrollmentRequestRepository;
+
+    @Mock
+    private ClassSessionRepository classSessionRepository;
 
     @Mock
     private TutorAuthorizationStateRepository tutorAuthorizationStateRepository;
@@ -196,6 +202,32 @@ class ClassRoomServiceTest {
         assertThat(service.getClassByIdForAdmin(77L, "assigned-staff@example.com").id()).isEqualTo(77L);
         assertThatThrownBy(() -> service.getClassByIdForAdmin(77L, "other-staff@example.com"))
                 .isInstanceOf(ResourceNotFoundException.class);
+    }
+
+    @Test
+    void assignedStaffCanSeeCompletedClassSessionProgress() {
+        ClassRoom classRoom = classRoom("tutor@example.com", ClassRoomStatus.COMPLETED);
+        classRoom.setId(77L);
+        classRoom.setReviewedByEmail("assigned-staff@example.com");
+        classRoom.setTotalSessions(3);
+
+        ClassSession first = session(classRoom, 1, ClassSessionStatus.COMPLETED);
+        ClassSession second = session(classRoom, 2, ClassSessionStatus.COMPLETED);
+        ClassSession third = session(classRoom, 3, ClassSessionStatus.CANCELLED);
+
+        when(classRoomRepository.findByIdWithDetails(77L)).thenReturn(Optional.of(classRoom));
+        when(classSessionRepository.findByClassRoomIdInOrderBySessionDateAscStartTimeAsc(List.of(77L)))
+                .thenReturn(List.of(first, second, third));
+
+        ClassRoomDtos.ClassRoomResponse response = service.getClassByIdForAdmin(
+                77L,
+                "assigned-staff@example.com"
+        );
+
+        assertThat(response.generatedSessionCount()).isEqualTo(3);
+        assertThat(response.completedSessionCount()).isEqualTo(2);
+        assertThat(response.cancelledSessionCount()).isEqualTo(1);
+        assertThat(response.status()).isEqualTo(ClassRoomStatus.COMPLETED);
     }
 
     @Test
@@ -602,6 +634,14 @@ class ClassRoomServiceTest {
         classRoom.setTutorEmail(tutorEmail);
         classRoom.setStatus(status);
         return classRoom;
+    }
+
+    private ClassSession session(ClassRoom classRoom, int sequence, ClassSessionStatus status) {
+        ClassSession session = new ClassSession();
+        session.setClassRoom(classRoom);
+        session.setSequenceNumber(sequence);
+        session.setStatus(status);
+        return session;
     }
 
     private ClassRoom publicClass(Long id, String name, ClassRoomStatus status, Long subjectId, Long levelId,

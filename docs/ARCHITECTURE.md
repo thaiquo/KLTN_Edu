@@ -118,7 +118,7 @@ Contract Service owns termination governance.
   - **Concurrency Serialization**: Late student activation (`activateEnrollment()`) and empty-class auto-cancellation both lock the same `class_rooms` row `FOR UPDATE`; activation also rejects cancelled/closed/terminating rooms. This serializes those two Learning transaction paths under the current database transaction model. It is not a claim of global strict serializability across services; live cross-service concurrency E2E remains a rollout gate.
 - Frontend displays termination/refund progress for Student, Tutor, Staff and Admin according to role scope.
 
-Normal course completion remains Learning-owned: after all planned sessions are finalized, Learning changes the classroom to `COMPLETED`, releases recurring schedule occupancy, preserves learning history and enables eligible Student reviews. This academic completion does not complete an agreement or bypass Contract-owned settlement, the 24-hour dispute window, or on-chain confirmation.
+Normal course completion remains Learning-owned: after all planned sessions are finalized, Learning changes the classroom to `COMPLETED`, releases recurring schedule occupancy, preserves learning history and enables eligible Student reviews. The Admin/Staff Learning projection derives generated/completed/cancelled session counts from owner-service session data; Admin sees the whole system while Staff remains scoped by the persisted reviewer email. This academic completion does not complete an agreement or bypass Contract-owned settlement, the 24-hour dispute window, or on-chain confirmation.
 
 ## 8. Event Architecture
 
