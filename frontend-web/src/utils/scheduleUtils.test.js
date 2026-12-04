@@ -49,6 +49,8 @@ test('finished classes leave the weekly calendar but retain their session histor
   assert.equal(isWeeklyScheduleSession({ status: 'COMPLETED', classStatus: 'LOCKED' }), true);
   assert.equal(isWeeklyScheduleSession({ status: 'SCHEDULED', classStatus: 'LOCKED' }), true);
   assert.equal(isWeeklyScheduleSession({ status: 'CANCELLED', classStatus: 'LOCKED' }), false);
+  assert.equal(isWeeklyScheduleSession({ status: 'COMPLETED', classStatus: 'LOCKED', enrollmentStatus: 'CANCELLED' }), false);
+  assert.equal(isUpcomingScheduleSession({ status: 'SCHEDULED', classStatus: 'LOCKED', enrollmentStatus: 'CANCELLED' }), false);
 });
 
 test('class schedule occupancy uses one explicit status policy', () => {

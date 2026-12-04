@@ -43,7 +43,8 @@ const STATUS_SESSION_META = {
 const ENROLLMENT_STATUS_META = {
   PENDING: { label: 'Chờ gia sư duyệt', className: 'bg-amber-50 text-amber-700 border-amber-200' },
   ACCEPTED: { label: 'Đang giữ chỗ', className: 'bg-violet-50 text-violet-700 border-violet-200' },
-  ENROLLED: { label: 'Đang học', className: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
+  ENROLLED: { label: 'Đang học', className: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  CANCELLED: { label: 'Đã dừng học', className: 'bg-rose-50 text-rose-700 border-rose-200' }
 };
 
 function getStartOfWeek(date) {

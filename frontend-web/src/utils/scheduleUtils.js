@@ -85,16 +85,20 @@ export function isStoppedScheduleSession(session) {
 export function isUpcomingScheduleSession(session) {
   const status = String(session?.status || '').toUpperCase();
   const classStatus = String(session?.classStatus || '').toUpperCase();
+  const enrollmentStatus = String(session?.enrollmentStatus || '').toUpperCase();
   return !isStoppedScheduleSession(session) && status !== 'COMPLETED'
-    && !['COMPLETED', 'CANCELLED', 'CLOSED'].includes(classStatus);
+    && !['COMPLETED', 'CANCELLED', 'CLOSED'].includes(classStatus)
+    && enrollmentStatus !== 'CANCELLED';
 }
 
-// Keep the weekly view for active courses. Sessions from terminal courses
-// remain in the history list without appearing as occupied calendar slots.
+// Keep the weekly view for active participation. Terminal courses and
+// individually cancelled enrollments remain in history, not occupied slots.
 export function isWeeklyScheduleSession(session) {
   const classStatus = String(session?.classStatus || '').toUpperCase();
+  const enrollmentStatus = String(session?.enrollmentStatus || '').toUpperCase();
   return !isStoppedScheduleSession(session)
-    && !['COMPLETED', 'CANCELLED', 'CLOSED'].includes(classStatus);
+    && !['COMPLETED', 'CANCELLED', 'CLOSED'].includes(classStatus)
+    && enrollmentStatus !== 'CANCELLED';
 }
 
 function timeToMinutes(timeStr) {

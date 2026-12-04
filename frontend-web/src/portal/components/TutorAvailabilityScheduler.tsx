@@ -486,17 +486,20 @@ export function TutorAvailabilityScheduler({ onNavigate }: TutorAvailabilitySche
   }, [currentWeekStart]);
 
   const [selectedTeachingClassId, setSelectedTeachingClassId] = useState<string>("ALL");
+  const activeTeachingClasses = rawClassList.filter(c => blocksTutorSchedule(c.status));
+  const effectiveTeachingClassId = activeTeachingClasses.some(c => String(c.id) === selectedTeachingClassId)
+    ? selectedTeachingClassId : "ALL";
 
   const filteredTeachingSessions = useMemo(() => {
     return (allSessions || []).filter(s => {
-      if (selectedTeachingClassId !== "ALL" && String(s.classRoomId) !== selectedTeachingClassId) return false;
+      if (effectiveTeachingClassId !== "ALL" && String(s.classRoomId) !== effectiveTeachingClassId) return false;
       // Finished classes and cancelled sessions belong to class history, not
       // the live teaching timetable or the tutor's occupied availability.
-      if (["COMPLETED", "CANCELLED", "CLOSED"].includes(s.classStatus)) return false;
+      if (!blocksTutorSchedule(s.classStatus)) return false;
       if (s.status === "CANCELLED") return false;
       return true;
     });
-  }, [allSessions, selectedTeachingClassId]);
+  }, [allSessions, effectiveTeachingClassId]);
 
   // Group teaching sessions by ISO Date
   const teachingSessionsByDate = useMemo(() => {
@@ -603,16 +606,16 @@ export function TutorAvailabilityScheduler({ onNavigate }: TutorAvailabilitySche
 
         {activeTab === "TEACHING_CALENDAR" && (
           <div className="flex items-center gap-2 flex-wrap">
-            {rawClassList.length > 0 && (
+            {activeTeachingClasses.length > 0 && (
               <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 shadow-2xs">
                 <BookOpen size={13} className="text-slate-400" />
                 <select
-                  value={selectedTeachingClassId}
+                  value={effectiveTeachingClassId}
                   onChange={(e) => setSelectedTeachingClassId(e.target.value)}
                   className="bg-transparent text-xs font-bold text-slate-700 outline-none cursor-pointer"
                 >
-                  <option value="ALL">Tất cả lớp giảng dạy ({rawClassList.length})</option>
-                  {rawClassList.map((c) => (
+                  <option value="ALL">Tất cả lớp còn lịch dạy ({activeTeachingClasses.length})</option>
+                  {activeTeachingClasses.map((c) => (
                     <option key={c.id} value={String(c.id)}>
                       {c.name}
                     </option>

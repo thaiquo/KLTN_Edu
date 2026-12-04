@@ -478,6 +478,7 @@ class EnrollmentRequestScheduleConflictTest {
         assertThat(scheduleResponse.sessions()).hasSize(1);
         assertThat(scheduleResponse.sessions().get(0).topic()).isEqualTo("Hàm số lượng giác");
         assertThat(scheduleResponse.sessions().get(0).classStatus()).isEqualTo("PUBLISHED");
+        assertThat(scheduleResponse.sessions().get(0).enrollmentStatus()).isEqualTo("ENROLLED");
     }
 
     @Test
@@ -579,6 +580,7 @@ class EnrollmentRequestScheduleConflictTest {
         assertThat(response.sessions()).hasSize(2);
         assertThat(response.sessions().get(0).status()).isEqualTo("COMPLETED");
         assertThat(response.sessions().get(0).attendanceStopped()).isFalse();
+        assertThat(response.sessions().get(0).enrollmentStatus()).isEqualTo("CANCELLED");
         assertThat(response.sessions().get(1).status()).isEqualTo("CANCELLED");
         assertThat(response.sessions().get(1).attendanceStopped()).isTrue();
     }
@@ -621,6 +623,7 @@ class EnrollmentRequestScheduleConflictTest {
         assertThat(response.sessions()).hasSize(1);
         assertThat(response.sessions().get(0).status()).isEqualTo("CANCELLED");
         assertThat(response.sessions().get(0).attendanceStopped()).isTrue();
+        assertThat(response.sessions().get(0).enrollmentStatus()).isEqualTo("CANCELLED");
     }
 
     @Test

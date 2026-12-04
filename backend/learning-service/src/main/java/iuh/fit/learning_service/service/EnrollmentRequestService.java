@@ -563,12 +563,14 @@ public class EnrollmentRequestService {
 
         // Sessions: include all enrolled classes (including terminating ones), marking attendanceStopped when past cutoff
         java.util.Map<Long, Integer> studentCutoffByClassId = new java.util.HashMap<>();
+        java.util.Map<Long, EnrollmentRequestStatus> enrollmentStatusByClassId = new java.util.HashMap<>();
         for (EnrollmentRequest req : enrolledOrAccepted.stream()
                 .filter(r -> r.getStatus() == EnrollmentRequestStatus.ENROLLED
                         || r.getStatus() == EnrollmentRequestStatus.CANCELLED)
                 .toList()) {
             if (req.getClassRoom() != null) {
                 studentCutoffByClassId.put(req.getClassRoom().getId(), participationCutoff(req));
+                enrollmentStatusByClassId.put(req.getClassRoom().getId(), req.getStatus());
             }
         }
 
@@ -605,7 +607,9 @@ public class EnrollmentRequestService {
                         session.getAssignmentTitle() != null && !session.getAssignmentTitle().isBlank(),
                         isStopped,
                         session.getClassRoom().getStatus() != null
-                                ? session.getClassRoom().getStatus().name() : null
+                                ? session.getClassRoom().getStatus().name() : null,
+                        enrollmentStatusByClassId.get(classId) != null
+                                ? enrollmentStatusByClassId.get(classId).name() : null
                 ));
             }
         }
