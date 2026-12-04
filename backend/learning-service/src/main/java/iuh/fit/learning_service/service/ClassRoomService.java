@@ -3,6 +3,7 @@ package iuh.fit.learning_service.service;
 import iuh.fit.learning_service.dto.ClassRoomDtos;
 import iuh.fit.learning_service.entity.*;
 import iuh.fit.learning_service.enums.ClassRoomStatus;
+import iuh.fit.learning_service.enums.ClassSessionStatus;
 import iuh.fit.learning_service.enums.DurationUnit;
 import iuh.fit.learning_service.messaging.LearningEventPublisher;
 import iuh.fit.learning_service.enums.JoinMode;
@@ -17,6 +18,7 @@ import iuh.fit.learning_service.exception.ResourceNotFoundException;
 import iuh.fit.learning_service.enums.EnrollmentRequestStatus;
 import iuh.fit.learning_service.repository.CatalogLevelRepository;
 import iuh.fit.learning_service.repository.ClassRoomRepository;
+import iuh.fit.learning_service.repository.ClassSessionRepository;
 import iuh.fit.learning_service.repository.EnrollmentRequestRepository;
 import iuh.fit.learning_service.repository.TutorAvailabilityRepository;
 import iuh.fit.learning_service.repository.TutorAuthorizationStateRepository;
@@ -56,6 +58,7 @@ public class ClassRoomService {
     private final CatalogLevelRepository levelRepository;
     private final TutorAvailabilityRepository availabilityRepository;
     private final EnrollmentRequestRepository enrollmentRequestRepository;
+    private final ClassSessionRepository classSessionRepository;
     private final TutorAuthorizationStateRepository tutorAuthorizationStateRepository;
     private final TutorReviewRepository tutorReviewRepository;
     private final TutorIdentityLookup tutorIdentityLookup;
@@ -80,7 +83,7 @@ public class ClassRoomService {
     ) {
         this(classRoomRepository, registrationRepository, levelRepository, availabilityRepository,
                 enrollmentRequestRepository, tutorAuthorizationStateRepository, tutorReviewRepository,
-                tutorIdentityLookup, eventPublisher, realtimeEventHub, learningStorageCleanupService, null);
+                tutorIdentityLookup, eventPublisher, realtimeEventHub, learningStorageCleanupService, null, null);
     }
 
     @org.springframework.beans.factory.annotation.Autowired
@@ -96,6 +99,7 @@ public class ClassRoomService {
             LearningEventPublisher eventPublisher,
             RealtimeEventHub realtimeEventHub,
             LearningStorageCleanupService learningStorageCleanupService,
+            ClassSessionRepository classSessionRepository,
             iuh.fit.learning_service.config.EscrowTrialProperties trialProperties
     ) {
         this.classRoomRepository = classRoomRepository;
@@ -103,6 +107,7 @@ public class ClassRoomService {
         this.levelRepository = levelRepository;
         this.availabilityRepository = availabilityRepository;
         this.enrollmentRequestRepository = enrollmentRequestRepository;
+        this.classSessionRepository = classSessionRepository;
         this.tutorAuthorizationStateRepository = tutorAuthorizationStateRepository;
         this.tutorReviewRepository = tutorReviewRepository;
         this.tutorIdentityLookup = tutorIdentityLookup;
@@ -145,8 +150,9 @@ public class ClassRoomService {
         long closedCount = classRoomRepository.countByTutorEmailIgnoreCaseAndStatus(tutorEmail, ClassRoomStatus.CLOSED);
         long rejected = classRoomRepository.countByTutorEmailIgnoreCaseAndStatus(tutorEmail, ClassRoomStatus.REJECTED);
         long draft = classRoomRepository.countByTutorEmailIgnoreCaseAndStatus(tutorEmail, ClassRoomStatus.DRAFT);
+        long cancelled = classRoomRepository.countByTutorEmailIgnoreCaseAndStatus(tutorEmail, ClassRoomStatus.CANCELLED);
         return new ClassRoomDtos.ClassRoomStatsResponse(total, active, pending, privateCount, publishedCount,
-                lockedCount, completedCount, closedCount, rejected, draft);
+                lockedCount, completedCount, closedCount, rejected, draft, cancelled);
     }
 
     @Transactional(readOnly = true)
@@ -581,7 +587,9 @@ public class ClassRoomService {
             }
             return cb.and(predicates.toArray(jakarta.persistence.criteria.Predicate[]::new));
         };
-        return classRoomRepository.findAll(spec, pageable).map(this::toResponse);
+        Page<ClassRoom> classRooms = classRoomRepository.findAll(spec, pageable);
+        Map<Long, SessionProgress> progressByClassRoom = loadSessionProgress(classRooms.getContent());
+        return classRooms.map(classRoom -> toAdminResponse(classRoom, progressByClassRoom.get(classRoom.getId())));
     }
 
     @Transactional(readOnly = true)
@@ -599,7 +607,8 @@ public class ClassRoomService {
                 || !classRoom.getReviewedByEmail().equalsIgnoreCase(staffScopeEmail))) {
             throw new ResourceNotFoundException("Classroom not found: " + id);
         }
-        return toResponse(classRoom);
+        Map<Long, SessionProgress> progressByClassRoom = loadSessionProgress(List.of(classRoom));
+        return toAdminResponse(classRoom, progressByClassRoom.get(classRoom.getId()));
     }
 
     @Transactional
@@ -706,8 +715,38 @@ public class ClassRoomService {
         long closedCount = countVisibleClasses(ClassRoomStatus.CLOSED, staffScopeEmail);
         long rejected = countVisibleClasses(ClassRoomStatus.REJECTED, staffScopeEmail);
         long draft = countVisibleClasses(ClassRoomStatus.DRAFT, staffScopeEmail);
+        long cancelled = countVisibleClasses(ClassRoomStatus.CANCELLED, staffScopeEmail);
         return new ClassRoomDtos.ClassRoomStatsResponse(total, active, pending, privateCount, publishedCount,
-                lockedCount, completedCount, closedCount, rejected, draft);
+                lockedCount, completedCount, closedCount, rejected, draft, cancelled);
+    }
+
+    @Transactional(readOnly = true)
+    public ClassRoomDtos.ClassRoomStatsResponse getReviewedClassStats(String staffEmail) {
+        long total = countReviewedClasses(null, staffEmail);
+        long active = countReviewedClasses(ClassRoomStatus.ACTIVE, staffEmail);
+        long pending = countReviewedClasses(ClassRoomStatus.PENDING_APPROVAL, staffEmail);
+        long privateCount = countReviewedClasses(ClassRoomStatus.PRIVATE, staffEmail);
+        long publishedCount = countReviewedClasses(ClassRoomStatus.PUBLISHED, staffEmail);
+        long lockedCount = countReviewedClasses(ClassRoomStatus.LOCKED, staffEmail);
+        long completedCount = countReviewedClasses(ClassRoomStatus.COMPLETED, staffEmail);
+        long closedCount = countReviewedClasses(ClassRoomStatus.CLOSED, staffEmail);
+        long rejected = countReviewedClasses(ClassRoomStatus.REJECTED, staffEmail);
+        long draft = countReviewedClasses(ClassRoomStatus.DRAFT, staffEmail);
+        long cancelled = countReviewedClasses(ClassRoomStatus.CANCELLED, staffEmail);
+        return new ClassRoomDtos.ClassRoomStatsResponse(total, active, pending, privateCount, publishedCount,
+                lockedCount, completedCount, closedCount, rejected, draft, cancelled);
+    }
+
+    private long countReviewedClasses(ClassRoomStatus status, String staffEmail) {
+        if (staffEmail == null || staffEmail.isBlank()) {
+            return 0;
+        }
+        return classRoomRepository.count((root, query, cb) -> {
+            var owned = cb.equal(cb.lower(root.get("reviewedByEmail")), staffEmail.trim().toLowerCase());
+            return status == null
+                    ? owned
+                    : cb.and(owned, cb.equal(root.get("status"), status));
+        });
     }
 
     private long countVisibleClasses(ClassRoomStatus status, String staffScopeEmail) {
@@ -1325,6 +1364,42 @@ public class ClassRoomService {
         return toResponse(c, true);
     }
 
+    private ClassRoomDtos.ClassRoomResponse toAdminResponse(ClassRoom c, SessionProgress progress) {
+        return toResponse(c, true, progress);
+    }
+
+    private Map<Long, SessionProgress> loadSessionProgress(List<ClassRoom> classRooms) {
+        if (classSessionRepository == null || classRooms == null || classRooms.isEmpty()) {
+            return Map.of();
+        }
+        List<Long> classRoomIds = classRooms.stream()
+                .map(ClassRoom::getId)
+                .filter(java.util.Objects::nonNull)
+                .distinct()
+                .toList();
+        if (classRoomIds.isEmpty()) {
+            return Map.of();
+        }
+
+        Map<Long, long[]> counters = new java.util.HashMap<>();
+        classRoomIds.forEach(id -> counters.put(id, new long[3]));
+        for (ClassSession session : classSessionRepository
+                .findByClassRoomIdInOrderBySessionDateAscStartTimeAsc(classRoomIds)) {
+            Long classRoomId = session.getClassRoom().getId();
+            long[] values = counters.computeIfAbsent(classRoomId, ignored -> new long[3]);
+            values[0]++;
+            if (session.getStatus() == ClassSessionStatus.COMPLETED) {
+                values[1]++;
+            } else if (session.getStatus() == ClassSessionStatus.CANCELLED) {
+                values[2]++;
+            }
+        }
+
+        Map<Long, SessionProgress> result = new java.util.HashMap<>();
+        counters.forEach((id, values) -> result.put(id, new SessionProgress(values[0], values[1], values[2])));
+        return result;
+    }
+
     private ClassRoomDtos.PublicClassCardResponse toPublicCardResponse(ClassRoom c) {
         ClassRoomDtos.ClassRoomResponse response = toResponse(c, false);
         List<String> topicChips = c.getChapters().stream()
@@ -1414,6 +1489,14 @@ public class ClassRoomService {
 
     /** Public class discovery must not expose the reusable classroom meeting URL. */
     private ClassRoomDtos.ClassRoomResponse toResponse(ClassRoom c, boolean includeMeetingLink) {
+        return toResponse(c, includeMeetingLink, null);
+    }
+
+    private ClassRoomDtos.ClassRoomResponse toResponse(
+            ClassRoom c,
+            boolean includeMeetingLink,
+            SessionProgress sessionProgress
+    ) {
         ClassRoomDtos.RegistrationBrief regBrief = null;
         if (c.getTutorSubjectRegistration() != null) {
             TutorSubjectRegistration r = c.getTutorSubjectRegistration();
@@ -1514,9 +1597,14 @@ public class ClassRoomService {
                 chapters,
                 c.getCreatedAt(),
                 c.getUpdatedAt(),
-                c.getTerminationCutoffSession()
+                c.getTerminationCutoffSession(),
+                sessionProgress == null ? null : sessionProgress.generated(),
+                sessionProgress == null ? null : sessionProgress.completed(),
+                sessionProgress == null ? null : sessionProgress.cancelled()
         );
     }
+
+    private record SessionProgress(long generated, long completed, long cancelled) {}
 
     private Long resolveTutorUserIdForRating(ClassRoom classRoom) {
         if (classRoom.getTutorProfileId() == null) {

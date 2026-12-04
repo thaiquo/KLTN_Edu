@@ -54,7 +54,7 @@ Student và Tutor là hai vai trò nghiệp vụ chính trong quá trình kết 
 - Staff đăng ký ca rảnh như nguyện vọng. Admin có quyền tạo lịch trống và tự phân công dù chưa có đăng ký; thuật toán chỉ gợi ý theo lịch rảnh, chống trùng ngày và cân bằng ca. Admin được chỉnh và là người duy nhất công bố lịch chính thức. Phân ca Staff không gọi AI Service/Gemini.
 - Nếu nghỉ đột xuất, Admin trao đổi với Staff khác, cập nhật người nhận thay kèm lý do; mọi thay đổi được audit và người thay vẫn phải bắt đầu ca mới có quyền ghi.
 - Với thao tác ghi nghiệp vụ, Staff phải được phân đúng ca, đã bấm bắt đầu ca và ca vẫn đang diễn ra. Nút nhận ca mở từ 15 phút trước giờ bắt đầu và tiếp tục mở xuyên suốt đến ngay trước giờ kết thúc; nhận ca trễ không làm mất quyền của phần thời gian còn lại. Ngoài ca Staff chỉ được xem trong phạm vi hiện có.
-- Hàng chờ lớp `PENDING_APPROVAL` là hàng đợi dùng chung. Sau khi một Staff duyệt hoặc từ chối, backend tự giới hạn lớp, thống kê, hợp đồng, khiếu nại và hồ sơ chấm dứt liên quan theo email Staff phụ trách; phạm vi bảo mật không phụ thuộc frontend gửi `reviewedByMe`.
+- Hàng chờ lớp `PENDING_APPROVAL` là hàng đợi dùng chung. Sau khi một Staff duyệt hoặc từ chối, backend tự giới hạn lớp, chi tiết, thống kê, hợp đồng, khiếu nại và hồ sơ chấm dứt liên quan theo email Staff phụ trách; màn lớp Staff tiếp tục theo dõi trạng thái hiện tại và tiến độ buổi học của chính các lớp này. Phạm vi bảo mật không phụ thuộc frontend gửi `reviewedByMe`.
 - Trạng thái đang trực không mở rộng quyền: Staff vẫn không được làm nghiệp vụ Admin-only và vẫn chịu reviewer/assignee/ownership rule.
 - Báo cáo nghiệp vụ tổng hợp và nhật ký thao tác liên nhân viên là chức năng Admin-only. Staff chỉ xem hàng đợi, lịch trực và dữ liệu nghiệp vụ trong phạm vi được giao; không được theo dõi báo cáo hiệu suất của Staff khác.
 - Khi Admin thay người trực, lý do và lịch sử thay đổi phải được lưu; người cũ mất quyền ghi ngay, người mới phải nhận ca trước khi thao tác.
@@ -110,7 +110,7 @@ Student và Tutor là hai vai trò nghiệp vụ chính trong quá trình kết 
 - Tutor profile: hồ sơ gia sư cung cấp thông tin để hệ thống và Staff xác minh.
 - Search: Guest và user có thể tra cứu thông tin công khai; thao tác nghiệp vụ yêu cầu đăng nhập.
 - Join request: Student gửi yêu cầu tham gia lớp; Tutor xử lý tập trung tại màn hình **Yêu cầu học** theo trạng thái và điều kiện lớp. Chấp nhận không phải là thao tác đổi trạng thái trực tiếp: Tutor phải xem điều khoản và ký hợp đồng EIP-712 thành công trước khi hệ thống liên kết `agreementId` và chuyển yêu cầu sang `ACCEPTED`. Các màn hình Tổng quan/Quản lý lớp chỉ hiển thị hoặc dẫn tới luồng tập trung này, không được cung cấp đường chấp nhận trực tiếp bỏ qua chữ ký.
-- Class: Tutor tạo/quản lý lớp tuyển sinh; Student xem thông tin lớp; Staff/Admin có nghiệp vụ giám sát/duyệt theo phạm vi.
+- Class: Tutor tạo/quản lý lớp tuyển sinh; Student xem thông tin lớp; Admin giám sát toàn bộ lớp và Staff giám sát các lớp do chính mình xử lý, bao gồm trạng thái hoàn thành và tiến độ số buổi thực tế theo phạm vi.
 - Contract: khi Student và Tutor đạt thỏa thuận, hai bên cùng tham gia quản lý hợp đồng.
 - Learning: quá trình học gồm lớp học, buổi học, điểm danh và các hoạt động theo dõi tiến độ.
 - Session: dữ liệu buổi học là cơ sở quan trọng phục vụ theo dõi tiến độ và settlement.

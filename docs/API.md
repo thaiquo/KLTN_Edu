@@ -156,7 +156,8 @@ Operational Reporting API:
 | `GET/POST` | `/api/tutor/classes` | Tutor class list/create. |
 | `GET` | `/api/tutor/classes/stats` | Tutor class stats. |
 | `GET/PUT/DELETE` | `/api/tutor/classes/{id}` and subpaths | Tutor class detail/update/visibility/delete. |
-| `GET` | `/api/admin/classes` | Staff/Admin class monitoring. |
+| `GET` | `/api/admin/classes` | Staff/Admin class monitoring. Admin sees the whole system; Staff is backend-scoped to classrooms whose `reviewedByEmail` matches the authenticated principal after review. Responses include `generatedSessionCount`, `completedSessionCount` and `cancelledSessionCount` for operational course progress. |
+| `GET` | `/api/admin/classes/stats` | Class status totals. `reviewedByMe=true` returns only the authenticated Staff member's reviewed classrooms; Admin always receives whole-system totals. |
 | `POST` | `/api/admin/classes/{id}/approve` | Approve class. |
 | `POST` | `/api/admin/classes/{id}/reject` | Reject class. |
 | `GET` | `/api/public/classes` | Public class search. |

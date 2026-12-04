@@ -61,9 +61,16 @@ public class AdminClassRoomController {
     }
 
     @GetMapping("/stats")
-    public ClassRoomDtos.ClassRoomStatsResponse getAdminStats(Authentication authentication) {
-        return service.getAdminClassStats(
-                hasRole(authentication, "ROLE_ADMIN") ? null : authentication.getName());
+    public ClassRoomDtos.ClassRoomStatsResponse getAdminStats(
+            @RequestParam(defaultValue = "false") boolean reviewedByMe,
+            Authentication authentication
+    ) {
+        if (hasRole(authentication, "ROLE_ADMIN")) {
+            return service.getAdminClassStats();
+        }
+        return reviewedByMe
+                ? service.getReviewedClassStats(authentication.getName())
+                : service.getAdminClassStats(authentication.getName());
     }
 
     @GetMapping("/{id}")

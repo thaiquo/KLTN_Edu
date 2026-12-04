@@ -62,6 +62,9 @@ interface ClassItem {
   rejectReason?: string;
   reviewedByEmail?: string;
   reviewedAt?: string;
+  generatedSessionCount?: number;
+  completedSessionCount?: number;
+  cancelledSessionCount?: number;
   schedules?: Array<{ id: number; dayOfWeek: number; startTime: string; endTime: string }>;
   chapters?: Array<{ id: number; title: string; description?: string; expectedSessions: number; orderIndex: number }>;
   createdAt: string;
@@ -113,7 +116,7 @@ export function AdminClassManagement({ activeRole }: { activeRole: PortalRole })
     try {
       const [data, classStats, termData, userRows] = await Promise.all([
         classApi.adminGetAllClasses({ reviewedByMe: !isAdmin, status, keyword, page, size: pageSize }),
-        classApi.adminGetClassStats(),
+        classApi.adminGetClassStats({ reviewedByMe: !isAdmin }),
         terminationsApi.page({ page: 0, size: 50 }).catch(() => ({ content: [] as TerminationView[] })),
         fetchUserDirectory()
       ]);
@@ -161,8 +164,8 @@ export function AdminClassManagement({ activeRole }: { activeRole: PortalRole })
               <h1 className="font-display text-xl font-black text-slate-950">Quản lý lớp học</h1>
               <p className="mt-1 text-xs font-semibold leading-5 text-slate-500">
                 {isAdmin
-                  ? "Admin xem toàn bộ lớp đã được tạo trên hệ thống, gồm public, private, chờ duyệt, bị từ chối và đã khóa."
-                  : "Staff chỉ xem các lớp mình đã duyệt hoặc từ chối. Hàng chờ duyệt nằm trong màn Tutor Approval."}
+                  ? "Admin xem toàn bộ lớp trên hệ thống, bao gồm trạng thái hiện tại và tiến độ học thực tế của từng lớp."
+                  : "Staff theo dõi các lớp do chính mình đã xử lý, gồm trạng thái hiện tại, số buổi đã học và kết quả hoàn thành. Hàng chờ dùng chung nằm trong màn duyệt riêng."}
               </p>
             </div>
           </div>
@@ -179,14 +182,14 @@ export function AdminClassManagement({ activeRole }: { activeRole: PortalRole })
       </header>
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-8">
-        <StatCard label="Tổng số lớp" value={stats.totalClasses || 0} icon={<BookOpen className="h-4 w-4" />} active={status === "ALL"} onClick={() => { setStatus("ALL"); setPage(0); }} />
+        <StatCard label={isAdmin ? "Tổng số lớp" : "Tôi phụ trách"} value={stats.totalClasses || 0} icon={<BookOpen className="h-4 w-4" />} active={status === "ALL"} onClick={() => { setStatus("ALL"); setPage(0); }} />
         <StatCard label="Public" value={stats.publishedCount || 0} icon={<Globe2 className="h-4 w-4" />} active={status === "PUBLISHED"} onClick={() => { setStatus("PUBLISHED"); setPage(0); }} tone="emerald" />
         <StatCard label="Private" value={stats.privateCount || 0} icon={<Lock className="h-4 w-4" />} active={status === "PRIVATE"} onClick={() => { setStatus("PRIVATE"); setPage(0); }} tone="sky" />
         <StatCard label="Chờ duyệt" value={stats.pendingCount || 0} icon={<Calendar className="h-4 w-4" />} active={status === "PENDING_APPROVAL"} onClick={() => { setStatus("PENDING_APPROVAL"); setPage(0); }} tone="amber" />
         <StatCard label="Bị từ chối" value={stats.rejectedCount || 0} icon={<XCircle className="h-4 w-4" />} active={status === "REJECTED"} onClick={() => { setStatus("REJECTED"); setPage(0); }} tone="rose" />
         <StatCard label="Đã khóa" value={stats.lockedCount || 0} icon={<Lock className="h-4 w-4" />} active={status === "LOCKED"} onClick={() => { setStatus("LOCKED"); setPage(0); }} tone="violet" />
         <StatCard label="Hoàn thành" value={stats.completedCount || 0} icon={<CheckCircle2 className="h-4 w-4" />} active={status === "COMPLETED"} onClick={() => { setStatus("COMPLETED"); setPage(0); }} tone="emerald" />
-        <StatCard label="Đã hủy" value="—" icon={<XCircle className="h-4 w-4" />} active={status === "CANCELLED"} onClick={() => { setStatus("CANCELLED"); setPage(0); }} tone="rose" />
+        <StatCard label="Đã hủy" value={stats.cancelledCount || 0} icon={<XCircle className="h-4 w-4" />} active={status === "CANCELLED"} onClick={() => { setStatus("CANCELLED"); setPage(0); }} tone="rose" />
       </div>
 
       <section className="rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -230,12 +233,13 @@ export function AdminClassManagement({ activeRole }: { activeRole: PortalRole })
         ) : (
           <>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[980px] text-left text-xs">
+            <table className="w-full min-w-[1120px] text-left text-xs">
               <thead className="bg-slate-50 text-[10px] font-black uppercase tracking-wider text-slate-500">
                 <tr>
                   <th className="px-4 py-3">Lớp học</th>
                   <th className="px-4 py-3">Gia sư</th>
                   <th className="px-4 py-3">Trạng thái</th>
+                  <th className="px-4 py-3">Tiến độ</th>
                   <th className="px-4 py-3">Hình thức</th>
                   <th className="px-4 py-3">Học viên</th>
                   <th className="px-4 py-3">Học phí</th>
@@ -261,6 +265,9 @@ export function AdminClassManagement({ activeRole }: { activeRole: PortalRole })
                         item.status,
                         selectTerminationCase(terminationCases, { classroomId: item.id, wholeClassOnly: true })
                       )}
+                    </td>
+                    <td className="min-w-[150px] px-4 py-3">
+                      <ClassProgress item={item} compact />
                     </td>
                     <td className="px-4 py-3">
                       {item.learningMode === "ONLINE" ? (
@@ -343,6 +350,38 @@ function StatCard({ label, value, icon, active, onClick, tone = "slate" }: any) 
   );
 }
 
+function ClassProgress({ item, compact = false }: { item: ClassItem; compact?: boolean }) {
+  const total = Math.max(0, Number(item.totalSessions || 0));
+  const completed = Math.max(0, Number(item.completedSessionCount || 0));
+  const percent = total > 0 ? Math.min(100, Math.round((completed * 100) / total)) : 0;
+  const barTone = item.status === "COMPLETED"
+    ? "bg-emerald-500"
+    : item.status === "CANCELLED"
+      ? "bg-rose-400"
+      : "bg-blue-600";
+
+  return (
+    <div>
+      <div className="flex items-center justify-between gap-3">
+        <p className={compact ? "font-black text-slate-800" : "font-black text-slate-950"}>
+          {compact ? `${completed}/${total} buổi` : "Tiến độ khóa học"}
+        </p>
+        <span className={`font-black ${item.status === "COMPLETED" ? "text-emerald-700" : "text-blue-700"}`}>
+          {percent}%
+        </span>
+      </div>
+      <div className={`${compact ? "mt-1.5 h-1.5" : "mt-3 h-2"} overflow-hidden rounded-full bg-slate-200`}>
+        <div className={`h-full rounded-full transition-all ${barTone}`} style={{ width: `${percent}%` }} />
+      </div>
+      {!compact && (
+        <p className="mt-2 font-semibold text-slate-500">
+          Đã hoàn thành {completed} trên tổng số {total} buổi theo kế hoạch.
+        </p>
+      )}
+    </div>
+  );
+}
+
 function ClassDetailModal({
   item,
   users,
@@ -422,6 +461,16 @@ function ClassDetailModal({
           <Info label="Thời gian duyệt" value={formatDate(item.reviewedAt)} />
           <Info label="Chế độ vào lớp" value={item.joinMode === "INVITE_KEY" ? `Mã mời: ${item.joinKey || "--"}` : "Gửi yêu cầu"} />
         </div>
+
+        <section className="mt-5 rounded-xl border border-blue-100 bg-blue-50/60 p-4 text-xs">
+          <ClassProgress item={item} />
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <Info label="Theo kế hoạch" value={`${item.totalSessions || 0} buổi`} />
+            <Info label="Đã tạo" value={`${item.generatedSessionCount || 0} buổi`} />
+            <Info label="Đã hoàn thành" value={`${item.completedSessionCount || 0} buổi`} />
+            <Info label="Đã hủy" value={`${item.cancelledSessionCount || 0} buổi`} />
+          </div>
+        </section>
 
         <section className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs">
           <p className="font-black text-slate-900">Mô tả lớp học</p>

@@ -46,7 +46,12 @@ export const classApi = {
     const endpoint = `/api/learning/admin/classes${queryString ? `?${queryString}` : ''}`;
     return paginatedRequest(apiRequest(endpoint), endpoint);
   },
-  adminGetClassStats: () => apiRequest('/api/learning/admin/classes/stats'),
+  adminGetClassStats: (filterParams = {}) => {
+    const params = new URLSearchParams();
+    if (filterParams.reviewedByMe) params.set('reviewedByMe', 'true');
+    const queryString = params.toString();
+    return apiRequest(`/api/learning/admin/classes/stats${queryString ? `?${queryString}` : ''}`);
+  },
   adminGetClassById: (id) => apiRequest(`/api/learning/admin/classes/${id}`),
   adminApproveClass: (id) => apiRequest(`/api/learning/admin/classes/${id}/approve`, {
     method: 'POST'
