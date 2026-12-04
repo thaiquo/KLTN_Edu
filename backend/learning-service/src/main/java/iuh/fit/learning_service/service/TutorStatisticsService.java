@@ -59,6 +59,7 @@ public class TutorStatisticsService {
                     JOIN tutor_classes tc ON tc.id = cs.class_room_id
                 )
                 SELECT count(*) FILTER (WHERE tc.status IN ('ACTIVE', 'LOCKED')) AS active_classes,
+                        count(*) FILTER (WHERE tc.status = 'COMPLETED') AS completed_classes,
                        count(*) FILTER (WHERE tc.status = 'PUBLISHED' AND tc.start_date >= current_date) AS upcoming_classes,
                        coalesce(max(enrollment.active_students), 0) AS active_students,
                        coalesce(max(sessions.total_sessions), 0) AS total_sessions,
@@ -75,7 +76,7 @@ public class TutorStatisticsService {
 
         var teaching = new TutorStatisticsSourceResponse.TeachingOverview(
                 number(totals, "active_classes"),
-                null,
+                number(totals, "completed_classes"),
                 number(totals, "upcoming_classes"),
                 number(totals, "active_students"),
                 number(totals, "total_sessions"),
@@ -151,7 +152,7 @@ public class TutorStatisticsService {
 
         return new TutorStatisticsSourceResponse(
                 Instant.now().toString(), rangeDays, teaching, operations, reviews, classes, upcoming,
-                List.of("completedClasses: class_rooms không có trạng thái COMPLETED đáng tin cậy")
+                List.of()
         );
     }
 

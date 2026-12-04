@@ -52,6 +52,7 @@ public class SessionAttendanceService {
     private final SessionFileRepository sessionFileRepository;
     private final FileStorageService fileStorageService;
     private final RollingSessionService rollingSessionService;
+    private final ClassroomLifecycleService classroomLifecycleService;
     private final SessionAccessControl sessionAccessControl;
     private final ContractServiceDispatcher contractServiceDispatcher;
     private final LearningTerminationService terminationService;
@@ -144,7 +145,9 @@ public class SessionAttendanceService {
 
         ClassRoom classRoom = session.getClassRoom();
         sessionAccessControl.requireTutor(classRoom);
-        if (classRoom.getStatus() == ClassRoomStatus.CANCELLED || classRoom.getStatus() == ClassRoomStatus.CLOSED) {
+        if (classRoom.getStatus() == ClassRoomStatus.CANCELLED
+                || classRoom.getStatus() == ClassRoomStatus.CLOSED
+                || classRoom.getStatus() == ClassRoomStatus.COMPLETED) {
             throw new BadRequestException("Lớp học đã kết thúc hoặc đã hủy; không thể chỉnh sửa buổi học");
         }
         if (session.getStatus() == ClassSessionStatus.CANCELLED) {
@@ -222,7 +225,9 @@ public class SessionAttendanceService {
                 .orElseThrow(() -> new ResourceNotFoundException("Lớp học không tồn tại: " + classRoomId));
 
         sessionAccessControl.requireTutor(classRoom);
-        if (classRoom.getStatus() == ClassRoomStatus.CANCELLED || classRoom.getStatus() == ClassRoomStatus.CLOSED) {
+        if (classRoom.getStatus() == ClassRoomStatus.CANCELLED
+                || classRoom.getStatus() == ClassRoomStatus.CLOSED
+                || classRoom.getStatus() == ClassRoomStatus.COMPLETED) {
             throw new BadRequestException("Lớp học đã kết thúc hoặc đã hủy; không thể sửa link phòng học");
         }
         if (tutorEmail != null && !classRoom.getTutorEmail().equalsIgnoreCase(tutorEmail.trim())) {
@@ -394,6 +399,12 @@ public class SessionAttendanceService {
                     rollingSessionService.generateNextBatchIfNeeded(session.getClassRoom().getId());
                 } catch (Exception e) {
                     log.warn("Auto rolling generation failed after auto-finalizing session #{}: {}", session.getId(), e.getMessage());
+                }
+                try {
+                    classroomLifecycleService.completeCourseIfFinished(session.getClassRoom().getId());
+                } catch (Exception e) {
+                    log.warn("Course completion reconciliation failed after auto-finalizing session #{}: {}",
+                            session.getId(), e.getMessage());
                 }
             } catch (Exception e) {
                 log.error("Failed to auto-finalize Session #{}: {}", session.getId(), e.getMessage(), e);

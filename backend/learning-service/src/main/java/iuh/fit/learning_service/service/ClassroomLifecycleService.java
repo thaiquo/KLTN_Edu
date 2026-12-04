@@ -20,11 +20,19 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @Slf4j
 @Service
 @RequiredArgsConstructor
 public class ClassroomLifecycleService {
+
+    private static final Set<ClassRoomStatus> COURSE_COMPLETION_CANDIDATE_STATUSES = Set.of(
+            ClassRoomStatus.ACTIVE,
+            ClassRoomStatus.PRIVATE,
+            ClassRoomStatus.PUBLISHED,
+            ClassRoomStatus.LOCKED
+    );
 
     private static final String START_DATE_CANCELLATION_REASON =
             "Lớp đã đóng yêu cầu tham gia khi đến ngày khai giảng";
@@ -97,6 +105,52 @@ public class ClassroomLifecycleService {
 
         log.info("Auto-locked ClassRoom #{} ({}) at startDate {} with {} effective students",
                 room.getId(), room.getName(), room.getStartDate(), effectiveStudents);
+    }
+
+    /**
+     * Marks a normally finished course as COMPLETED once every planned session exists
+     * and has been finalized. This releases recurring schedule occupancy without
+     * changing enrollment or settlement history.
+     */
+    @Transactional
+    public boolean completeCourseIfFinished(Long classroomId) {
+        ClassRoom room = classRoomRepository.findByIdForUpdate(classroomId).orElse(null);
+        if (room == null
+                || !COURSE_COMPLETION_CANDIDATE_STATUSES.contains(room.getStatus())
+                || room.getTerminationCutoffSession() != null
+                || room.getTotalSessions() == null
+                || room.getTotalSessions() <= 0) {
+            return false;
+        }
+
+        List<ClassSession> sessions = classSessionRepository
+                .findByClassRoomIdOrderBySequenceNumberAsc(classroomId);
+        if (sessions.size() != room.getTotalSessions()
+                || sessions.stream().anyMatch(session -> session.getStatus() != ClassSessionStatus.COMPLETED)) {
+            return false;
+        }
+
+        room.setStatus(ClassRoomStatus.COMPLETED);
+        classRoomRepository.save(room);
+
+        Map<String, Object> payload = Map.of(
+                "className", room.getName() != null ? room.getName() : "",
+                "status", ClassRoomStatus.COMPLETED.name(),
+                "totalSessions", room.getTotalSessions()
+        );
+        if (room.getTutorEmail() != null && !room.getTutorEmail().isBlank()) {
+            realtimeEventHub.publishToUser(room.getTutorEmail(), "CLASS_COMPLETED", room.getId(), payload);
+        }
+        enrollmentRequestRepository.findByClassRoomIdAndStatus(classroomId, EnrollmentRequestStatus.ENROLLED)
+                .stream()
+                .map(EnrollmentRequest::getStudentEmail)
+                .filter(email -> email != null && !email.isBlank())
+                .distinct()
+                .forEach(email -> realtimeEventHub.publishToUser(email, "CLASS_COMPLETED", room.getId(), payload));
+
+        log.info("Completed ClassRoom #{} ({}) after all {} sessions were finalized",
+                room.getId(), room.getName(), room.getTotalSessions());
+        return true;
     }
 
     private void cancelPendingRequests(ClassRoom room, String reason) {

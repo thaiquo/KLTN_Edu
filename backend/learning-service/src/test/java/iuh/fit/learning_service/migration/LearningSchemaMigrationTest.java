@@ -35,9 +35,20 @@ class LearningSchemaMigrationTest {
                     sequence_number INTEGER NOT NULL
                 )
                 """);
+        jdbc.execute("""
+                CREATE TABLE class_rooms (
+                    id BIGINT PRIMARY KEY,
+                    status VARCHAR(30) NOT NULL,
+                    CONSTRAINT ck_class_room_status CHECK (status IN (
+                        'DRAFT', 'PENDING_APPROVAL', 'ACTIVE', 'PRIVATE', 'PUBLISHED',
+                        'LOCKED', 'REJECTED', 'CLOSED', 'CANCELLED'
+                    ))
+                )
+                """);
         new ResourceDatabasePopulator(
                 new ClassPathResource("db/migration/V17__absence_governance_safety.sql"),
-                new ClassPathResource("db/migration/V18__command_inbox_class_cancelled.sql"))
+                new ClassPathResource("db/migration/V18__command_inbox_class_cancelled.sql"),
+                new ClassPathResource("db/migration/V21__classroom_completed_status.sql"))
                 .populate(keepAlive);
     }
 
@@ -87,6 +98,15 @@ class LearningSchemaMigrationTest {
                 () -> insertInbox(UUID.randomUUID(), UUID.randomUUID(), "HOLD", -1, "d".repeat(64)));
         assertThrows(DataIntegrityViolationException.class,
                 () -> insertInbox(UUID.randomUUID(), UUID.randomUUID(), "HOLD", 3, "short"));
+    }
+
+    @Test
+    void v21AllowsCompletedClassroomStatusAndStillRejectsUnknownValues() {
+        jdbc.update("INSERT INTO class_rooms (id, status) VALUES (1, 'COMPLETED')");
+        assertEquals("COMPLETED", jdbc.queryForObject(
+                "SELECT status FROM class_rooms WHERE id = 1", String.class));
+        assertThrows(DataIntegrityViolationException.class,
+                () -> jdbc.update("INSERT INTO class_rooms (id, status) VALUES (2, 'UNKNOWN')"));
     }
 
     @Test

@@ -13,6 +13,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -49,6 +50,14 @@ public interface ClassRoomRepository extends JpaRepository<ClassRoom, Long>, Jpa
             @Param("published") ClassRoomStatus published,
             @Param("active") ClassRoomStatus active,
             @Param("today") LocalDate today
+    );
+
+    @Query("SELECT c.id FROM ClassRoom c " +
+           "WHERE c.status IN :statuses " +
+           "AND c.terminationCutoffSession IS NULL " +
+           "ORDER BY c.id ASC")
+    List<Long> findCourseCompletionCandidateIds(
+            @Param("statuses") Collection<ClassRoomStatus> statuses
     );
 
     @Query("SELECT c FROM ClassRoom c " +

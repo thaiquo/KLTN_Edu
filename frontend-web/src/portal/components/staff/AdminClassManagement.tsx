@@ -58,7 +58,7 @@ interface ClassItem {
   syllabusFileUrl?: string;
   joinMode?: "OPEN_REQUEST" | "INVITE_KEY";
   joinKey?: string;
-  status: "DRAFT" | "PENDING_APPROVAL" | "PRIVATE" | "PUBLISHED" | "ACTIVE" | "LOCKED" | "REJECTED" | "CLOSED" | "CANCELLED";
+  status: "DRAFT" | "PENDING_APPROVAL" | "PRIVATE" | "PUBLISHED" | "ACTIVE" | "LOCKED" | "REJECTED" | "COMPLETED" | "CLOSED" | "CANCELLED";
   rejectReason?: string;
   reviewedByEmail?: string;
   reviewedAt?: string;
@@ -74,6 +74,7 @@ const STATUS_OPTIONS = [
   { id: "PENDING_APPROVAL", label: "Chờ duyệt" },
   { id: "REJECTED", label: "Từ chối" },
   { id: "LOCKED", label: "Đã khóa" },
+  { id: "COMPLETED", label: "Hoàn thành" },
   { id: "CLOSED", label: "Đã đóng" },
   { id: "CANCELLED", label: "Đã hủy" },
 ];
@@ -135,6 +136,7 @@ export function AdminClassManagement({ activeRole }: { activeRole: PortalRole })
       "CLASS_MUTATED",
       "CLASS_STATUS_CHANGED",
       "CLASSROOM_STATUS_CHANGED",
+      "CLASS_COMPLETED",
       "TERMINATION_UPDATED",
       "TERMINATION_COMPLETED",
       "TERMINATION_REQUESTED",
@@ -176,13 +178,14 @@ export function AdminClassManagement({ activeRole }: { activeRole: PortalRole })
         </div>
       </header>
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-7">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-8">
         <StatCard label="Tổng số lớp" value={stats.totalClasses || 0} icon={<BookOpen className="h-4 w-4" />} active={status === "ALL"} onClick={() => { setStatus("ALL"); setPage(0); }} />
         <StatCard label="Public" value={stats.publishedCount || 0} icon={<Globe2 className="h-4 w-4" />} active={status === "PUBLISHED"} onClick={() => { setStatus("PUBLISHED"); setPage(0); }} tone="emerald" />
         <StatCard label="Private" value={stats.privateCount || 0} icon={<Lock className="h-4 w-4" />} active={status === "PRIVATE"} onClick={() => { setStatus("PRIVATE"); setPage(0); }} tone="sky" />
         <StatCard label="Chờ duyệt" value={stats.pendingCount || 0} icon={<Calendar className="h-4 w-4" />} active={status === "PENDING_APPROVAL"} onClick={() => { setStatus("PENDING_APPROVAL"); setPage(0); }} tone="amber" />
         <StatCard label="Bị từ chối" value={stats.rejectedCount || 0} icon={<XCircle className="h-4 w-4" />} active={status === "REJECTED"} onClick={() => { setStatus("REJECTED"); setPage(0); }} tone="rose" />
         <StatCard label="Đã khóa" value={stats.lockedCount || 0} icon={<Lock className="h-4 w-4" />} active={status === "LOCKED"} onClick={() => { setStatus("LOCKED"); setPage(0); }} tone="violet" />
+        <StatCard label="Hoàn thành" value={stats.completedCount || 0} icon={<CheckCircle2 className="h-4 w-4" />} active={status === "COMPLETED"} onClick={() => { setStatus("COMPLETED"); setPage(0); }} tone="emerald" />
         <StatCard label="Đã hủy" value="—" icon={<XCircle className="h-4 w-4" />} active={status === "CANCELLED"} onClick={() => { setStatus("CANCELLED"); setPage(0); }} tone="rose" />
       </div>
 
@@ -501,12 +504,13 @@ function statusBadge(status: string, termCase?: TerminationView) {
     PENDING_APPROVAL: "border-amber-200 bg-amber-50 text-amber-700",
     REJECTED: "border-rose-200 bg-rose-50 text-rose-700",
     LOCKED: "border-violet-200 bg-violet-50 text-violet-700",
+    COMPLETED: "border-emerald-200 bg-emerald-50 text-emerald-700",
     CLOSED: "border-slate-200 bg-slate-100 text-slate-700",
     CANCELLED: "border-rose-300 bg-rose-50 text-rose-800",
   };
   return (
     <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[10px] font-black uppercase ${classes[status] || "border-slate-200 bg-slate-100 text-slate-700"}`}>
-      {status === "PUBLISHED" && <CheckCircle2 className="h-3 w-3" />}
+      {["PUBLISHED", "COMPLETED"].includes(status) && <CheckCircle2 className="h-3 w-3" />}
       {statusText(status)}
     </span>
   );
@@ -519,6 +523,7 @@ function statusText(status: string) {
     PENDING_APPROVAL: "Chờ duyệt",
     REJECTED: "Bị từ chối",
     LOCKED: "Đã khóa",
+    COMPLETED: "Hoàn thành",
     CLOSED: "Đã đóng",
     CANCELLED: "Đã hủy (Thanh lý)",
     ACTIVE: "Đang học",

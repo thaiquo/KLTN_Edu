@@ -121,6 +121,7 @@ export function StudentSchedulePage() {
     'ENROLLMENT_SYSTEM_CANCELLED',
     'AGREEMENT_EXPIRED',
     'CLASS_MUTATED',
+    'CLASS_COMPLETED',
     'ATTENDANCE_MARKED'
   ], () => loadSchedule(true));
 

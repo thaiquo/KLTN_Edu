@@ -65,6 +65,27 @@ public class ClassroomLifecycleScheduler {
     }
 
     /**
+     * Reconciles previously finished classes, including rows completed while an
+     * older release was running. The per-class pessimistic lock keeps it idempotent.
+     */
+    @Scheduled(initialDelay = 15000, fixedDelay = 300000)
+    public void scanAndCompleteFinishedClassrooms() {
+        List<Long> candidateIds = classRoomRepository.findCourseCompletionCandidateIds(List.of(
+                ClassRoomStatus.ACTIVE,
+                ClassRoomStatus.PRIVATE,
+                ClassRoomStatus.PUBLISHED,
+                ClassRoomStatus.LOCKED
+        ));
+        for (Long classroomId : candidateIds) {
+            try {
+                classroomLifecycleService.completeCourseIfFinished(classroomId);
+            } catch (Exception e) {
+                log.error("Failed to complete ClassRoom #{}: {}", classroomId, e.getMessage(), e);
+            }
+        }
+    }
+
+    /**
      * Chạy 1 lần khi ứng dụng khởi động xong để đảm bảo không bị sót các lớp đã đến ngày bắt đầu hoặc buổi học cần hoàn tất.
      */
     @EventListener(ApplicationReadyEvent.class)
@@ -73,6 +94,7 @@ public class ClassroomLifecycleScheduler {
         try {
             scanAndLockStartingClassrooms();
             scanAndFinalizePastDueSessions();
+            scanAndCompleteFinishedClassrooms();
         } catch (Exception e) {
             log.warn("Startup classroom lifecycle check completed with warnings: {}", e.getMessage());
         }

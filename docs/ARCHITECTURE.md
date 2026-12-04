@@ -118,6 +118,8 @@ Contract Service owns termination governance.
   - **Concurrency Serialization**: Late student activation (`activateEnrollment()`) and empty-class auto-cancellation both lock the same `class_rooms` row `FOR UPDATE`; activation also rejects cancelled/closed/terminating rooms. This serializes those two Learning transaction paths under the current database transaction model. It is not a claim of global strict serializability across services; live cross-service concurrency E2E remains a rollout gate.
 - Frontend displays termination/refund progress for Student, Tutor, Staff and Admin according to role scope.
 
+Normal course completion remains Learning-owned: after all planned sessions are finalized, Learning changes the classroom to `COMPLETED`, releases recurring schedule occupancy, preserves learning history and enables eligible Student reviews. This academic completion does not complete an agreement or bypass Contract-owned settlement, the 24-hour dispute window, or on-chain confirmation.
+
 ## 8. Event Architecture
 
 RabbitMQ exchange: `kltn.edu.events`.
@@ -144,11 +146,11 @@ Each service owns its data model even when local development uses the same Postg
 | Service | Current migration baseline | Representative data |
 | --- | --- | --- |
 | Account | Compact V1..V6 | users, roles, refresh sessions, OTP, students, tutors, tutor profiles, tutor applications/documents, wallet challenges, support tickets và Staff duty roster. V6 bổ sung auto-scheduling/catch-up và trạng thái `SKIPPED`; hiện ở feature branch, chưa deploy production. |
-| Learning | Compact V1..V18 | legacy compatibility, normalized catalog, tutor registrations, classrooms, sessions/homework/materials, reviews, Community/Tutor Follow, Tutor profile reference normalization, public share UUIDs, AI community moderation, catalog subject mapping, trial policy metadata, absence governance safety, and command inbox class cancelled (V18). |
+| Learning | Compact V1..V21 | legacy compatibility, normalized catalog, tutor registrations, classrooms, sessions/homework/materials, reviews, Community/Tutor Follow, Tutor profile reference normalization, public share UUIDs, AI community moderation/manual review, catalog subject mapping, trial policy metadata, absence governance safety, command inbox class cancelled, and authoritative classroom `COMPLETED` status (V21). |
 | Contract | Continuous V1..V22 | agreements, acceptances, artifacts, escrow payments, settlements, disputes/evidence, blockchain transactions/events, termination governance/outbox, escrow trial policy, and tutor absence governance (V22). |
 | Notification | V1..V6 | notifications, direct conversations, text/media messages, child attachments and structured Class/Post share references. |
 
-Older high-numbered Learning migrations are not active post-merge migrations. Community is represented by compact Learning V8 and new changes must continue additive lineage from V18 without rewriting applied files.
+Older retired Learning migrations are not active post-merge migrations. Community begins at compact Learning V8 and new changes must continue the current additive lineage from V21 without rewriting applied files.
 
 ## 10. Storage and Documents
 

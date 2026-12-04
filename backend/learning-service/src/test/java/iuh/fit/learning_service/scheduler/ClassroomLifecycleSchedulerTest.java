@@ -55,4 +55,23 @@ class ClassroomLifecycleSchedulerTest {
         verify(classroomLifecycleService).processStartingClassroom(eq(102L), any(LocalDate.class));
         verify(classroomLifecycleService).processStartingClassroom(eq(103L), any(LocalDate.class));
     }
+
+    @Test
+    void completionScanProcessesEachCandidateSeparatelyAndContinuesOnError() {
+        when(classRoomRepository.findCourseCompletionCandidateIds(any()))
+                .thenReturn(List.of(201L, 202L, 203L));
+        doAnswer(invocation -> {
+            Long classroomId = invocation.getArgument(0);
+            if (classroomId == 202L) {
+                throw new RuntimeException("Simulated lock timeout on classroom 202");
+            }
+            return false;
+        }).when(classroomLifecycleService).completeCourseIfFinished(anyLong());
+
+        scheduler.scanAndCompleteFinishedClassrooms();
+
+        verify(classroomLifecycleService).completeCourseIfFinished(201L);
+        verify(classroomLifecycleService).completeCourseIfFinished(202L);
+        verify(classroomLifecycleService).completeCourseIfFinished(203L);
+    }
 }

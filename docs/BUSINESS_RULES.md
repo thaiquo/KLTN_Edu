@@ -330,13 +330,14 @@ Quy tắc thanh lý và đồng bộ trạng thái lớp học khi Học viên d
 | Lớp PUBLISHED tới ngày khai giảng, không có ACCEPTED/ENROLLED | CLOSED | Không | Chưa có học viên hiệu lực nên không có hợp đồng cần thanh lý |
 | Lớp PUBLISHED tới ngày khai giảng, có ACCEPTED/ENROLLED | LOCKED | Có | Đóng tuyển sinh, hủy yêu cầu chờ và sinh buổi tuần đầu |
 | Lớp ACTIVE cũ đã vận hành | ACTIVE | Có | Không tự đóng chỉ dựa trên enrollment của Learning Service |
+| Đủ `totalSessions`, mọi buổi đều đã chốt COMPLETED | COMPLETED | Không | Hoàn thành bình thường; giữ lịch sử học tập và tiếp tục quyết toán buổi cuối độc lập |
 | Lớp đang thanh lý (terminationCutoffSession khác null) | LOCKED | Có | Chờ hoàn tất settlement/refund trước khi giải phóng |
 | Học viên trial cuối cùng opt-out hoàn tất | CANCELLED | Không | Giải phóng sau khi refund được xác nhận |
 | Admin/Gia sư hủy toàn lớp, settlement hoàn tất | CANCELLED | Không | Chờ toàn bộ agreement hoàn tất thanh lý |
 
-CLOSED dành cho lớp chưa vận hành và không có hợp đồng tài chính phải thanh lý. CANCELLED dành cho lớp đã có luồng hợp đồng và đã hoàn tất quyết toán/hoàn cọc.
+CLOSED dành cho lớp chưa vận hành và không có hợp đồng tài chính phải thanh lý. COMPLETED dành cho khóa học vận hành bình thường và đã chốt đủ toàn bộ buổi. CANCELLED dành cho lớp đã có luồng hợp đồng và đã hoàn tất quy trình chấm dứt/quyết toán/hoàn cọc.
 
-Các trạng thái chiếm lịch Gia sư là PENDING_APPROVAL, ACTIVE, PRIVATE, PUBLISHED, LOCKED. CLOSED và CANCELLED không chiếm lịch.
+Các trạng thái chiếm lịch Gia sư là PENDING_APPROVAL, ACTIVE, PRIVATE, PUBLISHED, LOCKED. COMPLETED, CLOSED và CANCELLED không chiếm lịch. Với Học viên, enrollment vẫn được giữ để tra cứu lịch sử nhưng lớp COMPLETED không còn tạo lịch định kỳ hoặc xung đột lịch mới.
 
 ### 13.1. Xử lý lớp khi đến ngày khai giảng
 
@@ -353,6 +354,14 @@ ClassroomLifecycleScheduler xử lý từng lớp trong transaction riêng và k
 ### 13.2. Bảo toàn lịch sử
 
 Không được xóa attendance hoặc đổi trạng thái của buổi COMPLETED, IN_PROGRESS hay buổi SCHEDULED trong quá khứ khi tự đóng lớp rỗng. Việc dọn dữ liệu chỉ áp dụng cho buổi tương lai chưa bắt đầu.
+
+### 13.3. Hoàn thành khóa học bình thường
+
+1. Sau mỗi lần tự chốt buổi và theo lịch đối soát định kỳ, Learning khóa bi quan lớp rồi chỉ chuyển sang `COMPLETED` khi số buổi đã sinh đúng bằng `totalSessions` và tất cả đều ở trạng thái `COMPLETED`.
+2. Việc chuyển trạng thái giải phóng lịch định kỳ của cả Gia sư và Học viên, khóa thao tác sửa lớp/phòng học/điểm danh mới, nhưng không đổi enrollment và không xóa buổi học, attendance, bài tập hoặc tài liệu.
+3. Quyết toán buổi cuối, cửa sổ khiếu nại 24 giờ và xác nhận on-chain vẫn do Contract Service xử lý độc lập; trạng thái lớp `COMPLETED` không được dùng để bỏ qua các bước tài chính này.
+4. Học viên chỉ được tạo đánh giá Gia sư sau khi lớp `COMPLETED`, vẫn thuộc enrollment `ENROLLED`, và có ít nhất một buổi hoàn tất với kết quả `BOTH_PRESENT`. Đánh giá đã gửi vẫn được phép cập nhật theo API hiện hành.
+5. Learning phát realtime `CLASS_COMPLETED` cho Gia sư và các Học viên đang `ENROLLED` để giao diện tải lại; sự kiện này hiện không phải Bell notification bền vững.
 
 ## 14. Quy tắc thời gian tạo lớp học, nạp cọc On-chain và Chu kỳ Học thử (2026-11-04)
 
@@ -386,7 +395,7 @@ Không được xóa attendance hoặc đổi trạng thái của buổi COMPLET
 - Student không được tạo yêu cầu mới có khoảng ngày giao nhau, cùng thứ và thời gian thỏa `startA < endB && startB < endA` với enrollment `PENDING`, `ACCEPTED` hoặc `ENROLLED`. Hai ca sát biên, ví dụ `13:00-14:30` và `14:30-16:00`, được phép vì không giao nhau.
 - Backend kiểm tra tại lúc gửi yêu cầu, Tutor duyệt và lúc escrow kích hoạt enrollment. Các thao tác giữ lịch được tuần tự hóa theo Student để hai classroom khác nhau không thể cùng thắng khi đăng ký/duyệt đồng thời.
 - `studentId` là định danh chính khi đối chiếu lịch; email chỉ là fallback cho enrollment lịch sử chưa có `studentId`. Dữ liệu thứ/giờ của lớp bị thiếu hoặc sai định dạng phải fail-closed và yêu cầu quản trị viên sửa, không được âm thầm bỏ qua kiểm tra. Giá trị Chủ nhật cũ `1` được chuẩn hóa tương đương giá trị hiện hành `8`.
-- `REJECTED`, `EXPIRED`, `CANCELLED` không giữ lịch. Classroom `CANCELLED/CLOSED` giải phóng lịch; HOLD/chờ quyết toán hoặc hoàn cọc vẫn giữ lịch cho đến trạng thái cuối theo quy tắc tại Mục 13.
+- `REJECTED`, `EXPIRED`, `CANCELLED` không giữ lịch. Classroom `COMPLETED/CANCELLED/CLOSED` giải phóng lịch; HOLD/chờ quyết toán hoặc hoàn cọc vẫn giữ lịch cho đến trạng thái cuối theo quy tắc tại Mục 13.
 - Lịch `PENDING/ACCEPTED` chỉ hiển thị thông tin reservation an toàn; không cấp session, attendance hoặc link phòng học trước khi enrollment thành `ENROLLED`.
 
 ## 16. Change Policy

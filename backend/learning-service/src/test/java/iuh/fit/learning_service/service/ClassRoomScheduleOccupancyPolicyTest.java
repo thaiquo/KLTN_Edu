@@ -18,6 +18,7 @@ class ClassRoomScheduleOccupancyPolicyTest {
 
     @Test
     void nonBlockingStatusesReleaseTutorSchedule() {
+        assertThat(ClassRoomScheduleOccupancyPolicy.blocksTutorSchedule(ClassRoomStatus.COMPLETED)).isFalse();
         assertThat(ClassRoomScheduleOccupancyPolicy.blocksTutorSchedule(ClassRoomStatus.CLOSED)).isFalse();
         assertThat(ClassRoomScheduleOccupancyPolicy.blocksTutorSchedule(ClassRoomStatus.CANCELLED)).isFalse();
         assertThat(ClassRoomScheduleOccupancyPolicy.blocksTutorSchedule(ClassRoomStatus.REJECTED)).isFalse();

@@ -43,7 +43,7 @@ const formatUpcomingLabel = (startsAt: Date) => {
 };
 
 const getNextUpcomingSession = (cls: any) => {
-  if (['CANCELLED', 'CLOSED'].includes(cls.status)) return null;
+  if (['COMPLETED', 'CANCELLED', 'CLOSED'].includes(cls.status)) return null;
   const now = new Date();
   let best: any = null;
   for (const session of cls.sessions || []) {
@@ -163,6 +163,7 @@ export const TutorSessionManagement: React.FC = () => {
     'TERMINATION_APPROVED',
     'TERMINATION_REJECTED',
     'CLASS_MUTATED',
+    'CLASS_COMPLETED',
     'CLASS_REVIEWED'
   ], () => loadMyClasses(true));
 
@@ -172,12 +173,12 @@ export const TutorSessionManagement: React.FC = () => {
   })), [rawClasses, currentTime]);
 
   const activeTeachingClasses = useMemo(() => {
-    return classes.filter((cls) => !['CANCELLED', 'CLOSED', 'REJECTED', 'DRAFT'].includes(String(cls.status || '').toUpperCase()));
+    return classes.filter((cls) => !['COMPLETED', 'CANCELLED', 'CLOSED', 'REJECTED', 'DRAFT'].includes(String(cls.status || '').toUpperCase()));
   }, [classes]);
 
   const activeLiveClasses = useMemo(() => {
     return classes.filter((cls) => {
-      if (['CANCELLED', 'CLOSED', 'REJECTED', 'DRAFT'].includes(String(cls.status || '').toUpperCase())) return false;
+      if (['COMPLETED', 'CANCELLED', 'CLOSED', 'REJECTED', 'DRAFT'].includes(String(cls.status || '').toUpperCase())) return false;
       const live = isClassLiveNow({ sessions: cls.sessions, classStatus: cls.status, terminationCutoffSession: cls.terminationCutoffSession, currentDate: currentTime });
       return live.isLive;
     });
@@ -186,7 +187,7 @@ export const TutorSessionManagement: React.FC = () => {
   const filteredClasses = useMemo(() => {
     return classes.filter((cls) => {
       if (activeFilter === "LIVE" && !activeLiveClasses.some((c) => c.id === cls.id)) return false;
-      if (activeFilter === "ACTIVE" && ['CANCELLED', 'CLOSED', 'REJECTED', 'DRAFT'].includes(String(cls.status || '').toUpperCase())) return false;
+      if (activeFilter === "ACTIVE" && ['COMPLETED', 'CANCELLED', 'CLOSED', 'REJECTED', 'DRAFT'].includes(String(cls.status || '').toUpperCase())) return false;
       if (searchKeyword.trim()) {
         const q = searchKeyword.toLowerCase();
         const matchName = String(cls.name || "").toLowerCase().includes(q);
@@ -561,15 +562,17 @@ export const TutorSessionManagement: React.FC = () => {
 
               {/* Sessions Timeline Component */}
               <div className="mt-6" id="sessions-timeline-list">
-                {["CANCELLED", "CLOSED"].includes(selectedClass.status) ? (
-                  <div role="status" className="mb-3 rounded-2xl bg-rose-50 border border-rose-200 p-4 text-sm text-rose-900 flex items-start gap-3">
-                    <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
+                {["COMPLETED", "CANCELLED", "CLOSED"].includes(selectedClass.status) ? (
+                  <div role="status" className={`mb-3 rounded-2xl p-4 text-sm flex items-start gap-3 ${selectedClass.status === "COMPLETED" ? "bg-emerald-50 border border-emerald-200 text-emerald-900" : "bg-rose-50 border border-rose-200 text-rose-900"}`}>
+                    {selectedClass.status === "COMPLETED" ? <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" /> : <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />}
                     <div>
                       <div className="font-bold">
-                        {selectedClass.status === "CANCELLED" ? "Lớp học đã hủy và hoàn tất thanh lý" : "Lớp học đã hoàn tất và đóng"}
+                        {selectedClass.status === "COMPLETED" ? "Khóa học đã hoàn thành" : selectedClass.status === "CANCELLED" ? "Lớp học đã hủy và hoàn tất thanh lý" : "Lớp học đã đóng do không có học viên"}
                       </div>
-                      <div className="text-xs text-rose-700 mt-0.5">
-                        Toàn bộ phòng học trực tuyến và thao tác điểm danh mới đã khóa. Hệ thống chỉ cho phép tra cứu lịch sử các buổi học và kết quả quyết toán đã hoàn thành.
+                      <div className={`text-xs mt-0.5 ${selectedClass.status === "COMPLETED" ? "text-emerald-700" : "text-rose-700"}`}>
+                        {selectedClass.status === "COMPLETED"
+                          ? "Lịch dạy định kỳ đã được giải phóng. Lịch sử buổi học và điểm danh vẫn được lưu; quyết toán buổi cuối tiếp tục theo thời hạn hợp đồng."
+                          : "Phòng học và thao tác điểm danh mới đã khóa. Hệ thống vẫn cho phép tra cứu lịch sử buổi học và kết quả quyết toán."}
                       </div>
                     </div>
                   </div>
@@ -587,7 +590,7 @@ export const TutorSessionManagement: React.FC = () => {
                 <ClassSessionsTimeline
                   classRoomId={selectedClass.id}
                   totalSessions={selectedClass.totalSessions}
-                  historyMode={["CANCELLED", "CLOSED"].includes(selectedClass.status)}
+                  historyMode={["COMPLETED", "CANCELLED", "CLOSED"].includes(selectedClass.status)}
                   classRoomName={selectedClass.name}
                   meetingLink={selectedClass.meetingLink}
                   learningMode={selectedClass.learningMode}

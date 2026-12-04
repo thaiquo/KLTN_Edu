@@ -434,7 +434,9 @@ public class EnrollmentRequestService {
         final Long targetClassId = req.getClassRoom().getId();
         ClassRoom classRoom = classRoomRepository.findByIdForUpdate(targetClassId)
                 .orElseThrow(() -> new ResourceNotFoundException("Classroom not found: " + targetClassId));
-        if (classRoom.getStatus() == ClassRoomStatus.CANCELLED || classRoom.getStatus() == ClassRoomStatus.CLOSED) {
+        if (classRoom.getStatus() == ClassRoomStatus.CANCELLED
+                || classRoom.getStatus() == ClassRoomStatus.CLOSED
+                || classRoom.getStatus() == ClassRoomStatus.COMPLETED) {
             throw new BadRequestException("Classroom is already cancelled or closed");
         }
         if (classRoom.getTerminationCutoffSession() != null) {
@@ -530,6 +532,7 @@ public class EnrollmentRequestService {
                 .filter(r -> participationCutoff(r) == null)
                 .filter(r -> r.getClassRoom() != null
                         && r.getClassRoom().getStatus() != ClassRoomStatus.CLOSED
+                        && r.getClassRoom().getStatus() != ClassRoomStatus.COMPLETED
                         && r.getClassRoom().getStatus() != ClassRoomStatus.CANCELLED
                         && r.getClassRoom().getTerminationCutoffSession() == null)
                 .toList();
@@ -626,7 +629,10 @@ public class EnrollmentRequestService {
                 .filter(r -> excludedRequestId == null || !excludedRequestId.equals(r.getId()))
                 .filter(r -> conflictingStatuses.contains(r.getStatus()))
                 .map(EnrollmentRequest::getClassRoom)
-                .filter(c -> c != null && c.getStatus() != ClassRoomStatus.CLOSED && c.getStatus() != ClassRoomStatus.CANCELLED)
+                .filter(c -> c != null
+                        && c.getStatus() != ClassRoomStatus.CLOSED
+                        && c.getStatus() != ClassRoomStatus.COMPLETED
+                        && c.getStatus() != ClassRoomStatus.CANCELLED)
                 .toList();
 
         for (ClassRoom activeClass : activeClasses) {

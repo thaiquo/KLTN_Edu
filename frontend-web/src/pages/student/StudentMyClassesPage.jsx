@@ -92,6 +92,7 @@ function isHistoricalEnrollment(request, agreement) {
     || agreementStatus === 'CANCELLED'
     || agreementStatus === 'COMPLETED'
     || request?.terminationCutoffSession != null
+    || classRoomStatus === 'COMPLETED'
     || classRoomStatus === 'CANCELLED'
     || classRoomStatus === 'CLOSED'
     || (classRoomStatus === 'LOCKED' && request?.terminationCutoffSession != null);
@@ -110,6 +111,7 @@ export function StudentMyClassesPage() {
   const selectedClassId = searchParams.get('classId');
 
   const [agreementsMap, setAgreementsMap] = useState({});
+  const [studentClassesMap, setStudentClassesMap] = useState({});
   const [refunds, setRefunds] = useState([]);
   const [scheduleData, setScheduleData] = useState(null);
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -125,11 +127,12 @@ export function StudentMyClassesPage() {
     }
     setError('');
     try {
-      const [data, agreementsData, sched, refundsData] = await Promise.all([
+      const [data, agreementsData, sched, refundsData, studentClasses] = await Promise.all([
         classApi.getMyEnrollmentRequests(),
         contractsApi.listAgreements({ size: 100 }).catch(() => []),
         classApi.getStudentSchedule().catch(() => null),
-        terminationsApi.listRefunds().catch(() => [])
+        terminationsApi.listRefunds().catch(() => []),
+        classApi.getStudentClasses().catch(() => [])
       ]);
       setRequests(normalizeRequests(data));
       setScheduleData(sched);
@@ -142,6 +145,11 @@ export function StudentMyClassesPage() {
         }
       });
       setAgreementsMap(map);
+      const classMap = {};
+      (Array.isArray(studentClasses) ? studentClasses : []).forEach((room) => {
+        if (room?.id != null) classMap[room.id] = room;
+      });
+      setStudentClassesMap(classMap);
     } catch (err) {
       setError(err?.message || 'Không thể tải yêu cầu học của bạn.');
     } finally {
@@ -157,6 +165,7 @@ export function StudentMyClassesPage() {
       'CLASS_MUTATED',
       'CLASS_STATUS_CHANGED',
       'CLASSROOM_STATUS_CHANGED',
+      'CLASS_COMPLETED',
       'ENROLLMENT_REQUESTED',
       'ENROLLMENT_CANCELLED',
       'ENROLLMENT_SYSTEM_CANCELLED',
@@ -478,6 +487,7 @@ export function StudentMyClassesPage() {
           classRoomId={Number(selectedClassId)}
           request={selectedClass}
           agreement={agreementsMap[selectedClassId]}
+          classroom={studentClassesMap[selectedClassId]}
           refunds={refunds}
           onBack={handleBackToList}
         />
@@ -626,6 +636,7 @@ export function StudentMyClassesPage() {
                   key={request.id}
                   request={request}
                   agreement={agreementsMap[request.classRoomId]}
+                  classroom={studentClassesMap[request.classRoomId]}
                   refunds={refunds}
                   liveCheckFromParent={isLiveMap.get(Number(request.classRoomId))}
                   sessions={sessionsByClassId.get(Number(request.classRoomId))}
@@ -656,6 +667,7 @@ export function StudentMyClassesPage() {
 function ClassSummaryCard({
   request,
   agreement,
+  classroom,
   refunds = [],
   onSelectClass,
   liveCheckFromParent,
@@ -663,22 +675,29 @@ function ClassSummaryCard({
   recurringSchedules,
   currentTime
 }) {
-  const [classroomDetails, setClassroomDetails] = useState(null);
+  const [classroomDetails, setClassroomDetails] = useState(classroom || null);
 
   const activeRefundCase = useMemo(() => {
     return selectTerminationCase(refunds, { classroomId: request?.classRoomId, agreementId: agreement?.id || request?.agreementId });
   }, [refunds, request?.classRoomId, request?.agreementId, agreement?.id]);
 
   const isParticipationHeld = request?.terminationCutoffSession != null || classroomDetails?.terminationCutoffSession != null;
+  const isCourseCompleted = classroomDetails?.status === 'COMPLETED' || request?.classRoomStatus === 'COMPLETED';
   const isTerminatedClass = isParticipationHeld ||
     classroomDetails?.status === 'CANCELLED' ||
     classroomDetails?.status === 'CLOSED' ||
     (classroomDetails?.status === 'LOCKED' && classroomDetails?.terminationCutoffSession != null);
 
-  const historical = isHistoricalEnrollment(request, agreement) || isTerminatedClass;
-  const status = isTerminatedClass ? 'TERMINATED' : (historical ? 'CANCELLED' : normalizeStatus(request.status));
+  const historical = isHistoricalEnrollment(request, agreement) || isTerminatedClass || isCourseCompleted;
+  const status = isTerminatedClass ? 'TERMINATED' : (isCourseCompleted ? 'COMPLETED' : (historical ? 'CANCELLED' : normalizeStatus(request.status)));
 
   const meta = useMemo(() => {
+    if (isCourseCompleted) {
+      return {
+        label: 'Khóa học đã hoàn thành · Xem lịch sử & đánh giá',
+        className: 'bg-emerald-50 text-emerald-800 border-emerald-200'
+      };
+    }
     if (activeRefundCase?.request?.status === 'RELEASE_PENDING') {
       return { label: 'Admin đã cho tiếp tục học · Đang khôi phục lịch', className: 'bg-amber-50 text-amber-800 border-amber-300' };
     }
@@ -715,9 +734,13 @@ function ClassSummaryCard({
       label: status,
       className: 'bg-slate-100 text-slate-600 border-slate-200'
     };
-  }, [activeRefundCase, isTerminatedClass, isParticipationHeld, status, classroomDetails?.status]);
+  }, [activeRefundCase, isCourseCompleted, isTerminatedClass, isParticipationHeld, status, classroomDetails?.status]);
 
   useEffect(() => {
+    if (classroom) {
+      setClassroomDetails(classroom);
+      return;
+    }
     if (!request.classRoomId) return;
     let cancelled = false;
     classApi
@@ -731,7 +754,7 @@ function ClassSummaryCard({
     return () => {
       cancelled = true;
     };
-  }, [request.classRoomId]);
+  }, [request.classRoomId, classroom]);
 
   const liveCheck = useMemo(() => {
     if (liveCheckFromParent?.isLive) {
@@ -970,8 +993,8 @@ function ClassSummaryCard({
 /**
  * Dedicated Class Workspace View for Selected Class
  */
-function StudentClassWorkspaceView({ classRoomId, request, agreement, refunds = [], onBack }) {
-  const [classroomDetails, setClassroomDetails] = useState(null);
+function StudentClassWorkspaceView({ classRoomId, request, agreement, classroom, refunds = [], onBack }) {
+  const [classroomDetails, setClassroomDetails] = useState(classroom || null);
   const [loadingDetails, setLoadingDetails] = useState(false);
   const feedback = useFeedback();
 
@@ -983,6 +1006,11 @@ function StudentClassWorkspaceView({ classRoomId, request, agreement, refunds = 
   const [comment, setComment] = useState('');
 
   useEffect(() => {
+    if (classroom) {
+      setClassroomDetails(classroom);
+      setLoadingDetails(false);
+      return;
+    }
     let cancelled = false;
     setLoadingDetails(true);
     classApi
@@ -999,7 +1027,7 @@ function StudentClassWorkspaceView({ classRoomId, request, agreement, refunds = 
     return () => {
       cancelled = true;
     };
-  }, [classRoomId]);
+  }, [classRoomId, classroom]);
 
   async function loadReviewStatus() {
     setReviewLoading(true);
@@ -1083,11 +1111,12 @@ function StudentClassWorkspaceView({ classRoomId, request, agreement, refunds = 
 
   const meetingLink = classroomDetails?.meetingLink || request?.meetingLink || '';
   const isParticipationHeld = request?.terminationCutoffSession != null || classroomDetails?.terminationCutoffSession != null;
+  const isCourseCompleted = classroomDetails?.status === 'COMPLETED' || request?.classRoomStatus === 'COMPLETED';
   const isTerminatedClass = isParticipationHeld ||
     classroomDetails?.status === 'CANCELLED' ||
     classroomDetails?.status === 'CLOSED' ||
     (classroomDetails?.status === 'LOCKED' && classroomDetails?.terminationCutoffSession != null);
-  const historyMode = isHistoricalEnrollment(request, agreement) || isTerminatedClass;
+  const historyMode = isHistoricalEnrollment(request, agreement) || isTerminatedClass || isCourseCompleted;
 
   return (
     <div className="space-y-6">
@@ -1146,6 +1175,21 @@ function StudentClassWorkspaceView({ classRoomId, request, agreement, refunds = 
           }
 
           if (historyMode) {
+            if (isCourseCompleted) {
+              return (
+                <div className="mb-4 flex items-start gap-3 rounded-xl border border-emerald-300 bg-emerald-50/70 p-3.5 text-emerald-900">
+                  <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-emerald-700" />
+                  <div>
+                    <strong className="block text-sm font-black text-emerald-950">
+                      Khóa học đã hoàn thành · Chế độ xem lịch sử
+                    </strong>
+                    <p className="mt-0.5 text-xs text-emerald-800">
+                      Lịch học định kỳ của bạn đã được giải phóng. Các buổi đã học, kết quả điểm danh và bài tập vẫn được lưu để tra cứu; bạn có thể gửi đánh giá gia sư bên dưới. Quyết toán buổi cuối tiếp tục theo thời hạn của hợp đồng.
+                    </p>
+                  </div>
+                </div>
+              );
+            }
             return (
               <div className="mb-4 flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50/70 p-3.5 text-amber-900">
                 <History size={17} className="mt-0.5 shrink-0 text-amber-700" />
@@ -1168,11 +1212,13 @@ function StudentClassWorkspaceView({ classRoomId, request, agreement, refunds = 
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2 flex-wrap mb-2">
               <span className={`px-3 py-0.5 rounded-full text-xs font-black border ${
-                historyMode
+                isCourseCompleted
+                  ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+                  : historyMode
                   ? 'bg-amber-100 text-amber-900 border-amber-300'
                   : 'bg-emerald-50 text-emerald-700 border-emerald-200'
               }`}>
-                {historyMode ? 'Đã dừng giảng dạy (Xem lịch sử)' : 'Đang học chính thức'}
+                {isCourseCompleted ? 'Đã hoàn thành (Xem lịch sử)' : historyMode ? 'Đã dừng giảng dạy (Xem lịch sử)' : 'Đang học chính thức'}
               </span>
               <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
@@ -1307,7 +1353,7 @@ function TutorReviewPanel({
             {reviewExists ? 'Đánh giá của bạn' : `Bạn đánh giá ${tutorName} thế nào?`}
           </h3>
           <p className="mt-1 text-xs font-semibold leading-6 text-slate-500">
-            Bạn có thể đánh giá sau khi đã tham gia ít nhất một buổi học hoàn tất với kết quả có mặt đầy đủ.
+            Bạn có thể đánh giá sau khi khóa học hoàn thành và đã tham gia ít nhất một buổi có kết quả cùng có mặt.
           </p>
         </div>
         {reviewExists && (

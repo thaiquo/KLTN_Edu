@@ -216,7 +216,7 @@ export function TutorAvailabilityScheduler({ onNavigate }: TutorAvailabilitySche
   const [saving, setSaving] = useState(false);
   const [refreshRevision, setRefreshRevision] = useState(0);
 
-  useRealtimeRefresh(["CLASS_MUTATED"], () => {
+  useRealtimeRefresh(["CLASS_MUTATED", "CLASS_COMPLETED"], () => {
     setRefreshRevision((revision) => revision + 1);
   });
 

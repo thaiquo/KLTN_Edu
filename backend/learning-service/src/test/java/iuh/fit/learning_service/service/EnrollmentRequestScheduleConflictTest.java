@@ -308,6 +308,36 @@ class EnrollmentRequestScheduleConflictTest {
     }
 
     @Test
+    void allowsEnrollmentAfterExistingClassIsCompleted() {
+        EnrollmentRequestService service = service();
+        ClassRoom targetClass = createClassRoom(10L, "Toán Lớp 10 Nâng Cao", LocalDate.now(), LocalDate.now().plusMonths(2));
+        targetClass.setSchedules(List.of(createSchedule(targetClass, 2, "18:00", "19:30")));
+
+        ClassRoom completedClass = createClassRoom(20L, "Vật Lý 10 đã hoàn thành", LocalDate.now().minusMonths(2), LocalDate.now());
+        completedClass.setStatus(ClassRoomStatus.COMPLETED);
+        completedClass.setSchedules(List.of(createSchedule(completedClass, 2, "18:00", "19:30")));
+        EnrollmentRequest historicalEnrollment = new EnrollmentRequest();
+        historicalEnrollment.setClassRoom(completedClass);
+        historicalEnrollment.setStudentId(100L);
+        historicalEnrollment.setStudentEmail("student@example.com");
+        historicalEnrollment.setStatus(EnrollmentRequestStatus.ENROLLED);
+
+        when(classRoomRepository.findByIdForUpdate(10L)).thenReturn(Optional.of(targetClass));
+        when(enrollmentRequestRepository.countByClassRoomIdAndStatus(10L, EnrollmentRequestStatus.ACCEPTED)).thenReturn(0L);
+        when(enrollmentRequestRepository.countByClassRoomIdAndStatus(10L, EnrollmentRequestStatus.PENDING)).thenReturn(0L);
+        when(enrollmentRequestRepository.existsByClassRoomIdAndStudentEmailIgnoreCaseAndStatusIn(any(), any(), any())).thenReturn(false);
+        when(enrollmentRequestRepository.findByStudentIdentityWithDetails(100L, "student@example.com"))
+                .thenReturn(List.of(historicalEnrollment));
+        when(enrollmentRequestRepository.save(any())).thenAnswer(i -> {
+            EnrollmentRequest request = i.getArgument(0);
+            ReflectionTestUtils.setField(request, "id", 2L);
+            return request;
+        });
+
+        assertThat(service.enrollClass(10L, 100L, "student@example.com", validRequest())).isNotNull();
+    }
+
+    @Test
     void allowsEnrollmentAfterIndividualAgreementIsCancelledWhileOldClassContinues() {
         EnrollmentRequestService service = service();
         ClassRoom targetClass = createClassRoom(10L, "Target class", LocalDate.now(), LocalDate.now().plusMonths(2));
