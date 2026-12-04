@@ -477,6 +477,48 @@ class EnrollmentRequestScheduleConflictTest {
 
         assertThat(scheduleResponse.sessions()).hasSize(1);
         assertThat(scheduleResponse.sessions().get(0).topic()).isEqualTo("Hàm số lượng giác");
+        assertThat(scheduleResponse.sessions().get(0).classStatus()).isEqualTo("PUBLISHED");
+    }
+
+    @Test
+    void completedClassReleasesOnlyItsOwnReservationAndKeepsHistory() {
+        EnrollmentRequestService service = service();
+        ClassRoom finished = createClassRoom(20L, "Lớp đã hoàn thành", LocalDate.now().minusMonths(2), LocalDate.now());
+        finished.setStatus(ClassRoomStatus.COMPLETED);
+        finished.setSchedules(List.of(createSchedule(finished, 2, "19:00", "20:30")));
+        ClassRoom active = createClassRoom(21L, "Lớp vẫn đang học", LocalDate.now(), LocalDate.now().plusMonths(2));
+        active.setStatus(ClassRoomStatus.LOCKED);
+        active.setSchedules(List.of(createSchedule(active, 3, "19:00", "20:30")));
+
+        EnrollmentRequest finishedEnrollment = new EnrollmentRequest();
+        finishedEnrollment.setClassRoom(finished);
+        finishedEnrollment.setStatus(EnrollmentRequestStatus.ENROLLED);
+        EnrollmentRequest activeEnrollment = new EnrollmentRequest();
+        activeEnrollment.setClassRoom(active);
+        activeEnrollment.setStatus(EnrollmentRequestStatus.ENROLLED);
+
+        ClassSession finishedSession = new ClassSession();
+        finishedSession.setClassRoom(finished);
+        finishedSession.setStatus(ClassSessionStatus.COMPLETED);
+        finishedSession.setSessionDate(LocalDate.now().minusDays(1));
+        finishedSession.setSequenceNumber(8);
+        ClassSession activeSession = new ClassSession();
+        activeSession.setClassRoom(active);
+        activeSession.setStatus(ClassSessionStatus.SCHEDULED);
+        activeSession.setSessionDate(LocalDate.now().plusDays(1));
+        activeSession.setSequenceNumber(1);
+
+        when(enrollmentRequestRepository.findByStudentEmailWithDetails("student@example.com"))
+                .thenReturn(List.of(finishedEnrollment, activeEnrollment));
+        when(classSessionRepository.findByClassRoomIdInOrderBySessionDateAscStartTimeAsc(any()))
+                .thenReturn(List.of(finishedSession, activeSession));
+
+        StudentScheduleResponse response = service.getStudentSchedule("student@example.com");
+
+        assertThat(response.recurringSchedules()).extracting(item -> item.classRoomId()).containsExactly(21L);
+        assertThat(response.sessions()).hasSize(2);
+        assertThat(response.sessions()).extracting(item -> item.classStatus())
+                .containsExactly("COMPLETED", "LOCKED");
     }
 
     @Test

@@ -84,7 +84,17 @@ export function isStoppedScheduleSession(session) {
 
 export function isUpcomingScheduleSession(session) {
   const status = String(session?.status || '').toUpperCase();
-  return !isStoppedScheduleSession(session) && status !== 'COMPLETED';
+  const classStatus = String(session?.classStatus || '').toUpperCase();
+  return !isStoppedScheduleSession(session) && status !== 'COMPLETED'
+    && !['COMPLETED', 'CANCELLED', 'CLOSED'].includes(classStatus);
+}
+
+// Keep the weekly view for active courses. Sessions from terminal courses
+// remain in the history list without appearing as occupied calendar slots.
+export function isWeeklyScheduleSession(session) {
+  const classStatus = String(session?.classStatus || '').toUpperCase();
+  return !isStoppedScheduleSession(session)
+    && !['COMPLETED', 'CANCELLED', 'CLOSED'].includes(classStatus);
 }
 
 function timeToMinutes(timeStr) {

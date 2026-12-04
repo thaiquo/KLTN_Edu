@@ -603,7 +603,9 @@ public class EnrollmentRequestService {
                         isStopped ? "CANCELLED" : (session.getStatus() != null ? session.getStatus().name() : "SCHEDULED"),
                         null,
                         session.getAssignmentTitle() != null && !session.getAssignmentTitle().isBlank(),
-                        isStopped
+                        isStopped,
+                        session.getClassRoom().getStatus() != null
+                                ? session.getClassRoom().getStatus().name() : null
                 ));
             }
         }

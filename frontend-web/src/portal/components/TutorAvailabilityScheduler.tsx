@@ -490,6 +490,10 @@ export function TutorAvailabilityScheduler({ onNavigate }: TutorAvailabilitySche
   const filteredTeachingSessions = useMemo(() => {
     return (allSessions || []).filter(s => {
       if (selectedTeachingClassId !== "ALL" && String(s.classRoomId) !== selectedTeachingClassId) return false;
+      // Finished classes and cancelled sessions belong to class history, not
+      // the live teaching timetable or the tutor's occupied availability.
+      if (["COMPLETED", "CANCELLED", "CLOSED"].includes(s.classStatus)) return false;
+      if (s.status === "CANCELLED") return false;
       return true;
     });
   }, [allSessions, selectedTeachingClassId]);
@@ -980,7 +984,7 @@ export function TutorAvailabilityScheduler({ onNavigate }: TutorAvailabilitySche
                             <span className="text-[9px] font-bold text-slate-400">
                               {session.status || "SCHEDULED"}
                             </span>
-                            {onNavigate && !isCancelled && (
+                            {onNavigate && !isCancelled && session.status !== "COMPLETED" && (
                               <button
                                 type="button"
                                 onClick={(e) => {
@@ -1169,7 +1173,11 @@ export function TutorAvailabilityScheduler({ onNavigate }: TutorAvailabilitySche
                 </div>
               )}
 
-              {selectedSessionModal.status === "CANCELLED" || selectedSessionModal.classStatus === "CANCELLED" ? (
+              {selectedSessionModal.status === "COMPLETED" ? (
+                <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 text-[11px] font-medium leading-relaxed">
+                  Buổi học đã kết thúc. Xem điểm danh và quyết toán trong trang Quản lý buổi học.
+                </div>
+              ) : selectedSessionModal.status === "CANCELLED" || selectedSessionModal.classStatus === "CANCELLED" ? (
                 <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-900 text-[11px] font-medium leading-relaxed">
                   Buổi học này đã bị hủy hoặc dừng theo quy trình thanh lý; không thể điểm danh hay tạo quyết toán mới.
                 </div>
@@ -1198,7 +1206,7 @@ export function TutorAvailabilityScheduler({ onNavigate }: TutorAvailabilitySche
                   className="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-4 py-2 text-xs font-black text-white hover:bg-brand-primary/95 transition-all shadow-xs cursor-pointer"
                 >
                   <Video size={13} />
-                  Vào trang Điểm danh Buổi học
+                  {selectedSessionModal.status === "COMPLETED" ? "Xem lịch sử buổi học" : "Vào trang Điểm danh Buổi học"}
                   <ArrowRight size={13} />
                 </button>
               )}

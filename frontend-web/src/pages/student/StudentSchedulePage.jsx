@@ -27,8 +27,8 @@ import { StudentPageScaffold, StudentEmptyState } from './StudentPageScaffold';
 import {
   formatDayOfWeek,
   formatTimeSlot,
-  isStoppedScheduleSession,
-  isUpcomingScheduleSession
+  isUpcomingScheduleSession,
+  isWeeklyScheduleSession
 } from '../../utils/scheduleUtils';
 import { useRealtimeRefresh } from '../../realtime/useRealtimeRefresh';
 
@@ -190,7 +190,7 @@ export function StudentSchedulePage() {
   // Sessions grouped by ISO Date string
   const sessionsByDate = useMemo(() => {
     const map = {};
-    filteredSessions.filter((session) => !isStoppedScheduleSession(session)).forEach((session) => {
+    filteredSessions.filter(isWeeklyScheduleSession).forEach((session) => {
       const d = session.sessionDate;
       if (!map[d]) map[d] = [];
       map[d].push(session);
@@ -293,7 +293,7 @@ export function StudentSchedulePage() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => setActiveTab('calendar')}
+            onClick={() => { setActiveTab('calendar'); setSelectedClassId('ALL'); }}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black transition-all cursor-pointer ${
               activeTab === 'calendar'
                 ? 'bg-slate-900 text-white shadow-xs'
@@ -305,7 +305,7 @@ export function StudentSchedulePage() {
           </button>
           <button
             type="button"
-            onClick={() => setActiveTab('recurring')}
+            onClick={() => { setActiveTab('recurring'); setSelectedClassId('ALL'); }}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black transition-all cursor-pointer ${
               activeTab === 'recurring'
                 ? 'bg-slate-900 text-white shadow-xs'
@@ -317,7 +317,7 @@ export function StudentSchedulePage() {
           </button>
           <button
             type="button"
-            onClick={() => setActiveTab('sessions')}
+            onClick={() => { setActiveTab('sessions'); setSelectedClassId('ALL'); }}
             className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-black transition-all cursor-pointer ${
               activeTab === 'sessions'
                 ? 'bg-slate-900 text-white shadow-xs'
@@ -627,7 +627,7 @@ export function StudentSchedulePage() {
             </p>
           </div>
 
-          {scheduleData.sessions?.length === 0 ? (
+          {filteredSessions.length === 0 ? (
             <StudentEmptyState
               title="Chưa có buổi học nào được lên lịch"
               description="Các buổi học sẽ tự động hiển thị tại đây khi gia sư bắt đầu mở lớp và lên lịch giảng dạy."
@@ -636,7 +636,7 @@ export function StudentSchedulePage() {
             />
           ) : (
             <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white shadow-2xs overflow-hidden">
-              {scheduleData.sessions.map((session) => {
+              {filteredSessions.map((session) => {
                 const isCancelled = session.status === 'CANCELLED' || Boolean(session.attendanceStopped);
                 const statusMeta = isCancelled
                   ? { label: Boolean(session.attendanceStopped) ? 'Đã dừng học' : 'Đã hủy', className: 'bg-rose-50 text-rose-700 border-rose-200' }
@@ -704,7 +704,7 @@ export function StudentSchedulePage() {
                         <span className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-1.5 text-xs font-bold text-rose-700">
                           Buổi học đã dừng/hủy
                         </span>
-                      ) : session.status !== 'COMPLETED' ? (
+                      ) : isUpcomingScheduleSession(session) ? (
                         <Link
                           to={session.classRoomId ? `/my-classes?classId=${session.classRoomId}` : '/my-classes'}
                           onClick={(e) => e.stopPropagation()}
@@ -806,9 +806,15 @@ export function StudentSchedulePage() {
                     </p>
                   </div>
 
-                  <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-[11px] font-medium leading-relaxed">
-                    💡 <strong>Lưu ý điểm danh:</strong> Để nhận link phòng học trực tuyến (Google Meet/Zoom) và tải tài liệu buổi học, bạn cần điểm danh trong đúng khung giờ học tại trang Lớp học của tôi.
-                  </div>
+                  {isUpcomingScheduleSession(detailModal.data) ? (
+                    <div className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-[11px] font-medium leading-relaxed">
+                      💡 <strong>Lưu ý điểm danh:</strong> Để nhận link phòng học trực tuyến (Google Meet/Zoom) và tải tài liệu buổi học, bạn cần điểm danh trong đúng khung giờ học tại trang Lớp học của tôi.
+                    </div>
+                  ) : (
+                    <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-700 text-[11px] font-medium leading-relaxed">
+                      Buổi học đã kết thúc hoặc dừng; thông tin buổi học và điểm danh được lưu trong lịch sử lớp.
+                    </div>
+                  )}
                 </>
               ) : (
                 <>
@@ -874,7 +880,8 @@ export function StudentSchedulePage() {
                   className="inline-flex items-center gap-2 rounded-xl bg-brand-primary px-4 py-2 text-xs font-black text-white hover:bg-brand-primary/95 transition-all shadow-xs"
                 >
                   <Video size={13} />
-                  Vào lớp học & Điểm danh
+                  {detailModal.type === 'SESSION' && !isUpcomingScheduleSession(detailModal.data)
+                    ? 'Xem lịch sử lớp học' : 'Vào lớp học & Điểm danh'}
                   <ArrowRight size={13} />
                 </Link>
               )}
