@@ -16,6 +16,7 @@ import { EtherscanLink } from '../common/EtherscanLink';
 import { DEFAULT_CHAIN_ID } from '../../web3/web3Config';
 import { contractsApi, AgreementDetail, BlockchainTxDto } from '../../api/contractsApi';
 import { useFeedback } from '../feedback/useFeedback';
+import { getSettlementPermissions } from '../../utils/settlementPermissions';
 
 export interface ContractTimelineEvent {
   title: string;
@@ -32,6 +33,7 @@ interface ContractAuditTimelineProps {
   contractStatus?: string;
   chainId?: number;
   activeRole?: string;
+  userEmail?: string;
   className?: string;
 }
 
@@ -40,6 +42,7 @@ export function ContractAuditTimeline({
   contractStatus = 'ACTIVE',
   chainId = DEFAULT_CHAIN_ID,
   activeRole = '',
+  userEmail = '',
   className = '',
 }: ContractAuditTimelineProps) {
   const { confirm } = useFeedback();
@@ -104,8 +107,15 @@ export function ContractAuditTimeline({
   const pricePerSession = summary?.pricePerSessionUsdc || 0;
   const totalSessions = summary?.totalSessions || 0;
   const settledSessions = summary?.settledSessions || 0;
-  const canManageActiveSettlement = currentStatus === 'ACTIVE' && summary?.settlementEligible === true
-    && ['tutor', 'staff', 'admin'].includes(activeRole.toLowerCase());
+  const settlementPermissions = getSettlementPermissions({
+    activeRole,
+    userEmail,
+    reviewerEmail: summary?.classroomReviewerEmail,
+    agreementStatus: currentStatus,
+    settlementEligible: summary?.settlementEligible,
+  });
+  const canManageActiveSettlement = settlementPermissions.canManage;
+  const canManuallyProposeSettlement = settlementPermissions.canManuallyPropose;
 
   const displayClassName = summary?.className || 'Chưa cập nhật tên lớp';
 
@@ -294,40 +304,44 @@ export function ContractAuditTimeline({
 
       {canManageActiveSettlement && (
         <div className="mb-6 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
-            <input
-              type="number"
-              min="1"
-              max={totalSessions || undefined}
-              value={sessionIdInput}
-              onChange={(event) => setSessionIdInput(event.target.value)}
-              className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-blue-100"
-              placeholder="Session"
-            />
-            <select
-              value={outcomeInput}
-              onChange={(event) => setOutcomeInput(event.target.value as typeof outcomeInput)}
-              className="sm:col-span-2 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-blue-100"
-            >
-              <option value="BOTH_PRESENT">BOTH_PRESENT</option>
-              <option value="STUDENT_ABSENT_TUTOR_PRESENT">STUDENT_ABSENT_TUTOR_PRESENT</option>
-              <option value="TUTOR_ABSENT">TUTOR_ABSENT</option>
-            </select>
-            <button
-              type="button"
-              onClick={handleProposeSettlement}
-              disabled={actionBusy}
-              className="rounded-xl bg-blue-600 px-4 py-2 text-xs font-black text-white disabled:opacity-50"
-            >
-              Propose
-            </button>
-          </div>
-          <input
-            value={evidenceInput}
-            onChange={(event) => setEvidenceInput(event.target.value)}
-            className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-100"
-            placeholder="Evidence note or reference"
-          />
+          {canManuallyProposeSettlement && (
+            <>
+              <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <input
+                  type="number"
+                  min="1"
+                  max={totalSessions || undefined}
+                  value={sessionIdInput}
+                  onChange={(event) => setSessionIdInput(event.target.value)}
+                  className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-blue-100"
+                  placeholder="Session"
+                />
+                <select
+                  value={outcomeInput}
+                  onChange={(event) => setOutcomeInput(event.target.value as typeof outcomeInput)}
+                  className="sm:col-span-2 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-blue-100"
+                >
+                  <option value="BOTH_PRESENT">BOTH_PRESENT</option>
+                  <option value="STUDENT_ABSENT_TUTOR_PRESENT">STUDENT_ABSENT_TUTOR_PRESENT</option>
+                  <option value="TUTOR_ABSENT">TUTOR_ABSENT</option>
+                </select>
+                <button
+                  type="button"
+                  onClick={handleProposeSettlement}
+                  disabled={actionBusy}
+                  className="rounded-xl bg-blue-600 px-4 py-2 text-xs font-black text-white disabled:opacity-50"
+                >
+                  Propose
+                </button>
+              </div>
+              <input
+                value={evidenceInput}
+                onChange={(event) => setEvidenceInput(event.target.value)}
+                className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-100"
+                placeholder="Evidence note or reference"
+              />
+            </>
+          )}
           {settlements.length > 0 && (
             <div className="space-y-2">
               {settlements.map((settlement) => {
