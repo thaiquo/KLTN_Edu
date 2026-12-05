@@ -125,9 +125,17 @@ public class ClassroomLifecycleService {
 
         List<ClassSession> sessions = classSessionRepository
                 .findByClassRoomIdOrderBySequenceNumberAsc(classroomId);
-        if (sessions.size() != room.getTotalSessions()
-                || sessions.stream().anyMatch(session -> session.getStatus() != ClassSessionStatus.COMPLETED)) {
+        if (sessions.size() != room.getTotalSessions()) {
             return false;
+        }
+        for (int index = 0; index < sessions.size(); index++) {
+            ClassSession session = sessions.get(index);
+            if (session.getSequenceNumber() == null
+                    || session.getSequenceNumber() != index + 1
+                    || session.getStatus() != ClassSessionStatus.COMPLETED) {
+                log.warn("ClassRoom #{} cannot complete: expected finalized session sequence {}", classroomId, index + 1);
+                return false;
+            }
         }
 
         room.setStatus(ClassRoomStatus.COMPLETED);

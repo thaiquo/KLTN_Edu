@@ -88,10 +88,20 @@ public class ContractServiceDispatcher {
             if (response.statusCode() < 200 || response.statusCode() >= 300) return false;
             var proposals = objectMapper.readTree(response.body()).get("proposals");
             if (proposals == null || !proposals.isArray()) return false;
+            var acknowledgedStudents = new java.util.HashSet<Long>();
             for (var proposal : proposals) {
                 if (proposal.has("error")) return false;
+                var studentId = proposal.get("studentId");
+                if (studentId != null && studentId.canConvertToLong()) {
+                    acknowledgedStudents.add(studentId.asLong());
+                }
             }
-            return true;
+            // An empty or partial 2xx response is not a financial acknowledgement.
+            // A cancelled student's confirmed terminal settlement is represented by
+            // a skipped proposal with their studentId on the Contract side.
+            return payload == null || payload.attendances() == null || payload.attendances().stream()
+                    .filter(item -> item != null && item.studentId() != null)
+                    .allMatch(item -> acknowledgedStudents.contains(item.studentId()));
         } catch (InterruptedException ex) {
             Thread.currentThread().interrupt();
             return false;

@@ -358,7 +358,7 @@ Không được xóa attendance hoặc đổi trạng thái của buổi COMPLET
 ### 13.3. Hoàn thành khóa học bình thường
 
 1. Sau mỗi lần tự chốt buổi và theo lịch đối soát định kỳ, Learning khóa bi quan lớp rồi chỉ chuyển sang `COMPLETED` khi số buổi đã sinh đúng bằng `totalSessions` và tất cả đều ở trạng thái `COMPLETED`.
-2. Việc chuyển trạng thái giải phóng lịch định kỳ của cả Gia sư và Học viên, khóa thao tác sửa lớp/phòng học/điểm danh mới, nhưng không đổi enrollment và không xóa buổi học, attendance, bài tập hoặc tài liệu.
+2. Việc chuyển trạng thái giải phóng lịch định kỳ của cả Gia sư và Học viên, khóa thao tác sửa lớp/phòng học/điểm danh mới, nhưng không đổi enrollment và không xóa buổi học, attendance, bài tập hoặc tài liệu. Lịch tuần không vẽ lại buổi của lớp đã hoàn tất; các buổi này vẫn ở mục lịch sử. Học viên dừng tham gia riêng một lớp cũng không còn thấy buổi của lớp đó trong lịch tuần, dù lớp tiếp tục hoạt động cho người khác.
 3. Quyết toán buổi cuối, cửa sổ khiếu nại 24 giờ và xác nhận on-chain vẫn do Contract Service xử lý độc lập; trạng thái lớp `COMPLETED` không được dùng để bỏ qua các bước tài chính này.
 4. Học viên chỉ được tạo đánh giá Gia sư sau khi lớp `COMPLETED`, vẫn thuộc enrollment `ENROLLED`, và có ít nhất một buổi hoàn tất với kết quả `BOTH_PRESENT`. Đánh giá đã gửi vẫn được phép cập nhật theo API hiện hành.
 5. Learning phát realtime `CLASS_COMPLETED` cho Gia sư và các Học viên đang `ENROLLED` để giao diện tải lại; sự kiện này hiện không phải Bell notification bền vững.

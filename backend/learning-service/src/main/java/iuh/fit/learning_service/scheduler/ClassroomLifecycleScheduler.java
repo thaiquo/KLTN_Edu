@@ -1,9 +1,11 @@
 package iuh.fit.learning_service.scheduler;
 
 import iuh.fit.learning_service.enums.ClassRoomStatus;
+import iuh.fit.learning_service.enums.ClassSessionStatus;
 import iuh.fit.learning_service.repository.ClassRoomRepository;
 import iuh.fit.learning_service.service.ClassroomLifecycleService;
 import iuh.fit.learning_service.service.SessionAttendanceService;
+import iuh.fit.learning_service.service.RollingSessionService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
@@ -26,6 +28,7 @@ public class ClassroomLifecycleScheduler {
     private final ClassRoomRepository classRoomRepository;
     private final ClassroomLifecycleService classroomLifecycleService;
     private final SessionAttendanceService sessionAttendanceService;
+    private final RollingSessionService rollingSessionService;
 
     /**
      * Quét định kỳ mỗi ngày lúc 00:01 sáng để tự động xử lý vòng đời các lớp đến ngày khai giảng (startDate <= today):
@@ -70,12 +73,25 @@ public class ClassroomLifecycleScheduler {
      */
     @Scheduled(initialDelay = 15000, fixedDelay = 300000)
     public void scanAndCompleteFinishedClassrooms() {
-        List<Long> candidateIds = classRoomRepository.findCourseCompletionCandidateIds(List.of(
+        List<ClassRoomStatus> activeStatuses = List.of(
                 ClassRoomStatus.ACTIVE,
                 ClassRoomStatus.PRIVATE,
                 ClassRoomStatus.PUBLISHED,
                 ClassRoomStatus.LOCKED
-        ));
+        );
+        // Repair a failed rolling attempt after the previous session was safely committed.
+        // Only started classes with an all-completed prefix are eligible; never create
+        // initial sessions for a future or empty class during this recovery scan.
+        for (Long classroomId : classRoomRepository.findRollingRecoveryCandidateIds(
+                activeStatuses, ClassSessionStatus.COMPLETED)) {
+            try {
+                rollingSessionService.generateNextBatchIfNeeded(classroomId);
+            } catch (Exception e) {
+                log.error("Failed to recover rolling sessions for ClassRoom #{}: {}",
+                        classroomId, e.getMessage(), e);
+            }
+        }
+        List<Long> candidateIds = classRoomRepository.findCourseCompletionCandidateIds(activeStatuses);
         for (Long classroomId : candidateIds) {
             try {
                 classroomLifecycleService.completeCourseIfFinished(classroomId);

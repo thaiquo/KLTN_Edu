@@ -296,6 +296,21 @@ class ContractManagementControllerPaymentTest {
         verify(settlementWorkflowService, never()).initiateSessionProposal(any(), any(), any(), any());
     }
 
+    @Test
+    void legacyManualProposalRequiresExplicitOutcome() {
+        UUID agreementId = UUID.randomUUID();
+        ContractAgreement agreement = agreement(agreementId, ContractAgreementStatus.ACTIVE);
+        ContractUserPrincipal admin = new ContractUserPrincipal(9L, "admin@example.com", "ADMIN", List.of("ADMIN"));
+        when(currentUserContext.requireCurrentUser()).thenReturn(admin);
+        when(agreementRepository.findById(agreementId)).thenReturn(Optional.of(agreement));
+
+        var response = controller.proposeSessionSettlement(agreementId, 1L, null);
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
+        verify(accessControl).requireCanManuallyProposeSettlement(agreement, admin);
+        verify(settlementWorkflowService, never()).initiateSessionProposal(any(), any(), any(), any());
+    }
+
     private ContractAgreement agreement(UUID id, ContractAgreementStatus status) {
         return ContractAgreement.builder()
                 .id(id)

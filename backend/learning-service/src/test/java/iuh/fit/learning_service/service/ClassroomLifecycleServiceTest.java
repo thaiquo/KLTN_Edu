@@ -197,6 +197,8 @@ class ClassroomLifecycleServiceTest {
 
         assertThat(completed).isTrue();
         assertThat(room.getStatus()).isEqualTo(ClassRoomStatus.COMPLETED);
+        // Financial delivery and the 24-hour dispute window continue independently.
+        assertThat(second.isSettlementDispatched()).isFalse();
         verify(classRoomRepository).save(room);
         verify(realtimeEventHub).publishToUser(eq("tutor@example.com"), eq("CLASS_COMPLETED"), eq(7L), any());
         verify(realtimeEventHub).publishToUser(eq("student@example.com"), eq("CLASS_COMPLETED"), eq(7L), any());
@@ -216,6 +218,24 @@ class ClassroomLifecycleServiceTest {
                 .thenReturn(List.of(completed, scheduled));
 
         assertThat(lifecycleService.completeCourseIfFinished(8L)).isFalse();
+        assertThat(room.getStatus()).isEqualTo(ClassRoomStatus.LOCKED);
+        verify(classRoomRepository, never()).save(room);
+        verify(realtimeEventHub, never()).publishToUser(any(), eq("CLASS_COMPLETED"), any(), any());
+    }
+
+    @Test
+    void missingFinalSequenceDoesNotReleaseScheduleEvenWhenSessionCountMatches() {
+        LocalDate today = LocalDate.of(2026, 11, 3);
+        ClassRoom room = classroom(9L, ClassRoomStatus.LOCKED, today);
+        room.setTotalSessions(2);
+        ClassSession first = session(901L, room, ClassSessionStatus.COMPLETED, today.minusDays(2));
+        ClassSession wrongFinal = session(903L, room, ClassSessionStatus.COMPLETED, today.minusDays(1));
+
+        when(classRoomRepository.findByIdForUpdate(9L)).thenReturn(Optional.of(room));
+        when(classSessionRepository.findByClassRoomIdOrderBySequenceNumberAsc(9L))
+                .thenReturn(List.of(first, wrongFinal));
+
+        assertThat(lifecycleService.completeCourseIfFinished(9L)).isFalse();
         assertThat(room.getStatus()).isEqualTo(ClassRoomStatus.LOCKED);
         verify(classRoomRepository, never()).save(room);
         verify(realtimeEventHub, never()).publishToUser(any(), eq("CLASS_COMPLETED"), any(), any());
@@ -250,7 +270,7 @@ class ClassroomLifecycleServiceTest {
         ClassSession session = new ClassSession();
         ReflectionTestUtils.setField(session, "id", id);
         session.setClassRoom(room);
-        session.setSequenceNumber(id.intValue());
+        session.setSequenceNumber(id.intValue() % 100);
         session.setSessionDate(sessionDate);
         session.setStatus(status);
         return session;

@@ -25,6 +25,7 @@ public class SessionSettlementDeliveryService {
     private final SessionAttendanceRepository attendances;
     private final ContractServiceDispatcher dispatcher;
     private final TransactionTemplate transactionTemplate;
+    private long lastScannedSessionId;
 
     public SessionSettlementDeliveryService(
             ClassSessionRepository sessions,
@@ -40,9 +41,17 @@ public class SessionSettlementDeliveryService {
 
     @Scheduled(initialDelay = 5000, fixedDelay = 30000)
     public void deliverPending() {
-        var pendingSessionIds = sessions
-                .findTop50ByStatusAndSettlementDispatchedFalseOrderByIdAsc(ClassSessionStatus.COMPLETED)
-                .stream()
+        // Rotate through the backlog: an older blocked session must not keep
+        // every newer classroom beyond the first 50 from reaching Contract.
+        var pending = sessions.findTop50ByStatusAndSettlementDispatchedFalseAndIdGreaterThanOrderByIdAsc(
+                ClassSessionStatus.COMPLETED, lastScannedSessionId);
+        if (pending.isEmpty()) {
+            pending = sessions.findTop50ByStatusAndSettlementDispatchedFalseOrderByIdAsc(ClassSessionStatus.COMPLETED);
+        }
+        if (!pending.isEmpty()) {
+            lastScannedSessionId = pending.get(pending.size() - 1).getId();
+        }
+        var pendingSessionIds = pending.stream()
                 .map(iuh.fit.learning_service.entity.ClassSession::getId)
                 .toList();
 

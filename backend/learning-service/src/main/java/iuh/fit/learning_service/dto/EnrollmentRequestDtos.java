@@ -105,7 +105,9 @@ public final class EnrollmentRequestDtos {
             String status,
             String meetingLink,
             boolean assignmentLocked,
-            boolean attendanceStopped
+            boolean attendanceStopped,
+            String classStatus,
+            String enrollmentStatus
     ) {}
 
     public record StudentScheduleResponse(

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {
   isClassLiveNow,
   isStoppedScheduleSession,
-  isUpcomingScheduleSession
+  isUpcomingScheduleSession,
+  isWeeklyScheduleSession
 } from './scheduleUtils.js';
 import { BLOCKING_CLASS_STATUSES, blocksTutorSchedule } from './classScheduleOccupancy.js';
 
@@ -38,6 +39,18 @@ test('stopped sessions remain history without occupying the student schedule', (
   assert.equal(isUpcomingScheduleSession({ status: 'SCHEDULED', attendanceStopped: true }), false);
   assert.equal(isUpcomingScheduleSession({ status: 'COMPLETED' }), false);
   assert.equal(isUpcomingScheduleSession({ status: 'SCHEDULED' }), true);
+});
+
+test('finished classes leave the weekly calendar but retain their session history', () => {
+  for (const classStatus of ['COMPLETED', 'CANCELLED', 'CLOSED']) {
+    assert.equal(isWeeklyScheduleSession({ status: 'COMPLETED', classStatus }), false);
+    assert.equal(isUpcomingScheduleSession({ status: 'SCHEDULED', classStatus }), false);
+  }
+  assert.equal(isWeeklyScheduleSession({ status: 'COMPLETED', classStatus: 'LOCKED' }), true);
+  assert.equal(isWeeklyScheduleSession({ status: 'SCHEDULED', classStatus: 'LOCKED' }), true);
+  assert.equal(isWeeklyScheduleSession({ status: 'CANCELLED', classStatus: 'LOCKED' }), false);
+  assert.equal(isWeeklyScheduleSession({ status: 'COMPLETED', classStatus: 'LOCKED', enrollmentStatus: 'CANCELLED' }), false);
+  assert.equal(isUpcomingScheduleSession({ status: 'SCHEDULED', classStatus: 'LOCKED', enrollmentStatus: 'CANCELLED' }), false);
 });
 
 test('class schedule occupancy uses one explicit status policy', () => {

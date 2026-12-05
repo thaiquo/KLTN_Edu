@@ -2032,6 +2032,7 @@ export function EscrowContractsView({
             contractStatus={selectedAgreementForTimeline.status as any}
             chainId={activeChainId}
             activeRole={activeRole}
+            userEmail={userEmail}
           />
         </div>
       )}

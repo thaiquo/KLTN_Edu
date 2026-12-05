@@ -25,6 +25,8 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -60,6 +62,9 @@ class SessionAttendanceServiceTest {
 
     @Mock
     private ClassroomLifecycleService classroomLifecycleService;
+
+    @Mock
+    private PastDueSessionFinalizer pastDueSessionFinalizer;
 
     @Mock
     private SessionAccessControl sessionAccessControl;
@@ -231,12 +236,13 @@ class SessionAttendanceServiceTest {
         att2.setTutorChecked(true);
         att2.setStudentChecked(false);
 
-        when(classSessionRepository.findAll()).thenReturn(List.of(session));
+        when(classSessionRepository.findById(1L)).thenReturn(Optional.of(session));
         when(sessionAttendanceRepository.findBySessionId(1L)).thenReturn(List.of(att1, att2));
         when(sessionAttendanceRepository.save(any(SessionAttendance.class))).thenAnswer(inv -> inv.getArgument(0));
         when(classSessionRepository.save(any(ClassSession.class))).thenAnswer(inv -> inv.getArgument(0));
 
-        sessionAttendanceService.autoFinalizePastDueSessions();
+        Long finalizedClassroomId = realPastDueSessionFinalizer().finalizeIfPastDue(
+                1L, LocalDate.now(), LocalTime.now());
 
         // Verify session status updated to COMPLETED
         assertThat(session.getStatus()).isEqualTo(ClassSessionStatus.COMPLETED);
@@ -252,7 +258,8 @@ class SessionAttendanceServiceTest {
 
         assertThat(session.isSettlementDispatched()).isFalse();
         verifyNoInteractions(contractServiceDispatcher);
-        verify(classroomLifecycleService).completeCourseIfFinished(100L);
+        assertThat(finalizedClassroomId).isEqualTo(100L);
+        verifyNoInteractions(rollingSessionService, classroomLifecycleService);
     }
 
     @Test
@@ -370,12 +377,13 @@ class SessionAttendanceServiceTest {
         attendance.setStudentId(201L);
         attendance.setTutorChecked(false);
         attendance.setStudentChecked(true);
-        when(classSessionRepository.findAll()).thenReturn(List.of(session));
+        when(classSessionRepository.findById(1L)).thenReturn(Optional.of(session));
         when(sessionAttendanceRepository.findBySessionId(1L)).thenReturn(List.of(attendance));
         when(sessionAttendanceRepository.save(any(SessionAttendance.class))).thenAnswer(inv -> inv.getArgument(0));
         when(classSessionRepository.save(any(ClassSession.class))).thenAnswer(inv -> inv.getArgument(0));
 
-        sessionAttendanceService.autoFinalizePastDueSessions();
+        realPastDueSessionFinalizer().finalizeIfPastDue(
+                1L, LocalDate.now(), LocalTime.now());
 
         assertThat(attendance.getFinalOutcome()).isEqualTo(AttendanceOutcome.TUTOR_ABSENT);
         assertThat(session.getStatus()).isEqualTo(ClassSessionStatus.COMPLETED);
@@ -399,15 +407,62 @@ class SessionAttendanceServiceTest {
         attendance.setTutorChecked(false);
         attendance.setStudentChecked(false);
 
-        when(classSessionRepository.findAll()).thenReturn(List.of(session));
+        when(classSessionRepository.findById(1L)).thenReturn(Optional.of(session));
         when(sessionAttendanceRepository.findBySessionId(1L)).thenReturn(List.of(attendance));
         when(sessionAttendanceRepository.save(any(SessionAttendance.class))).thenAnswer(inv -> inv.getArgument(0));
         when(classSessionRepository.save(any(ClassSession.class))).thenAnswer(inv -> inv.getArgument(0));
 
-        sessionAttendanceService.autoFinalizePastDueSessions();
+        realPastDueSessionFinalizer().finalizeIfPastDue(
+                1L, vnNow.toLocalDate(), vnNow.toLocalTime());
 
         assertThat(attendance.getFinalOutcome()).isEqualTo(AttendanceOutcome.TUTOR_ABSENT);
         assertThat(session.getStatus()).isEqualTo(ClassSessionStatus.COMPLETED);
+    }
+
+    @Test
+    @DisplayName("auto finalization continues after one isolated session fails")
+    void autoFinalizePastDueSessionsContinuesAfterOneFailure() {
+        when(classSessionRepository.findFinalizationCandidateIdsAfter(
+                any(), any(LocalDate.class), eq(0L), any()))
+                .thenReturn(List.of(1L, 2L));
+        when(pastDueSessionFinalizer.finalizeIfPastDue(eq(1L), any(LocalDate.class), any(LocalTime.class)))
+                .thenThrow(new IllegalStateException("broken session"));
+        when(pastDueSessionFinalizer.finalizeIfPastDue(eq(2L), any(LocalDate.class), any(LocalTime.class)))
+                .thenReturn(100L);
+
+        sessionAttendanceService.autoFinalizePastDueSessions();
+
+        verify(pastDueSessionFinalizer).finalizeIfPastDue(eq(1L), any(LocalDate.class), any(LocalTime.class));
+        verify(pastDueSessionFinalizer).finalizeIfPastDue(eq(2L), any(LocalDate.class), any(LocalTime.class));
+        verify(rollingSessionService).generateNextBatchIfNeeded(100L);
+        verify(classroomLifecycleService).completeCourseIfFinished(100L);
+    }
+
+    @Test
+    @DisplayName("rolling failure cannot prevent course completion after session finalization committed")
+    void rollingFailureDoesNotBlockCourseCompletion() {
+        when(classSessionRepository.findFinalizationCandidateIdsAfter(
+                any(), any(LocalDate.class), eq(0L), any()))
+                .thenReturn(List.of(1L));
+        when(pastDueSessionFinalizer.finalizeIfPastDue(eq(1L), any(LocalDate.class), any(LocalTime.class)))
+                .thenReturn(100L);
+        when(rollingSessionService.generateNextBatchIfNeeded(100L))
+                .thenThrow(new IllegalStateException("rolling failed"));
+
+        sessionAttendanceService.autoFinalizePastDueSessions();
+
+        verify(classroomLifecycleService).completeCourseIfFinished(100L);
+    }
+
+    @Test
+    @DisplayName("each past-due session uses an independent transaction")
+    void pastDueSessionFinalizerUsesRequiresNewTransaction() throws NoSuchMethodException {
+        Transactional transactional = PastDueSessionFinalizer.class
+                .getMethod("finalizeIfPastDue", Long.class, LocalDate.class, LocalTime.class)
+                .getAnnotation(Transactional.class);
+
+        assertThat(transactional).isNotNull();
+        assertThat(transactional.propagation()).isEqualTo(Propagation.REQUIRES_NEW);
     }
 
     @Test
@@ -463,6 +518,14 @@ class SessionAttendanceServiceTest {
         assertThat(response.studentAbsentCount()).isZero();
         assertThat(response.tutorAbsentCount()).isEqualTo(1);
         assertThat(response.settlementDispatched()).isTrue();
+    }
+
+    private PastDueSessionFinalizer realPastDueSessionFinalizer() {
+        return new PastDueSessionFinalizer(
+                classSessionRepository,
+                sessionAttendanceRepository,
+                terminationService
+        );
     }
 
     @Test

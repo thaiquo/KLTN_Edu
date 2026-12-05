@@ -168,7 +168,7 @@ Operational Reporting API:
 | `GET` | `/api/public/classes/semantic-source` | Public-safe class source for AI indexing/validation. |
 | `POST` | `/api/classes/{classId}/enroll` | Student enroll/request join; a successful `PENDING` request immediately reserves the recurring slot. Returns `409` with code `STUDENT_SCHEDULE_CONFLICT` when it overlaps another `PENDING`/`ACCEPTED`/`ENROLLED` reservation. |
 | `GET` | `/api/student/classes` | Authenticated Student classes, including `COMPLETED` history that is intentionally unavailable through public class detail. |
-| `GET` | `/api/student/schedule` | Student schedule, including safe recurring reservations with `enrollmentStatus=PENDING/ACCEPTED/ENROLLED`; `COMPLETED/CLOSED/CANCELLED` classrooms no longer emit recurring reservations, while concrete completed sessions remain available in history. |
+| `GET` | `/api/student/schedule` | Student schedule, including safe recurring reservations with `enrollmentStatus=PENDING/ACCEPTED/ENROLLED`; `COMPLETED/CLOSED/CANCELLED` classrooms no longer emit recurring reservations. Each concrete session also carries `classStatus` and `enrollmentStatus` so the client can omit terminal classes or individually cancelled participation from the weekly grid without deleting completed-session history. |
 | `GET` | `/api/enrollment-requests/my-requests` | Student request list. |
 | `POST` | `/api/enrollment-requests/{requestId}/cancel` | Cancel request. |
 | `POST` | `/api/enrollment-requests/{requestId}/accept` | Tutor accept; rechecks the Student schedule and returns `409 STUDENT_SCHEDULE_CONFLICT` on a stale/concurrent conflict. |

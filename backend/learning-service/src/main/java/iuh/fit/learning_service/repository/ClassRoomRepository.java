@@ -2,6 +2,7 @@ package iuh.fit.learning_service.repository;
 
 import iuh.fit.learning_service.entity.ClassRoom;
 import iuh.fit.learning_service.enums.ClassRoomStatus;
+import iuh.fit.learning_service.enums.ClassSessionStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.EntityGraph;
@@ -58,6 +59,20 @@ public interface ClassRoomRepository extends JpaRepository<ClassRoom, Long>, Jpa
            "ORDER BY c.id ASC")
     List<Long> findCourseCompletionCandidateIds(
             @Param("statuses") Collection<ClassRoomStatus> statuses
+    );
+
+    @Query("SELECT c.id FROM ClassRoom c " +
+           "WHERE c.status IN :statuses " +
+           "AND c.terminationCutoffSession IS NULL " +
+           "AND c.totalSessions > 0 " +
+           "AND (SELECT COUNT(s) FROM ClassSession s WHERE s.classRoom = c) > 0 " +
+           "AND (SELECT COUNT(s) FROM ClassSession s WHERE s.classRoom = c) < c.totalSessions " +
+           "AND NOT EXISTS (SELECT s.id FROM ClassSession s " +
+           "WHERE s.classRoom = c AND s.status <> :completed) " +
+           "ORDER BY c.id ASC")
+    List<Long> findRollingRecoveryCandidateIds(
+            @Param("statuses") Collection<ClassRoomStatus> statuses,
+            @Param("completed") ClassSessionStatus completed
     );
 
     @Query("SELECT c FROM ClassRoom c " +

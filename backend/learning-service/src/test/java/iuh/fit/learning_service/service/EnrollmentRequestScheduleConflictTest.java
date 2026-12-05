@@ -308,13 +308,16 @@ class EnrollmentRequestScheduleConflictTest {
     }
 
     @Test
-    void allowsEnrollmentAfterExistingClassIsCompleted() {
+    void allowsEnrollmentImmediatelyAfterFinalSessionWhileOldSettlementIsIndependent() {
         EnrollmentRequestService service = service();
         ClassRoom targetClass = createClassRoom(10L, "Toán Lớp 10 Nâng Cao", LocalDate.now(), LocalDate.now().plusMonths(2));
         targetClass.setSchedules(List.of(createSchedule(targetClass, 2, "18:00", "19:30")));
 
         ClassRoom completedClass = createClassRoom(20L, "Vật Lý 10 đã hoàn thành", LocalDate.now().minusMonths(2), LocalDate.now());
         completedClass.setStatus(ClassRoomStatus.COMPLETED);
+        // Even if the original advertised dates overlap the new class, the
+        // completed class no longer reserves this student's recurring slot.
+        completedClass.setEndDate(LocalDate.now().plusMonths(2));
         completedClass.setSchedules(List.of(createSchedule(completedClass, 2, "18:00", "19:30")));
         EnrollmentRequest historicalEnrollment = new EnrollmentRequest();
         historicalEnrollment.setClassRoom(completedClass);
@@ -477,6 +480,49 @@ class EnrollmentRequestScheduleConflictTest {
 
         assertThat(scheduleResponse.sessions()).hasSize(1);
         assertThat(scheduleResponse.sessions().get(0).topic()).isEqualTo("Hàm số lượng giác");
+        assertThat(scheduleResponse.sessions().get(0).classStatus()).isEqualTo("PUBLISHED");
+        assertThat(scheduleResponse.sessions().get(0).enrollmentStatus()).isEqualTo("ENROLLED");
+    }
+
+    @Test
+    void completedClassReleasesOnlyItsOwnReservationAndKeepsHistory() {
+        EnrollmentRequestService service = service();
+        ClassRoom finished = createClassRoom(20L, "Lớp đã hoàn thành", LocalDate.now().minusMonths(2), LocalDate.now());
+        finished.setStatus(ClassRoomStatus.COMPLETED);
+        finished.setSchedules(List.of(createSchedule(finished, 2, "19:00", "20:30")));
+        ClassRoom active = createClassRoom(21L, "Lớp vẫn đang học", LocalDate.now(), LocalDate.now().plusMonths(2));
+        active.setStatus(ClassRoomStatus.LOCKED);
+        active.setSchedules(List.of(createSchedule(active, 3, "19:00", "20:30")));
+
+        EnrollmentRequest finishedEnrollment = new EnrollmentRequest();
+        finishedEnrollment.setClassRoom(finished);
+        finishedEnrollment.setStatus(EnrollmentRequestStatus.ENROLLED);
+        EnrollmentRequest activeEnrollment = new EnrollmentRequest();
+        activeEnrollment.setClassRoom(active);
+        activeEnrollment.setStatus(EnrollmentRequestStatus.ENROLLED);
+
+        ClassSession finishedSession = new ClassSession();
+        finishedSession.setClassRoom(finished);
+        finishedSession.setStatus(ClassSessionStatus.COMPLETED);
+        finishedSession.setSessionDate(LocalDate.now().minusDays(1));
+        finishedSession.setSequenceNumber(8);
+        ClassSession activeSession = new ClassSession();
+        activeSession.setClassRoom(active);
+        activeSession.setStatus(ClassSessionStatus.SCHEDULED);
+        activeSession.setSessionDate(LocalDate.now().plusDays(1));
+        activeSession.setSequenceNumber(1);
+
+        when(enrollmentRequestRepository.findByStudentEmailWithDetails("student@example.com"))
+                .thenReturn(List.of(finishedEnrollment, activeEnrollment));
+        when(classSessionRepository.findByClassRoomIdInOrderBySessionDateAscStartTimeAsc(any()))
+                .thenReturn(List.of(finishedSession, activeSession));
+
+        StudentScheduleResponse response = service.getStudentSchedule("student@example.com");
+
+        assertThat(response.recurringSchedules()).extracting(item -> item.classRoomId()).containsExactly(21L);
+        assertThat(response.sessions()).hasSize(2);
+        assertThat(response.sessions()).extracting(item -> item.classStatus())
+                .containsExactly("COMPLETED", "LOCKED");
     }
 
     @Test
@@ -537,6 +583,7 @@ class EnrollmentRequestScheduleConflictTest {
         assertThat(response.sessions()).hasSize(2);
         assertThat(response.sessions().get(0).status()).isEqualTo("COMPLETED");
         assertThat(response.sessions().get(0).attendanceStopped()).isFalse();
+        assertThat(response.sessions().get(0).enrollmentStatus()).isEqualTo("CANCELLED");
         assertThat(response.sessions().get(1).status()).isEqualTo("CANCELLED");
         assertThat(response.sessions().get(1).attendanceStopped()).isTrue();
     }
@@ -579,6 +626,7 @@ class EnrollmentRequestScheduleConflictTest {
         assertThat(response.sessions()).hasSize(1);
         assertThat(response.sessions().get(0).status()).isEqualTo("CANCELLED");
         assertThat(response.sessions().get(0).attendanceStopped()).isTrue();
+        assertThat(response.sessions().get(0).enrollmentStatus()).isEqualTo("CANCELLED");
     }
 
     @Test

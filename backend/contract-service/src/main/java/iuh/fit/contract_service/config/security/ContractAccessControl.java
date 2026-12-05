@@ -98,6 +98,18 @@ public class ContractAccessControl {
         throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Only the agreement tutor, assigned staff, or admin can manage settlement.");
     }
 
+    /** Manual outcome overrides must not be supplied by a payout beneficiary. */
+    public void requireCanManuallyProposeSettlement(ContractAgreement agreement, ContractUserPrincipal user) {
+        if (isActiveAdmin(user)) {
+            return;
+        }
+        if (isActiveStaff(user) && user.matchesEmail(agreement.getClassroomReviewerEmail())) {
+            return;
+        }
+        throw new ResponseStatusException(HttpStatus.FORBIDDEN,
+                "Only assigned staff or admin can manually propose a settlement outcome.");
+    }
+
     public void requireCanOpenDispute(ContractAgreement agreement, ContractUserPrincipal user) {
         boolean ownStudentAgreement = user.hasActiveAuthority("STUDENT")
                 && (user.matchesUserId(agreement.getStudentId()) || user.matchesEmail(agreement.getStudentEmail()));

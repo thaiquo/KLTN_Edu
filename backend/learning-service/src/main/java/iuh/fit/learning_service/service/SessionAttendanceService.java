@@ -23,6 +23,7 @@ import iuh.fit.learning_service.repository.SessionFileRepository;
 import iuh.fit.learning_service.service.storage.FileStorageService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
@@ -44,6 +45,11 @@ import java.util.stream.Collectors;
 public class SessionAttendanceService {
 
     private static final ZoneId VN_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
+    private static final int AUTO_FINALIZE_BATCH_SIZE = 100;
+    private static final List<ClassSessionStatus> AUTO_FINALIZE_STATUSES = List.of(
+            ClassSessionStatus.SCHEDULED,
+            ClassSessionStatus.IN_PROGRESS
+    );
 
     private final ClassSessionRepository classSessionRepository;
     private final SessionAttendanceRepository sessionAttendanceRepository;
@@ -53,11 +59,13 @@ public class SessionAttendanceService {
     private final FileStorageService fileStorageService;
     private final RollingSessionService rollingSessionService;
     private final ClassroomLifecycleService classroomLifecycleService;
+    private final PastDueSessionFinalizer pastDueSessionFinalizer;
     private final SessionAccessControl sessionAccessControl;
     private final ContractServiceDispatcher contractServiceDispatcher;
     private final LearningTerminationService terminationService;
     private final LearningStorageCleanupService learningStorageCleanupService;
     private final LearningEventPublisher learningEventPublisher;
+    private long lastAutoFinalizeScannedSessionId;
 
     /**
      * Lấy danh sách các buổi học của một lớp học. Tự động sinh tuần đầu tiên nếu lớp chưa có buổi học nào.
@@ -340,74 +348,42 @@ public class SessionAttendanceService {
     /**
      * HỆ THỐNG TỰ ĐỘNG CHỐT BUỔI HỌC DỰA TRÊN THỜI GIAN KẾT THÚC THỰC TẾ (endTime).
      */
-    @Transactional
     public void autoFinalizePastDueSessions() {
         LocalDate today = LocalDate.now(VN_ZONE);
         LocalTime now = LocalTime.now(VN_ZONE);
 
-        List<ClassSession> activeSessions = classSessionRepository.findAll().stream()
-                .filter(s -> s.getStatus() == ClassSessionStatus.SCHEDULED || s.getStatus() == ClassSessionStatus.IN_PROGRESS)
-                .filter(s -> s.getSessionDate() != null && s.getEndTime() != null)
-                .filter(s -> {
-                    if (s.getSessionDate().isBefore(today)) return true;
-                    if (s.getSessionDate().isEqual(today)) {
-                        try {
-                            LocalTime endTime = LocalTime.parse(s.getEndTime());
-                            return !now.isBefore(endTime);
-                        } catch (Exception e) {
-                            return false;
-                        }
-                    }
-                    return false;
-                })
-                .toList();
-
-        if (activeSessions.isEmpty()) {
-            return;
+        PageRequest batch = PageRequest.of(0, AUTO_FINALIZE_BATCH_SIZE);
+        List<Long> candidateIds = classSessionRepository.findFinalizationCandidateIdsAfter(
+                AUTO_FINALIZE_STATUSES, today, lastAutoFinalizeScannedSessionId, batch);
+        if (candidateIds.isEmpty() && lastAutoFinalizeScannedSessionId > 0) {
+            candidateIds = classSessionRepository.findFinalizationCandidateIdsAfter(
+                    AUTO_FINALIZE_STATUSES, today, 0L, batch);
+        }
+        if (!candidateIds.isEmpty()) {
+            lastAutoFinalizeScannedSessionId = candidateIds.get(candidateIds.size() - 1);
         }
 
-        for (ClassSession session : activeSessions) {
-            if (terminationService.isWholeClassSessionStopped(session)) {
-                continue;
-            }
+        for (Long sessionId : candidateIds) {
             try {
-                List<SessionAttendance> attendances = sessionAttendanceRepository.findBySessionId(session.getId());
-                for (SessionAttendance att : attendances) {
-                    boolean tutorChecked = Boolean.TRUE.equals(att.getTutorChecked());
-                    boolean studentChecked = Boolean.TRUE.equals(att.getStudentChecked());
-
-                    if (tutorChecked && studentChecked) {
-                        att.setFinalOutcome(AttendanceOutcome.BOTH_PRESENT);
-                    } else if (tutorChecked && !studentChecked) {
-                        att.setFinalOutcome(AttendanceOutcome.STUDENT_ABSENT_TUTOR_PRESENT);
-                    } else {
-                        att.setFinalOutcome(AttendanceOutcome.TUTOR_ABSENT);
-                    }
-                    sessionAttendanceRepository.save(att);
+                Long classroomId = pastDueSessionFinalizer.finalizeIfPastDue(sessionId, today, now);
+                if (classroomId == null) {
+                    continue;
                 }
-
-                session.setStatus(ClassSessionStatus.COMPLETED);
-                if (session.getAttendanceFinalizedAt() == null) {
-                    session.setAttendanceFinalizedAt(java.time.OffsetDateTime.now(java.time.ZoneOffset.UTC));
-                }
-                classSessionRepository.save(session);
-
-                log.info("Auto-finalized Session #{} for ClassRoom #{} after reaching endTime {}. Outcomes resolved.",
-                        session.getId(), session.getClassRoom().getId(), session.getEndTime());
-
+                // Finalization has committed before these independent transactions begin.
+                // A failed rolling batch must never undo attendance or block course release.
                 try {
-                    rollingSessionService.generateNextBatchIfNeeded(session.getClassRoom().getId());
+                    rollingSessionService.generateNextBatchIfNeeded(classroomId);
                 } catch (Exception e) {
-                    log.warn("Auto rolling generation failed after auto-finalizing session #{}: {}", session.getId(), e.getMessage());
+                    log.error("Failed to generate next sessions for ClassRoom #{}: {}", classroomId, e.getMessage(), e);
                 }
                 try {
-                    classroomLifecycleService.completeCourseIfFinished(session.getClassRoom().getId());
+                    classroomLifecycleService.completeCourseIfFinished(classroomId);
                 } catch (Exception e) {
-                    log.warn("Course completion reconciliation failed after auto-finalizing session #{}: {}",
-                            session.getId(), e.getMessage());
+                    log.error("Failed to complete ClassRoom #{} after Session #{}: {}",
+                            classroomId, sessionId, e.getMessage(), e);
                 }
             } catch (Exception e) {
-                log.error("Failed to auto-finalize Session #{}: {}", session.getId(), e.getMessage(), e);
+                log.error("Failed to auto-finalize Session #{}: {}", sessionId, e.getMessage(), e);
             }
         }
     }

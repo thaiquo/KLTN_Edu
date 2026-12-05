@@ -263,6 +263,69 @@ class AdminFinancialMonitoringControllerTest {
         verify(terminationSignals).detectForClassroom(4L, 8, nextStart);
     }
 
+    @Test
+    void internalAutoProposeDoesNotAcknowledgeStudentWithoutFundedAgreement() {
+        when(agreementRepository.findAll()).thenReturn(List.of());
+        var body = new ContractManagementController.InternalAutoProposeRequest(List.of(
+                new ContractManagementController.StudentAttendanceOutcome(10L, "BOTH_PRESENT")));
+
+        ResponseEntity<?> response = controller.internalAutoProposeSettlement(4L, 8L, body);
+
+        @SuppressWarnings("unchecked")
+        Map<String, Object> result = (Map<String, Object>) response.getBody();
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> proposals = (List<Map<String, Object>>) result.get("proposals");
+        assertThat(proposals).hasSize(1);
+        assertThat(proposals.get(0)).containsKey("error").containsEntry("studentId", 10L);
+    }
+
+    @Test
+    void internalAutoProposeKeepsFundedStudentIndependentWhileAnotherFundingIsPending() {
+        ContractAgreement funded = activeAgreement(4L, 10L);
+        ContractAgreement pending = activeAgreement(4L, 11L);
+        pending.setStatus(ContractAgreementStatus.WAITING_PAYMENT);
+        when(agreementRepository.findAll()).thenReturn(List.of(funded, pending));
+        when(operationalFundingPolicy.isFunded(funded)).thenReturn(true);
+        when(settlementRepository.findByAgreementIdAndSessionId(funded.getId(), 8L)).thenReturn(Optional.empty());
+        when(settlementWorkflowService.initiateSessionProposal(
+                eq(funded.getId()), eq(8L), eq(SettlementOutcome.BOTH_PRESENT), org.mockito.ArgumentMatchers.anyString()))
+                .thenReturn(new BlockchainTransactionIntentResult(
+                        UUID.randomUUID(), "funded", BlockchainTransactionStatus.CREATED, true));
+        var body = new ContractManagementController.InternalAutoProposeRequest(List.of(
+                new ContractManagementController.StudentAttendanceOutcome(10L, "BOTH_PRESENT"),
+                new ContractManagementController.StudentAttendanceOutcome(11L, "BOTH_PRESENT")));
+
+        ResponseEntity<?> response = controller.internalAutoProposeSettlement(4L, 8L, body);
+
+        @SuppressWarnings("unchecked")
+        Map<String, Object> result = (Map<String, Object>) response.getBody();
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> proposals = (List<Map<String, Object>>) result.get("proposals");
+        assertThat(proposals).hasSize(2);
+        assertThat(proposals).anySatisfy(item -> assertThat(item).containsEntry("studentId", 10L).containsKey("status"));
+        assertThat(proposals).anySatisfy(item -> assertThat(item).containsEntry("studentId", 11L).containsKey("error"));
+    }
+
+    @Test
+    void internalAutoProposeAcknowledgesSessionAfterConfirmedCancellationCutoff() {
+        ContractAgreement cancelled = activeAgreement(4L, 10L);
+        cancelled.setStatus(ContractAgreementStatus.CANCELLED);
+        cancelled.setTerminationCutoffSession(1);
+        when(agreementRepository.findAll()).thenReturn(List.of(cancelled));
+        var body = new ContractManagementController.InternalAutoProposeRequest(List.of(
+                new ContractManagementController.StudentAttendanceOutcome(10L, "BOTH_PRESENT")));
+
+        ResponseEntity<?> response = controller.internalAutoProposeSettlement(4L, 2L, body);
+
+        @SuppressWarnings("unchecked")
+        Map<String, Object> result = (Map<String, Object>) response.getBody();
+        @SuppressWarnings("unchecked")
+        List<Map<String, Object>> proposals = (List<Map<String, Object>>) result.get("proposals");
+        assertThat(proposals).hasSize(1);
+        assertThat(proposals.get(0)).containsEntry("studentId", 10L)
+                .containsEntry("status", "ALREADY_ACCOUNTED_FOR").doesNotContainKey("error");
+    }
+
     private ContractAgreement activeAgreement(Long classroomId, Long studentId) {
         ContractAgreement agreement = new ContractAgreement();
         agreement.setId(UUID.randomUUID());
