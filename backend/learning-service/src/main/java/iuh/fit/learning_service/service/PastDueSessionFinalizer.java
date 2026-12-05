@@ -26,19 +26,17 @@ public class PastDueSessionFinalizer {
 
     private final ClassSessionRepository classSessionRepository;
     private final SessionAttendanceRepository sessionAttendanceRepository;
-    private final RollingSessionService rollingSessionService;
-    private final ClassroomLifecycleService classroomLifecycleService;
     private final LearningTerminationService terminationService;
 
     @Transactional(propagation = Propagation.REQUIRES_NEW)
-    public boolean finalizeIfPastDue(Long sessionId, LocalDate today, LocalTime now) {
+    public Long finalizeIfPastDue(Long sessionId, LocalDate today, LocalTime now) {
         ClassSession session = classSessionRepository.findById(sessionId).orElse(null);
         if (session == null
                 || (session.getStatus() != ClassSessionStatus.SCHEDULED
                 && session.getStatus() != ClassSessionStatus.IN_PROGRESS)
                 || !isPastDue(session, today, now)
                 || terminationService.isWholeClassSessionStopped(session)) {
-            return false;
+            return null;
         }
 
         List<SessionAttendance> attendances = sessionAttendanceRepository.findBySessionId(session.getId());
@@ -63,12 +61,9 @@ public class PastDueSessionFinalizer {
         classSessionRepository.save(session);
 
         Long classroomId = session.getClassRoom().getId();
-        rollingSessionService.generateNextBatchIfNeeded(classroomId);
-        classroomLifecycleService.completeCourseIfFinished(classroomId);
-
         log.info("Auto-finalized Session #{} for ClassRoom #{} after reaching endTime {}. Outcomes resolved.",
                 session.getId(), classroomId, session.getEndTime());
-        return true;
+        return classroomId;
     }
 
     private boolean isPastDue(ClassSession session, LocalDate today, LocalTime now) {

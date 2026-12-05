@@ -241,7 +241,7 @@ class SessionAttendanceServiceTest {
         when(sessionAttendanceRepository.save(any(SessionAttendance.class))).thenAnswer(inv -> inv.getArgument(0));
         when(classSessionRepository.save(any(ClassSession.class))).thenAnswer(inv -> inv.getArgument(0));
 
-        realPastDueSessionFinalizer().finalizeIfPastDue(
+        Long finalizedClassroomId = realPastDueSessionFinalizer().finalizeIfPastDue(
                 1L, LocalDate.now(), LocalTime.now());
 
         // Verify session status updated to COMPLETED
@@ -258,7 +258,8 @@ class SessionAttendanceServiceTest {
 
         assertThat(session.isSettlementDispatched()).isFalse();
         verifyNoInteractions(contractServiceDispatcher);
-        verify(classroomLifecycleService).completeCourseIfFinished(100L);
+        assertThat(finalizedClassroomId).isEqualTo(100L);
+        verifyNoInteractions(rollingSessionService, classroomLifecycleService);
     }
 
     @Test
@@ -427,12 +428,30 @@ class SessionAttendanceServiceTest {
         when(pastDueSessionFinalizer.finalizeIfPastDue(eq(1L), any(LocalDate.class), any(LocalTime.class)))
                 .thenThrow(new IllegalStateException("broken session"));
         when(pastDueSessionFinalizer.finalizeIfPastDue(eq(2L), any(LocalDate.class), any(LocalTime.class)))
-                .thenReturn(true);
+                .thenReturn(100L);
 
         sessionAttendanceService.autoFinalizePastDueSessions();
 
         verify(pastDueSessionFinalizer).finalizeIfPastDue(eq(1L), any(LocalDate.class), any(LocalTime.class));
         verify(pastDueSessionFinalizer).finalizeIfPastDue(eq(2L), any(LocalDate.class), any(LocalTime.class));
+        verify(rollingSessionService).generateNextBatchIfNeeded(100L);
+        verify(classroomLifecycleService).completeCourseIfFinished(100L);
+    }
+
+    @Test
+    @DisplayName("rolling failure cannot prevent course completion after session finalization committed")
+    void rollingFailureDoesNotBlockCourseCompletion() {
+        when(classSessionRepository.findFinalizationCandidateIdsAfter(
+                any(), any(LocalDate.class), eq(0L), any()))
+                .thenReturn(List.of(1L));
+        when(pastDueSessionFinalizer.finalizeIfPastDue(eq(1L), any(LocalDate.class), any(LocalTime.class)))
+                .thenReturn(100L);
+        when(rollingSessionService.generateNextBatchIfNeeded(100L))
+                .thenThrow(new IllegalStateException("rolling failed"));
+
+        sessionAttendanceService.autoFinalizePastDueSessions();
+
+        verify(classroomLifecycleService).completeCourseIfFinished(100L);
     }
 
     @Test
@@ -505,8 +524,6 @@ class SessionAttendanceServiceTest {
         return new PastDueSessionFinalizer(
                 classSessionRepository,
                 sessionAttendanceRepository,
-                rollingSessionService,
-                classroomLifecycleService,
                 terminationService
         );
     }

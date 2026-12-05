@@ -58,6 +58,7 @@ public class SessionAttendanceService {
     private final SessionFileRepository sessionFileRepository;
     private final FileStorageService fileStorageService;
     private final RollingSessionService rollingSessionService;
+    private final ClassroomLifecycleService classroomLifecycleService;
     private final PastDueSessionFinalizer pastDueSessionFinalizer;
     private final SessionAccessControl sessionAccessControl;
     private final ContractServiceDispatcher contractServiceDispatcher;
@@ -364,7 +365,23 @@ public class SessionAttendanceService {
 
         for (Long sessionId : candidateIds) {
             try {
-                pastDueSessionFinalizer.finalizeIfPastDue(sessionId, today, now);
+                Long classroomId = pastDueSessionFinalizer.finalizeIfPastDue(sessionId, today, now);
+                if (classroomId == null) {
+                    continue;
+                }
+                // Finalization has committed before these independent transactions begin.
+                // A failed rolling batch must never undo attendance or block course release.
+                try {
+                    rollingSessionService.generateNextBatchIfNeeded(classroomId);
+                } catch (Exception e) {
+                    log.error("Failed to generate next sessions for ClassRoom #{}: {}", classroomId, e.getMessage(), e);
+                }
+                try {
+                    classroomLifecycleService.completeCourseIfFinished(classroomId);
+                } catch (Exception e) {
+                    log.error("Failed to complete ClassRoom #{} after Session #{}: {}",
+                            classroomId, sessionId, e.getMessage(), e);
+                }
             } catch (Exception e) {
                 log.error("Failed to auto-finalize Session #{}: {}", sessionId, e.getMessage(), e);
             }

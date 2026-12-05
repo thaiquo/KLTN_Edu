@@ -1,9 +1,11 @@
 package iuh.fit.learning_service.scheduler;
 
 import iuh.fit.learning_service.enums.ClassRoomStatus;
+import iuh.fit.learning_service.enums.ClassSessionStatus;
 import iuh.fit.learning_service.repository.ClassRoomRepository;
 import iuh.fit.learning_service.service.ClassroomLifecycleService;
 import iuh.fit.learning_service.service.SessionAttendanceService;
+import iuh.fit.learning_service.service.RollingSessionService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -29,6 +31,9 @@ class ClassroomLifecycleSchedulerTest {
     @Mock
     private SessionAttendanceService sessionAttendanceService;
 
+    @Mock
+    private RollingSessionService rollingSessionService;
+
     private ClassroomLifecycleScheduler scheduler;
 
     @BeforeEach
@@ -36,7 +41,8 @@ class ClassroomLifecycleSchedulerTest {
         scheduler = new ClassroomLifecycleScheduler(
                 classRoomRepository,
                 classroomLifecycleService,
-                sessionAttendanceService
+                sessionAttendanceService,
+                rollingSessionService
         );
     }
 
@@ -73,5 +79,18 @@ class ClassroomLifecycleSchedulerTest {
         verify(classroomLifecycleService).completeCourseIfFinished(201L);
         verify(classroomLifecycleService).completeCourseIfFinished(202L);
         verify(classroomLifecycleService).completeCourseIfFinished(203L);
+    }
+
+    @Test
+    void rollingRecoveryRunsOnlyForEligibleCandidateIdsAndContinuesOnError() {
+        when(classRoomRepository.findRollingRecoveryCandidateIds(any(), eq(ClassSessionStatus.COMPLETED)))
+                .thenReturn(List.of(201L, 202L));
+        when(rollingSessionService.generateNextBatchIfNeeded(201L))
+                .thenThrow(new IllegalStateException("temporary failure"));
+
+        scheduler.scanAndCompleteFinishedClassrooms();
+
+        verify(rollingSessionService).generateNextBatchIfNeeded(201L);
+        verify(rollingSessionService).generateNextBatchIfNeeded(202L);
     }
 }
