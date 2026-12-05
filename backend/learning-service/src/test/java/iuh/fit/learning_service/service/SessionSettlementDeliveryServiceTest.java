@@ -298,6 +298,38 @@ class SessionSettlementDeliveryServiceTest {
     }
 
     @Test
+    void finalSessionStillDispatchesAfterClassroomReleasesItsSchedule() {
+        var sessions = mock(ClassSessionRepository.class);
+        var attendances = mock(SessionAttendanceRepository.class);
+        var dispatcher = mock(ContractServiceDispatcher.class);
+        var service = newService(sessions, attendances, dispatcher);
+        var room = new ClassRoom(); room.setId(8L); room.setTotalSessions(2);
+        room.setStatus(ClassRoomStatus.COMPLETED);
+        var finalSession = new ClassSession(); finalSession.setId(992L);
+        finalSession.setSequenceNumber(2); finalSession.setStatus(ClassSessionStatus.COMPLETED);
+        finalSession.setClassRoom(room);
+        finalSession.setAttendanceFinalizedAt(OffsetDateTime.parse("2026-10-30T14:29:53Z"));
+        var attendance = new SessionAttendance(); attendance.setStudentId(10L);
+        attendance.setFinalOutcome(AttendanceOutcome.BOTH_PRESENT);
+
+        when(sessions.findTop50ByStatusAndSettlementDispatchedFalseOrderByIdAsc(ClassSessionStatus.COMPLETED))
+                .thenReturn(List.of(finalSession));
+        when(sessions.findById(992L)).thenReturn(Optional.of(finalSession));
+        when(sessions.findByClassRoomIdOrderBySequenceNumberAsc(8L)).thenReturn(List.of(finalSession));
+        when(attendances.findBySessionId(992L)).thenReturn(List.of(attendance));
+        when(dispatcher.dispatchAutoPropose(eq(8L), eq(2L), any(ContractServiceDispatcher.AutoProposePayload.class)))
+                .thenReturn(true);
+
+        service.deliverPending();
+
+        assertThat(finalSession.isSettlementDispatched()).isTrue();
+        var payload = ArgumentCaptor.forClass(ContractServiceDispatcher.AutoProposePayload.class);
+        verify(dispatcher).dispatchAutoPropose(eq(8L), eq(2L), payload.capture());
+        assertThat(payload.getValue().nextSessionSequence()).isNull();
+        assertThat(payload.getValue().attendances()).hasSize(1);
+    }
+
+    @Test
     void entityRejectsIncompleteOrExpiredGovernanceSnapshot() {
         var session = new ClassSession();
         session.setSequenceNumber(3);
@@ -332,6 +364,32 @@ class SessionSettlementDeliveryServiceTest {
         service.deliverPending();
 
         assertThat(good.isSettlementDispatched()).isTrue();
+        verify(dispatcher).dispatchAutoPropose(eq(8L), eq(2L), anyList());
+    }
+
+    @Test
+    void blockedOlderSessionDoesNotStarveNewerClassroomOnNextScan() {
+        var sessions = mock(ClassSessionRepository.class);
+        var attendances = mock(SessionAttendanceRepository.class);
+        var dispatcher = mock(ContractServiceDispatcher.class);
+        var service = newService(sessions, attendances, dispatcher);
+        var blocked = new ClassSession(); blocked.setId(991L);
+        var room = new ClassRoom(); room.setId(8L);
+        var newer = new ClassSession(); newer.setId(992L); newer.setSequenceNumber(2); newer.setClassRoom(room);
+
+        when(sessions.findTop50ByStatusAndSettlementDispatchedFalseAndIdGreaterThanOrderByIdAsc(
+                ClassSessionStatus.COMPLETED, 0L)).thenReturn(List.of(blocked));
+        when(sessions.findTop50ByStatusAndSettlementDispatchedFalseAndIdGreaterThanOrderByIdAsc(
+                ClassSessionStatus.COMPLETED, 991L)).thenReturn(List.of(newer));
+        when(sessions.findById(991L)).thenThrow(new IllegalStateException("blocked legacy settlement"));
+        when(sessions.findById(992L)).thenReturn(Optional.of(newer));
+        when(attendances.findBySessionId(992L)).thenReturn(List.of());
+        when(dispatcher.dispatchAutoPropose(eq(8L), eq(2L), anyList())).thenReturn(true);
+
+        service.deliverPending();
+        service.deliverPending();
+
+        assertThat(newer.isSettlementDispatched()).isTrue();
         verify(dispatcher).dispatchAutoPropose(eq(8L), eq(2L), anyList());
     }
 

@@ -959,7 +959,7 @@ public class ContractManagementController {
             ContractUserPrincipal currentUser = currentUserContext.requireCurrentUser();
             ContractAgreement agreement = agreementRepository.findById(id)
                     .orElseThrow(() -> new ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Agreement not found"));
-            accessControl.requireCanManageSettlement(agreement, currentUser);
+            accessControl.requireCanManuallyProposeSettlement(agreement, currentUser);
 
             SettlementOutcome outcome = SettlementOutcome.valueOf(body.outcome().trim().toUpperCase(Locale.ROOT));
             requireSettlementEligible(agreement);
@@ -1289,10 +1289,13 @@ public class ContractManagementController {
             @RequestBody(required = false) LegacyProposeSettlementRequest body) {
         ContractAgreement agreement = agreementRepository.findById(agreementId)
                 .orElseThrow(() -> new ResponseStatusException(org.springframework.http.HttpStatus.NOT_FOUND, "Agreement not found"));
-        accessControl.requireCanManageSettlement(agreement, currentUserContext.requireCurrentUser());
+        accessControl.requireCanManuallyProposeSettlement(agreement, currentUserContext.requireCurrentUser());
+        if (body == null || body.outcome() == null || body.outcome().isBlank()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "A manual settlement outcome is required."));
+        }
         try {
             requireSettlementEligible(agreement);
-            String outcomeStr = body != null && body.outcome() != null ? body.outcome().toUpperCase() : "BOTH_PRESENT";
+            String outcomeStr = body.outcome().trim().toUpperCase(Locale.ROOT);
             iuh.fit.contract_service.enums.SettlementOutcome outcome =
                     iuh.fit.contract_service.enums.SettlementOutcome.valueOf(outcomeStr);
 
@@ -1336,11 +1339,14 @@ public class ContractManagementController {
         }
 
         ContractUserPrincipal currentUser = currentUserContext.requireCurrentUser();
-        agreements.forEach(agreement -> accessControl.requireCanManageSettlement(agreement, currentUser));
+        agreements.forEach(agreement -> accessControl.requireCanManuallyProposeSettlement(agreement, currentUser));
+        if (body == null || body.outcome() == null || body.outcome().isBlank()) {
+            return ResponseEntity.badRequest().body(Map.of("error", "A manual settlement outcome is required."));
+        }
         List<Map<String, Object>> results = new ArrayList<>();
         for (ContractAgreement agreement : agreements) {
             try {
-                String outcomeStr = body != null && body.outcome() != null ? body.outcome().toUpperCase() : "BOTH_PRESENT";
+                String outcomeStr = body.outcome().trim().toUpperCase(Locale.ROOT);
                 iuh.fit.contract_service.enums.SettlementOutcome outcome =
                         iuh.fit.contract_service.enums.SettlementOutcome.valueOf(outcomeStr);
 
@@ -1410,15 +1416,14 @@ public class ContractManagementController {
             }
         }
 
-        List<ContractAgreement> agreements = agreementRepository.findAll().stream()
-                .filter(a -> a.getClassroomId().equals(classroomId) && isSettlementEligible(a))
+        List<ContractAgreement> classroomAgreements = agreementRepository.findAll().stream()
+                .filter(a -> classroomId.equals(a.getClassroomId()))
+                .toList();
+        List<ContractAgreement> agreements = classroomAgreements.stream()
+                .filter(this::isSettlementEligible)
                 .filter(a -> a.getTerminationCutoffSession() == null || a.getTerminationCutoffSession() < 0
                         || sessionId <= a.getTerminationCutoffSession())
                 .toList();
-
-        if (agreements.isEmpty()) {
-            return ResponseEntity.ok(Map.of("classroomId", classroomId, "sessionId", sessionId, "proposals", List.of(), "message", "No active agreements"));
-        }
 
         Map<Long, String> outcomeByStudent = new HashMap<>();
         if (body != null && body.attendances() != null) {
@@ -1516,7 +1521,46 @@ public class ContractManagementController {
             }
         }
 
+        // Learning must not mark the delivery as acknowledged while an enrolled
+        // student's agreement is still awaiting funding/reconciliation. A terminal
+        // agreement is safe to skip only if this session was settled already or
+        // falls strictly after its confirmed cancellation cutoff.
+        if (body != null && body.attendances() != null) {
+            body.attendances().stream()
+                    .filter(att -> att != null && att.studentId() != null)
+                    .map(StudentAttendanceOutcome::studentId)
+                    .distinct()
+                    .filter(studentId -> agreements.stream().noneMatch(a -> studentId.equals(a.getStudentId())))
+                    .forEach(studentId -> {
+                        List<ContractAgreement> studentAgreements = classroomAgreements.stream()
+                                .filter(a -> studentId.equals(a.getStudentId()))
+                                .toList();
+                        boolean alreadyAccountedFor = !studentAgreements.isEmpty()
+                                && studentAgreements.stream().allMatch(a ->
+                                        isTerminalAttendanceAccountedFor(a, sessionId));
+                        results.add(alreadyAccountedFor
+                                ? Map.of("studentId", studentId, "status", "ALREADY_ACCOUNTED_FOR", "skipped", true)
+                                : Map.of("studentId", studentId, "error", "Funded agreement or confirmed terminal settlement not ready"));
+                    });
+        }
+
         return ResponseEntity.ok(Map.of("classroomId", classroomId, "sessionId", sessionId, "proposals", results));
+    }
+
+    private boolean isTerminalAttendanceAccountedFor(ContractAgreement agreement, Long sessionId) {
+        if (agreement.getStatus() != ContractAgreementStatus.CANCELLED
+                && agreement.getStatus() != ContractAgreementStatus.COMPLETED) {
+            return false;
+        }
+        if (agreement.getStatus() == ContractAgreementStatus.CANCELLED
+                && agreement.getTerminationCutoffSession() != null
+                && sessionId > agreement.getTerminationCutoffSession()) {
+            return true;
+        }
+        return settlementRepository.findByAgreementIdAndSessionId(agreement.getId(), sessionId)
+                .map(settlement -> settlement.getStatus() == SettlementStatus.SETTLED
+                        || settlement.getStatus() == SettlementStatus.REFUNDED)
+                .orElse(false);
     }
 
     public record TrialOptOutRequest(String reason, String signature, String signerWallet, Long requestedAtTimestamp) {}

@@ -12,6 +12,9 @@ import java.util.List;
 public interface ClassSessionRepository extends JpaRepository<ClassSession, Long> {
     List<ClassSession> findTop50ByStatusAndSettlementDispatchedFalseOrderByIdAsc(ClassSessionStatus status);
 
+    List<ClassSession> findTop50ByStatusAndSettlementDispatchedFalseAndIdGreaterThanOrderByIdAsc(
+            ClassSessionStatus status, Long lastScannedId);
+
     List<ClassSession> findByClassRoomIdOrderBySequenceNumberAsc(Long classRoomId);
 
     long countByClassRoomId(Long classRoomId);

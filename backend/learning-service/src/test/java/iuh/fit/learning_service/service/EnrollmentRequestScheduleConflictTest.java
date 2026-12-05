@@ -308,13 +308,16 @@ class EnrollmentRequestScheduleConflictTest {
     }
 
     @Test
-    void allowsEnrollmentAfterExistingClassIsCompleted() {
+    void allowsEnrollmentImmediatelyAfterFinalSessionWhileOldSettlementIsIndependent() {
         EnrollmentRequestService service = service();
         ClassRoom targetClass = createClassRoom(10L, "Toán Lớp 10 Nâng Cao", LocalDate.now(), LocalDate.now().plusMonths(2));
         targetClass.setSchedules(List.of(createSchedule(targetClass, 2, "18:00", "19:30")));
 
         ClassRoom completedClass = createClassRoom(20L, "Vật Lý 10 đã hoàn thành", LocalDate.now().minusMonths(2), LocalDate.now());
         completedClass.setStatus(ClassRoomStatus.COMPLETED);
+        // Even if the original advertised dates overlap the new class, the
+        // completed class no longer reserves this student's recurring slot.
+        completedClass.setEndDate(LocalDate.now().plusMonths(2));
         completedClass.setSchedules(List.of(createSchedule(completedClass, 2, "18:00", "19:30")));
         EnrollmentRequest historicalEnrollment = new EnrollmentRequest();
         historicalEnrollment.setClassRoom(completedClass);

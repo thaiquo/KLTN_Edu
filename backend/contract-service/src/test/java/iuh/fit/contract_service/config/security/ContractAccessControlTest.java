@@ -134,6 +134,20 @@ class ContractAccessControlTest {
     }
 
     @Test
+    void manualOutcomeProposalIsRestrictedToAssignedStaffOrAdmin() {
+        ContractAgreement agreement = agreement(1L, "student@example.com", 2L, "tutor@example.com", "staff@example.com");
+        accessControl.requireCanManuallyProposeSettlement(agreement, user(10L, "admin@example.com", "ADMIN", "ADMIN"));
+        accessControl.requireCanManuallyProposeSettlement(agreement, user(9L, "staff@example.com", "STAFF", "STAFF"));
+
+        assertThatThrownBy(() -> accessControl.requireCanManuallyProposeSettlement(
+                agreement, user(2L, "tutor@example.com", "TUTOR", "TUTOR")))
+                .isInstanceOf(ResponseStatusException.class).hasMessageContaining("403");
+        assertThatThrownBy(() -> accessControl.requireCanManuallyProposeSettlement(
+                agreement, user(8L, "other-staff@example.com", "STAFF", "STAFF")))
+                .isInstanceOf(ResponseStatusException.class).hasMessageContaining("403");
+    }
+
+    @Test
     void onlyAdminCanViewPlatformWideFinancialData() {
         ContractUserPrincipal admin = user(10L, "admin@example.com", "ADMIN", "ADMIN");
         ContractUserPrincipal staff = user(9L, "staff@example.com", "STAFF", "STAFF");
