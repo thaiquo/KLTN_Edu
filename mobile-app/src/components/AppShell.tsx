@@ -1,11 +1,11 @@
 import React from 'react';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { BookOpen, Compass, GraduationCap, House, UserRound } from 'lucide-react-native';
+import { BookOpen, Compass, GraduationCap, House, Layers3, UserRound } from 'lucide-react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { base, themeForRole } from '../theme/tokens';
 
-type Tab = 'home' | 'explore' | 'management' | 'account';
+type Tab = 'home' | 'explore' | 'learning' | 'management' | 'account';
 type Props = { children: React.ReactNode; role?: 'STUDENT' | 'TUTOR' | null; active: Tab; title: string };
 
 export function AppShell({ children, role = null, active, title }: Props) {
@@ -20,6 +20,7 @@ export function AppShell({ children, role = null, active, title }: Props) {
       ? [
           { key: 'home' as const, label: 'Trang chủ', icon: House, href: '/(app)' as const },
           { key: 'explore' as const, label: 'Khám phá', icon: Compass, href: '/(app)/explore' as const },
+          { key: 'learning' as const, label: 'Học tập', icon: Layers3, href: '/(app)/learning' as const },
           { key: 'account' as const, label: 'Tài khoản', icon: UserRound, href: '/(app)/profile' as const },
         ]
       : [

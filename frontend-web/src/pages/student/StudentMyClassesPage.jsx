@@ -1,5 +1,5 @@
 import { selectTerminationCase } from "../../utils/terminationState";
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -39,6 +39,12 @@ import { StudentEmptyState, StudentPageScaffold } from './StudentPageScaffold';
 import { ClassSessionsTimeline } from '../../components/classroom/ClassSessionsTimeline';
 import { ClassroomMaterialsSection } from '../../components/classroom/ClassroomMaterialsSection';
 import { isClassLiveNow } from '../../utils/scheduleUtils';
+import {
+  canWithdrawEnrollmentRequest,
+  isLockedPendingEnrollment,
+  isSubmittedEnrollmentRequest,
+  studentEnrollmentGroup
+} from '../../utils/studentEnrollmentView';
 
 const STATUS_META = {
   ENROLLED: { label: 'Đang học', className: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
@@ -103,7 +109,7 @@ export function StudentMyClassesPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [cancellingId, setCancellingId] = useState(null);
-  const [activeFilter, setActiveFilter] = useState('ALL');
+  const [activeFilter, setActiveFilter] = useState('ENROLLED');
   const [searchQuery, setSearchQuery] = useState('');
   const feedback = useFeedback();
 
@@ -186,12 +192,15 @@ export function StudentMyClassesPage() {
   useRealtimeRefresh(['TERMINATION_UPDATED', 'TERMINATION_COMPLETED', 'ENROLLMENT_ACCEPTED', 'ENROLLMENT_REJECTED', 'ENROLLMENT_CANCELLED', 'ENROLLMENT_SYSTEM_CANCELLED', 'AGREEMENT_FUNDED', 'AGREEMENT_EXPIRED'], () => loadRequests(true));
 
   // Calculate counts
-  const enrolledClasses = useMemo(() => {
-    return requests.filter((r) => {
-      const s = normalizeStatus(r.status);
-      return s === 'ENROLLED' || s === 'COMPLETED' || s === 'CANCELLED';
-    });
-  }, [requests]);
+  const enrolledClasses = useMemo(
+    () => requests.filter((request) => studentEnrollmentGroup(request) !== 'REQUEST'),
+    [requests]
+  );
+
+  const submittedRequests = useMemo(
+    () => requests.filter(isSubmittedEnrollmentRequest),
+    [requests]
+  );
 
   const sessionsByClassId = useMemo(() => {
     const map = new Map();
@@ -246,35 +255,26 @@ export function StudentMyClassesPage() {
     return requests.filter((r) => normalizeStatus(r.status) === 'ACCEPTED').length;
   }, [requests]);
 
-  const pendingApprovalCount = useMemo(() => {
-    return requests.filter((r) => normalizeStatus(r.status) === 'PENDING').length;
-  }, [requests]);
-
   const stats = useMemo(() => {
-    return enrolledClasses.reduce((acc, item) => {
-      const status = isHistoricalEnrollment(item, agreementsMap[item.classRoomId])
-        ? 'HISTORY'
-        : normalizeStatus(item.status);
-      acc[status] = (acc[status] || 0) + 1;
+    return requests.reduce((acc, item) => {
+      const group = studentEnrollmentGroup(item);
+      acc[group] = (acc[group] || 0) + 1;
       return acc;
     }, {});
-  }, [enrolledClasses, agreementsMap]);
+  }, [requests]);
 
   const filteredRequests = useMemo(() => {
-    return enrolledClasses.filter((req) => {
-      const historical = isHistoricalEnrollment(req, agreementsMap[req.classRoomId]);
-      const status = historical ? 'HISTORY' : normalizeStatus(req.status);
+    return requests.filter((req) => {
+      const group = studentEnrollmentGroup(req);
       const isLive = isLiveMap.has(Number(req.classRoomId));
 
       let matchFilter = true;
       if (activeFilter === 'LIVE') {
         matchFilter = isLive;
-      } else if (activeFilter === 'HISTORY') {
-        matchFilter = historical;
-      } else if (activeFilter === 'ENROLLED') {
-        matchFilter = status === 'ENROLLED';
+      } else if (activeFilter === 'REQUEST') {
+        matchFilter = group === 'REQUEST';
       } else if (activeFilter !== 'ALL') {
-        matchFilter = status === activeFilter;
+        matchFilter = group === activeFilter;
       }
 
       if (!matchFilter) return false;
@@ -286,7 +286,7 @@ export function StudentMyClassesPage() {
       const note = (req.note || '').toLowerCase();
       return name.includes(query) || tutor.includes(query) || note.includes(query);
     });
-  }, [enrolledClasses, activeFilter, searchQuery, isLiveMap, agreementsMap]);
+  }, [requests, activeFilter, searchQuery, isLiveMap]);
 
   const sortedFilteredRequests = useMemo(() => {
     return [...filteredRequests].sort((a, b) => {
@@ -295,7 +295,7 @@ export function StudentMyClassesPage() {
       if (aLive !== bLive) {
         return bLive - aLive;
       }
-      return 0;
+      return String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || ''));
     });
   }, [filteredRequests, isLiveMap]);
 
@@ -494,24 +494,8 @@ export function StudentMyClassesPage() {
       ) : (
         /* VIEW B: CLASS CATALOG LIST VIEW */
         <>
-          {/* 1. Quick Stats Row (Only Enrolled & Completed) */}
+          {/* 1. Quick Stats Row */}
           <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            <article
-              onClick={() => setActiveFilter('ALL')}
-              className={`rounded-2xl border p-4 shadow-xs cursor-pointer transition-all ${
-                activeFilter === 'ALL'
-                  ? 'bg-slate-900 text-white border-slate-900 ring-2 ring-slate-900/20 shadow-md'
-                  : 'bg-white border-slate-200 hover:border-slate-300'
-              }`}
-            >
-              <p className={`text-[11px] font-black uppercase tracking-wider ${activeFilter === 'ALL' ? 'text-slate-300' : 'text-slate-400'}`}>
-                Tất cả lớp đã tham gia
-              </p>
-              <p className={`mt-1 font-display text-2xl font-black ${activeFilter === 'ALL' ? 'text-white' : 'text-slate-950'}`}>
-                {enrolledClasses.length}
-              </p>
-            </article>
-
             <article
               onClick={() => setActiveFilter('ENROLLED')}
               className={`rounded-2xl border p-4 shadow-xs cursor-pointer transition-all ${
@@ -524,23 +508,39 @@ export function StudentMyClassesPage() {
                 Lớp đang học chính thức
               </p>
               <p className={`mt-1 font-display text-2xl font-black ${activeFilter === 'ENROLLED' ? 'text-white' : 'text-emerald-950'}`}>
-                {stats['ENROLLED'] || 0}
+                {stats.ENROLLED || 0}
               </p>
             </article>
 
             <article
-              onClick={() => setActiveFilter('HISTORY')}
+              onClick={() => setActiveFilter('REQUEST')}
               className={`rounded-2xl border p-4 shadow-xs cursor-pointer transition-all ${
-                activeFilter === 'HISTORY'
+                activeFilter === 'REQUEST'
+                  ? 'bg-amber-600 text-white border-amber-600 ring-2 ring-amber-600/20 shadow-md'
+                  : 'bg-white border-slate-200 hover:border-amber-300'
+              }`}
+            >
+              <p className={`text-[11px] font-black uppercase tracking-wider ${activeFilter === 'REQUEST' ? 'text-amber-100' : 'text-amber-700'}`}>
+                Yêu cầu tham gia đã gửi
+              </p>
+              <p className={`mt-1 font-display text-2xl font-black ${activeFilter === 'REQUEST' ? 'text-white' : 'text-amber-950'}`}>
+                {submittedRequests.length}
+              </p>
+            </article>
+
+            <article
+              onClick={() => setActiveFilter('COMPLETED')}
+              className={`rounded-2xl border p-4 shadow-xs cursor-pointer transition-all ${
+                activeFilter === 'COMPLETED'
                   ? 'bg-blue-700 text-white border-blue-700 ring-2 ring-blue-700/20 shadow-md'
                   : 'bg-white border-slate-200 hover:border-blue-300'
               }`}
             >
-              <p className={`text-[11px] font-black uppercase tracking-wider ${activeFilter === 'HISTORY' ? 'text-blue-100' : 'text-blue-700'}`}>
-                Lịch sử học tập
+              <p className={`text-[11px] font-black uppercase tracking-wider ${activeFilter === 'COMPLETED' ? 'text-blue-100' : 'text-blue-700'}`}>
+                Lớp đã hoàn thành
               </p>
-              <p className={`mt-1 font-display text-2xl font-black ${activeFilter === 'HISTORY' ? 'text-white' : 'text-slate-950'}`}>
-                {stats['HISTORY'] || 0}
+              <p className={`mt-1 font-display text-2xl font-black ${activeFilter === 'COMPLETED' ? 'text-white' : 'text-slate-950'}`}>
+                {stats.COMPLETED || 0}
               </p>
             </article>
           </section>
@@ -549,17 +549,6 @@ export function StudentMyClassesPage() {
           <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             {/* Filter Pills */}
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-              <button
-                type="button"
-                onClick={() => setActiveFilter('ALL')}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
-                  activeFilter === 'ALL'
-                    ? 'bg-slate-900 text-white shadow-xs'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-                }`}
-              >
-                Tất cả lớp ({enrolledClasses.length})
-              </button>
               {activeLiveClasses.length > 0 && (
                 <button
                   type="button"
@@ -590,6 +579,28 @@ export function StudentMyClassesPage() {
               </button>
               <button
                 type="button"
+                onClick={() => setActiveFilter('COMPLETED')}
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
+                  activeFilter === 'COMPLETED'
+                    ? 'bg-blue-600 text-white shadow-xs'
+                    : 'bg-blue-50 text-blue-700 hover:bg-blue-100'
+                }`}
+              >
+                Đã hoàn thành ({stats.COMPLETED || 0})
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveFilter('REQUEST')}
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
+                  activeFilter === 'REQUEST'
+                    ? 'bg-amber-600 text-white shadow-xs'
+                    : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
+                }`}
+              >
+                Yêu cầu tham gia ({submittedRequests.length})
+              </button>
+              <button
+                type="button"
                 onClick={() => setActiveFilter('HISTORY')}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
                   activeFilter === 'HISTORY'
@@ -598,6 +609,17 @@ export function StudentMyClassesPage() {
                 }`}
               >
                 Lịch sử ({stats['HISTORY'] || 0})
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveFilter('ALL')}
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all shrink-0 ${
+                  activeFilter === 'ALL'
+                    ? 'bg-slate-900 text-white shadow-xs'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }`}
+              >
+                Tất cả ({requests.length})
               </button>
             </div>
 
@@ -642,7 +664,9 @@ export function StudentMyClassesPage() {
                   sessions={sessionsByClassId.get(Number(request.classRoomId))}
                   recurringSchedules={schedulesByClassId.get(Number(request.classRoomId))}
                   currentTime={currentTime}
-                  onSelectClass={() => handleSelectClass(request.classRoomId)}
+                  onSelectClass={studentEnrollmentGroup(request) === 'REQUEST' ? null : () => handleSelectClass(request.classRoomId)}
+                  onCancelRequest={() => handleCancel(request.id)}
+                  cancelling={cancellingId === request.id}
                 />
               ))}
             </section>
@@ -673,7 +697,9 @@ function ClassSummaryCard({
   liveCheckFromParent,
   sessions,
   recurringSchedules,
-  currentTime
+  currentTime,
+  onCancelRequest,
+  cancelling = false
 }) {
   const [classroomDetails, setClassroomDetails] = useState(classroom || null);
 
@@ -690,12 +716,21 @@ function ClassSummaryCard({
 
   const historical = isHistoricalEnrollment(request, agreement) || isTerminatedClass || isCourseCompleted;
   const status = isTerminatedClass ? 'TERMINATED' : (isCourseCompleted ? 'COMPLETED' : (historical ? 'CANCELLED' : normalizeStatus(request.status)));
+  const requestOnly = isSubmittedEnrollmentRequest(request);
+  const canWithdraw = canWithdrawEnrollmentRequest(request);
+  const lockedPending = isLockedPendingEnrollment(request);
 
   const meta = useMemo(() => {
     if (isCourseCompleted) {
       return {
         label: 'Khóa học đã hoàn thành · Xem lịch sử & đánh giá',
         className: 'bg-emerald-50 text-emerald-800 border-emerald-200'
+      };
+    }
+    if (lockedPending) {
+      return {
+        label: 'Lớp đã khóa · Yêu cầu không còn được duyệt',
+        className: 'bg-rose-50 text-rose-800 border-rose-300'
       };
     }
     if (activeRefundCase?.request?.status === 'RELEASE_PENDING') {
@@ -734,7 +769,7 @@ function ClassSummaryCard({
       label: status,
       className: 'bg-slate-100 text-slate-600 border-slate-200'
     };
-  }, [activeRefundCase, isCourseCompleted, isTerminatedClass, isParticipationHeld, status, classroomDetails?.status]);
+  }, [activeRefundCase, isCourseCompleted, isTerminatedClass, isParticipationHeld, lockedPending, status, classroomDetails?.status]);
 
   useEffect(() => {
     if (classroom) {
@@ -806,8 +841,8 @@ function ClassSummaryCard({
 
   return (
     <article
-      onClick={onSelectClass}
-      className={`group relative rounded-2xl p-5 md:p-6 transition-all cursor-pointer flex flex-col justify-between ${
+      onClick={onSelectClass || undefined}
+      className={`group relative rounded-2xl p-5 md:p-6 transition-all flex flex-col justify-between ${onSelectClass ? 'cursor-pointer' : ''} ${
         isLive
           ? 'live-class-card-pulse border-2 border-emerald-500 bg-gradient-to-b from-emerald-50/70 via-white to-white ring-2 ring-emerald-500 shadow-xl shadow-emerald-500/20 hover:shadow-2xl'
           : 'border border-slate-200 bg-white shadow-xs hover:shadow-md hover:border-indigo-300'
@@ -892,6 +927,23 @@ function ClassSummaryCard({
           </div>
         </div>
 
+        {requestOnly && (
+          <div className={`mt-3.5 rounded-xl border px-3.5 py-3 text-xs font-semibold leading-5 ${
+            lockedPending ? 'border-rose-200 bg-rose-50 text-rose-800' : 'border-amber-200 bg-amber-50 text-amber-900'
+          }`}>
+            <div className="flex items-start gap-2">
+              <Clock size={15} className="mt-0.5 shrink-0" />
+              <div>
+                <p className="font-black">{requestStatusMessage(request, lockedPending)}</p>
+                {(request.updatedAt || request.createdAt) && (
+                  <p className="mt-1 opacity-75">Cập nhật: {formatDateTime(request.updatedAt || request.createdAt)}</p>
+                )}
+                {request.rejectReason && <p className="mt-1 font-bold">Lý do: {request.rejectReason}</p>}
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Class Meta Grid */}
         <div className="mt-3.5 grid grid-cols-2 gap-2 text-xs font-semibold text-slate-700">
           <div className={`p-2.5 rounded-xl border flex items-center gap-2 ${
@@ -951,40 +1003,72 @@ function ClassSummaryCard({
       <div className={`mt-4 pt-3 border-t flex items-center justify-between gap-3 ${
         isLive ? 'border-emerald-200' : 'border-slate-100'
       }`}>
-        <span className={`text-xs font-bold flex items-center gap-1 ${
-          isLive ? 'text-emerald-700 font-black' : 'text-indigo-600 group-hover:underline'
-        }`}>
-          <span>{historical ? 'Xem lịch sử buổi học & bài đã nộp' : 'Xem chi tiết buổi học & điểm danh'}</span>
-        </span>
+        {requestOnly ? (
+          <>
+            <span className="text-xs font-bold text-slate-500">
+              Mã yêu cầu #{request.id}
+            </span>
+            {canWithdraw ? (
+              <button
+                type="button"
+                disabled={cancelling}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onCancelRequest?.();
+                }}
+                className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 text-xs font-black text-rose-700 transition-colors hover:bg-rose-100 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {cancelling ? <Loader2 size={14} className="animate-spin" /> : <XCircle size={14} />}
+                Thu hồi yêu cầu
+              </button>
+            ) : normalizeStatus(request.status) === 'ACCEPTED' ? (
+              <Link
+                to="/contracts"
+                onClick={(event) => event.stopPropagation()}
+                className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-blue-600 px-4 text-xs font-black text-white hover:bg-blue-700"
+              >
+                <FileText size={14} /> Hợp đồng & ký quỹ
+              </Link>
+            ) : null}
+          </>
+        ) : (
+          <>
+            <span className={`text-xs font-bold flex items-center gap-1 ${
+              isLive ? 'text-emerald-700 font-black' : 'text-indigo-600 group-hover:underline'
+            }`}>
+              <span>{historical ? 'Xem lịch sử buổi học & bài đã nộp' : 'Xem chi tiết buổi học & điểm danh'}</span>
+            </span>
 
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            onSelectClass();
-          }}
-          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-black text-xs shadow-md transition-all ${
-            isLive
-              ? 'bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 text-white ring-4 ring-emerald-500/30 scale-[1.03] hover:scale-105 animate-pulse cursor-pointer'
-              : 'bg-slate-900 text-white hover:bg-primary shadow-xs group-hover:translate-x-0.5 cursor-pointer'
-          }`}
-        >
-          {isLive ? (
-            <>
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
-              </span>
-              <span>Vào Lớp Ngay</span>
-              <ArrowRight size={14} />
-            </>
-          ) : (
-            <>
-              <span>{historical ? 'Xem Lịch Sử' : 'Vào Lớp Học'}</span>
-              <ArrowRight size={14} />
-            </>
-          )}
-        </button>
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                onSelectClass?.();
+              }}
+              className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-black text-xs shadow-md transition-all ${
+                isLive
+                  ? 'bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-600 text-white ring-4 ring-emerald-500/30 scale-[1.03] hover:scale-105 animate-pulse cursor-pointer'
+                  : 'bg-slate-900 text-white hover:bg-primary shadow-xs group-hover:translate-x-0.5 cursor-pointer'
+              }`}
+            >
+              {isLive ? (
+                <>
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+                  </span>
+                  <span>Vào Lớp Ngay</span>
+                  <ArrowRight size={14} />
+                </>
+              ) : (
+                <>
+                  <span>{historical ? 'Xem Lịch Sử' : 'Vào Lớp Học'}</span>
+                  <ArrowRight size={14} />
+                </>
+              )}
+            </button>
+          </>
+        )}
       </div>
     </article>
   );
@@ -1004,6 +1088,7 @@ function StudentClassWorkspaceView({ classRoomId, request, agreement, classroom,
   const [reviewError, setReviewError] = useState('');
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState('');
+  const reviewRequestSequence = useRef(0);
 
   useEffect(() => {
     if (classroom) {
@@ -1030,17 +1115,25 @@ function StudentClassWorkspaceView({ classRoomId, request, agreement, classroom,
   }, [classRoomId, classroom]);
 
   async function loadReviewStatus() {
+    const requestSequence = ++reviewRequestSequence.current;
     setReviewLoading(true);
     setReviewError('');
+    setReviewStatus(null);
+    setRating(0);
+    setComment('');
     try {
       const status = await reviewApi.getMyClassReviewStatus(classRoomId);
+      if (requestSequence !== reviewRequestSequence.current) return;
       setReviewStatus(status);
       setRating(status?.review?.rating || 0);
       setComment(status?.review?.comment || '');
     } catch (err) {
+      if (requestSequence !== reviewRequestSequence.current) return;
       setReviewError(err?.message || 'Không thể tải trạng thái đánh giá gia sư.');
     } finally {
-      setReviewLoading(false);
+      if (requestSequence === reviewRequestSequence.current) {
+        setReviewLoading(false);
+      }
     }
   }
 
@@ -1303,6 +1396,7 @@ function StudentClassWorkspaceView({ classRoomId, request, agreement, classroom,
         onRatingChange={setRating}
         onCommentChange={setComment}
         onSubmit={handleSubmitReview}
+        onRetry={loadReviewStatus}
       />
 
       {/* Course Materials: accessible immediately without check-in */}
@@ -1338,7 +1432,8 @@ function TutorReviewPanel({
   tutorName,
   onRatingChange,
   onCommentChange,
-  onSubmit
+  onSubmit,
+  onRetry
 }) {
   const trimmedLength = comment.trim().length;
   const canReview = Boolean(status?.canReview);
@@ -1366,6 +1461,17 @@ function TutorReviewPanel({
       {loading ? (
         <div className="mt-4 flex items-center gap-2 rounded-xl bg-slate-50 px-4 py-3 text-xs font-bold text-slate-500">
           <Loader2 size={15} className="animate-spin" /> Đang tải trạng thái đánh giá...
+        </div>
+      ) : error && !status ? (
+        <div className="mt-4 flex flex-col gap-3 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs font-bold leading-6 text-rose-700 sm:flex-row sm:items-center sm:justify-between">
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={onRetry}
+            className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-lg border border-rose-200 bg-white px-3 text-xs font-black text-rose-700 hover:bg-rose-100"
+          >
+            Thử lại
+          </button>
         </div>
       ) : !canReview && !reviewExists ? (
         <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs font-bold leading-6 text-amber-800">
@@ -1408,7 +1514,7 @@ function TutorReviewPanel({
             </span>
             <button
               type="submit"
-              disabled={saving}
+              disabled={saving || rating < 1 || trimmedLength < 10 || trimmedLength > 1000}
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 text-xs font-black text-white transition-colors hover:bg-primary disabled:cursor-not-allowed disabled:opacity-60"
             >
               {saving && <Loader2 size={15} className="animate-spin" />}
@@ -1425,6 +1531,20 @@ function TutorReviewPanel({
       )}
     </section>
   );
+}
+
+function requestStatusMessage(request, lockedPending = false) {
+  if (lockedPending) return 'Lớp đã khóa tuyển sinh nên yêu cầu này không thể được duyệt. Bạn có thể thu hồi để giải phóng lịch giữ chỗ.';
+  const messages = {
+    PENDING: 'Đã gửi yêu cầu · Đang chờ gia sư duyệt. Bạn vẫn có thể thu hồi.',
+    ACCEPTED: 'Gia sư đã duyệt · Chờ hoàn tất hợp đồng và ký quỹ để chính thức vào lớp.',
+    REJECTED: 'Gia sư đã từ chối yêu cầu tham gia lớp.',
+    EXPIRED: 'Yêu cầu đã hết hạn do chưa hoàn tất bước hợp đồng/ký quỹ.',
+    CANCELLED: request?.rejectReason
+      ? 'Yêu cầu đã được hệ thống đóng.'
+      : 'Bạn đã thu hồi yêu cầu tham gia lớp.'
+  };
+  return messages[normalizeStatus(request?.status)] || 'Theo dõi trạng thái yêu cầu tham gia lớp.';
 }
 
 function normalizeRequests(data) {

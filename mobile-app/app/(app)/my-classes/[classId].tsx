@@ -1,0 +1,47 @@
+import React, { useState } from 'react';
+import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Redirect, router, useLocalSearchParams } from 'expo-router';
+import { BookOpen, CalendarDays, Download, FileText, LockKeyhole } from 'lucide-react-native';
+import { useQuery } from '@tanstack/react-query';
+import { useAuth } from '../../../src/auth/AuthProvider';
+import { publicClassesApi } from '../../../src/api/publicClasses';
+import { studentLearningApi, type ClassroomMaterial } from '../../../src/api/studentLearning';
+import { AppShell } from '../../../src/components/AppShell';
+import { base } from '../../../src/theme/tokens';
+import { dateText, dateTimeText, scheduleText, statusLabel } from '../../../src/utils/studentFormat';
+
+export default function MyClassDetail() {
+  const { user } = useAuth(); const { classId: raw } = useLocalSearchParams<{ classId: string }>(); const classId = Number(raw); const [downloading, setDownloading] = useState<number | 'syllabus' | null>(null);
+  const classes = useQuery({ queryKey: ['studentClasses'], queryFn: studentLearningApi.classes, enabled: user?.activeRole === 'STUDENT' });
+  const requests = useQuery({ queryKey: ['myEnrollmentRequests'], queryFn: studentLearningApi.requests, enabled: user?.activeRole === 'STUDENT' });
+  const classroom = classes.data?.find(item => item.id === classId);
+  const publicDetail = useQuery({ queryKey: ['publicClass', classId], queryFn: () => publicClassesApi.detail(classId), enabled: Number.isFinite(classId) && !classes.isPending && !classroom, retry: false });
+  const sessions = useQuery({ queryKey: ['classSessions', classId], queryFn: () => studentLearningApi.sessions(classId), enabled: Boolean(classroom) });
+  const materials = useQuery({ queryKey: ['classMaterials', classId], queryFn: () => studentLearningApi.materials(classId), enabled: Boolean(classroom) });
+  if (!user) return <Redirect href="/(public)" />; if (user.activeRole !== 'STUDENT') return <Redirect href="/(app)" />;
+  const item = classroom || publicDetail.data; const request = requests.data?.find(entry => entry.classRoomId === classId);
+  async function openMaterial(material: ClassroomMaterial) {
+    setDownloading(material.id);
+    try { if (material.externalUrl) await Linking.openURL(material.externalUrl); else { const file = await studentLearningApi.materialDownload(classId, material.id); await Linking.openURL(file.downloadUrl); } } finally { setDownloading(null); }
+  }
+  async function openSyllabus() { setDownloading('syllabus'); try { const file = await studentLearningApi.syllabusDownload(classId); await Linking.openURL(file.downloadUrl); } finally { setDownloading(null); } }
+  return <AppShell active="learning" title="Chi tiết lớp" role="STUDENT"><ScrollView contentContainerStyle={styles.content}>
+    <Pressable onPress={() => router.back()}><Text style={styles.back}>← Lớp học của tôi</Text></Pressable>
+    {classes.isPending || requests.isPending ? <ActivityIndicator color="#2463ae" style={{ margin: 25 }} /> : null}
+    {!item && !classes.isPending && !publicDetail.isPending ? <View style={styles.notice}><Text style={styles.error}>Không thể tải chi tiết lớp này. Trạng thái yêu cầu vẫn được giữ bên dưới.</Text></View> : null}
+    <Text style={styles.eyebrow}>{statusLabel(request?.status || item?.status)}</Text><Text style={styles.title}>{item?.name || request?.className || `Lớp #${classId}`}</Text><Text style={styles.intro}>Gia sư {item?.tutorFullName || request?.tutorFullName || 'đang cập nhật'}</Text>
+    {request?.rejectReason ? <View style={styles.warning}><Text style={styles.warningText}>{request.rejectReason}</Text></View> : null}
+    {item ? <><View style={styles.panel}><Text style={styles.section}>Tổng quan</Text><Text style={styles.line}>Môn học: {item.registration?.subjectName || item.level?.name || 'Chưa cập nhật'}</Text><Text style={styles.line}>Thời gian: {dateText(item.startDate)} – {dateText(item.endDate)}</Text><Text style={styles.line}>Tiến độ: {item.completedSessionCount || 0}/{item.totalSessions || 0} buổi hoàn thành</Text>{item.schedules?.map((slot, index) => <Text key={slot.id || index} style={styles.line}>• {scheduleText(slot.dayOfWeek, slot.startTime, slot.endTime)}</Text>)}</View>
+      {classroom ? <><View style={styles.panel}><View style={styles.sectionRow}><Text style={styles.section}>Buổi học</Text><CalendarDays size={18} color="#2463ae" /></View>{sessions.isPending ? <ActivityIndicator color="#2463ae" /> : sessions.isError ? <Partial text={sessions.error.message} retry={() => void sessions.refetch()} /> : sessions.data?.length ? sessions.data.map(session => <View key={session.id} style={styles.session}><View style={{ flex: 1 }}><Text style={styles.sessionTitle}>Buổi {session.sequenceNumber}: {session.topic || 'Chưa cập nhật chủ đề'}</Text><Text style={styles.meta}>{dateText(session.sessionDate)} · {session.startTime?.slice(0, 5)}–{session.endTime?.slice(0, 5)}</Text><Text style={styles.meta}>{statusLabel(session.status)} · {session.myCheckedIn ? 'Đã điểm danh' : 'Chưa điểm danh'}</Text>{session.myFinalOutcome ? <Text style={styles.outcome}>{statusLabel(session.myFinalOutcome)}</Text> : null}</View>{!session.myCheckedIn ? <LockKeyhole size={17} color={base.muted} /> : null}</View>) : <Text style={styles.meta}>Chưa có buổi học được sinh.</Text>}</View>
+        <View style={styles.panel}><View style={styles.sectionRow}><Text style={styles.section}>Tài liệu & giáo trình</Text><BookOpen size={18} color="#2463ae" /></View>{materials.isPending ? <ActivityIndicator color="#2463ae" /> : materials.isError ? <Partial text={materials.error.message} retry={() => void materials.refetch()} /> : materials.data?.length ? materials.data.map(material => <Pressable key={material.id} onPress={() => void openMaterial(material)} style={styles.file}><FileText size={18} color="#2463ae" /><View style={{ flex: 1 }}><Text style={styles.fileTitle}>{material.title || material.fileName}</Text><Text style={styles.meta}>{material.description || material.fileName || 'Tài liệu lớp học'}</Text></View>{downloading === material.id ? <ActivityIndicator color="#2463ae" /> : <Download size={17} color="#2463ae" />}</Pressable>) : <Text style={styles.meta}>Chưa có tài liệu lớp.</Text>}{classroom.syllabusFileUrl ? <Pressable onPress={() => void openSyllabus()} style={styles.syllabus}><Text style={styles.link}>Mở file giáo trình</Text>{downloading === 'syllabus' ? <ActivityIndicator color="#2463ae" /> : <Download size={17} color="#2463ae" />}</Pressable> : <Text style={styles.meta}>Chưa có file giáo trình.</Text>}</View></> : <View style={styles.notice}><Text style={styles.meta}>Buổi học và tài liệu chỉ mở sau khi enrollment được kích hoạt.</Text></View>}
+    </> : null}
+    <View style={styles.readOnly}><Text style={styles.readOnlyTitle}>Chế độ hiển thị an toàn</Text><Text style={styles.meta}>Điểm danh, nộp bài và đánh giá sẽ được bật sau khi dữ liệu read-only được nghiệm thu.</Text>{request?.createdAt ? <Text style={styles.meta}>Yêu cầu tạo lúc {dateTimeText(request.createdAt)}</Text> : null}</View>
+  </ScrollView></AppShell>;
+}
+
+function Partial({ text, retry }: { text: string; retry: () => void }) { return <View style={styles.partial}><Text style={styles.error}>{text}</Text><Pressable onPress={retry}><Text style={styles.link}>Thử lại</Text></Pressable></View>; }
+const styles = StyleSheet.create({
+  content: { maxWidth: 650, width: '100%', alignSelf: 'center', padding: 18, paddingBottom: 40 }, back: { color: base.muted, fontWeight: '700', marginBottom: 20 }, eyebrow: { color: '#2463ae', fontWeight: '900', fontSize: 11 }, title: { color: base.ink, fontSize: 28, lineHeight: 35, fontWeight: '900', marginTop: 6 }, intro: { color: base.muted, marginTop: 7, marginBottom: 17 }, panel: { backgroundColor: '#fff', borderWidth: 1, borderColor: base.line, borderRadius: 9, padding: 16, marginBottom: 11 }, section: { color: base.ink, fontWeight: '900', fontSize: 17, marginBottom: 10 }, sectionRow: { flexDirection: 'row', justifyContent: 'space-between' }, line: { color: base.ink, lineHeight: 22, marginBottom: 5 },
+  session: { flexDirection: 'row', gap: 10, borderTopWidth: 1, borderTopColor: base.line, paddingVertical: 12 }, sessionTitle: { color: base.ink, fontWeight: '800', lineHeight: 20 }, meta: { color: base.muted, fontSize: 12, lineHeight: 18, marginTop: 3 }, outcome: { color: base.success, fontSize: 12, fontWeight: '800', marginTop: 4 }, file: { flexDirection: 'row', gap: 10, alignItems: 'center', borderTopWidth: 1, borderTopColor: base.line, paddingVertical: 12 }, fileTitle: { color: base.ink, fontWeight: '800' }, syllabus: { minHeight: 46, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10, borderWidth: 1, borderColor: base.line, borderRadius: 8, paddingHorizontal: 12 }, link: { color: '#2463ae', fontWeight: '800' },
+  notice: { backgroundColor: '#fff', borderWidth: 1, borderColor: base.line, borderRadius: 8, padding: 15, marginBottom: 11 }, partial: { backgroundColor: '#fff6e6', borderRadius: 7, padding: 11, gap: 7 }, error: { color: base.danger, lineHeight: 19 }, warning: { backgroundColor: '#fff0f2', borderRadius: 8, padding: 13, marginBottom: 11 }, warningText: { color: base.danger }, readOnly: { backgroundColor: '#e8f1fb', borderRadius: 8, padding: 14, gap: 5 }, readOnlyTitle: { color: '#2463ae', fontWeight: '900' },
+});

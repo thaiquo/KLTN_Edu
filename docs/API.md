@@ -170,7 +170,7 @@ Operational Reporting API:
 | `GET` | `/api/student/classes` | Authenticated Student classes, including `COMPLETED` history that is intentionally unavailable through public class detail. |
 | `GET` | `/api/student/schedule` | Student schedule, including safe recurring reservations with `enrollmentStatus=PENDING/ACCEPTED/ENROLLED`; `COMPLETED/CLOSED/CANCELLED` classrooms no longer emit recurring reservations. Each concrete session also carries `classStatus` and `enrollmentStatus` so the client can omit terminal classes or individually cancelled participation from the weekly grid without deleting completed-session history. |
 | `GET` | `/api/enrollment-requests/my-requests` | Student request list. |
-| `POST` | `/api/enrollment-requests/{requestId}/cancel` | Cancel request. |
+| `POST` | `/api/enrollment-requests/{requestId}/cancel` | Student withdraws their own request only while it is `PENDING`; changes it to `CANCELLED`, emits enrollment-cancelled feedback and releases its schedule reservation. `ACCEPTED`/`ENROLLED` must use their contract/course lifecycle instead. |
 | `POST` | `/api/enrollment-requests/{requestId}/accept` | Tutor accept; rechecks the Student schedule and returns `409 STUDENT_SCHEDULE_CONFLICT` on a stale/concurrent conflict. |
 | `POST` | `/api/enrollment-requests/{requestId}/reject` | Tutor reject. |
 

@@ -23,8 +23,7 @@ export default function SignIn() {
     try {
       await login(email.trim().toLowerCase(), password, tutorMode);
       const returnTo = params.returnTo;
-      router.replace(returnTo === '/matching' && !tutorMode ? '/matching'
-        : returnTo?.startsWith('/community') ? returnTo as '/community' : '/(app)');
+      router.replace(!tutorMode && safeStudentReturn(returnTo) ? returnTo as never : '/(app)');
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Đăng nhập chưa thành công. Vui lòng thử lại.');
     } finally { setPending(false); }
@@ -59,6 +58,11 @@ export default function SignIn() {
       <Pressable accessibilityRole="link" onPress={() => router.replace('/(public)')}><Text style={styles.guestLink}>Tiếp tục khám phá không cần đăng nhập</Text></Pressable>
     </ScrollView>
   </KeyboardAvoidingView></SafeAreaView>;
+}
+
+function safeStudentReturn(value?: string) {
+  return Boolean(value && (value === '/matching' || value === '/classes/matching'
+    || /^\/classes\/\d+$/.test(value) || value.startsWith('/community')));
 }
 
 const styles = StyleSheet.create({

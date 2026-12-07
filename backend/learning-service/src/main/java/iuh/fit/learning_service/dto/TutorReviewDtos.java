@@ -55,4 +55,25 @@ public final class TutorReviewDtos {
             int totalPages,
             boolean last
     ) {}
+
+    /**
+     * Public projection deliberately excludes Student, Tutor and Classroom IDs.
+     * Public consumers only need the verified rating content and timestamps.
+     */
+    public record PublicReviewResponse(
+            Long id,
+            Integer rating,
+            String comment,
+            LocalDateTime createdAt,
+            LocalDateTime updatedAt
+    ) {}
+
+    public record PublicReviewPageResponse(
+            List<PublicReviewResponse> content,
+            int page,
+            int size,
+            long totalElements,
+            int totalPages,
+            boolean last
+    ) {}
 }

@@ -25,7 +25,7 @@ EduConnect dùng **Service-Based Architecture**, không gọi là Microservices 
 | `notification-service` | 8084 | Notification lưu bền, Bell REST/WebSocket; chat persistence/API/WebSocket. |
 | `ai-service` | 8085 | Tutor/Class Matching, Gemini natural-language analyzer, catalog/location grounding, Qdrant semantic retrieval, Matching V3 explainability và chatbot RAG/tools. |
 | `frontend-web` | 5173 | React/Vite cho Guest, Student, Tutor, Staff, Admin. |
-| `mobile-app` | Expo | Đăng ký/đăng nhập/home cơ bản; chưa tương đương Web. |
+| `mobile-app` | Expo | Auth/Profile, Tutor discovery/AI Matching, Community/Teaching Registration; Student class/learning workspace đã triển khai local với phần lớn luồng read-only và thu hồi enrollment `PENDING`, chưa device/runtime verified và chưa tương đương Web. |
 
 Luồng liên service hiện dùng kết hợp REST đồng bộ, RabbitMQ event, WebSocket và blockchain event polling. Chi tiết: [ARCHITECTURE.md](ARCHITECTURE.md).
 
@@ -85,7 +85,7 @@ Tỷ lệ được tính theo base unit của USDC; Tutor và Platform được 
 - Backend: Java 21+, Spring Boot, Spring Security, Spring Data JPA, Flyway, Bean Validation.
 - Gateway: Spring Cloud Gateway WebFlux.
 - Web: React 19, Vite, TypeScript/JavaScript, React Router, TanStack Query, Tailwind CSS, Recharts.
-- Mobile: Expo 53, React Native 0.79.
+- Mobile: Expo 57, React Native 0.86, Expo Router, TanStack Query.
 - Data/messaging: PostgreSQL 16, RabbitMQ 3.13.
 - Storage/document: AWS SDK S3 (Account, Contract, Learning), poi-tl, Gotenberg/LibreOffice.
 - Blockchain: Solidity 0.8.36, OpenZeppelin, Foundry, Web3j, ethers.js, MetaMask/Reown AppKit.

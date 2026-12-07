@@ -79,17 +79,17 @@ public class TutorReviewService {
         validatePayload(request);
         ClassRoom classRoom = classRoomRepository.findByIdWithDetails(classRoomId)
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy lớp học."));
+        if (tutorReviewRepository.existsByStudentIdAndClassRoomId(studentId, classRoomId)) {
+            throw new ConflictException("Bạn đã đánh giá gia sư cho lớp học này.");
+        }
         Eligibility eligibility = checkEligibility(classRoom, studentId);
         if (!eligibility.canReview()) {
             throw new ForbiddenException(eligibility.reason());
         }
-        if (tutorReviewRepository.existsByStudentIdAndClassRoomId(studentId, classRoomId)) {
-            throw new ConflictException("Bạn đã đánh giá gia sư cho lớp học này.");
-        }
 
         TutorReview review = new TutorReview();
         review.setStudentId(studentId);
-        review.setTutorId(resolveTutorUserId(classRoom));
+        review.setTutorId(eligibility.tutorUserId());
         review.setClassRoom(classRoom);
         review.setRating(request.rating());
         review.setComment(normalizeComment(request.comment()));
@@ -140,13 +140,15 @@ public class TutorReviewService {
     }
 
     @Transactional(readOnly = true)
-    public TutorReviewDtos.ReviewPageResponse getTutorReviews(Long tutorId, int page, int size) {
+    public TutorReviewDtos.PublicReviewPageResponse getTutorReviews(Long tutorId, int page, int size) {
         int normalizedPage = Math.max(page, 0);
         int normalizedSize = Math.min(Math.max(size, 1), MAX_PAGE_SIZE);
         Pageable pageable = PageRequest.of(normalizedPage, normalizedSize, Sort.by(Sort.Direction.DESC, "createdAt"));
         Page<TutorReview> reviews = tutorReviewRepository.findByTutorIdOrderByCreatedAtDesc(tutorId, pageable);
-        List<TutorReviewDtos.ReviewResponse> content = reviews.getContent().stream().map(this::toResponse).toList();
-        return new TutorReviewDtos.ReviewPageResponse(
+        List<TutorReviewDtos.PublicReviewResponse> content = reviews.getContent().stream()
+                .map(this::toPublicResponse)
+                .toList();
+        return new TutorReviewDtos.PublicReviewPageResponse(
                 content,
                 reviews.getNumber(),
                 reviews.getSize(),
@@ -159,7 +161,7 @@ public class TutorReviewService {
     private Eligibility checkEligibility(ClassRoom classRoom, Long studentId) {
         Long classRoomId = classRoom.getId();
         if (classRoom.getStatus() != ClassRoomStatus.COMPLETED) {
-            return new Eligibility(false, "Bạn có thể đánh giá gia sư sau khi khóa học hoàn thành.");
+            return new Eligibility(false, "Bạn có thể đánh giá gia sư sau khi khóa học hoàn thành.", null);
         }
         boolean enrolled = enrollmentRequestRepository
                 .findFirstByClassRoomIdAndStudentIdAndStatusInOrderByCreatedAtDesc(
@@ -168,7 +170,7 @@ public class TutorReviewService {
                         List.of(EnrollmentRequestStatus.ENROLLED))
                 .isPresent();
         if (!enrolled) {
-            return new Eligibility(false, "Bạn không thuộc danh sách học viên hoàn thành khóa học này.");
+            return new Eligibility(false, "Bạn không thuộc danh sách học viên hoàn thành khóa học này.", null);
         }
         long attendedCompletedSession = sessionAttendanceRepository.countCompletedOutcomeForStudent(
                 classRoomId,
@@ -177,9 +179,13 @@ public class TutorReviewService {
                 AttendanceOutcome.BOTH_PRESENT
         );
         if (attendedCompletedSession < 1) {
-            return new Eligibility(false, "Bạn cần có ít nhất một buổi học hoàn tất với kết quả cùng có mặt để đánh giá.");
+            return new Eligibility(false, "Bạn cần có ít nhất một buổi học hoàn tất với kết quả cùng có mặt để đánh giá.", null);
         }
-        return new Eligibility(true, "Bạn đủ điều kiện đánh giá gia sư.");
+        Long tutorUserId = resolveTutorUserId(classRoom);
+        if (studentId.equals(tutorUserId)) {
+            return new Eligibility(false, "Bạn không thể tự đánh giá lớp học do chính mình giảng dạy.", tutorUserId);
+        }
+        return new Eligibility(true, "Bạn đủ điều kiện đánh giá gia sư.", tutorUserId);
     }
 
     private Long resolveTutorUserId(ClassRoom classRoom) {
@@ -188,6 +194,9 @@ public class TutorReviewService {
         }
         TutorAuthorizationState state = tutorAuthorizationStateRepository.findByTutorProfileId(classRoom.getTutorProfileId())
                 .orElseThrow(() -> new BadRequestException("Không thể xác định tài khoản gia sư của lớp học."));
+        if (state.getUserId() == null) {
+            throw new BadRequestException("Không thể xác định tài khoản gia sư của lớp học.");
+        }
         return state.getUserId();
     }
 
@@ -228,5 +237,15 @@ public class TutorReviewService {
         );
     }
 
-    private record Eligibility(boolean canReview, String reason) {}
+    private TutorReviewDtos.PublicReviewResponse toPublicResponse(TutorReview review) {
+        return new TutorReviewDtos.PublicReviewResponse(
+                review.getId(),
+                review.getRating(),
+                review.getComment(),
+                review.getCreatedAt(),
+                review.getUpdatedAt()
+        );
+    }
+
+    private record Eligibility(boolean canReview, String reason, Long tutorUserId) {}
 }

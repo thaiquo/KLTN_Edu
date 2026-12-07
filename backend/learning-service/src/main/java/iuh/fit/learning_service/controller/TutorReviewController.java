@@ -2,6 +2,7 @@ package iuh.fit.learning_service.controller;
 
 import iuh.fit.learning_service.config.security.LearningUserPrincipal;
 import iuh.fit.learning_service.dto.TutorReviewDtos;
+import iuh.fit.learning_service.exception.ForbiddenException;
 import iuh.fit.learning_service.service.TutorReviewService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -28,7 +29,7 @@ public class TutorReviewController {
             Authentication authentication,
             @PathVariable Long classRoomId
     ) {
-        return tutorReviewService.getMyReviewStatus(classRoomId, currentUserId(authentication));
+        return tutorReviewService.getMyReviewStatus(classRoomId, currentStudentId(authentication));
     }
 
     @PostMapping({"/api/reviews/classes/{classRoomId}/my", "/api/v1/reviews/classes/{classRoomId}/my"})
@@ -40,7 +41,7 @@ public class TutorReviewController {
     ) {
         TutorReviewDtos.ReviewResponse response = tutorReviewService.createReview(
                 classRoomId,
-                currentUserId(authentication),
+                currentStudentId(authentication),
                 request
         );
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
@@ -53,11 +54,11 @@ public class TutorReviewController {
             @PathVariable Long classRoomId,
             @Valid @RequestBody TutorReviewDtos.ReviewRequest request
     ) {
-        return tutorReviewService.updateReview(classRoomId, currentUserId(authentication), request);
+        return tutorReviewService.updateReview(classRoomId, currentStudentId(authentication), request);
     }
 
     @GetMapping("/api/public/tutors/{tutorId}/reviews")
-    public TutorReviewDtos.ReviewPageResponse getTutorReviews(
+    public TutorReviewDtos.PublicReviewPageResponse getTutorReviews(
             @PathVariable Long tutorId,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size
@@ -75,10 +76,12 @@ public class TutorReviewController {
         return tutorReviewService.getRatingSummaries(tutorIds);
     }
 
-    private Long currentUserId(Authentication authentication) {
+    private Long currentStudentId(Authentication authentication) {
         if (authentication != null && authentication.getPrincipal() instanceof LearningUserPrincipal principal) {
-            return principal.userId();
+            if ("STUDENT".equalsIgnoreCase(principal.activeRole()) && principal.userId() != null) {
+                return principal.userId();
+            }
         }
-        return null;
+        throw new ForbiddenException("Vui lòng chuyển sang vai trò Học viên để đánh giá gia sư.");
     }
 }

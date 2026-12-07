@@ -45,7 +45,7 @@
 | `notification-service` | IMPLEMENTED + TESTED | Persisted Bell notifications, event consumers, human chat REST/WebSocket, media attachments and structured Class/Post cards. Continuous Flyway V1..V6; full suite: 75 PASS. |
 | `ai-service` | IMPLEMENTED + ACTIVATED | Tutor/Class AI Matching, Gemini analyzer/grounding, Qdrant semantic retrieval, Matching V3 explainability, chatbot RAG/tools, Community moderation classifier, rewrite assistant and homework feedback/lesson plan drafting; live VPS profile `ai` activated with Qdrant and Gemini. Full suite: 266 run, 262 passed, 4 external-runtime smoke tests skipped, 0 failures/errors. |
 | `frontend-web` | IMPLEMENTED + VERIFIED | Marketplaces, portal/dashboard, Community, contracts/termination/refund, human Messages with resource cards and shared AI chatbot widget. TypeScript and production build PASS, 11 tests PASS. |
-| `mobile-app` | PARTIAL | Milestone M3 implemented (Auth, Tutor search, AI matching, Community, Teaching Registration); Web3/escrow and full room parity pending. |
+| `mobile-app` | PARTIAL | M3 implemented. Student M4/M5 implemented locally: native class discovery/detail/share, AI Class Matching, Learning Hub, status-separated requests/classes, LIVE/next-session priority, schedule, sessions/materials and homework overview. M6 is partial with confirmed withdrawal of `PENDING` enrollment requests and request/schedule refetch. TypeScript, 21 unit tests, Expo Doctor 17/17 and Android export PASS; authenticated device/runtime parity is still pending. Enroll/check-in/homework/review mutations, Chat/Bell UI, Web3/escrow and full room parity remain pending. |
 | **Current combined backend evidence** | **GREEN** | **1151 run: 1139 passed, 12 skipped, 0 failures/errors** using the latest per-service suites (Learning 317 + Contract 321 + Account 171 + Notification 75 + AI 266 + Gateway 1; skipped: 8 Anvil + 4 external-runtime). This is combined per-service evidence, not a claim that all six suites were rerun together on 2026-11-02. |
 
 ## 3. Actor Use Cases
@@ -75,7 +75,7 @@
 | Contract termination governance/outbox | IMPLEMENTED | IMPLEMENTED | NOT IMPLEMENTED | Contract-owned; Learning sync and Notification delivery implemented. |
 | Wallet/refund/financial views | IMPLEMENTED | IMPLEMENTED | NOT IMPLEMENTED | Role-scoped financial/termination refund state display. |
 | Violation/support ticket | PLANNED | PLANNED | PLANNED | No complete domain module. |
-| Mobile parity | PARTIAL | N/A | PARTIAL | Needs dedicated implementation. |
+| Mobile parity | PARTIAL | N/A | PARTIAL | Student read-only parity is implemented locally; authenticated device/runtime validation and write/realtime/Web3 phases remain. |
 
 ## 4. Account and Security
 
@@ -222,7 +222,7 @@ The first three dated bullets below are pre-deployment implementation records an
 4. Chạy thêm nhánh không opt-out để xác nhận `CONTINUED` và quyền chấm dứt thông thường chỉ mở sau khi buổi đầu kết thúc.
 5. Sửa bản xem trước hợp đồng trước ký trong `StudentRequestsView` để dùng cùng điều khoản tài chính, blockchain, thời hạn và phụ lục trial với tài liệu hợp đồng chính thức.
 6. Giữ tutor-absence ở `SHADOW`; chỉ quan sát candidate signal/log. Chỉ dùng canary `ENFORCE` cho đúng một classroom ID sau khi hoàn thành live-process E2E, Anvil time-warp/refund, notification/metrics và browser walkthrough; không dùng allowlist trống với `ENFORCE`.
-7. Improve mobile parity for auth, classes, contracts, messages and AI flows (Milestone M3 implemented, Web3/rooms next).
+7. Validate Student read-only M4/M5 on an authenticated Android/iOS device against production data, then implement safe Student mutations and Bell/Chat before starting Web3/rooms.
 8. Continue production operations hardening for blockchain observability, backups, multi-RPC health metrics/alerting and signer HA.
 9. Key Architecture Separation (Clarified 2026-10-25):
    - **Blockchain Operator Wallet Key**: Configured on VPS in `/opt/educonnect/.env` as `BLOCKCHAIN_OPERATOR_PRIVATE_KEY` for Sepolia transactions (Web3j creates credentials directly). Keystore file is NOT used on the active VPS. Never placed in GitHub Actions.

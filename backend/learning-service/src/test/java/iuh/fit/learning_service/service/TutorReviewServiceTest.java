@@ -24,6 +24,9 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 import java.util.Optional;
@@ -130,15 +133,48 @@ class TutorReviewServiceTest {
     @DisplayName("second review for same student and classroom is rejected")
     void duplicateReviewRejected() {
         when(classRoomRepository.findByIdWithDetails(100L)).thenReturn(Optional.of(classRoom));
-        when(enrollmentRequestRepository.findFirstByClassRoomIdAndStudentIdAndStatusInOrderByCreatedAtDesc(
-                100L, 501L, List.of(EnrollmentRequestStatus.ENROLLED))).thenReturn(Optional.of(mockEnrollment()));
-        when(sessionAttendanceRepository.countCompletedOutcomeForStudent(
-                100L, 501L, ClassSessionStatus.COMPLETED, AttendanceOutcome.BOTH_PRESENT)).thenReturn(1L);
         when(tutorReviewRepository.existsByStudentIdAndClassRoomId(501L, 100L)).thenReturn(true);
 
         assertThatThrownBy(() -> tutorReviewService.createReview(100L, 501L,
                 new TutorReviewDtos.ReviewRequest(5, "Gia sư dạy rất dễ hiểu.")))
                 .isInstanceOf(ConflictException.class);
+    }
+
+    @Test
+    @DisplayName("student cannot review a class taught by the same account")
+    void selfReviewRejected() {
+        tutorState.setUserId(501L);
+        when(classRoomRepository.findByIdWithDetails(100L)).thenReturn(Optional.of(classRoom));
+        when(enrollmentRequestRepository.findFirstByClassRoomIdAndStudentIdAndStatusInOrderByCreatedAtDesc(
+                100L, 501L, List.of(EnrollmentRequestStatus.ENROLLED))).thenReturn(Optional.of(mockEnrollment()));
+        when(sessionAttendanceRepository.countCompletedOutcomeForStudent(
+                100L, 501L, ClassSessionStatus.COMPLETED, AttendanceOutcome.BOTH_PRESENT)).thenReturn(1L);
+        when(tutorAuthorizationStateRepository.findByTutorProfileId(20L)).thenReturn(Optional.of(tutorState));
+
+        assertThatThrownBy(() -> tutorReviewService.createReview(100L, 501L,
+                new TutorReviewDtos.ReviewRequest(5, "Nội dung tự đánh giá không hợp lệ.")))
+                .isInstanceOf(ForbiddenException.class)
+                .hasMessageContaining("không thể tự đánh giá");
+        verify(tutorReviewRepository, never()).save(any());
+    }
+
+    @Test
+    @DisplayName("database duplicate race is returned as a business conflict")
+    void duplicateDatabaseRaceRejected() {
+        when(classRoomRepository.findByIdWithDetails(100L)).thenReturn(Optional.of(classRoom));
+        when(enrollmentRequestRepository.findFirstByClassRoomIdAndStudentIdAndStatusInOrderByCreatedAtDesc(
+                100L, 501L, List.of(EnrollmentRequestStatus.ENROLLED))).thenReturn(Optional.of(mockEnrollment()));
+        when(sessionAttendanceRepository.countCompletedOutcomeForStudent(
+                100L, 501L, ClassSessionStatus.COMPLETED, AttendanceOutcome.BOTH_PRESENT)).thenReturn(1L);
+        when(tutorAuthorizationStateRepository.findByTutorProfileId(20L)).thenReturn(Optional.of(tutorState));
+        when(tutorReviewRepository.existsByStudentIdAndClassRoomId(501L, 100L)).thenReturn(false);
+        when(tutorReviewRepository.save(any(TutorReview.class)))
+                .thenThrow(new DataIntegrityViolationException("duplicate"));
+
+        assertThatThrownBy(() -> tutorReviewService.createReview(100L, 501L,
+                new TutorReviewDtos.ReviewRequest(5, "Gia sư hỗ trợ rất tận tâm.")))
+                .isInstanceOf(ConflictException.class)
+                .hasMessageContaining("đã đánh giá");
     }
 
     @Test
@@ -191,6 +227,22 @@ class TutorReviewServiceTest {
 
         assertThat(response.averageRating()).isEqualTo(4.75);
         assertThat(response.reviewCount()).isEqualTo(4);
+    }
+
+    @Test
+    @DisplayName("public review page does not expose participant or classroom identifiers")
+    void publicReviewPageUsesPrivacySafeProjection() {
+        TutorReview review = existingReview(501L);
+        when(tutorReviewRepository.findByTutorIdOrderByCreatedAtDesc(any(), any(Pageable.class)))
+                .thenReturn(new PageImpl<>(List.of(review)));
+
+        TutorReviewDtos.PublicReviewPageResponse response = tutorReviewService.getTutorReviews(900L, 0, 5);
+
+        assertThat(response.content()).hasSize(1);
+        TutorReviewDtos.PublicReviewResponse publicReview = response.content().getFirst();
+        assertThat(publicReview.id()).isEqualTo(1L);
+        assertThat(publicReview.rating()).isEqualTo(5);
+        assertThat(publicReview.comment()).isEqualTo("Gia sư dạy rất dễ hiểu.");
     }
 
     private iuh.fit.learning_service.entity.EnrollmentRequest mockEnrollment() {

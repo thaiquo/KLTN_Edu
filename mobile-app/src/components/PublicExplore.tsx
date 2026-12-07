@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { router } from 'expo-router';
-import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { BookOpen, ChevronRight, GraduationCap, Newspaper } from 'lucide-react-native';
-import { publicWebUrl } from '../config/runtime';
 import { base, themeForRole } from '../theme/tokens';
 
 const destinations = [
@@ -16,10 +15,9 @@ export function PublicExplore({ role }: { role?: string | null }) {
   const theme = themeForRole(role);
   async function open(path: string) {
     if (path === '/tutors') { router.push('/tutors'); setError(''); return; }
+    if (path === '/classes') { router.push('/classes'); setError(''); return; }
     if (path === '/community') { router.push('/community'); setError(''); return; }
-    if (!publicWebUrl) { setError('Chưa cấu hình địa chỉ Web EduConnect.'); return; }
-    try { await Linking.openURL(`${publicWebUrl}${path}`); setError(''); }
-    catch { setError('Không thể mở trang EduConnect lúc này.'); }
+    setError('Tính năng chưa có trên ứng dụng.');
   }
   return <ScrollView contentContainerStyle={styles.content}>
     <Text style={styles.eyebrow}>KHÁM PHÁ</Text>

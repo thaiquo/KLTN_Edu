@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { Redirect, router, useFocusEffect } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { ArrowRight, BookOpen, Compass, FileCheck2, Newspaper, Sparkles, UserRound } from 'lucide-react-native';
+import { ArrowRight, BookOpen, Compass, FileCheck2, Layers3, Newspaper, Sparkles, UserRound } from 'lucide-react-native';
 import { useAuth } from '../../src/auth/AuthProvider';
 import { api } from '../../src/api/client';
 import { AppShell } from '../../src/components/AppShell';
@@ -44,6 +44,7 @@ export default function Home() {
       </> : <>
         <Pressable onPress={() => router.push('/tutors')} style={[styles.primary, { backgroundColor: theme.primary }]}><Compass size={19} color="#fff" /><Text style={styles.primaryText}>Tìm gia sư phù hợp</Text><ArrowRight size={18} color="#fff" /></Pressable>
         <Text style={styles.section}>Dành cho bạn</Text>
+        <ActionRow icon={Layers3} title="Học tập của tôi" detail="Lớp học, lịch và bài tập" color={theme.primary} onPress={() => router.push('/(app)/learning')} />
         <ActionRow icon={Sparkles} title="Tìm bằng AI" detail="Mô tả nhu cầu và xem gia sư phù hợp" color={theme.primary} onPress={() => router.push('/matching')} />
         <ActionRow icon={Compass} title="Khám phá" detail="Gia sư, lớp học và bảng tin" color={theme.primary} onPress={() => router.push('/(app)/explore')} />
         <ActionRow icon={UserRound} title="Hồ sơ của tôi" detail="Thông tin và tài khoản cá nhân" color={theme.primary} onPress={() => router.push('/(app)/profile')} />
