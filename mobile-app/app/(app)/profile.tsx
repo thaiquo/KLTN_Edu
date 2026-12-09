@@ -7,6 +7,8 @@ import { accountM1 } from '../../src/api/m1';
 import { useAuth } from '../../src/auth/AuthProvider';
 import { Button, FormScreen, Heading, Notice, Panel } from '../../src/components/Ui';
 import { AppShell } from '../../src/components/AppShell';
+import { WalletLinkCard } from '../../src/components/wallet/WalletLinkCard';
+import { StudentWalletOverview } from '../../src/components/wallet/StudentWalletOverview';
 import { base, themeForRole } from '../../src/theme/tokens';
 
 export default function Profile() {
@@ -60,8 +62,10 @@ export default function Profile() {
       {user.activeRole === 'TUTOR' || tutorAvailable ? <Button label={`Chuyển sang ${user.activeRole === 'TUTOR' ? 'Học viên' : 'Gia sư'}`} onPress={() => void changeRole()} busy={busy} role={user.activeRole} /> : null}
     </Panel>
     <Panel><View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 }}><ShieldCheck size={18} color={theme.primary} /><Text style={{ color: base.ink, fontWeight: '800' }}>Tài khoản</Text></View>
-      <Info label="Email" value={user.emailVerified ? 'Đã xác minh' : 'Chưa xác minh'} /><Info label="Ví liên kết" value={user.walletAddress || 'Chưa liên kết'} />
+      <Info label="Email" value={user.emailVerified ? 'Đã xác minh' : 'Chưa xác minh'} />
     </Panel>
+    <WalletLinkCard />
+    <StudentWalletOverview />
     <Pressable disabled={busy} onPress={() => Alert.alert('Đăng xuất', 'Bạn muốn đăng xuất khỏi thiết bị này?', [{ text: 'Hủy', style: 'cancel' }, { text: 'Đăng xuất', style: 'destructive', onPress: () => void signOut() }])} style={{ flexDirection: 'row', gap: 9, justifyContent: 'center', alignItems: 'center', minHeight: 52 }}><LogOut size={18} color={base.danger} /><Text style={{ color: base.danger, fontWeight: '800' }}>Đăng xuất</Text></Pressable>
   </FormScreen></AppShell>;
 }

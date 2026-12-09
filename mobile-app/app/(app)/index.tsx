@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { Redirect, router, useFocusEffect } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { ArrowRight, BookOpen, Compass, FileCheck2, Layers3, Newspaper, Sparkles, UserRound } from 'lucide-react-native';
+import { ArrowRight, BookOpen, Compass, FileCheck2, FileSignature, Layers3, MessageCircle, Newspaper, Sparkles, UserRound, UsersRound } from 'lucide-react-native';
 import { useAuth } from '../../src/auth/AuthProvider';
 import { api } from '../../src/api/client';
 import { AppShell } from '../../src/components/AppShell';
@@ -46,8 +46,11 @@ export default function Home() {
         <Text style={styles.section}>Dành cho bạn</Text>
         <ActionRow icon={Layers3} title="Học tập của tôi" detail="Lớp học, lịch và bài tập" color={theme.primary} onPress={() => router.push('/(app)/learning')} />
         <ActionRow icon={Sparkles} title="Tìm bằng AI" detail="Mô tả nhu cầu và xem gia sư phù hợp" color={theme.primary} onPress={() => router.push('/matching')} />
-        <ActionRow icon={Compass} title="Khám phá" detail="Gia sư, lớp học và bảng tin" color={theme.primary} onPress={() => router.push('/(app)/explore')} />
-        <ActionRow icon={UserRound} title="Hồ sơ của tôi" detail="Thông tin và tài khoản cá nhân" color={theme.primary} onPress={() => router.push('/(app)/profile')} />
+        <ActionRow icon={BookOpen} title="Tìm lớp học" detail="Các lớp đang tuyển sinh trên EduConnect" color={theme.primary} onPress={() => router.push('/classes')} />
+        <ActionRow icon={UsersRound} title="Tìm gia sư" detail="Xem hồ sơ, chuyên môn và lớp của gia sư" color={theme.primary} onPress={() => router.push('/tutors')} />
+        <ActionRow icon={Newspaper} title="Bảng tin cộng đồng" detail="Bài viết, khảo sát và chia sẻ học tập" color={theme.primary} onPress={() => router.push('/community')} />
+        <ActionRow icon={FileSignature} title="Hợp đồng của tôi" detail="Theo dõi và tải hợp đồng PDF" color={theme.primary} onPress={() => router.push('/(app)/contracts')} />
+        <ActionRow icon={MessageCircle} title="Tin nhắn" detail="Trao đổi trực tiếp với gia sư" color={theme.primary} onPress={() => router.push('/(app)/messages')} />
       </>}
     </ScrollView>
   </AppShell>;

@@ -17,3 +17,11 @@ test('ignores historical enrollment statuses', () => {
   const target = [{ dayOfWeek: 2, startTime: '18:00', endTime: '19:00' }];
   assert.equal(findScheduleConflict(target, [{ dayOfWeek: 2, startTime: '18:30', endTime: '19:30', className: 'Old', enrollmentStatus: 'CANCELLED' }]), null);
 });
+
+test('matches Web/backend date ranges, Sunday aliases and skips the target classroom', () => {
+  const target = [{ dayOfWeek: 8, startTime: '18:00', endTime: '19:00' }];
+  const targetClass = { id: 10, startDate: '2027-02-01', endDate: '2027-03-31' };
+  assert.equal(findScheduleConflict(target, [{ classRoomId: 9, dayOfWeek: 1, startTime: '18:30', endTime: '19:30', startDate: '2026-12-01', endDate: '2027-01-31', enrollmentStatus: 'PENDING' }], targetClass), null);
+  assert.equal(findScheduleConflict(target, [{ classRoomId: 9, dayOfWeek: 1, startTime: '18:30', endTime: '19:30', startDate: '2027-03-01', endDate: '2027-04-01', className: 'Sunday conflict', enrollmentStatus: 'ACCEPTED' }], targetClass)?.className, 'Sunday conflict');
+  assert.equal(findScheduleConflict(target, [{ classRoomId: 10, dayOfWeek: 8, startTime: '18:30', endTime: '19:30', startDate: '2027-03-01', endDate: '2027-04-01', enrollmentStatus: 'ENROLLED' }], targetClass), null);
+});

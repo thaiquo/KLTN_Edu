@@ -25,7 +25,7 @@ EduConnect dùng **Service-Based Architecture**, không gọi là Microservices 
 | `notification-service` | 8084 | Notification lưu bền, Bell REST/WebSocket; chat persistence/API/WebSocket. |
 | `ai-service` | 8085 | Tutor/Class Matching, Gemini natural-language analyzer, catalog/location grounding, Qdrant semantic retrieval, Matching V3 explainability và chatbot RAG/tools. |
 | `frontend-web` | 5173 | React/Vite cho Guest, Student, Tutor, Staff, Admin. |
-| `mobile-app` | Expo | Auth/Profile, Tutor discovery/AI Matching, Community/Teaching Registration; Student class/learning workspace đã triển khai local với phần lớn luồng read-only và thu hồi enrollment `PENDING`, chưa device/runtime verified và chưa tương đương Web. |
+| `mobile-app` | Expo | Auth/Profile, Tutor discovery/AI Matching, Community/Teaching Registration; Student class/learning workspace đã có source local cho gửi/thu hồi enrollment, điểm danh/mở phòng, nộp-thay-gỡ bài tập và đánh giá. Wallet Identity dùng Reown/WalletConnect + MetaMask challenge. M9.0–M9.4 đã có immutable-wallet/chain gate, ký EIP-712, exact approve USDC, preflight `fundAgreement`, receipt recovery và ví/ledger funding-settlement-refund. Một happy path Android thật/Sepolia đã đi qua gửi yêu cầu, ký quỹ và backend kích hoạt hợp đồng; full device/failure matrix vẫn pending. M9.5a đã có Student session dispute với eligibility từ server, lý do/file minh chứng, lịch sử và chi tiết tiến trình; backend operator sở hữu giao dịch on-chain nên mở đơn không yêu cầu MetaMask. Termination Mobile chưa làm. |
 
 Luồng liên service hiện dùng kết hợp REST đồng bộ, RabbitMQ event, WebSocket và blockchain event polling. Chi tiết: [ARCHITECTURE.md](ARCHITECTURE.md).
 
@@ -97,7 +97,7 @@ Audit note (updated 2026-12-04): current compact migration lineages include Lear
 
 - Đã có luồng chính Web cho Account, Tutor approval, catalog/class/enrollment, session/attendance/homework, contract/escrow/settlement/dispute và notification.
 - Sepolia đã có bằng chứng funding, payout 85/15, refund 100% và refund hoàn cọc thanh lý hợp đồng 4.80 USDC thực tế; chi tiết transaction nằm trong [BLOCKCHAIN.md](BLOCKCHAIN.md).
-- Chat Student-Tutor có persistence/API/WebSocket, Web Messages đã dùng dữ liệu thật, hỗ trợ gửi nhóm 1-5 ảnh, 1 video hoặc danh thiếp Class/Community Post tham chiếu bằng UUID; mobile chat parity chưa có.
+- Chat Student-Tutor có persistence/API/WebSocket, Web Messages đã dùng dữ liệu thật. Mobile đã có source local cho danh sách/phòng chat, tin văn bản, nhóm 1-5 ảnh, video, read/unread, realtime/reconnect, chat-view presence và mở thẻ Class/Community Post; vẫn cần device smoke với hai tài khoản trước khi xác nhận parity runtime.
 - AI Matching đã có luồng Tutor/Class Analyze -> Ground -> Match, Qdrant semantic retrieval, Matching V3 explainability và chatbot RAG/tools; production evaluation vẫn còn là việc vận hành tiếp theo.
 - Đã hỗ trợ Student post tìm gia sư trên Community; violation/support ticket, báo cáo quản trị nâng cao và mobile feature parity chưa có.
 - Bốn agreement legacy nạp sai bằng raw ERC-20 transfer đã được `legacy_excluded`; không tham gia KPI hoặc tự quyết toán.

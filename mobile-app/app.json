@@ -6,10 +6,13 @@
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "plugins": ["expo-router", "expo-secure-store", ["expo-image-picker", {
+    "plugins": ["expo-router", "expo-secure-store", "./queries.js", ["expo-image-picker", {
       "photosPermission": "EduConnect cần truy cập ảnh để cập nhật ảnh đại diện và giấy tờ xác minh Gia sư."
     }]],
-    "ios": { "supportsTablet": true },
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": { "LSApplicationQueriesSchemes": ["metamask"] }
+    },
     "android": { "package": "vn.educonnect.mobile" }
   }
 }

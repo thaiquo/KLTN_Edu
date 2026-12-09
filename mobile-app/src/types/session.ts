@@ -27,6 +27,8 @@ export interface UserProfile {
   province?: string | null;
   communeCode?: string | null;
   commune?: string | null;
+  district?: string | null;
+  ward?: string | null;
   addressDetail?: string | null;
   bio?: string | null;
   emailVerified?: boolean;

@@ -60,6 +60,7 @@ export function MyWalletView({ activeRole = "student", userEmail }: MyWalletView
   } = useWeb3Wallet();
 
   const [copied, setCopied] = useState(false);
+  const [profileWalletCopied, setProfileWalletCopied] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [activeTab, setActiveTab] = useState<"ALL" | "FUND" | "SETTLE" | "REFUND">("ALL");
   const [agreements, setAgreements] = useState<AgreementSummary[]>([]);
@@ -348,6 +349,13 @@ export function MyWalletView({ activeRole = "student", userEmail }: MyWalletView
     window.setTimeout(() => setCopied(false), 1600);
   }
 
+  async function copyProfileWallet() {
+    if (!profileWallet) return;
+    await navigator.clipboard.writeText(profileWallet);
+    setProfileWalletCopied(true);
+    window.setTimeout(() => setProfileWalletCopied(false), 1600);
+  }
+
   async function handleRefresh() {
     setRefreshing(true);
     try {
@@ -473,15 +481,20 @@ export function MyWalletView({ activeRole = "student", userEmail }: MyWalletView
               </button>
             ) : (
               <div className="flex flex-col gap-2">
-                <div className="flex items-center justify-between gap-3 rounded-2xl bg-white/10 p-2.5 px-4 backdrop-blur-md border border-white/10">
-                  <div className="flex items-center gap-2 min-w-0">
+                <div className="flex items-start justify-between gap-3 rounded-2xl bg-white/10 p-3 px-4 backdrop-blur-md border border-white/10">
+                  <div className="flex items-start gap-2 min-w-0">
                     <div className="relative flex h-3 w-3">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                       <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500" />
                     </div>
-                    <span className="font-mono text-xs font-bold tracking-tight text-slate-100 truncate">
-                      {address ? `${address.slice(0, 6)}...${address.slice(-4)}` : ""}
-                    </span>
+                    <div className="min-w-0 space-y-1">
+                      <span className="block text-[10px] font-black uppercase tracking-wider text-emerald-300">
+                        Ví public đang chọn
+                      </span>
+                      <span className="block max-w-sm break-all font-mono text-xs font-bold tracking-tight text-slate-100 select-text">
+                        {address || ""}
+                      </span>
+                    </div>
                   </div>
 
                   <div className="flex items-center gap-1">
@@ -617,28 +630,65 @@ export function MyWalletView({ activeRole = "student", userEmail }: MyWalletView
           </div>
         </div>
 
-        <div className="rounded-2xl bg-slate-50 p-4 border border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div className="space-y-1">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
-              Địa chỉ ví đã lưu trong Database:
+        <div className="grid gap-3 md:grid-cols-2">
+          <div className="rounded-2xl border border-blue-100 bg-blue-50/60 p-4 text-xs space-y-2">
+            <span className="block text-[11px] font-bold uppercase tracking-wider text-blue-600">
+              Ví public đang chọn trên MetaMask
             </span>
-            {profileWallet ? (
-              <div className="flex items-center gap-2">
-                <span className="font-mono font-bold text-slate-800 text-sm">{profileWallet}</span>
-                <EtherscanLink address={profileWallet} chainId={chainId || DEFAULT_CHAIN_ID} />
+            {isConnected && address ? (
+              <div className="flex items-start gap-2">
+                <span className="min-w-0 flex-1 break-all font-mono text-sm font-bold text-slate-900 select-text">{address}</span>
+                <button
+                  type="button"
+                  onClick={copyAddress}
+                  title="Sao chép ví đang chọn"
+                  className="shrink-0 rounded-lg p-1.5 text-blue-600 hover:bg-blue-100"
+                >
+                  {copied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
+                </button>
               </div>
             ) : (
-              <span className="text-slate-400 italic font-semibold">Chưa lưu địa chỉ ví. Vui lòng kết nối MetaMask và bấm "Lưu ví MetaMask này vào hồ sơ".</span>
+              <span className="font-semibold text-slate-500">Chưa có ví Web3 nào được kết nối.</span>
             )}
           </div>
 
-          {isConnected && address && profileWallet && profileWallet.toLowerCase() !== address.toLowerCase() && (
-            <div className="flex items-center gap-1.5 p-2 px-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-bold text-[11px]">
-              <AlertTriangle className="h-3.5 w-3.5 text-amber-600 shrink-0" />
-              <span>Ví MetaMask đang kết nối ({address.slice(0, 6)}...{address.slice(-4)}) khác ví đã lưu ({profileWallet.slice(0, 6)}...{profileWallet.slice(-4)}).</span>
-            </div>
-          )}
+          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs space-y-2">
+            <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              Ví public đã liên kết với hồ sơ
+            </span>
+            {profileWallet ? (
+              <div className="flex items-start gap-2">
+                <span className="min-w-0 flex-1 break-all font-mono text-sm font-bold text-slate-900 select-text">{profileWallet}</span>
+                <button
+                  type="button"
+                  onClick={copyProfileWallet}
+                  title="Sao chép ví đã liên kết"
+                  className="shrink-0 rounded-lg p-1.5 text-slate-500 hover:bg-slate-200"
+                >
+                  {profileWalletCopied ? <Check className="h-4 w-4 text-emerald-600" /> : <Copy className="h-4 w-4" />}
+                </button>
+                <EtherscanLink address={profileWallet} chainId={chainId || DEFAULT_CHAIN_ID} />
+              </div>
+            ) : (
+              <span className="italic font-semibold text-slate-400">Chưa lưu địa chỉ ví. Kết nối đúng tài khoản MetaMask rồi bấm "Lưu ví MetaMask này vào hồ sơ".</span>
+            )}
+          </div>
         </div>
+
+        <p className="text-[11px] font-medium text-slate-500">
+          Đây là địa chỉ ví public nên có thể hiển thị và sao chép an toàn. EduConnect không bao giờ yêu cầu khóa riêng hoặc cụm từ khôi phục ví.
+        </p>
+
+        {isConnected && address && profileWallet && profileWallet.toLowerCase() !== address.toLowerCase() && (
+          <div className="flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-amber-900">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+            <div className="min-w-0 space-y-1 text-xs font-semibold">
+              <p className="font-black">Ví đang chọn chưa khớp với ví hồ sơ.</p>
+              <p>Hãy mở MetaMask và chọn đúng tài khoản có địa chỉ:</p>
+              <p className="break-all font-mono font-bold select-text">{profileWallet}</p>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* 2. Wallet Balances Grid */}
