@@ -36,6 +36,11 @@ export const pendingOperationStore = {
     if (next.length) await platformStorage.setItem(KEY, JSON.stringify(next));
     else await platformStorage.deleteItem(KEY);
   },
+  async clearOperation(userId: number, agreementId: string, operation: PendingOperation['operation']) {
+    const next = (await read()).filter(item => item.userId !== userId || item.agreementId !== agreementId || item.operation !== operation);
+    if (next.length) await platformStorage.setItem(KEY, JSON.stringify(next));
+    else await platformStorage.deleteItem(KEY);
+  },
   async reconcile(userId: number) {
     const operations = await this.list(userId);
     for (const operation of operations) {
@@ -44,12 +49,9 @@ export const pendingOperationStore = {
         const summary = agreement.summary;
         if (summary.chainId !== operation.chainId
             || summary.escrowContractAddress.toLowerCase() !== operation.contractAddress.toLowerCase()) continue;
-        if (operation.operation === 'FUND_AGREEMENT' && operation.transactionHash
-            && ['WAITING_PAYMENT', 'PAYMENT_CONFIRMING'].includes(summary.status)) {
-          await api.request(`/api/contracts/agreements/${operation.agreementId}/payment-submitted`, {
-            method: 'POST', body: JSON.stringify({ txHash: operation.transactionHash }),
-          });
-        }
+        // Never report a locally saved tx hash as payment from background
+        // reconciliation. The contract screen first verifies the on-chain receipt
+        // and only reports a successful (status=1) transaction to the backend.
         if (['ACTIVE', 'COMPLETED', 'CANCELLED', 'EXPIRED'].includes(summary.status)) {
           await this.clear(userId, operation.agreementId);
         }

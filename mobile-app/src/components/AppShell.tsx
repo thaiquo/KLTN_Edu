@@ -1,11 +1,11 @@
 import React from 'react';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { BookOpen, Compass, GraduationCap, House, Layers3, UserRound } from 'lucide-react-native';
+import { BookOpen, Compass, FileSignature, GraduationCap, House, Layers3, MessageCircle, UserRound } from 'lucide-react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { base, themeForRole } from '../theme/tokens';
 
-type Tab = 'home' | 'explore' | 'learning' | 'management' | 'account';
+type Tab = 'home' | 'explore' | 'learning' | 'contracts' | 'messages' | 'management' | 'account';
 type Props = { children: React.ReactNode; role?: 'STUDENT' | 'TUTOR' | null; active: Tab; title: string };
 
 export function AppShell({ children, role = null, active, title }: Props) {
@@ -19,9 +19,10 @@ export function AppShell({ children, role = null, active, title }: Props) {
     : role === 'STUDENT'
       ? [
           { key: 'home' as const, label: 'Trang chủ', icon: House, href: '/(app)' as const },
-          { key: 'explore' as const, label: 'Khám phá', icon: Compass, href: '/(app)/explore' as const },
           { key: 'learning' as const, label: 'Học tập', icon: Layers3, href: '/(app)/learning' as const },
-          { key: 'account' as const, label: 'Tài khoản', icon: UserRound, href: '/(app)/profile' as const },
+          { key: 'contracts' as const, label: 'Hợp đồng', icon: FileSignature, href: '/(app)/contracts' as const },
+          { key: 'messages' as const, label: 'Tin nhắn', icon: MessageCircle, href: '/(app)/messages' as const },
+          { key: 'account' as const, label: 'Cá nhân', icon: UserRound, href: '/(app)/profile' as const },
         ]
       : [
           { key: 'home' as const, label: 'Trang chủ', icon: House, href: '/(public)' as const },
@@ -61,5 +62,5 @@ const styles = StyleSheet.create({
   body: { flex: 1 },
   tabBar: { height: 62, flexDirection: 'row', alignItems: 'stretch', borderTopWidth: 1, borderTopColor: base.line, backgroundColor: '#fff' },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4, minWidth: 0 },
-  tabLabel: { fontSize: 11, fontWeight: '600', color: base.muted },
+  tabLabel: { fontSize: 10, fontWeight: '600', color: base.muted },
 });

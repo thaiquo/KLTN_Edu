@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import React, { useEffect, useState } from 'react';
+import { AppState } from 'react-native';
+import { focusManager, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ApiError } from '../api/client';
 
 function shouldRetry(failureCount: number, error: Error) {
@@ -23,6 +24,13 @@ export function QueryProvider({ children }: { children: React.ReactNode }) {
       mutations: { retry: false },
     },
   }));
+
+  useEffect(() => {
+    const updateFocus = (state: string) => focusManager.setFocused(state === 'active');
+    updateFocus(AppState.currentState);
+    const subscription = AppState.addEventListener('change', updateFocus);
+    return () => subscription.remove();
+  }, []);
 
   return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
 }

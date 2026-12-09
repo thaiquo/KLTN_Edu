@@ -38,18 +38,31 @@ function minutes(value?: string | null) {
 
 export function findScheduleConflict(
   target: Array<{ dayOfWeek: number; startTime: string; endTime: string }> = [],
-  current: Array<{ dayOfWeek: number; startTime: string; endTime: string; className?: string; enrollmentStatus?: string }> = [],
+  current: Array<{ classRoomId?: number; dayOfWeek: number; startTime: string; endTime: string; startDate?: string | null; endDate?: string | null; className?: string; enrollmentStatus?: string }> = [],
+  targetClass?: { id?: number; startDate?: string | null; endDate?: string | null },
 ) {
   for (const slot of target) {
     const start = minutes(slot.startTime); const end = minutes(slot.endTime);
     if (start == null || end == null) continue;
     for (const existing of current) {
-      if (Number(existing.dayOfWeek) !== Number(slot.dayOfWeek)) continue;
+      if (targetClass?.id != null && Number(existing.classRoomId) === Number(targetClass.id)) continue;
+      if (!sameWeekday(existing.dayOfWeek, slot.dayOfWeek)) continue;
       if (existing.enrollmentStatus && !['PENDING', 'ACCEPTED', 'ENROLLED'].includes(existing.enrollmentStatus)) continue;
+      if (!dateRangesOverlap(targetClass?.startDate, targetClass?.endDate, existing.startDate, existing.endDate)) continue;
       const otherStart = minutes(existing.startTime); const otherEnd = minutes(existing.endTime);
       if (otherStart == null || otherEnd == null) continue;
       if (start < otherEnd && otherStart < end) return existing;
     }
   }
   return null;
+}
+
+function sameWeekday(left: number, right: number) {
+  const normalize = (value: number) => Number(value) === 1 ? 8 : Number(value);
+  return normalize(left) === normalize(right);
+}
+
+function dateRangesOverlap(startA?: string | null, endA?: string | null, startB?: string | null, endB?: string | null) {
+  if (!startA || !endA || !startB || !endB) return true;
+  return !(endA.slice(0, 10) < startB.slice(0, 10) || endB.slice(0, 10) < startA.slice(0, 10));
 }

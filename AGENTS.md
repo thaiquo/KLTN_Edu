@@ -21,9 +21,11 @@ Do not require or search for any thesis DOCX/Word file, thesis chapter, or exter
 - At the start of repository work, fetch `origin` and work on `feature/quocthai`. If it does not exist locally, track `origin/feature/quocthai`; if it does not exist remotely yet, create it from the latest `origin/main`.
 - Before starting a new change, synchronize `feature/quocthai` with the latest `origin/main` when it can be done safely. Preserve unrelated local changes.
 - Do not create or switch to another task/feature branch unless the user explicitly requests it. Old branches remain historical references and must not be reused for new work.
-- Do not commit directly to protected `main`. Commit and push normal work to `feature/quocthai`, then merge through a Pull Request after required checks/review pass. After a merge, resynchronize `feature/quocthai` from `origin/main` before continuing.
-- Never force-push `feature/quocthai` or `main` unless the user explicitly authorizes that exact operation.
-- A later explicit user instruction may override this branch convention for that task.
+- Do not commit directly to protected `main`. Prepare work locally on `feature/quocthai`; create a local commit only when the user explicitly asks for one, then hand the commit hash to the user.
+- **The user exclusively controls every remote Git and CI/CD mutation. Agents must never run `git push`, create/update/approve/merge/close a Pull Request, bypass branch protection or required checks, dispatch/rerun/cancel/approve a GitHub Actions workflow, publish images, or trigger/perform a deployment.** The user will push branches, create PRs, review checks, merge, and control deployments personally.
+- Requests such as “đẩy lên”, “merge”, “vào main”, “lên Git”, or similar wording are not remote-operation authorization for an agent. Treat them as a request to prepare and validate local work, then stop and give the user the exact local commit/hash and suggested commands.
+- Read-only remote inspection such as `git fetch`, viewing Actions status, or reading PR/check state is allowed when relevant, but it must never mutate remote state.
+- Never force-push any branch. Never bypass repository rules. This remote-control restriction is permanent project policy and is not overridden by later ambiguous task wording; if wording appears to conflict, stop before any remote mutation and ask the user.
 
 When asked to implement, fix, refactor, or extend functionality, do not start by scanning the entire repository.
 

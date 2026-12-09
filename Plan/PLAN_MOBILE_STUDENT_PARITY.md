@@ -9,6 +9,10 @@
 > từng thao tác ghi. Giai đoạn đầu không sửa Web, không sửa backend, không tạo migration và không truy cập
 > database trực tiếp.
 
+> Quyết định mới nhất ngày **2026-12-08**: sau khi hoàn thiện source luồng học hằng ngày, mở lại **Wallet Identity**
+> (Reown/WalletConnect → MetaMask → backend challenge) và chỉ bật gửi yêu cầu học mới sau khi deep link/ký challenge
+> được smoke trên thiết bị thật. Một happy path gửi yêu cầu → ký → approve/fund → backend chuyển hợp đồng đã được người dùng kiểm tra trên Android thật/Sepolia ngày 2026-12-09; các nhánh lỗi và Student session dispute vẫn phải hoàn tất device matrix trước khi ghi nhận runtime complete.
+
 ## 0. Kết luận audit và thứ tự thực hiện bắt buộc
 
 ### 0.1. Trạng thái môi trường đã kiểm tra
@@ -20,7 +24,7 @@
   - `GET /api/learning/public/classes?page=0&size=2` trả dữ liệu production, tại thời điểm audit có lớp công khai ID `51`.
   - `GET /api/learning/public/classes/51` và route share UUID của lớp này đều trả HTTP `200`.
 - Mobile hiện có Auth/Profile/Tutor onboarding/Tutor search/AI Tutor Matching/Community, nền WebSocket và Student Learning workspace read-only native.
-- Baseline local sau triển khai: `npm run typecheck` PASS; 20 unit tests PASS; Expo Doctor 17/17 PASS;
+- Baseline local sau triển khai: `npm run typecheck` PASS; 45 unit tests PASS; Expo Doctor 17/17 PASS;
   Android Expo export/Hermes bundle PASS.
 
 ### 0.4. Tiến độ triển khai source
@@ -30,17 +34,23 @@
 | M0 | IMPLEMENTED LOCALLY | VPS env, TanStack Query, Node 20-compatible test runner, typecheck/test/doctor/export PASS. |
 | M4 | IMPLEMENTED LOCALLY | Native class list/filter/detail/share, AI Class Matching; live public list/detail/share APIs verified. |
 | M5 | IMPLEMENTED LOCALLY, RUNTIME PENDING | Learning Hub, requests/classes, schedule, sessions/materials and homework read-only. Cần Student credential/device để đối chiếu authenticated production data. |
-| M6 | PARTIAL LOCALLY, RUNTIME PENDING | Đã bật thu hồi đúng yêu cầu `PENDING`, confirm và refetch request/schedule; enroll/check-in/homework/review chưa bật. |
-| M7–M8 | NOT STARTED | Chưa bật Bell/Chat UI hoặc tiện ích còn lại. |
+| M6 | IMPLEMENTED LOCALLY, PARTIAL DEVICE VERIFIED | Đã có gửi/thu hồi yêu cầu học bằng API thật, mã mời, xác nhận gửi gọn, fail-closed khi chưa tải được request/schedule, refetch preflight ngay trước gửi, kiểm tra hồ sơ-ví MetaMask khớp-ví hồ sơ, duplicate cùng lớp và xung đột ngày/giờ với mọi reservation `PENDING/ACCEPTED/ENROLLED`; cùng với điểm danh/mở phòng, nộp-thay-gỡ bài tập và đánh giá. Gửi yêu cầu happy path đã được kiểm tra trên Android thật; các mutation học tập còn lại vẫn cần smoke trọn luồng. |
+| M7 | PARTIAL LOCALLY, RUNTIME PENDING | Chat có list/phân trang, text/ảnh/video, read/unread, realtime/reconnect, chat-view presence, mở share card và bắt đầu từ Tutor profile; Bell, gửi share card từ Mobile và smoke hai thiết bị còn thiếu. |
+| Contract read-only | IMPLEMENTED LOCALLY, PARTIAL DEVICE VERIFIED | Danh sách, lọc, chi tiết và luồng trạng thái đã được quan sát bằng Student credential trên Android thật; xem/tải PDF và các trạng thái lỗi vẫn cần device matrix. |
+| M9.0–M9.3 | IMPLEMENTED LOCALLY, HAPPY PATH DEVICE VERIFIED | Wallet Identity, immutable-wallet/chain gate, ký EIP-712, exact approve USDC, preflight `fundAgreement`, receipt recovery và `payment-submitted` đã có source. Một giao dịch Sepolia thật đã đi qua happy path đến lúc backend kích hoạt hợp đồng; các nhánh sai ví/sai chain/reject/revert/mất mạng vẫn pending. |
+| M9.4 | IMPLEMENTED LOCALLY, RUNTIME PENDING | “Ví của tôi” nằm trong Tài khoản theo quyết định mới nhất: đọc ETH/USDC trực tiếp từ ví Sepolia đang chọn; tổng escrow, funding, settlement và refund đọc từ Contract Service/DB; có bộ lọc, trạng thái, phân bổ, thời gian, tx hash và Etherscan. Dữ liệu lỗi tải sẽ fail closed thay vì hiển thị ledger một phần. |
+| M9.5a | IMPLEMENTED LOCALLY, RUNTIME/CHAIN PENDING | Student xem buổi đủ điều kiện, gửi khiếu nại text/file, lịch sử/chi tiết tiến trình và mở minh chứng có Bearer. Backend operator gửi giao dịch; Mobile không yêu cầu MetaMask cho thao tác mở đơn. |
+| M8 | NOT STARTED | AI Chatbot/đổi mật khẩu và tiện ích còn lại chưa hoàn tất; Bell cũng còn thiếu trong M7. |
 
 ### 0.2. Thứ tự ưu tiên đã chốt
 
 1. **P0 — Kết nối VPS và khóa baseline kỹ thuật.**
 2. **P1 — Student Read-only:** tìm lớp, chi tiết lớp, yêu cầu/lớp/lịch/bài tập/tài liệu chỉ đọc.
-3. **P2 — Safe mutations:** gửi/hủy yêu cầu, điểm danh, nộp bài, đánh giá; chỉ dùng tài khoản test.
+3. **P2 — Safe mutations:** hủy yêu cầu `PENDING`, điểm danh, nộp bài, đánh giá; sau đó Wallet Identity và gửi yêu cầu học mới. Chỉ dùng tài khoản test.
 4. **P3 — Realtime:** Bell Notification và Chat.
 5. **P4 — Tiện ích:** AI Chatbot, đổi mật khẩu và hoàn thiện deep link. AI Class Matching được làm sau class list cơ bản trong P1/M4 vì đây là read-like flow.
-6. **Deferred:** hợp đồng ký số, ví, USDC escrow, dispute/termination on-chain và OS push notification.
+6. **P5 — Hợp đồng và Web3 Student:** xem hợp đồng/PDF, Wallet Identity, ký EIP-712, approve + ký quỹ USDC, ví/ledger và session dispute; source local đã có nhưng vẫn cần Development Build/Sepolia smoke.
+7. **Deferred:** termination trên Mobile, Bell/OS push còn thiếu và các flow Staff/Admin Mobile.
 
 Không được bắt đầu P2 chỉ vì UI P1 đã xuất hiện. P1 chỉ hoàn thành khi dữ liệu mobile đối chiếu khớp Web trên cùng tài khoản và có đủ loading/empty/error/partial/offline state.
 
@@ -79,20 +89,24 @@ Các phần đã có trong `mobile-app`:
 3. Giữ luồng code gọn, theo từng chặng (`M0` → `M8`), mỗi chặng có typecheck, unit test, device smoke
    và đối chiếu dữ liệu VPS/Web rõ ràng.
 
-### 1.3. Phần TẠM HOÃN (Deferred Scope — chưa làm ở đợt này)
+### 1.3. Phạm vi ví đã mở lại và phần còn tạm hoãn
 
-Theo xác nhận phạm vi hiện tại, **tạm hoãn các luồng Web3 / MetaMask Mobile / ký & thanh toán on-chain**:
-- Liên kết ví MetaMask trên Mobile (`wallet/challenge`, `PUT /api/users/me/wallet`) và màn hình Ví (`/student/wallet`).
-- Ký hợp đồng EIP-712 trên Mobile và nạp USDC ký quỹ on-chain (`fundAgreement`, Reown AppKit / WalletConnect).
-- Tạo & xử lý khiếu nại on-chain (`/student/complaints`, `DisputeManagementPanel`) và gửi đề xuất chấm dứt hợp đồng có gắn giao dịch/đối soát phức tạp.
-- Chức năng cho Staff/Admin trên Mobile.
+Theo xác nhận mới ngày **2026-12-08**, Mobile đã mở lại phần **Wallet Identity** trước khi làm gửi yêu cầu học:
+- Kết nối MetaMask bằng Reown AppKit / WalletConnect trên Android/iOS.
+- Ký challenge `personal_sign`, gọi `wallet/challenge` và `PUT /api/users/me/wallet` để backend xác minh quyền sở hữu.
+- Hiển thị riêng ví public đang chọn và ví đã xác minh trong hồ sơ; cảnh báo khi hai địa chỉ không khớp.
+
+Phạm vi hiện tại:
+- Gửi yêu cầu học, ký hợp đồng EIP-712 và nạp USDC ký quỹ (`approve` + `fundAgreement`) đã được triển khai local theo state machine backend; vẫn phải smoke bằng Development Build và tài khoản/test token Sepolia trước khi ghi nhận runtime complete.
+- Student session dispute đã được triển khai local trong M9.5a; ledger tổng hợp và lịch sử refund đã có trong M9.4. Đề xuất chấm dứt hợp đồng và các flow Staff/Admin trên Mobile vẫn chưa làm.
+- Chức năng cho Staff/Admin trên Mobile vẫn ngoài phạm vi Student-first.
 
 > [!IMPORTANT]
 > **Ràng buộc backend cần lưu ý khi gửi yêu cầu tham gia lớp (`POST /api/learning/v1/classes/{classId}/enroll`)**:
 > Theo `EnrollmentRequestService.java` (dòng 85–90), backend **bắt buộc** `studentDateOfBirth`, `studentAddress` và `studentWallet` (khớp `^0x[a-fA-F0-9]{40}$`) khi học viên gửi yêu cầu tham gia lớp.
-> Vì chưa làm liên kết ví MetaMask trên Mobile ở đợt này:
+> Sau khi Wallet Identity được xác minh trên Mobile:
 > - Nếu tài khoản Học viên **đã có `user.walletAddress`** (từng liên kết trên Web), Mobile tự động lấy `user.walletAddress` để gửi yêu cầu tham gia lớp bình thường.
-> - Nếu tài khoản **chưa có `walletAddress`**, Mobile kiểm tra hồ sơ trước khi gửi (`checkProfileCompletion`), cho phép điền ngay Họ tên / SĐT / Ngày sinh / Địa chỉ trong `profile-edit`, và hiển thị hướng dẫn rõ ràng cần liên kết ví MetaMask 1 lần trên Web (có nút mở trang `/profile` hoặc `/student/wallet` trên Web) trước khi đăng ký lớp.
+> - Nếu tài khoản **chưa có `walletAddress`**, Mobile kiểm tra hồ sơ trước khi gửi (`checkProfileCompletion`), cho phép điền ngay Họ tên / SĐT / Ngày sinh / Địa chỉ trong `profile-edit`, rồi yêu cầu kết nối và ký xác minh MetaMask ngay trong ứng dụng.
 
 ---
 
@@ -102,7 +116,7 @@ Theo xác nhận phạm vi hiện tại, **tạm hoãn các luồng Web3 / MetaM
 | --- | --- | --- | --- | --- |
 | **Tìm lớp & Chi tiết lớp** | `/classes`, `/classes/:classId`, `/share/classes/:publicShareId` | `/api/learning/public/classes`, `/api/learning/public/classes/{id}`, `/shared/{publicShareId}` | Đang mở link Web (`PublicExplore.tsx`) | **Read-only native trước** (M4) |
 | **AI Matching Lớp học** | `AiClassSearchModal` trong `/classes` | `/api/ai/classes/analyze`, `/ground`, `/match` | Chưa có | **Read-like POST sau class list cơ bản** (M4) |
-| **Gửi / Hủy yêu cầu học** | `PublicClassDetailModal`, `/my-classes` | `POST /api/learning/v1/classes/{id}/enroll`, `POST /api/learning/v1/enrollment-requests/{id}/cancel`, `GET .../my-requests` | Chưa có | **M5 chỉ đọc trạng thái; M6 mới mutation** |
+| **Gửi / Hủy yêu cầu học** | `PublicClassDetailModal`, `/my-classes` | `POST /api/learning/v1/classes/{id}/enroll`, `POST /api/learning/v1/enrollment-requests/{id}/cancel`, `GET .../my-requests` | Đã triển khai local, runtime pending | **M6 mutation có gate hồ sơ/lịch/ví và refetch server** |
 | **Lớp học của tôi** | `/my-classes` (`StudentMyClassesPage`) | `GET /api/learning/student/classes`, `GET /api/learning/classes/{id}/sessions`, `GET /api/contracts/agreements` (optional) | Chưa có | **Read-only native** (M5) |
 | **Lịch học tuần & Buổi học** | `/my-schedule` (`StudentSchedulePage`) | `GET /api/learning/v1/student/schedule` | Chưa có | **Làm native đầy đủ** (M5) |
 | **Tài liệu lớp & Giáo trình** | `ClassroomMaterialsSection` | `GET /api/learning/classes/{id}/materials`, `.../materials/{matId}/download-url`, `.../syllabus/download-url` | Chưa có | **Làm native đầy đủ** (M5) |
@@ -111,23 +125,23 @@ Theo xác nhận phạm vi hiện tại, **tạm hoãn các luồng Web3 / MetaM
 | **Đánh giá lớp / gia sư** | `StudentMyClassesPage` (review card) | `GET/POST/PUT /api/learning/reviews/classes/{id}/my` | Chỉ mới xem review công khai của Tutor | **Làm native đầy đủ** (M6) |
 | **Thông báo Bell** | `NotificationBell` trong `HomeHeader` | `GET /api/notifications`, `.../unread-count`, `PATCH .../read`, `PATCH .../read-all` + WS `notifications` | Mới có `RealtimeClient` nền | **Làm native đầy đủ** (M7) |
 | **OS Push notification** | Chưa tương đương Web Bell | Chưa có device-token/push delivery flow được xác nhận | Chưa có | **Deferred; không gộp với Bell M7** |
-| **Tin nhắn trực tiếp** | `/messages` (`MessagesView`) | `/api/chat/conversations*`, `/api/chat/messages`, `/attachments`, `/read` + WS `chat` + `PUT /api/notifications/chat-view-context` | Mới có `RealtimeClient` nền; nút ở `TutorDetail` hiện chữ "giai đoạn tiếp theo" | **Làm native đầy đủ** (M7) |
+| **Tin nhắn trực tiếp** | `/messages` (`MessagesView`) | `/api/chat/conversations*`, `/api/chat/messages`, `/attachments`, `/read` + WS `chat` + `PUT /api/notifications/chat-view-context` | Đã triển khai local list/phòng chat/text/ảnh/video/read/realtime/presence và nút từ TutorDetail; runtime pending | **Hoàn tất smoke hai tài khoản, Bell và gửi share card ở M7** |
 | **Follow Gia sư từ hồ sơ** | `PublicTutorProfilePage`, `PublicClassDetailModal` | `PUT/DELETE /api/community/tutors/{id}/follow`, follow status | Có API ở `community.ts`, nhưng nút ở `tutors/[id].tsx` đang là placeholder | **M4 resolve/hiển thị; M6 mới mutation** |
 | **Trợ lý AI Chatbot** | `AiChatWidget` | `POST /api/ai/chat` | Chưa có | **Làm native ở M8** |
 | **Đổi mật khẩu & Hoàn thiện Auth** | `/profile/password`, Turnstile | `PUT /api/users/me/password` | Chưa có màn hình đổi mật khẩu trong app; chưa có Turnstile native UI | **Đổi mật khẩu ở M8** (Turnstile khi deploy challenge) |
-| **Hợp đồng / Ví / Khiếu nại on-chain** | `/contracts`, `/student/wallet`, `/student/complaints` | `/api/contracts/*`, `/api/users/me/wallet*` | Mới có `pendingOperation.ts` | **TẠM HOÃN sang Phase Web3 sau** (M9+) |
+| **Hợp đồng / Ví / Khiếu nại on-chain** | `/contracts`, `/student/wallet`, `/student/complaints` | `/api/contracts/*`, `/api/users/me/wallet*` | Wallet Identity + ký EIP-712 + approve/fund + Ví/ledger/refund + Student dispute đã triển khai local; termination còn thiếu | **M9.0–M9.5a runtime/chain pending; M9.5b chưa làm** |
 
 ---
 
 ## 3. Kiến trúc điều hướng & Giao diện Học viên đề xuất trên Mobile
 
-Hiện tại [AppShell.tsx](../mobile-app/src/components/AppShell.tsx) cho Học viên mới có 3 tab dưới (`Trang chủ`, `Khám phá`, `Tài khoản`). Để Học viên thao tác mượt như một app học tập thực thụ (không phải bấm lắt nhắt nhiều tầng), đề xuất nâng thanh bottom tab của role `STUDENT` lên **5 tab**:
+Theo quyết định cập nhật ngày **2026-12-07**, [AppShell.tsx](../mobile-app/src/components/AppShell.tsx) dùng **5 tab** cho role `STUDENT`; `Khám phá` được gom vào Trang chủ:
 
-1. **Trang chủ** (`/(app)`): Tóm tắt nhanh buổi học sắp tới hôm nay, bài tập cần làm, nút nhanh Tìm gia sư / Tìm lớp / AI Matching / Tin nhắn + icon **Chuông thông báo (badge chưa đọc)** và **Trợ lý AI** trên thanh top bar.
-2. **Khám phá** (`/(app)/explore`): Tìm Gia sư, Tìm Lớp học, AI Matching (Gia sư & Lớp học), Bảng tin Cộng đồng (`Community`).
-3. **Học tập** (`/(app)/learning`): hub gồm Yêu cầu học, Lớp của tôi, Lịch và Bài tập. Không nhồi toàn bộ chức năng vào một screen; mỗi card đi tới route con.
-4. **Tin nhắn** (`/(app)/messages`): Danh sách hội thoại Student–Tutor kèm badge chưa đọc realtime.
-5. **Tài khoản** (`/(app)/profile`): Hồ sơ cá nhân, Đổi mật khẩu, Chuyển sang Gia sư (nếu đủ điều kiện), Trạng thái hợp đồng (read-only), Đăng xuất.
+1. **Trang chủ** (`/(app)`): Tìm Gia sư, Tìm Lớp, AI Matching, Bảng tin Cộng đồng và các lối tắt Học tập/Hợp đồng/Tin nhắn.
+2. **Học tập** (`/(app)/learning`): hub gồm Yêu cầu học, Lớp của tôi, Lịch và Bài tập. Không nhồi toàn bộ chức năng vào một screen; mỗi card đi tới route con.
+3. **Hợp đồng** (`/(app)/contracts`): ưu tiên hợp đồng đang hiệu lực, sau đó cần xử lý, hoàn thành và tất cả; xem chi tiết và xem/tải PDF read-only.
+4. **Tin nhắn** (`/(app)/messages`): danh sách/phòng chat Student–Tutor, phân trang, văn bản/ảnh/video, read/unread, realtime/reconnect và mở nội dung chia sẻ.
+5. **Cá nhân** (`/(app)/profile`): Hồ sơ cá nhân, Đổi mật khẩu, Chuyển sang Gia sư (nếu đủ điều kiện), Đăng xuất.
 
 ### 3.1. Kiến trúc dữ liệu mobile
 
@@ -230,7 +244,7 @@ Screen/Route
    - `Yêu cầu tham gia` giữ được các đơn `PENDING` / `ACCEPTED` và lịch sử đơn `REJECTED` / `CANCELLED` / `EXPIRED`; không trộn chúng thành lớp đang học.
    - Dùng session thật từ Student Schedule để phát hiện LIVE theo rule Web: mở sớm 15 phút, giữ cảnh báo 10 phút sau giờ kết thúc; lớp LIVE có banner/card nhấp nháy và luôn được đẩy lên đầu, sau đó đến buổi gần nhất.
    - Với đơn `PENDING`: hiển thị trạng thái/thời gian gửi và nút **Thu hồi yêu cầu** có confirm; sau thành công refetch request/schedule. `LOCKED + PENDING` được cảnh báo là không còn khả năng duyệt nhưng vẫn cho Student tự thu hồi dữ liệu legacy/race.
-   - Với đơn `ACCEPTED`: hiển thị rõ trạng thái *"Gia sư đã chấp nhận — cần ký hợp đồng & nạp cọc trên Web để kích hoạt lớp"* (vì Web3 trên mobile đang tạm hoãn).
+   - Với đơn `ACCEPTED`: hiển thị agreement liên kết và mở màn Hợp đồng native. Nút ký chỉ xuất hiện khi backend trả `PENDING_STUDENT_ACCEPTANCE`; ký quỹ chỉ xuất hiện sau `WAITING_PAYMENT`.
    - Trong chi tiết lớp:
      - Thông tin tổng quan lớp, tiến độ buổi học, trạng thái mở khóa phòng học và trạng thái hợp đồng/trial (read-only).
      - Tab **Buổi học** (timeline buổi `SCHEDULED` / `IN_PROGRESS` / `COMPLETED` / `CANCELLED`).
@@ -258,7 +272,7 @@ Screen/Route
    - Gửi yêu cầu học sau khi kiểm tra role, trạng thái lớp, chỗ trống, profile, ví và schedule conflict; backend `409` luôn là quyết định cuối cùng.
    - Với `INVITE_KEY`, gọi `/verify-key` trước rồi mới gửi `joinKey` trong payload enroll.
    - Cho phép hủy đúng đơn `PENDING`; luôn có confirm dialog và refresh lại requests/schedule sau thành công.
-   - Nếu chưa có ví, không giả lập địa chỉ và không lưu private key: mở đúng trang Web để người dùng liên kết ví.
+   - Nếu chưa có ví, không giả lập địa chỉ và không lưu private key: yêu cầu kết nối MetaMask, ký challenge và xác minh ví hồ sơ ngay trong Mobile trước khi gửi.
    - Bật Follow/Unfollow Tutor sau khi đã phân biệt đúng `tutorProfileId` và `tutorUserId`.
 2. **Tự điểm danh & Gate phòng học**:
    - Tích hợp trong chi tiết lớp (`my-classes/[classId].tsx`) và màn hình buổi học (`sessions/[sessionId].tsx`):
@@ -328,11 +342,81 @@ Screen/Route
 
 ---
 
-### Milestone M9+ — (Tạm hoãn) Hợp đồng điện tử, MetaMask Mobile, USDC Escrow & Khiếu nại
-*Sẽ tách thành kế hoạch riêng khi chuyển sang giai đoạn Web3 trên Mobile:*
-- Liên kết ví qua Reown AppKit / WalletConnect cho React Native.
-- Xem hợp đồng PDF/văn bản đầy đủ, ký EIP-712, gọi `approve` USDC & `fundAgreement` trên Sepolia (hoàn thiện `src/wallet/pendingOperation.ts`).
-- Màn hình Ví (`/student/wallet`), lịch sử settlement/refund, gửi khiếu nại có đính kèm evidence và đề xuất chấm dứt hợp đồng / opt-out cooling-off trial.
+### Milestone M9 — Wallet Identity, ký hợp đồng và USDC Escrow trên Mobile (đã mở, triển khai theo cổng an toàn)
+
+Quyết định ngày **2026-12-08**: bắt đầu Web3 Mobile sau khi WalletConnect → MetaMask → public address đã smoke trên thiết bị thật. Không bật đồng loạt ký và chuyển tiền. Mỗi chặng chỉ được mở khi chặng trước đã nghiệm thu trên Development Build/APK.
+
+#### M9.0 — Bất biến và mô hình danh tính ví
+
+- JWT/active role xác định người dùng EduConnect; địa chỉ ví **không thay thế đăng nhập**.
+- `useAccount().address` là địa chỉ public MetaMask đã cấp cho phiên WalletConnect. Backend chỉ lưu địa chỉ này sau khi ví ký challenge `personal_sign` gắn với user, wallet, nonce và hạn 5 phút.
+- Phân biệt ba địa chỉ:
+  1. ví đang chọn trong phiên MetaMask;
+  2. ví đã xác minh trong hồ sơ người dùng;
+  3. ví party đã snapshot bất biến trong từng hợp đồng.
+- Với yêu cầu học mới, backend dùng ví hồ sơ tại thời điểm tạo snapshot. Với hợp đồng đã tạo, **ví trong hợp đồng là nguồn sự thật**, dù người dùng đổi/gỡ ví hồ sơ sau đó.
+- Nếu account MetaMask thay đổi trong lúc ứng dụng đang mở, Mobile phải cập nhật ngay trạng thái qua `accountsChanged` và khóa mọi nút ký/approve/fund khi không còn khớp.
+- `Connect` chỉ cấp quyền đọc public address và gửi yêu cầu ký. Mỗi chữ ký/giao dịch phải được người dùng xác nhận trong MetaMask; tuyệt đối không đọc seed phrase/private key.
+
+**Gap liên client cần chốt trước khi mở “Đổi ví hồ sơ”:** account-service hiện xác minh chữ ký sở hữu ví nhưng chưa chặn đổi/gỡ ví khi còn hợp đồng không terminal; Web cũng đang cho phép thao tác này. Mobile tạm thời fail-closed: account không khớp chỉ được ngắt/kết nối lại đúng ví, không biến thao tác chọn nhầm account thành đổi ví hồ sơ. Quy tắc backend cho đổi ví khi có hợp đồng phải được quyết định và triển khai thống nhất Web/Mobile ở task riêng.
+
+#### M9.1 — Wallet Identity hardening (đã triển khai local, device matrix pending)
+
+- Chỉ hiển thị MetaMask trong Reown AppKit; dùng WalletGuide ID hiện hành và Sepolia CAIP `eip155:11155111`.
+- Bao toàn bộ Promise mở/ngắt ví để lỗi deep link không trở thành `Uncaught (in promise)`.
+- Trạng thái bắt buộc: chưa kết nối, khớp hồ sơ, sai account, sai network, bị ngắt từ MetaMask và session hết hạn.
+- Khi sai account: hiển thị đầy đủ hai public address, khóa ký/giao dịch, cho “Kết nối lại đúng ví hồ sơ”; không có nút đổi nhanh sang ví đang chọn.
+- Device matrix: app foreground/background, đổi account trong MetaMask, đổi network, thu hồi permission, kill/reopen app, mất mạng và reconnect.
+
+#### M9.2 — Contract readiness và ký EIP-712 (gasless)
+
+**Trạng thái 2026-12-08:** đã triển khai local. Mobile đọc `document-view`, đối chiếu snapshot với summary, tạo đúng `ClassContract` EIP-712, chỉ mở ký ở `PENDING_STUDENT_ACCEPTANCE` và POST chữ ký về backend. Chưa được coi là runtime complete cho đến khi ký thật bằng Development Build và backend chuyển `PREPARING_BLOCKCHAIN` thành công.
+
+- Mở rộng DTO Mobile theo đúng `AgreementSummaryDto`: `studentWallet`, `tutorWallet`, `chainId`, `escrowContractAddress`, `onchainAgreementId`, trạng thái và deadline.
+- Màn chi tiết phải hiển thị ví học viên bất biến trong hợp đồng, ví MetaMask hiện tại, chain yêu cầu và gate READY/BLOCKED trước khi có nút ký.
+- Chỉ cho Student ký khi status `PENDING_STUDENT_ACCEPTANCE`, đã có chữ ký Tutor, connected address khớp `agreement.studentWallet`, namespace EVM và đúng `agreement.chainId`.
+- Typed data phải khớp backend/Solidity tuyệt đối: domain `EduConnect Platform`, version `1`, verifying contract từ agreement; value gồm contract ID, tutor/student wallet snapshot, USDC units 6 decimals, terms hash và `createdAt` theo giây.
+- Không dùng ví hồ sơ thay thế ví hợp đồng; không dùng thời gian thiết bị thay `agreement.createdAt`; không dùng địa chỉ contract fallback nếu response agreement có dữ liệu khác.
+- Sau chữ ký MetaMask, gọi `POST /api/contracts/agreements/{id}/sign`, refetch agreement/document/acceptances và chỉ hiển thị thành công khi backend chuyển trạng thái.
+
+#### M9.3 — Ký quỹ USDC hai giao dịch
+
+**Trạng thái 2026-12-09:** đã triển khai local và có một happy path thật trên Android/Sepolia đi qua kết nối ví, ký, approve/fund và backend kích hoạt hợp đồng; full failure/recovery matrix vẫn pending. Token/escrow/decimals lấy từ snapshot hợp đồng; Mobile approve đúng số tiền, preflight + kiểm tra target/selector trước `fundAgreement`, lưu pending tx và chỉ gọi `payment-submitted` sau receipt status `1`. Khi app bị chuyển nền/kill, màn hợp đồng đọc lại receipt: pending thì không gửi lần hai, failed thì không báo backend, success mới reconcile idempotent. Sau khi quay về từ MetaMask, React Query nhận lại focus, tiếp tục poll trạng thái; khi backend xác nhận `ACTIVE`, Mobile tự làm mới hợp đồng/PDF, danh sách hợp đồng, ví, enrollment, lớp và lịch học mà không yêu cầu người dùng thoát-vào lại màn hình.
+
+- Chỉ mở khi status `WAITING_PAYMENT`, còn hạn, có `onchainAgreementId`, đúng immutable student wallet, đúng chain và agreement không legacy/quarantine.
+- Đọc ETH gas balance, USDC balance, decimals và allowance từ đúng token/escrow address của deployment đã xác minh.
+- Bước 1 `approve(escrow, exactAmount)`: hiển thị rõ spender, token, amount và tx hash; không approve vô hạn.
+- Bước 2 phải preflight `fundAgreement(bytes32)` và xác minh transaction target/function selector trước khi gửi. Không có fallback chuyển USDC trực tiếp.
+- Sau receipt status `1`, gọi `payment-submitted` với tx hash; backend event/reconciliation mới là nguồn sự thật để chuyển `PAYMENT_CONFIRMING` → `ACTIVE`.
+- Lưu durable pending operation theo user/agreement/chain/contract/tx hash trước khi app có thể background; foreground/login phải reconcile idempotent, không tự gửi lại giao dịch.
+- Chặn double tap, transaction đang pending, sai chain/account, thiếu ETH, thiếu USDC, allowance thiếu, deadline hết và smart-account/delegated sender không đúng student EOA.
+
+#### M9.4 — Màn Ví và lịch sử tài chính — IMPLEMENTED LOCALLY, RUNTIME PENDING
+
+- Theo quyết định mới nhất, “Ví của tôi” nằm trực tiếp trong mục Tài khoản cùng Wallet Identity thay vì route rời.
+- Hiển thị ví public hồ sơ/ví đang chọn, Sepolia ETH gas, USDC, tổng escrow, settlement/refund và ledger All/Fund/Settle/Refund/Other theo API backend.
+- Số dư ETH/USDC đọc trực tiếp từ MetaMask/Sepolia; lịch sử và số tổng hợp chỉ đọc Contract Service/DB, có tx hash mở Etherscan và không coi trạng thái pending là đã hoàn tất.
+- Contract, complaint và termination vẫn là màn nghiệp vụ riêng; Wallet chỉ phản ánh dòng tiền và deep-link tới bản ghi nguồn.
+
+#### M9.5 — Khiếu nại buổi học và chấm dứt hợp đồng
+
+**M9.5a — Student session dispute: IMPLEMENTED LOCALLY, RUNTIME/BLOCKCHAIN PENDING (2026-12-08)**
+
+- Mobile có route `/(app)/disputes` gồm danh sách buổi đủ điều kiện do backend xác định và lịch sử đơn theo đúng Student scope; có lối vào từ màn Hợp đồng.
+- Điều kiện mở đơn không suy đoán từ đồng hồ thiết bị: chỉ settlement `PROPOSED`, outcome `BOTH_PRESENT`, còn hạn 24 giờ và thuộc agreement của Student mới được backend trả về/chấp nhận.
+- Hỗ trợ lý do tối đa 2.000 ký tự; minh chứng tùy chọn tối đa 50 MB, đúng whitelist ảnh/video/audio/PDF/TXT/Word/Excel; multipart không tự đặt `Content-Type`, backend lưu file và SHA-256.
+- Sau khi gửi phải refetch danh sách đủ điều kiện và lịch sử. UI chỉ báo “đang ghi nhận” theo `transactionStatus`; không tuyên bố tiền đã giữ/hoàn tất chỉ từ state local.
+- Màn chi tiết hiển thị tiến trình `OPENING → OPEN/UNDER_REVIEW → RESOLUTION_PENDING → APPROVED/REJECTED`, phán quyết, tx hash rút gọn và cho mở lại minh chứng Student bằng Bearer token. Backend tiếp tục che phản hồi/minh chứng riêng của Tutor với Student.
+- Mở khiếu nại **không yêu cầu MetaMask trên điện thoại**: Student gửi đơn tới Contract Service; backend operator tạo giao dịch `OPEN_DISPUTE`, còn event blockchain xác nhận mới là nguồn sự thật tài chính.
+- Khiếu nại chỉ giữ settlement của cặp `(agreementId, sessionId)`, không khóa toàn lớp. Không gộp với flow termination/refund.
+
+**M9.5b — Termination: NOT STARTED**
+
+- Thực hiện riêng sau khi audit đầy đủ eligibility, EIP-712 termination signature, evidence/response lifecycle, refund estimate và backend operator/event reconciliation; không tái sử dụng form khiếu nại buổi học.
+
+**Nghiệm thu còn thiếu cho M9.5a:** Development Build trên thiết bị thật với tài khoản Student có settlement đủ điều kiện; thử text-only, file thật, deadline vừa hết, double tap, mạng mất/timeout, file quá 50 MB/sai MIME, mở lại evidence và quan sát `OPENING` chuyển `OPEN` sau event Sepolia. Không tạo đơn production chỉ để kiểm thử source.
+
+**Ma trận nghiệm thu bắt buộc trước khi bật production:** đúng account/đúng chain; đúng account/sai chain; sai account/đúng chain; đổi account khi màn ký đang mở; từ chối connect/sign/approve/fund; app background/kill sau tx hash; receipt revert; backend timeout sau receipt; tx đã xác nhận nhưng callback chưa gửi; deadline vừa hết; thiếu ETH/USDC; session MetaMask bị thu hồi. Không trường hợp nào được tự ký, tự gửi lại hoặc báo thành công chỉ từ state local.
 
 ---
 
@@ -358,6 +442,12 @@ mobile-app/
 │       ├── messages/
 │       │   ├── index.tsx             # M7: Danh sách hội thoại
 │       │   └── [conversationId].tsx  # M7: Phòng chat realtime + ảnh/video/share cards
+│       ├── contracts/
+│       │   ├── index.tsx             # Danh sách/lọc hợp đồng và lối vào khiếu nại
+│       │   └── [agreementId].tsx     # Chi tiết, xem/tải PDF, ký và ký quỹ theo state
+│       ├── disputes/
+│       │   ├── index.tsx             # M9.5a: buổi đủ điều kiện, tạo đơn, lịch sử
+│       │   └── [disputeId].tsx       # M9.5a: tiến trình, phán quyết, minh chứng Student
 │       └── change-password.tsx       # M8: Đổi mật khẩu
 └── src/
     ├── api/
@@ -368,6 +458,8 @@ mobile-app/
     │   ├── reviews.ts                # M6: my class review
     │   ├── notifications.ts          # M7: Notification REST API
     │   ├── chat.ts                   # M7: Chat REST API + multipart attachment
+    │   ├── studentContracts.ts       # Contract REST + ký/payment callback
+    │   ├── studentDisputes.ts        # M9.5a: eligibility/create/list/detail
     │   └── chatbot.ts                # M8: AI Chat API
     ├── components/
     │   ├── classes/                  # M4-M6: ClassCard, ClassFilters, SessionTimeline, MaterialList, HomeworkModal
