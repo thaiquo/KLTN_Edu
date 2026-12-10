@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "p4-reproducibility-v1",
+  "createdAt": "2026-12-05T06:59:51.470Z",
+  "status": "DATA_SNAPSHOT_VERIFIED",
+  "branch": "community-moderation-fix",
+  "head": "7fb2628f8cf2f4407d0ec0744263d045cd7ff2d5",
+  "dirtyWorktree": true,
+  "aiJarSha256": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+  "sourceFilesSha256": {
+    "backend/ai-service/src/main/java/iuh/fit/ai_service/service/TutorMatchingService.java": "21e2a56c14815d3b0c4e4a04a1106b0b72b958df324e61fbf8c1b43187d7f24a",
+    "backend/ai-service/src/main/java/iuh/fit/ai_service/service/NaturalLanguageRequirementAnalyzer.java": "6ed47dbdbd4764d40ef895ad3b8531b9bc171799e348a246e36466f8f35b8e61",
+    "backend/ai-service/src/main/java/iuh/fit/ai_service/service/CatalogGroundingService.java": "c338b1b84c2911cc265262cc284bfc3c587b5db4c1fc8ddf3cf9d8dc9b90f0af",
+    "backend/ai-service/src/main/java/iuh/fit/ai_service/service/GeminiService.java": "8655334e9395e14f7f2b23ec1d997a85a288ab82964f7ca4b7e2c5216635efdc",
+    "backend/ai-service/src/main/java/iuh/fit/ai_service/service/HybridMatchingProperties.java": "9d7bdc0bb2b65e4a7ff25eaa738af38d8e9a2640ab0f03076f837ca2f84ef76a",
+    "backend/ai-service/src/main/java/iuh/fit/ai_service/service/semantic/StudentSemanticSearchService.java": "21e9bb6786b4a697a0377efdc2900bccb378ffe39c75f32550e17b8640d04aed"
+  },
+  "dataFilesSha256": {
+    "docs/research/p2/P2_QUERIES.json": "1903d08d7293c1d8e1a879c1cfb671806def6ab18d3016aaa45e2d8ef60fc5c1",
+    "docs/research/p2/kltn-v2/manifest.json": "70f8a799035c309dabf093b819a90eca4ca4dbe376ab1fce8eca0e9205d37409",
+    "docs/research/p2/kltn-v2/candidate-snapshot.json": "fd1bb476b0f25b4e8e9eb3c9a9cba99d8ea43da2d22c14ac0a81c46d9e79d9c1",
+    "docs/research/p2/kltn-v2/qdrant-inventory.json": "0e670f2ea586f7efe4bb5bb55920223bbd0587df79d0de5a5ab1a9f1b262a4a3",
+    "docs/research/p2/kltn-v2/annotation-a-reviewed.csv": "458924217ac3cc7de63d1514eb73061af44ad6de34fb6d53688c3319f76690cc",
+    "docs/research/p2/kltn-v2/annotation-b-reviewed.csv": "c2f996c271b61a7d2752d8d3941bf0cf1151a4362fb353b74a758006d2a22a6a",
+    "docs/research/p2/kltn-v2/adjudication.csv": "818c285d332fa3f8473936d0b37806d240913d8d4ff7f41c7c18623c7a41ae5d",
+    "docs/research/p4/P4_RUNTIME_CAPTURE.json": "4fcc37d8c8f51ffa7daa638295a101ddbc1e8811d6b58cee5ea39d1e1f6011bc",
+    "docs/research/p4/P4_SEMANTIC_CAPTURE.json": "31958825cbbafa9ded67c7ce7e230a4787011b07bd0148371fe41ac64fc2970f"
+  },
+  "qdrant": {
+    "collection": "tutor_capabilities_v1",
+    "livePointCount": 161,
+    "expectedPointCount": 161,
+    "historicalPointDocumentHashDigest": "00a1d2c3ca08af36cf70c252fca387fc9e11207aae4c2a374d2ad6902fbf6a6d",
+    "livePointDocumentHashDigest": "00a1d2c3ca08af36cf70c252fca387fc9e11207aae4c2a374d2ad6902fbf6a6d",
+    "unchanged": true,
+    "vectorConfig": {
+      "size": 768,
+      "distance": "Cosine"
+    }
+  },
+  "accountSearchV2TutorCount": 60,
+  "model": {
+    "generation": "gemini-3.5-flash-lite",
+    "embedding": "gemini-embedding-2",
+    "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737"
+  },
+  "scoring": {
+    "subject": 22,
+    "schedule": 20,
+    "budget": 18,
+    "location": 14,
+    "experience": 16,
+    "rating": 12,
+    "specialty": 34,
+    "maxSemanticRankBoost": 3,
+    "semanticSpecialtyApplied": false
+  },
+  "labelGate": "LABEL_GATE_BLOCKED: 33 disagreements without human adjudication; AI-assisted reviewed provenance",
+  "historicalP4P5ArtifactsOverwritten": false
+}

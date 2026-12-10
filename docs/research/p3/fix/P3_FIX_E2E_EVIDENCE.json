@@ -1,0 +1,75 @@
+{
+    "mockedApis":  false,
+    "cases":  [
+                  {
+                      "step":  "analyze-ground",
+                      "analyzeHttp":  200,
+                      "groundHttp":  200,
+                      "analyzed":  {
+                                       "subjectHint":  "ToÃ¡n",
+                                       "levelHint":  "lá»›p 12",
+                                       "teachingMode":  null,
+                                       "scheduleConstraintMode":  "HARD",
+                                       "budget":  {
+                                                      "min":  null,
+                                                      "max":  260000,
+                                                      "target":  260000,
+                                                      "currency":  "VND",
+                                                      "unit":  "SESSION",
+                                                      "approximate":  false
+                                                  }
+                                   },
+                      "grounded":  {
+                                       "subjectId":  5,
+                                       "levelId":  9,
+                                       "ready":  false,
+                                       "clarificationFields":  [
+                                                                   "TEACHING_MODE"
+                                                               ]
+                                   }
+                  },
+                  {
+                      "step":  "mode-confirmed",
+                      "http":  200,
+                      "ready":  true,
+                      "teachingMode":  "ONLINE"
+                  },
+                  {
+                      "step":  "match",
+                      "http":  200,
+                      "request":  {
+                                      "teachingMode":  "ONLINE",
+                                      "scheduleConstraintMode":  "HARD",
+                                      "budgetMin":  null,
+                                      "budgetMax":  260000
+                                  },
+                      "resultCount":  6,
+                      "tutor920033":  {
+                                          "matchPercentage":  81,
+                                          "reasons":  [
+                                                          "ÄÃ£ Ä‘Æ°á»£c duyá»‡t dáº¡y ToÃ¡n - Lá»›p 12.",
+                                                          "Lá»‹ch ráº£nh trÃ¹ng Thá»© 2 vá»›i lá»‹ch báº¡n mong muá»‘n.",
+                                                          "CÃ³ há»— trá»£ há»c online theo Ä‘Ãºng hÃ¬nh thá»©c báº¡n chá»n.",
+                                                          "Má»©c nháº­n dáº¡y náº±m trong khoáº£ng ngÃ¢n sÃ¡ch báº¡n Ä‘Ã£ nÃªu."
+                                                      ],
+                                          "mismatches":  [
+                                                             "Há»“ sÆ¡ nÃªu háº¡n cháº¿ hoáº·c chÆ°a Ä‘á»§ báº±ng chá»©ng vá» â€œhÃ¬nh há»c khÃ´ng gianâ€.",
+                                                             "Há»“ sÆ¡ chÆ°a nÃªu rÃµ â€œhÃ¬nh há»c khÃ´ng gianâ€."
+                                                         ]
+                                      }
+                  }
+              ],
+    "auth":  {
+                 "http":  200,
+                 "role":  "STUDENT",
+                 "accessCookieHttpOnly":  true
+             },
+    "status":  "PASS",
+    "summary":  "Playwright Chromium headless: login, Analyze, Ground clarification, Review confirmation and real Match PASS (1/1).",
+    "screenshots":  [
+                        "e2e/01-query.png",
+                        "e2e/02-clarification.png",
+                        "e2e/03-review-confirmed.png",
+                        "e2e/04-results.png"
+                    ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "p5-statistics-v1",
+  "status": "NOT_EVALUATED_PENDING_HUMAN_LABELS",
+  "labelGate": "PENDING_HUMAN_REVIEW",
+  "approvedP5Labels": 0,
+  "expectedPairs": 108,
+  "primaryComparison": "B4_vs_B2_NDCG@5",
+  "planned": "paired bootstrap and sign-flip permutation; query and family clusters; 2000 samples; Holm correction",
+  "ndcg": null,
+  "recall": null,
+  "precision": null,
+  "mrr": null,
+  "confidenceInterval": null,
+  "pValue": null,
+  "effectSize": null,
+  "historicalP4FixReference": {
+    "split": "ALL, previously observed P2 queries",
+    "B2Ndcg5": 0.9880525944528418,
+    "B4Ndcg5": 0.996385947459546,
+    "familyClusteredB4VsB2": {
+      "pairCount": 78,
+      "familyCount": 20,
+      "meanDifference": 0.008333353006704089,
+      "ci95": [
+        0,
+        0.021843919135604524
+      ],
+      "permutationP2sided": 0.4912543728135932,
+      "wins": 4,
+      "ties": 74,
+      "losses": 0,
+      "pairedStandardizedEffect": 0.22651406438350813,
+      "bootstrapSamples": 2000,
+      "permutationSamples": 2000,
+      "seed": 20261206,
+      "holmAdjustedP": 1
+    }
+  }
+}

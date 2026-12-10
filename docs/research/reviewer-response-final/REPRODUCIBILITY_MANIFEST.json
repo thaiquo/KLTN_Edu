@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "reviewer-response-final-v1",
+  "status": "OFFLINE_RECONCILIATION",
+  "sourceRevision": "7fb2628f8cf2f4407d0ec0744263d045cd7ff2d5:42ba8559da084016f9e445d63df8cd5839d36aa28b31b9542253c5bb9c8957e5",
+  "productionLambda": 3,
+  "p4TuningQueries": 75,
+  "p4FinalLabelCount": 700,
+  "p5FinalLabelCount": 108,
+  "p4Agreement": 667,
+  "cohenKappa": 0.9111736612601804,
+  "quadraticWeightedKappa": 0.936220263733351,
+  "p5B4vsB2Counts": {
+    "tie": 11,
+    "win": 5,
+    "loss": 4
+  },
+  "inputSha256": {
+    "docs/research/p2/P2_QUERIES.json": "1903d08d7293c1d8e1a879c1cfb671806def6ab18d3016aaa45e2d8ef60fc5c1",
+    "docs/research/p2/kltn-v2/candidate-snapshot.json": "fd1bb476b0f25b4e8e9eb3c9a9cba99d8ea43da2d22c14ac0a81c46d9e79d9c1",
+    "docs/research/p2/kltn-v2/annotation-a-reviewed.csv": "458924217ac3cc7de63d1514eb73061af44ad6de34fb6d53688c3319f76690cc",
+    "docs/research/p2/kltn-v2/annotation-b-reviewed.csv": "c2f996c271b61a7d2752d8d3941bf0cf1151a4362fb353b74a758006d2a22a6a",
+    "docs/research/p4/fix/P4_FINAL_RELEVANCE_LABELS.csv": "1b656b29fd5afe7b557336e179e8f0e5dd5e9b30a3c9042b49486eab57c481ef",
+    "docs/research/p4/fix/P4_FIX_RUNTIME_CAPTURE.json": "fe9e9feb7a6633b8b94b0c20c0e38f594011936afc05e03f8529ff4ac95d820f",
+    "docs/research/p4/fix/P4_FIX_BENCHMARK.json": "e48c5a194efafa5dcef4fa1a2fbb2394621cd3d366591938e2284be784289c2b",
+    "docs/research/p4/fix/P4_FIX_SENSITIVITY.json": "4af3f7c3b73eec2aa598a924e74a0f1e8489eb3706216fb4b6bd05e21cacf839",
+    "docs/research/p5/final/P5_HOLDOUT_QUERIES.json": "50278960214219caaf8039991378ea6952bf0dcc87109fcf032e62195c7de84b",
+    "docs/research/p5/final/P5_CANDIDATE_SNAPSHOT.json": "9f66d3f2a50f22d3bb1c5dd4128be2336154ccd7b565774f71e1df875bdc104b",
+    "docs/research/p5/final/P5_FINAL_HOLDOUT_LABELS.csv": "d41e73a873e4907f232f8ff204b50f5d6de171bbe69549802923e7c650376eaf",
+    "docs/research/p5/final/P5_RUNTIME_CAPTURE.json": "0dce5cba983e0e9aee65fd2d7a12c8ad0df084fdcd34a5b05dd303ef588c2932",
+    "docs/research/p5/final/P5_BENCHMARK_RESULTS.json": "f0e9d298b42e76763ebd580b49414daad2016ed63692172d38d43736241ba7e2",
+    "docs/research/p5/final/P5_STATISTICAL_TESTS.json": "ecfbba9e29058bf36edaca99b19d20e0de541b370b236c145caf5f74b78d5d4f",
+    "docs/research/p3/P3_GOLD_REFERENCE.json": "5099f1e233526cf40d47379f50b66ccaed825e5e92f086fb7eccb03dcc0a25e8",
+    "docs/research/p3/fix/P3_FIX_FIELD_METRICS.json": "32bc840961a4f0aa730e7e170dfb1d3151346def7de6f0595f30f9cb82cc76ef",
+    "docs/research/p3/fix/P3_FIX_RUNTIME_RESULTS.json": "37804777d2ea20ae2d92d5d44958a87e043e422d336c4ca78bca84fd25f05df1",
+    "docs/research/p3/fix/P3_FIX_RAW_GEMINI.json": "4543286ed2f0cf1fe4f70f89f1013c556cb747ec8f0410e4096c54a5ea33fa54",
+    "docs/research/p4/fix/P4_FIX_RUNTIME_ASSERTIONS.json": "0f8609905bb356ad7d17072c0732986bd3404939861afa29c2b57208f6bc9613",
+    "docs/research/p4/fix/P4_AI_ADJUDICATION_PROPOSALS.csv": "5beac4f8b14f71cce1f219e7bf310a2b5cefd92b7806f20a195bed3aaa4a6188",
+    "docs/research/p5/final/P5_LATENCY_RESULTS.json": "951a1bc01d69704b3e1a6684eed3a829ddd6bb46277413be94c1f0f527765d77",
+    "docs/research/p5/final/P5_REPRODUCIBILITY_MANIFEST.json": "d1cf0a1df65a415a874685e81d0d78361bb91ced5944ff70a58be9a27642c5ee"
+  },
+  "scriptSha256": "be99675cf3e9b153f2bc9cceaade162489f1872c458e666866f60e033be55342",
+  "outputSha256": {
+    "ANNOTATION_PROVENANCE.md": "2a7423ce6da1e9c697b3d4a75ae50d2f074c0c39a50a76b1030c00db8022d095",
+    "B2_B4_CASE_ANALYSIS.md": "4d9d0ad013ce699d647e608b1467bd190f55d7caf786d1bec16fff1f3b22f8b7",
+    "GEMINI_EXTRACTION_AUDIT.md": "e1eaccf30dcc2186cd3b50e7cc7857f7e649affc7f95628782c66c9431afdfb2",
+    "P3_GOLD_HUMAN_REVIEW.xlsx": "23767ed13797471ba8b1d65f67045ea8768ef7eba9a614069040254def34e1cb",
+    "PAPER_READY_TEXT.md": "50e04a7263ff9a3ae680cbb47ef6101d37516010f025e0edd5210ad8aed9a44c",
+    "REVIEWER_FINAL_REPORT.md": "0a83ef3b8f857cc77a1694e7a1e0c844bf7d911bee4128fea2594f3a73538e85",
+    "REVIEWER_RESPONSE_MATRIX.md": "730299fb5552387161b514e28cde2945aab84a49ac6d71c18748a91f9fda75b3",
+    "SENSITIVITY_ANALYSIS.md": "6689325f54b570938ca97439522cd37a35109f99155ef18e6b1c0a93da499f68",
+    "SENSITIVITY_RESULTS.csv": "1b25a389ed75bd08dbf66bf6cc039fdcdbbd25145b3c53a1fa7f344e91d10a2a"
+  },
+  "checks": {
+    "inputsUnchanged": true,
+    "historicSensitivityRankCountsMatch": true,
+    "productionConfigMatchesB4": true,
+    "p5PerQueryNdcgMatch": true,
+    "abKappaRecomputed": true,
+    "noNetworkRequests": true
+  }
+}

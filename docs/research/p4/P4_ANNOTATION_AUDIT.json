@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "p4-label-audit-v1",
+  "status": "LABEL_GATE_BLOCKED",
+  "provenance": "USER_REPORTED_AI_ASSISTED_HUMAN_REVIEW; independent annotation and signed handoffs not evidenced in files",
+  "humanIndependentVerified": false,
+  "reviewedFiles": {
+    "a": {
+      "rows": 700,
+      "sha256": "458924217ac3cc7de63d1514eb73061af44ad6de34fb6d53688c3319f76690cc",
+      "labelDistribution": {
+        "2": 34,
+        "1": 266,
+        "0": 400
+      }
+    },
+    "b": {
+      "rows": 700,
+      "sha256": "c2f996c271b61a7d2752d8d3941bf0cf1151a4362fb353b74a758006d2a22a6a",
+      "labelDistribution": {
+        "2": 50,
+        "1": 237,
+        "0": 413
+      }
+    }
+  },
+  "snapshotRows": 700,
+  "queryCount": 100,
+  "manifestSha256": "70f8a799035c309dabf093b819a90eca4ca4dbe376ab1fce8eca0e9205d37409",
+  "agreementPairs": 667,
+  "agreementPercent": 95.28571428571429,
+  "cohenKappaDescriptive": 0.9111736612601804,
+  "quadraticWeightedKappaDescriptive": 0.936220263733351,
+  "confusionMatrixRowsAColumnsB": [
+    [
+      400,
+      0,
+      0
+    ],
+    [
+      13,
+      235,
+      18
+    ],
+    [
+      0,
+      2,
+      32
+    ]
+  ],
+  "byIntentFamily": {
+    "P2-F01": {
+      "pairs": 35,
+      "agreement": 0.9428571428571428,
+      "disagreements": 2
+    },
+    "P2-F02": {
+      "pairs": 35,
+      "agreement": 1.0,
+      "disagreements": 0
+    },
+    "P2-F03": {
+      "pairs": 35,
+      "agreement": 1.0,
+      "disagreements": 0
+    },
+    "P2-F04": {
+      "pairs": 35,
+      "agreement": 0.7714285714285715,
+      "disagreements": 8
+    },
+    "P2-F05": {
+      "pairs": 35,
+      "agreement": 1.0,
+      "disagreements": 0
+    },
+    "P2-F06": {
+      "pairs": 35,
+      "agreement": 1.0,
+      "disagreements": 0
+    },
+    "P2-F07": {
+      "pairs": 35,
+      "agreement": 1.0,
+      "disagreements": 0
+    },
+    "P2-F08": {
+      "pairs": 35,
+      "agreement": 1.0,
+      "disagreements": 0
+    },
+    "P2-F09": {
+      "pairs": 35,
+      "agreement": 0.9142857142857143,
+      "disagreements": 3
+    },
+    "P2-F10": {
+      "pairs": 35,
+      "agreement": 0.9714285714285714,
+      "disagreements": 1
+    },
+    "P2-F11": {
+      "pairs": 35,
+      "agreement": 0.9714285714285714,
+      "disagreements": 1
+    },
+    "P2-F12": {
+      "pairs": 35,
+      "agreement": 1.0,
+      "disagreements": 0
+    },
+    "P2-F13": {
+      "pairs": 35,
+      "agreement": 1.0,
+      "disagreements": 0
+    },
+    "P2-F14": {
+      "pairs": 35,
+      "agreement": 0.9714285714285714,
+      "disagreements": 1
+    },
+    "P2-F15": {
+      "pairs": 35,
+      "agreement": 1.0,
+      "disagreements": 0
+    },
+    "P2-F16": {
+      "pairs": 35,
+      "agreement": 0.9142857142857143,
+      "disagreements": 3
+    },
+    "P2-F17": {
+      "pairs": 35,
+      "agreement": 0.7142857142857143,
+      "disagreements": 10
+    },
+    "P2-F18": {
+      "pairs": 35,
+      "agreement": 0.9142857142857143,
+      "disagreements": 3
+    },
+    "P2-F19": {
+      "pairs": 35,
+      "agreement": 1.0,
+      "disagreements": 0
+    },
+    "P2-F20": {
+      "pairs": 35,
+      "agreement": 0.9714285714285714,
+      "disagreements": 1
+    }
+  },
+  "bySplit": {
+    "TEST": {
+      "pairs": 175,
+      "agreement": 0.9142857142857143,
+      "disagreements": 15
+    },
+    "TUNING": {
+      "pairs": 525,
+      "agreement": 0.9657142857142857,
+      "disagreements": 18
+    }
+  },
+  "disagreements": 33,
+  "missingAdjudications": 33,
+  "adjudicationCompletedRows": 0,
+  "evidenceNotesSemanticallyVerified": false,
+  "validationErrors": []
+}

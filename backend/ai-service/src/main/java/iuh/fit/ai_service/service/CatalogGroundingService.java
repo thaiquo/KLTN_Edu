@@ -34,12 +34,14 @@ import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 @Service
 public class CatalogGroundingService {
     private static final Pattern DIACRITICS = Pattern.compile("\\p{M}+");
     private static final Pattern NON_ALNUM = Pattern.compile("[^\\p{IsAlphabetic}\\p{IsDigit}]+");
+    private static final Pattern GRADE_HINT = Pattern.compile("\\b(?:lop|grade)\\s*(\\d{1,2})\\b");
 
     private final LearningCatalogClient catalogClient;
     private final AccountLocationClient locationClient;
@@ -116,7 +118,7 @@ public class CatalogGroundingService {
                         .anyMatch(normalizedHint -> normalizedHint.equals(normalize(subject.name()))
                                 || normalizedHint.equals(normalize(subject.code()))))
                 .toList();
-        SubjectResolution exactResolution = resolveSubjectCandidates(exact, levelHint);
+        SubjectResolution exactResolution = resolveSubjectCandidates(exact, hint, levelHint);
         if (exactResolution != null) {
             return exactResolution;
         }
@@ -126,7 +128,7 @@ public class CatalogGroundingService {
                         .anyMatch(normalizedHint -> containsMatch(normalizedHint, subject.name())
                                 || containsMatch(normalizedHint, subject.code())))
                 .toList();
-        SubjectResolution candidateResolution = resolveSubjectCandidates(candidates, levelHint);
+        SubjectResolution candidateResolution = resolveSubjectCandidates(candidates, hint, levelHint);
         if (candidateResolution != null) {
             return candidateResolution;
         }
@@ -143,7 +145,7 @@ public class CatalogGroundingService {
             List<LearningSubject> mostSpecific = prefixCandidates.stream()
                     .filter(subject -> normalize(subject.name()).length() == longestName)
                     .toList();
-            SubjectResolution prefixResolution = resolveSubjectCandidates(mostSpecific, levelHint);
+            SubjectResolution prefixResolution = resolveSubjectCandidates(mostSpecific, hint, levelHint);
             if (prefixResolution != null) {
                 return prefixResolution;
             }
@@ -159,7 +161,8 @@ public class CatalogGroundingService {
         ));
     }
 
-    private SubjectResolution resolveSubjectCandidates(List<LearningSubject> candidates, String levelHint) {
+    private SubjectResolution resolveSubjectCandidates(List<LearningSubject> candidates, String subjectHint,
+                                                      String levelHint) {
         if (candidates.isEmpty()) {
             return null;
         }
@@ -176,15 +179,42 @@ public class CatalogGroundingService {
                                     || containsMatch(normalizedLevelHint, level.name())
                                     || containsMatch(normalizedLevelHint, level.code())))
                     .toList();
-            if (levelScoped.size() == 1) {
-                return new SubjectResolution(levelScoped.getFirst(), null);
+            List<LearningSubject> contextScoped = scopeByGradeEducationLevel(levelScoped, subjectHint, normalizedLevelHint);
+            if (contextScoped.size() == 1) {
+                return new SubjectResolution(contextScoped.getFirst(), null);
             }
-            if (levelScoped.size() > 1) {
-                return ambiguousSubject(levelScoped);
+            if (contextScoped.size() > 1) {
+                return ambiguousSubject(contextScoped);
             }
         }
 
         return ambiguousSubject(candidates);
+    }
+
+    private List<LearningSubject> scopeByGradeEducationLevel(List<LearningSubject> candidates,
+                                                              String subjectHint, String levelHint) {
+        if (candidates.size() < 2) return candidates;
+        String combinedHint = normalize(subjectHint) + " " + levelHint;
+        if (combinedHint.matches(".*\\b(?:on thi vao|thi vao|tuyen sinh)\\s+lop\\s*10\\b.*")) {
+            List<LearningSubject> entranceExams = candidates.stream()
+                    .filter(subject -> subject.category() != null && subject.category().code() != null
+                            && subject.category().code().toUpperCase(Locale.ROOT).contains("ENTRANCE_EXAM"))
+                    .toList();
+            return entranceExams.isEmpty() ? candidates : entranceExams;
+        }
+        Matcher matcher = GRADE_HINT.matcher(levelHint);
+        if (!matcher.find()) return candidates;
+        int grade = Integer.parseInt(matcher.group(1));
+        String expected = grade >= 10 && grade <= 12 ? "HIGH_SCHOOL"
+                : grade >= 6 && grade <= 9 ? "SECONDARY"
+                : grade >= 1 && grade <= 5 ? "PRIMARY" : null;
+        if (expected == null) return candidates;
+        List<LearningSubject> scoped = candidates.stream()
+                .filter(subject -> subject.category() != null
+                        && subject.category().educationLevel() != null
+                        && expected.equalsIgnoreCase(subject.category().educationLevel().code()))
+                .toList();
+        return scoped.isEmpty() ? candidates : scoped;
     }
 
     private SubjectResolution ambiguousSubject(List<LearningSubject> candidates) {

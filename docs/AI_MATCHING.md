@@ -40,6 +40,8 @@ Chưa có:
 
 Search/filter đang có trong Account/Learning là deterministic search. Matching V1 trong `ai-service` là deterministic ranking foundation. Gemini analyzer chỉ trích xuất nhu cầu học tập, không thực hiện matching và không sinh catalog IDs hoặc mã địa giới. Catalog grounding dùng Learning catalog thật để resolve subject/level IDs. Location grounding dùng Account administrative reference data thật để resolve `provinceCode`/`communeCode` cho OFFLINE, không query DB chéo service và không gọi Gemini lần hai. Frontend gọi Analyze -> Ground -> Matching theo thao tác xác nhận của Student trong Tutor Marketplace, hiển thị `matchPercentage` và `matchingReasons` thật từ Matching V1. Web hiện lưu Marketplace search session bằng `sessionStorage` adapter có version/TTL/account scope; đây là persistence phía client cho Phase 4.3, không phải Redis hay cross-device backend session.
 
+Tutor budget: `min`/`max` là các biên được nêu rõ, còn `target` là mức mong muốn để Review hiển thị. Không suy `min=max=target`: max-only và min-only giữ biên còn lại null; target-only không tạo ràng buộc giá. Tutor Match API hiện nhận `budgetMin/budgetMax` nhưng không nhận target, nên target-only chưa tham gia chấm điểm. HARD chỉ loại theo các biên đã có; SOFT không loại vì giá. Analyzer có thể phục hồi biên tối đa/tối thiểu khi câu tiếng Việt nêu rõ mà Gemini chỉ trả target. Bằng chứng unit/runtime nằm ở `research/P0_AI_MATCHING_REVIEW_AUDIT.md` mục J.6.
+
 ## 3. Kiến trúc đề xuất khi triển khai
 
 ```text

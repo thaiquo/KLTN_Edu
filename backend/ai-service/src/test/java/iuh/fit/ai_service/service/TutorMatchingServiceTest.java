@@ -172,6 +172,42 @@ class TutorMatchingServiceTest {
     }
 
     @Test
+    void maximumOnlyBudgetFiltersOnlyTuitionAboveMaximum() {
+        TutorCandidate affordable = candidateBuilder(1L)
+                .capability(capability(BigDecimal.valueOf(100_000), BigDecimal.valueOf(150_000))).build();
+        TutorCandidate expensive = candidateBuilder(2L)
+                .capability(capability(BigDecimal.valueOf(270_000), BigDecimal.valueOf(300_000))).build();
+        TutorMatchingRequest request = requestBuilder().budgetMin(null)
+                .budgetMax(BigDecimal.valueOf(260_000)).budgetConstraintMode(ConstraintMode.HARD).build();
+
+        TutorMatchingResponse response = service(List.of(affordable, expensive)).match(request);
+
+        assertThat(response.results()).extracting("tutorId").containsExactly(1L);
+        assertThat(response.constraintFiltering().budgetExcludedCandidates()).isEqualTo(1);
+    }
+
+    @Test
+    void minimumOnlyBudgetScoresAsOpenEndedAndHardFiltersOnlyBelowMinimum() {
+        TutorCandidate above = candidateBuilder(1L)
+                .capability(capability(BigDecimal.valueOf(300_000), BigDecimal.valueOf(350_000))).build();
+        TutorCandidate below = candidateBuilder(2L)
+                .capability(capability(BigDecimal.valueOf(100_000), BigDecimal.valueOf(150_000))).build();
+        TutorMatchingRequest request = requestBuilder().budgetMin(BigDecimal.valueOf(200_000))
+                .budgetMax(null).budgetConstraintMode(ConstraintMode.HARD).build();
+
+        TutorMatchingResponse hard = service(List.of(above, below)).match(request);
+        assertThat(hard.results()).extracting("tutorId").containsExactly(1L);
+        assertThat(hard.results().getFirst().scoreBreakdown().budget().normalizedScore()).isEqualTo(1.0);
+        assertThat(hard.constraintFiltering().budgetExcludedCandidates()).isEqualTo(1);
+
+        TutorMatchingResponse soft = service(List.of(above, below)).match(requestBuilder()
+                .budgetMin(BigDecimal.valueOf(200_000)).budgetMax(null)
+                .budgetConstraintMode(ConstraintMode.SOFT).build());
+        assertThat(soft.results()).hasSize(2);
+        assertThat(soft.constraintFiltering().budgetExcludedCandidates()).isZero();
+    }
+
+    @Test
     void combinedHardConstraintsKeepOnlyCandidatesMeetingEveryMandatoryCriterion() {
         TutorCandidate accepted = candidateBuilder(1L)
                 .availability(List.of(slot(2, "17:00", "21:00"), slot(4, "17:00", "21:00")))
@@ -529,6 +565,61 @@ class TutorMatchingServiceTest {
     }
 
     @Test
+    void negatedSpecialtyMentionsDoNotBecomePositiveMatchingReasons() {
+        TutorMatchingRequest request = requestBuilder()
+                .weakTopics(List.of("hình học không gian"))
+                .build();
+        for (String description : List.of(
+                "Chưa có kinh nghiệm hình học không gian.",
+                "Không chuyên hình học không gian.",
+                "Chỉ dạy đại số, không dạy hình học không gian.",
+                "Thiếu bằng chứng chuyên môn hình học không gian.")) {
+            var result = service(List.of(candidateBuilder(1L)
+                    .capability(capability(5, description)).build())).match(request).results().getFirst();
+            assertThat(result.matchingReasons()).as(description)
+                    .noneMatch(reason -> reason.contains("nhấn mạnh") && reason.contains("hình học không gian"));
+        }
+    }
+
+    @Test
+    void p2Tutor920033DescriptionAndBioDoNotClaimGeometryStrength() {
+        TutorMatchingRequest request = requestBuilder().weakTopics(List.of("hình học không gian")).build();
+        var tutor = candidateBuilder(920033L)
+                .bio("Tôi thích giúp học sinh lớp 12 hiểu bản chất hàm số và cực trị. Tôi chưa có nhiều kinh nghiệm hướng dẫn hình học không gian.")
+                .capability(capability(5, "Thế mạnh khảo sát hàm số và đại số. Chưa có nhiều kinh nghiệm hình học không gian dù cùng môn Toán lớp 12."))
+                .build();
+        var result = service(List.of(tutor)).match(request).results().getFirst();
+
+        assertThat(result.matchingReasons()).noneMatch(reason -> reason.contains("nhấn mạnh") && reason.contains("hình học không gian"));
+        assertThat(result.mismatchReasons()).anySatisfy(reason -> assertThat(reason).contains("hình học không gian"));
+    }
+
+    @Test
+    void independentPositiveSpecialtyEvidenceSurvivesASeparateLimitation() {
+        TutorMatchingRequest request = requestBuilder().weakTopics(List.of("hình học không gian")).build();
+        var tutor = candidateBuilder(1L)
+                .bio("Có thế mạnh hình học không gian và đã hướng dẫn nhiều học sinh. Chưa có kinh nghiệm luyện thi Olympic.")
+                .capability(capability(5, "Hướng dẫn hình học không gian."))
+                .build();
+        var result = service(List.of(tutor)).match(request).results().getFirst();
+
+        assertThat(result.matchingReasons()).anySatisfy(reason -> assertThat(reason).contains("hình học không gian"));
+    }
+
+    @Test
+    void positiveEvidenceForSameTopicSurvivesSeparateQualifiedLimitation() {
+        TutorMatchingRequest request = requestBuilder().weakTopics(List.of("hình học không gian")).build();
+        var tutor = candidateBuilder(1L)
+                .bio("Có thế mạnh hình học không gian. Chưa có nhiều kinh nghiệm luyện đội tuyển hình học không gian.")
+                .capability(capability(5, "Hướng dẫn hình học không gian cho học sinh lớp 12."))
+                .build();
+
+        var result = service(List.of(tutor)).match(request).results().getFirst();
+
+        assertThat(result.matchingReasons()).anySatisfy(reason -> assertThat(reason).contains("hình học không gian"));
+    }
+
+    @Test
     void partialScheduleAndRelativeExperienceProduceSupportedMismatches() {
         TutorMatchingRequest request = requestBuilder()
                 .preferredSchedules(List.of(
@@ -768,6 +859,7 @@ class TutorMatchingServiceTest {
     private final class CandidateBuilder {
         private final Long id;
         private String name;
+        private String bio = "Bio";
         private boolean approved = true;
         private SafeLocation location = new SafeLocation("79", "TP. Hồ Chí Minh", "26734", "Phường 1", null);
         private Set<String> teachingModes = new LinkedHashSet<>(Set.of("ONLINE", "OFFLINE"));
@@ -783,6 +875,11 @@ class TutorMatchingServiceTest {
 
         CandidateBuilder name(String name) {
             this.name = name;
+            return this;
+        }
+
+        CandidateBuilder bio(String bio) {
+            this.bio = bio;
             return this;
         }
 
@@ -823,7 +920,7 @@ class TutorMatchingServiceTest {
                     920000L + id,
                     name,
                     null,
-                    "Bio",
+                    bio,
                     approved,
                     location,
                     teachingModes,

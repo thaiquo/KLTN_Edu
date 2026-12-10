@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "p4-ablation-v1",
+  "status": "LABEL_FREE_TECHNICAL",
+  "semanticSpecialtyProductionStatus": "DORMANT: TutorMatchingService.score calls specialtyScore(..., null)",
+  "variants": {
+    "structuredOnly": {
+      "queryCount": 100,
+      "top1Changed": 29,
+      "rankOrderChanged": 48,
+      "meanPairwiseDiscordance": 0.18804761904761905
+    },
+    "structuredLexical": {
+      "queryCount": 100,
+      "top1Changed": 12,
+      "rankOrderChanged": 30,
+      "meanPairwiseDiscordance": 0.08228571428571428
+    },
+    "structuredSemanticSpecialty": {
+      "status": "NOT_IMPLEMENTED_IN_RUNTIME"
+    },
+    "structuredSemanticRankBoost": {
+      "queryCount": 100,
+      "top1Changed": 4,
+      "rankOrderChanged": 27,
+      "meanPairwiseDiscordance": 0.056761904761904736
+    },
+    "fullHybrid": {
+      "queryCount": 100,
+      "top1Changed": 0,
+      "rankOrderChanged": 0,
+      "meanPairwiseDiscordance": 0
+    },
+    "fullWithoutSemanticSpecialty": {
+      "queryCount": 100,
+      "top1Changed": 0,
+      "rankOrderChanged": 0,
+      "meanPairwiseDiscordance": 0
+    },
+    "fullWithoutRankBoost": {
+      "queryCount": 100,
+      "top1Changed": 12,
+      "rankOrderChanged": 30,
+      "meanPairwiseDiscordance": 0.08228571428571428
+    }
+  },
+  "negationCases": [
+    {
+      "queryId": "P2-Q01-1",
+      "tutor": {
+        "applicable": true,
+        "used": true,
+        "normalizedSignal": 0.5556,
+        "rankBoost": 1.6668,
+        "policy": "Ứng viên ngữ nghĩa đã xác thực nhận điểm cộng theo thứ hạng có giới hạn; cosine thô không được đổi thành phần trăm.",
+        "status": "APPLICABLE"
+      },
+      "reasons": [
+        "Đã được duyệt dạy Toán - Lớp 12.",
+        "Lịch rảnh trùng Thứ 2 với lịch bạn mong muốn.",
+        "Có hỗ trợ học online theo đúng hình thức bạn chọn.",
+        "Mức nhận dạy nằm trong khoảng ngân sách bạn đã nêu.",
+        "Tìm kiếm ngữ nghĩa đã tham gia và cộng 1.6668 điểm giới hạn từ bằng chứng Qdrant hợp lệ."
+      ],
+      "mismatches": [
+        "Hồ sơ chưa nêu rõ “hình học không gian và khoảng cách đến mặt phẳng”."
+      ]
+    },
+    {
+      "queryId": "P2-Q01-2",
+      "tutor": {
+        "applicable": true,
+        "used": true,
+        "normalizedSignal": 0.5556,
+        "rankBoost": 1.6668,
+        "policy": "Ứng viên ngữ nghĩa đã xác thực nhận điểm cộng theo thứ hạng có giới hạn; cosine thô không được đổi thành phần trăm.",
+        "status": "APPLICABLE"
+      },
+      "reasons": [
+        "Đã được duyệt dạy Toán - Lớp 12.",
+        "Lịch rảnh trùng Thứ 2 với lịch bạn mong muốn.",
+        "Có hỗ trợ học online theo đúng hình thức bạn chọn.",
+        "Mức nhận dạy nằm trong khoảng ngân sách bạn đã nêu.",
+        "Tìm kiếm ngữ nghĩa đã tham gia và cộng 1.6668 điểm giới hạn từ bằng chứng Qdrant hợp lệ."
+      ],
+      "mismatches": [
+        "Hồ sơ chưa nêu rõ “hình học không gian và khoảng cách đến mặt phẳng”."
+      ]
+    },
+    {
+      "queryId": "P2-Q01-3"
+    },
+    {
+      "queryId": "P2-Q01-4",
+      "tutor": {
+        "applicable": true,
+        "used": true,
+        "normalizedSignal": 0.5556,
+        "rankBoost": 1.6668,
+        "policy": "Ứng viên ngữ nghĩa đã xác thực nhận điểm cộng theo thứ hạng có giới hạn; cosine thô không được đổi thành phần trăm.",
+        "status": "APPLICABLE"
+      },
+      "reasons": [
+        "Đã được duyệt dạy Toán - Lớp 12.",
+        "Có hỗ trợ học online theo đúng hình thức bạn chọn.",
+        "Mức nhận dạy nằm trong khoảng ngân sách bạn đã nêu.",
+        "Tìm kiếm ngữ nghĩa đã tham gia và cộng 1.6668 điểm giới hạn từ bằng chứng Qdrant hợp lệ."
+      ],
+      "mismatches": [
+        "Lịch rảnh chưa trùng với các ngày bạn đã chọn.",
+        "Hồ sơ chưa nêu rõ “hình học không gian và khoảng cách đến mặt phẳng”."
+      ]
+    },
+    {
+      "queryId": "P2-Q01-5"
+    }
+  ]
+}

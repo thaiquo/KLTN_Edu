@@ -1,0 +1,20 @@
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[
+box/.style={draw=black!50,rounded corners=2pt,fill=blue!4,align=center,
+font=\footnotesize,minimum height=9mm,inner sep=2pt},
+node distance=6mm,>=Stealth]
+\node[box,text width=.83\columnwidth] (a) {60 truy vấn và tập ứng viên cố định};
+\node[box,text width=.38\columnwidth,below left=7mm and -1mm of a.south] (b) {Hai lượt chạy\\ B0--B4};
+\node[box,text width=.38\columnwidth,below right=7mm and -1mm of a.south] (c) {300 nhãn tham chiếu\\ tạo ngoài runner};
+\node[box,text width=.83\columnwidth,below=28mm of a] (d) {Ghép theo mã truy vấn và mã gia sư};
+\node[box,text width=.83\columnwidth,below=of d] (e) {Tính chỉ số, đối chiếu thứ hạng và phân tích ca};
+\draw[->] (a.south) -- (b.north);
+\draw[->] (a.south) -- (c.north);
+\draw[->] (b.south) -- (d.north);
+\draw[->] (c.south) -- (d.north);
+\draw[->] (d) -- (e);
+\end{tikzpicture}
+\caption{Luồng đánh giá ngoại tuyến. Nhãn tham chiếu không được đưa vào bước xếp hạng.}
+\label{fig:eval-flow}
+\end{figure}

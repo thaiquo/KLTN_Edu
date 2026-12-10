@@ -1,0 +1,1386 @@
+{
+  "schemaVersion": "p4-fix-final-statistics-v1",
+  "status": "AI_ASSISTED_HUMAN_APPROVED_FINAL_LABELS",
+  "finalHumanRelevanceInference": "LIMITED_BY_AI_ASSISTED_A_B_AND_NONBLIND_TEST",
+  "methods": "paired bootstrap percentile CI and paired sign-flip permutation; query and family-clustered units",
+  "familyDependence": "20 families, five variants each; TEST has five families, so low power",
+  "multipleComparisonCorrection": "Holm across 12 planned NDCG@5/Recall@5 comparisons per file and split",
+  "comparisons": {
+    "final": {
+      "TUNING": {
+        "B4_vs_B0_ndcg5": {
+          "queryPaired": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.051015129598841025,
+            "ci95": [
+              0.02511094427333244,
+              0.0784622959638324
+            ],
+            "permutationP2sided": 0.0009995002498750624,
+            "wins": 16,
+            "ties": 40,
+            "losses": 2,
+            "pairedStandardizedEffect": 0.496230667877954,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 0.01199400299850075
+          },
+          "familyClustered": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.051015129598841025,
+            "ci95": [
+              0.024320226448341236,
+              0.07924755990045446
+            ],
+            "permutationP2sided": 0.004997501249375313,
+            "wins": 16,
+            "ties": 40,
+            "losses": 2,
+            "pairedStandardizedEffect": 0.496230667877954,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 0.05997001499250375
+          }
+        },
+        "B4_vs_B0_recall5": {
+          "queryPaired": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 58,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 58,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_B1_ndcg5": {
+          "queryPaired": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.030592220180705166,
+            "ci95": [
+              0.01372501617099316,
+              0.04995199726979206
+            ],
+            "permutationP2sided": 0.0014992503748125937,
+            "wins": 11,
+            "ties": 47,
+            "losses": 0,
+            "pairedStandardizedEffect": 0.4272379267944274,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 0.01649175412293853
+          },
+          "familyClustered": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.030592220180705166,
+            "ci95": [
+              0.010086710153497876,
+              0.05396665456997253
+            ],
+            "permutationP2sided": 0.022988505747126436,
+            "wins": 11,
+            "ties": 47,
+            "losses": 0,
+            "pairedStandardizedEffect": 0.4272379267944274,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 0.25287356321839083
+          }
+        },
+        "B4_vs_B1_recall5": {
+          "queryPaired": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 58,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 58,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_B2_ndcg5": {
+          "queryPaired": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.011206923009015842,
+            "ci95": [
+              0.002049260430591661,
+              0.022498577511308394
+            ],
+            "permutationP2sided": 0.13343328335832083,
+            "wins": 4,
+            "ties": 54,
+            "losses": 0,
+            "pairedStandardizedEffect": 0.2644727584737081,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.011206923009015842,
+            "ci95": [
+              0.0,
+              0.0295084521656412
+            ],
+            "permutationP2sided": 0.4927536231884058,
+            "wins": 4,
+            "ties": 54,
+            "losses": 0,
+            "pairedStandardizedEffect": 0.2644727584737081,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_B2_recall5": {
+          "queryPaired": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 58,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 58,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_B3_ndcg5": {
+          "queryPaired": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.001984189794945269,
+            "ci95": [
+              -0.009721229289246293,
+              0.015389756353119892
+            ],
+            "permutationP2sided": 0.8620689655172413,
+            "wins": 2,
+            "ties": 54,
+            "losses": 2,
+            "pairedStandardizedEffect": 0.04139850539131449,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.001984189794945269,
+            "ci95": [
+              -0.01200900981574774,
+              0.015389756353119892
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 2,
+            "ties": 54,
+            "losses": 2,
+            "pairedStandardizedEffect": 0.04139850539131449,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_B3_recall5": {
+          "queryPaired": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 58,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 58,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_BM25_ndcg5": {
+          "queryPaired": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.0059480322324481335,
+            "ci95": [
+              -0.006864793286372815,
+              0.01902762920007362
+            ],
+            "permutationP2sided": 0.5332333833083458,
+            "wins": 4,
+            "ties": 52,
+            "losses": 2,
+            "pairedStandardizedEffect": 0.11772212814422622,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.0059480322324481335,
+            "ci95": [
+              -0.0028153486893475028,
+              0.016659218195259305
+            ],
+            "permutationP2sided": 0.38130934532733635,
+            "wins": 4,
+            "ties": 52,
+            "losses": 2,
+            "pairedStandardizedEffect": 0.11772212814422622,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_BM25_recall5": {
+          "queryPaired": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 58,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 58,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_RRF_ndcg5": {
+          "queryPaired": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": -0.0006490993249123248,
+            "ci95": [
+              -0.011143374261311996,
+              0.009824325426706327
+            ],
+            "permutationP2sided": 0.7456271864067966,
+            "wins": 1,
+            "ties": 55,
+            "losses": 2,
+            "pairedStandardizedEffect": -0.016962377514029823,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": -0.0006490993249123248,
+            "ci95": [
+              -0.012399872541574607,
+              0.010275412286043775
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 1,
+            "ties": 55,
+            "losses": 2,
+            "pairedStandardizedEffect": -0.016962377514029823,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_RRF_recall5": {
+          "queryPaired": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 58,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 58,
+            "familyCount": 15,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 58,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        }
+      },
+      "TEST": {
+        "B4_vs_B0_ndcg5": {
+          "queryPaired": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.06176805621332611,
+            "ci95": [
+              0.019326757092120776,
+              0.11582660094543223
+            ],
+            "permutationP2sided": 0.06646676661669165,
+            "wins": 5,
+            "ties": 15,
+            "losses": 0,
+            "pairedStandardizedEffect": 0.5283168051578521,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 0.785607196401799
+          },
+          "familyClustered": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.06176805621332611,
+            "ci95": [
+              0.008090795680600088,
+              0.11629337603082303
+            ],
+            "permutationP2sided": 0.2538730634682659,
+            "wins": 5,
+            "ties": 15,
+            "losses": 0,
+            "pairedStandardizedEffect": 0.5283168051578521,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_B0_recall5": {
+          "queryPaired": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 20,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 20,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_B1_ndcg5": {
+          "queryPaired": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.026266854349737422,
+            "ci95": [
+              0.0,
+              0.05676071720116142
+            ],
+            "permutationP2sided": 0.24987506246876562,
+            "wins": 3,
+            "ties": 17,
+            "losses": 0,
+            "pairedStandardizedEffect": 0.40636377690577485,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.026266854349737422,
+            "ci95": [
+              0.0,
+              0.07880056304921226
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 3,
+            "ties": 17,
+            "losses": 0,
+            "pairedStandardizedEffect": 0.40636377690577485,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_B1_recall5": {
+          "queryPaired": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 20,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 20,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_B2_ndcg5": {
+          "queryPaired": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 20,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 20,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_B2_recall5": {
+          "queryPaired": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 20,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 20,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_B3_ndcg5": {
+          "queryPaired": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.0332229335086698,
+            "ci95": [
+              0.008090795680600088,
+              0.062558760925279
+            ],
+            "permutationP2sided": 0.06546726636681659,
+            "wins": 5,
+            "ties": 15,
+            "losses": 0,
+            "pairedStandardizedEffect": 0.4958979871065241,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 0.785607196401799
+          },
+          "familyClustered": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.0332229335086698,
+            "ci95": [
+              0.011042575720226423,
+              0.05413854843490839
+            ],
+            "permutationP2sided": 0.12293853073463268,
+            "wins": 5,
+            "ties": 15,
+            "losses": 0,
+            "pairedStandardizedEffect": 0.4958979871065241,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_B3_recall5": {
+          "queryPaired": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 20,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 20,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_BM25_ndcg5": {
+          "queryPaired": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.03251727324423147,
+            "ci95": [
+              0.006324784352746682,
+              0.0633914488339883
+            ],
+            "permutationP2sided": 0.06546726636681659,
+            "wins": 5,
+            "ties": 15,
+            "losses": 0,
+            "pairedStandardizedEffect": 0.4688901933380933,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 0.785607196401799
+          },
+          "familyClustered": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.03251727324423147,
+            "ci95": [
+              0.011042575720226423,
+              0.05272722790603173
+            ],
+            "permutationP2sided": 0.12293853073463268,
+            "wins": 5,
+            "ties": 15,
+            "losses": 0,
+            "pairedStandardizedEffect": 0.4688901933380933,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_BM25_recall5": {
+          "queryPaired": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 20,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 20,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_RRF_ndcg5": {
+          "queryPaired": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.022318216112715828,
+            "ci95": [
+              0.0,
+              0.05035748950065569
+            ],
+            "permutationP2sided": 0.2493753123438281,
+            "wins": 3,
+            "ties": 17,
+            "losses": 0,
+            "pairedStandardizedEffect": 0.37468912393680925,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.022318216112715828,
+            "ci95": [
+              0.0,
+              0.04908601979952576
+            ],
+            "permutationP2sided": 0.5082458770614693,
+            "wins": 3,
+            "ties": 17,
+            "losses": 0,
+            "pairedStandardizedEffect": 0.37468912393680925,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_RRF_recall5": {
+          "queryPaired": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 20,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 20,
+            "familyCount": 5,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 20,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        }
+      },
+      "ALL": {
+        "B4_vs_B0_ndcg5": {
+          "queryPaired": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.05377229026922181,
+            "ci95": [
+              0.03157250143972099,
+              0.07867798810244189
+            ],
+            "permutationP2sided": 0.0004997501249375312,
+            "wins": 21,
+            "ties": 55,
+            "losses": 2,
+            "pairedStandardizedEffect": 0.5076706578358762,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 0.005997001499250375
+          },
+          "familyClustered": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.05377229026922181,
+            "ci95": [
+              0.02881821764375616,
+              0.07899683152404477
+            ],
+            "permutationP2sided": 0.0009995002498750624,
+            "wins": 21,
+            "ties": 55,
+            "losses": 2,
+            "pairedStandardizedEffect": 0.5076706578358762,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 0.01199400299850075
+          }
+        },
+        "B4_vs_B0_recall5": {
+          "queryPaired": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 78,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 78,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_B1_ndcg5": {
+          "queryPaired": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.029483152018918563,
+            "ci95": [
+              0.015181196178422418,
+              0.04554023400575391
+            ],
+            "permutationP2sided": 0.0004997501249375312,
+            "wins": 14,
+            "ties": 64,
+            "losses": 0,
+            "pairedStandardizedEffect": 0.4242259649101067,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 0.005997001499250375
+          },
+          "familyClustered": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.029483152018918563,
+            "ci95": [
+              0.010838607714991975,
+              0.052293793282406374
+            ],
+            "permutationP2sided": 0.01899050474762619,
+            "wins": 14,
+            "ties": 64,
+            "losses": 0,
+            "pairedStandardizedEffect": 0.4242259649101067,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 0.20889555222388806
+          }
+        },
+        "B4_vs_B1_recall5": {
+          "queryPaired": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 78,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 78,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_B2_ndcg5": {
+          "queryPaired": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.008333353006704089,
+            "ci95": [
+              0.0015238090381322607,
+              0.017616410990420467
+            ],
+            "permutationP2sided": 0.12093953023488256,
+            "wins": 4,
+            "ties": 74,
+            "losses": 0,
+            "pairedStandardizedEffect": 0.22651406438350813,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.008333353006704089,
+            "ci95": [
+              0.0,
+              0.021843919135604524
+            ],
+            "permutationP2sided": 0.4912543728135932,
+            "wins": 4,
+            "ties": 74,
+            "losses": 0,
+            "pairedStandardizedEffect": 0.22651406438350813,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_B2_recall5": {
+          "queryPaired": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 78,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 78,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_B3_ndcg5": {
+          "queryPaired": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.009994124080515662,
+            "ci95": [
+              -0.0012771179551130235,
+              0.02256770780461562
+            ],
+            "permutationP2sided": 0.11644177911044477,
+            "wins": 7,
+            "ties": 69,
+            "losses": 2,
+            "pairedStandardizedEffect": 0.1825727646701925,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.009994124080515662,
+            "ci95": [
+              -0.003407088713338467,
+              0.022569071926911086
+            ],
+            "permutationP2sided": 0.16591704147926037,
+            "wins": 7,
+            "ties": 69,
+            "losses": 2,
+            "pairedStandardizedEffect": 0.1825727646701925,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_B3_recall5": {
+          "queryPaired": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 78,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 78,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_BM25_ndcg5": {
+          "queryPaired": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.0127606581329054,
+            "ci95": [
+              0.0013114633513127494,
+              0.025746374730993685
+            ],
+            "permutationP2sided": 0.04597701149425287,
+            "wins": 9,
+            "ties": 67,
+            "losses": 2,
+            "pairedStandardizedEffect": 0.22512684704167785,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 0.45977011494252873
+          },
+          "familyClustered": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.0127606581329054,
+            "ci95": [
+              0.0027452175166953756,
+              0.02359028049776742
+            ],
+            "permutationP2sided": 0.04097951024487756,
+            "wins": 9,
+            "ties": 67,
+            "losses": 2,
+            "pairedStandardizedEffect": 0.22512684704167785,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 0.4097951024487756
+          }
+        },
+        "B4_vs_BM25_recall5": {
+          "queryPaired": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 78,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 78,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_RRF_ndcg5": {
+          "queryPaired": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.00523995591550515,
+            "ci95": [
+              -0.004041687835251034,
+              0.01548961026757968
+            ],
+            "permutationP2sided": 0.37231384307846077,
+            "wins": 4,
+            "ties": 72,
+            "losses": 2,
+            "pairedStandardizedEffect": 0.11541201566220886,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.00523995591550515,
+            "ci95": [
+              -0.006071081163395954,
+              0.01658985273600458
+            ],
+            "permutationP2sided": 0.48075962018990503,
+            "wins": 4,
+            "ties": 72,
+            "losses": 2,
+            "pairedStandardizedEffect": 0.11541201566220886,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        },
+        "B4_vs_RRF_recall5": {
+          "queryPaired": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 78,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261205,
+            "holmAdjustedP": 1
+          },
+          "familyClustered": {
+            "pairCount": 78,
+            "familyCount": 20,
+            "meanDifference": 0.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "permutationP2sided": 1.0,
+            "wins": 0,
+            "ties": 78,
+            "losses": 0,
+            "pairedStandardizedEffect": null,
+            "bootstrapSamples": 2000,
+            "permutationSamples": 2000,
+            "seed": 20261206,
+            "holmAdjustedP": 1
+          }
+        }
+      }
+    }
+  }
+}

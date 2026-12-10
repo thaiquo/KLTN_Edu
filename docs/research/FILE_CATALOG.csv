@@ -1,0 +1,224 @@
+path,group,status,reason,sha256
+docs/research/P0_AI_MATCHING_REVIEW_AUDIT.md,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",4fccb375434d316ccde295c5336d05a75c81d35a429202957f67b6bae7693987
+docs/research/README.md,Hướng dẫn,KEEP,Điểm vào chung cho hồ sơ NCKH,514004c1682f3bef0ae3a348d7b65a270456cb56255187c07fb7bf7094e22bfb
+docs/research/archive/RELOCATION_MANIFEST.json,?nh x? di chuy?n,KEEP,"?nh x? 29 file t? ???ng d?n c? sang kho NCKH, gi? hash baseline P1",2b64f8533509f956f5934f695592e2143ac1c8a848b74536da81acab51572b2c
+docs/research/archive/ai-service-scripts/p4/annotation-guide-p5-v1.json,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",9f9c8cab0a9e63497c8bfc1520870396d6973e35245979b4a579fabdda12cb66
+docs/research/archive/ai-service-scripts/p4/annotation-guide-p5-v2.json,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",f84fa00c8c53bf959c188e29711bddf94d371897432ff4d62760b20a543849c6
+docs/research/archive/ai-service-scripts/p4/annotation-guide-v1.json,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",4801f7e25821f40456dffd18cd038dc29ef9a6b420c480f7808b2c83461445e5
+docs/research/archive/ai-service-scripts/p4/annotation-labels-a-v1.csv,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",0c5617d4c2425c99c895b3acbfc9d8b1b0b50bc2d7803cfe03dd8b2ddc34f14a
+docs/research/archive/ai-service-scripts/p4/annotation-labels-a-v2.csv,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",ec3aebc1a8e13deeb81ec706f9c1a2c93d30ccb34787b7f5c45beb56354b91fe
+docs/research/archive/ai-service-scripts/p4/annotation-labels-adjudicated-v1.csv,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",50a57379dcd302ab003e28d88909b46d2cec033228c7030025cd66d45b8585cd
+docs/research/archive/ai-service-scripts/p4/annotation-labels-adjudicated-v2.csv,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",e087dbf885c39edf894e39a507e42efb8fabb26e5b0cc4c38d2540e63e28c8e6
+docs/research/archive/ai-service-scripts/p4/annotation-labels-b-v1.csv,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",e244a7a7ebf23432fe701267578666388e8352df9583189193f5100b1009a8a2
+docs/research/archive/ai-service-scripts/p4/annotation-labels-b-v2.csv,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",7f9e066e64c7544020a324498e8b796a14e3e81bbd28346a44909e3c4500b6b5
+docs/research/archive/ai-service-scripts/p4/annotation-labels-llm-judge-v2.csv,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",97dbba8377f772ee270b4a09c6c467700da70a88f2aa14ef2ce2edcad06764ff
+docs/research/archive/ai-service-scripts/p4/annotation-package-v1.json,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",c00791acbd91cbfe4d887d97b62bf92aa6d60180e35c47ec5663ff78ecc989c4
+docs/research/archive/ai-service-scripts/p4/annotation-package-v2.json,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",697f4528275e3970daa5bc6a908d2a44584bdd9b70e2a6b909a16efc3035122d
+docs/research/archive/ai-service-scripts/p4/candidate-snapshot.mjs,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",bd0d647b0ccb1707efdf47d38956e70ff84e2fe27e505cbc2ab0bea5bd2c4213
+docs/research/archive/ai-service-scripts/p4/candidate-snapshot.test.mjs,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",1a73103720e4e629c9b935ac1b405d32e59b3681c60f4336d4917d71ebe8acd3
+docs/research/archive/ai-service-scripts/p4/dataset-schema-v1.json,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",e504416c55b432d6c9ffc72a366b9cc044c403897e24be55a8f1101e7c191bfe
+docs/research/archive/ai-service-scripts/p4/dataset-v1.mjs,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",81a268000a5d302e6eacdba85a7befcf5690538338f2fcf59d9c00399983f8e1
+docs/research/archive/ai-service-scripts/p4/p4-analysis-probes.mjs,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",480071504f2dc776c5bea7a46597c2d55709f110726d795c9e922b03a9603b16
+docs/research/archive/ai-service-scripts/p4/p4-evaluation.mjs,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",63d422416a302cff9cfe5ff55690d00684cd6edbb1a80dae190f9ca3917705db
+docs/research/archive/ai-service-scripts/p4/p4-evaluator.mjs,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",d9937fa9aa0604077a4ac52a61799a2641c5c089abc60415ef057d0ea408e473
+docs/research/archive/ai-service-scripts/p4/p4-evaluator.test.mjs,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",1bef7b85620dff1332a416555b35f4b99c643e8e7cf7e0951bb1be8aa9811801
+docs/research/archive/ai-service-scripts/p4/p4-metrics.mjs,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",0acabbd6cdedf69d20b2e37188661606a53b39ed686323a1690a63655be825ae
+docs/research/archive/ai-service-scripts/p4/p4-metrics.test.mjs,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",3ba0f4a984522285a05ac9c5602c8a8fd53439596c19daafa80a089793b0662e
+docs/research/archive/ai-service-scripts/p4/p5-annotation-package.mjs,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",c805f05cd7e5fb06923bf5ea4e4468f9d8183f9e3bf557bd95e74054e5fa051d
+docs/research/archive/ai-service-scripts/p4/p5-annotation-validate.mjs,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",f1e1e06c45aa8f3c4b974146ea53bdc8508cdd25208abce1dfd2a31c97e0a724
+docs/research/archive/ai-service-scripts/p4/p5-runtime-candidate-verify.mjs,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",ce50092a8e332ea787b309448331d2c078069272c883c105cecc7c132e336b74
+docs/research/archive/ai-service-scripts/p4/reproducibility-manifest-p5-v2.json,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",7ecc2b2df80266bf436029d5ccb54696237f14802d2f351f4fadad86b90de022
+docs/research/archive/ai-service-scripts/p4/reproducibility-manifest-v1.json,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",6019619ee08f7f107165d854d3d2f69608ae6c45c0c4fb4ee689164f81c42d2b
+docs/research/archive/ai-service-scripts/tutor-matching-benchmark.mjs,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",51ca2364c8d6eddff44507794e0bf5bc39b5ef28c3e5c6569b683fbb995cf394
+docs/research/archive/ai-service-scripts/tutor-matching-nlp-probes.mjs,L?u tr? script AI service,ARCHIVE,"Chuy?n v? tr?, gi? nguy?n byte; xem archive/RELOCATION_MANIFEST.json. M?t s? file v?n ???c script t?i l?p d?ng",edff3e8e75a37a8b78a047ec10915f738377f9eed02d8dddcbebf6abd81dd3cc
+docs/research/archive/initial-audit/CONSOLIDATED_INITIAL_AUDIT.md,Audit ban ??u l?u tr?,ARCHIVE,H?p nh?t nguy?n n?i dung 7 b?o c?o audit l?ch s?; t?n v? SHA-256 ngu?n n?m trong t?ng ph?n,7a4decf3f1d58ea7b0a98fc79b704dcdf99e88ae26bfca9f38d5185ae29a9b20
+docs/research/p1/P1_BASELINE_FREEZE_REPORT.md,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",9801f51a8fd568673d9b651158654ae2034d4b988d90b732189c9fb9d9df4d86
+docs/research/p1/P2_READINESS_CHECKLIST.md,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",a074d0dde141c181e54250c5238c1002af639f9a0edff3755c16b703ca796310
+docs/research/p1/baseline-manifest.json,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",0082fb79e674b0ff2aeaab7e6f9e4c89077bc8e0298d902f28c5a452f935c05d
+docs/research/p1/experiment-data-protocol.md,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",77239d33643f2bae0d44ba9661f524160db07625e2a9e174a9eee659b307c08c
+docs/research/p1/qdrant-current-inventory.json,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",a119e0d474970444bad64145ef4aab5f7e4948c37bf445e02ffc3556b0c8b680
+docs/research/p2/P2_ADJUDICATION.csv,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",818c285d332fa3f8473936d0b37806d240913d8d4ff7f41c7c18623c7a41ae5d
+docs/research/p2/P2_ANNOTATION_A.csv,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",2c20c37961c39bd246762725d7976b086ab0ddedcadadab472bb37f203dcb0e8
+docs/research/p2/P2_ANNOTATION_B.csv,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",2c20c37961c39bd246762725d7976b086ab0ddedcadadab472bb37f203dcb0e8
+docs/research/p2/P2_ANNOTATION_GUIDELINES.md,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",40709a65ebf382dced8c0dccc42925ab66f728fda2d5f98a0b1d3ea4a11a3403
+docs/research/p2/P2_CANDIDATE_SNAPSHOT.json,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",8564f4df5b32e087bcaaadfb0228cfd0156f4b38558c29ca7af429aef3dcb23d
+docs/research/p2/P2_DATASET_MANIFEST.json,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",b8f6c517f9281241fefe331aa209868ee24b64acf08aac32f3ebff2e7ab68af5
+docs/research/p2/P2_DATA_EXPANSION_REPORT.md,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",cc647a3acf3683fe1c77e44a7eacfcf179653ed68cf0870201ebcb31f14ed6c0
+docs/research/p2/P2_KLTN_DATA_INTEGRATION_REPORT.md,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",af8aa384a617e0828e1553ef20fd14e32ee862f9e463fcd2dbf8db06d262b706
+docs/research/p2/P2_QDRANT_INVENTORY.json,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",b32e1970a449564bd83aa62b88216840ba06576c87e0a12628befae5e8e01388
+docs/research/p2/P2_QUERIES.json,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",1903d08d7293c1d8e1a879c1cfb671806def6ab18d3016aaa45e2d8ef60fc5c1
+docs/research/p2/P2_READINESS_FOR_P3.md,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",aa4684716a290200b176271ac074f33f794366faf3a5731e9399ceef5857cef0
+docs/research/p2/P2_SPLIT_MANIFEST.json,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",496ecdc232280c93c5a3784ad8e18f5b51523c3c215c57eaa989767e4261c284
+docs/research/p2/kltn-v2/adjudication.csv,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",818c285d332fa3f8473936d0b37806d240913d8d4ff7f41c7c18623c7a41ae5d
+docs/research/p2/kltn-v2/annotation-a-reviewed.csv,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",458924217ac3cc7de63d1514eb73061af44ad6de34fb6d53688c3319f76690cc
+docs/research/p2/kltn-v2/annotation-a.csv,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",d382126ce95b3f184596b9dc50a5c53d883e24f9268704664b7b2855d3bf316e
+docs/research/p2/kltn-v2/annotation-b-reviewed.csv,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",c2f996c271b61a7d2752d8d3941bf0cf1151a4362fb353b74a758006d2a22a6a
+docs/research/p2/kltn-v2/annotation-b.csv,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",d382126ce95b3f184596b9dc50a5c53d883e24f9268704664b7b2855d3bf316e
+docs/research/p2/kltn-v2/candidate-snapshot.json,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",fd1bb476b0f25b4e8e9eb3c9a9cba99d8ea43da2d22c14ac0a81c46d9e79d9c1
+docs/research/p2/kltn-v2/manifest.json,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",70f8a799035c309dabf093b819a90eca4ca4dbe376ab1fce8eca0e9205d37409
+docs/research/p2/kltn-v2/qdrant-inventory.json,P0-P2,ARCHIVE,"Baseline, dataset, nhãn hoặc báo cáo lịch sử cần giữ nguyên",0e670f2ea586f7efe4bb5bb55920223bbd0587df79d0de5a5ab1a9f1b262a4a3
+docs/research/p3/P3_EXTRACTION_RESULTS.json,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",72c6a1dc011329c851738f873c5edcc2def299e6d7c8bd749ac2faff8dbcb9d1
+docs/research/p3/P3_FIELD_METRICS.json,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",dad278b1b5f262abe375dcc0d3327a30a019474ed01cfdc2920f3565ef63b293
+docs/research/p3/P3_GEMINI_EXTRACTION_REPORT.md,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",b3dfced5a9829539f780def494eb07c368936935692968bd991de49620347093
+docs/research/p3/P3_GOLD_REFERENCE.json,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",5099f1e233526cf40d47379f50b66ccaed825e5e92f086fb7eccb03dcc0a25e8
+docs/research/p3/P3_NEGATION_ANALYSIS.md,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",b138a51363f5855e87a3e3f6269d09cc8ae656ab2d9338a74913c5a8cbff717c
+docs/research/p3/P3_READINESS_FOR_P4.md,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",989e8420e5fe8b52ab8783eb5138c85e95f06809834e1a7b178b0164c4ae6d34
+docs/research/p3/fix/P3_FIX_BASELINE_HASHES.json,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",50599e0b12fd198ce79cd30634c5f83133616911cbb91342563228e00bd7d6ad
+docs/research/p3/fix/P3_FIX_BEFORE_AFTER.md,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",a17bd5927915ae018da0e7e1352470da762e00dff55e437108463c45150d372b
+docs/research/p3/fix/P3_FIX_BUILD_PROVENANCE.json,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",2b5b9d0b46d2fd5ddf59d808304314bc41b78f3150d7d9cc9874f2502cc55229
+docs/research/p3/fix/P3_FIX_E2E_EVIDENCE.json,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",2536272254b205374c78cae57b2b93b3b68c92d1fc691caec9425ff1133e327e
+docs/research/p3/fix/P3_FIX_FIELD_METRICS.json,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",32bc840961a4f0aa730e7e170dfb1d3151346def7de6f0595f30f9cb82cc76ef
+docs/research/p3/fix/P3_FIX_PRELIMINARY_RUNTIME.json,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",749688adc6047bc536f361e90e3483159334a8c33bb29e4c5ad68657a76da87b
+docs/research/p3/fix/P3_FIX_RAW_GEMINI.json,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",4543286ed2f0cf1fe4f70f89f1013c556cb747ec8f0410e4096c54a5ea33fa54
+docs/research/p3/fix/P3_FIX_READINESS_FOR_P4.md,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",c696ac2f2a0bd99f81df7ae04fdc5868e7479f2e59de144115c7abe3c3313ef2
+docs/research/p3/fix/P3_FIX_REGRESSION_RESULTS.md,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",cf8140a2370ea75e9b4c874741bd6c2cef77fa898fdea41b03cafce6edf405a5
+docs/research/p3/fix/P3_FIX_REPORT.md,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",009fbbf4ac4c8eb4e428b7de9b5b62c1af463f919c0ccd0799c8c83fde04487c
+docs/research/p3/fix/P3_FIX_RUNTIME_RESULTS.json,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",37804777d2ea20ae2d92d5d44958a87e043e422d336c4ca78bca84fd25f05df1
+docs/research/p3/fix/P3_RAW_GEMINI_OBSERVABILITY.md,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",c5d6517d4103af4ed891c3c7ff8eb61dad89b4a10688e03c8cc50debd48ceaa6
+docs/research/p3/fix/e2e/01-query.png,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",23cc1c58b54f4f89430dbe2d5556f062d5e28413b471f50c7bbf17aba235b332
+docs/research/p3/fix/e2e/02-clarification.png,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",b2c76b8fec30d8f01ec43d7565e51d3a4eef80890e44fcf65a40d9edc56abe8d
+docs/research/p3/fix/e2e/03-review-confirmed.png,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",81aa2e8dbb0c10f8e933d3b8a64b7550cfac9b05f51da3b18e361f185a3abb6d
+docs/research/p3/fix/e2e/04-results.png,P3,ARCHIVE,"Phản hồi, metric và bằng chứng thực nghiệm lịch sử",2f545c645d2f15306999046d7a444657b0852b04055c560ed8ee13629d2f6d19
+docs/research/p3/gold-review-finalization/KLTN_SECTION_4_5_DRAFT.md,P3 Gold review,KEEP,"Workbook, đề xuất và audit đang cần cho quyết định Gold FINAL",6cff876e5c0c406d896c8c7cf73b76aab766edf305f722bceb4544a669851204
+docs/research/p3/gold-review-finalization/P3_EXPLORATORY_METRIC_TABLE.csv,P3 Gold review,KEEP,"Workbook, đề xuất và audit đang cần cho quyết định Gold FINAL",77edb848c90031e0614b86f649dab014fdc17de2445dea55e93aca9adf151194
+docs/research/p3/gold-review-finalization/P3_GOLD_CHANGELOG.md,P3 Gold review,KEEP,"Workbook, đề xuất và audit đang cần cho quyết định Gold FINAL",4014b9bd37dbc5d402086809bd20983896a9c7ef57c208fdfbe86e1139c45648
+docs/research/p3/gold-review-finalization/P3_GOLD_REVIEW_AUDIT.json,P3 Gold review,KEEP,"Workbook, đề xuất và audit đang cần cho quyết định Gold FINAL",c1c3b2354717cc36eb3480a862d3d466751726b639cf54dd64183a23820e4c5a
+docs/research/p3/gold-review-finalization/P3_GOLD_REVIEW_CASES.csv,P3 Gold review,KEEP,"Workbook, đề xuất và audit đang cần cho quyết định Gold FINAL",e8511d8adde730970a2a8620dd78c54d5f9857fd6a84db66bbfda7f3f4a9a5db
+docs/research/p3/gold-review-finalization/P3_GOLD_REVIEW_MANIFEST.json,P3 Gold review,KEEP,"Workbook, đề xuất và audit đang cần cho quyết định Gold FINAL",873c3801d4c88aa845fed1b5caf1567157529d34f4f6ff95b766bb16952211f9
+docs/research/p3/gold-review-finalization/P3_GOLD_REVIEW_PENDING.xlsx,P3 Gold review,KEEP,"Workbook, đề xuất và audit đang cần cho quyết định Gold FINAL",2d52c850fe4ff3d9792f9333b848ae8ef91a1d8a28a7afe2e09c7d7a2d626c51
+docs/research/p3/gold-review-finalization/P3_GOLD_REVIEW_REPORT.md,P3 Gold review,KEEP,"Workbook, đề xuất và audit đang cần cho quyết định Gold FINAL",e192ca2cfdac88d6999cfae2029b4a817c2b722b1b1654f87e5d9dd5fb96f14a
+docs/research/p3/gold-review-finalization/SPRING_BOOT_GOLD_DECISION_REPORT.md,P3 Gold review,KEEP,"Workbook, đề xuất và audit đang cần cho quyết định Gold FINAL",083d615f79658ce58c7d146fede91bf5ced6d6fdb6e3496e0b4c49aa2ef0a83c
+docs/research/p4/P4_ABLATION_RESULTS.json,P4 exploratory,ARCHIVE,Benchmark và báo cáo trước khi chốt adjudication,35685a135d846a681f9c192a7032fd8832afd40e367af6a2bf69b4e8bc35c3b4
+docs/research/p4/P4_ANNOTATION_AGREEMENT_REPORT.md,P4 exploratory,ARCHIVE,Benchmark và báo cáo trước khi chốt adjudication,f0e5bba33b5fd3dc7d98f4e8d6f4db0efa906661ac12398dfb283203ea2d5d43
+docs/research/p4/P4_ANNOTATION_AUDIT.json,P4 exploratory,ARCHIVE,Benchmark và báo cáo trước khi chốt adjudication,222205b8ba5cf40cac8d0ae129b953faf0e81b09927cb69c00361e11d09b71c6
+docs/research/p4/P4_BENCHMARK_RESULTS.json,P4 exploratory,ARCHIVE,Benchmark và báo cáo trước khi chốt adjudication,7ecb9d36a21d1222c77ec780f1bbd877d79bc57b0824d2a5c14beedcd40172fe
+docs/research/p4/P4_DISAGREEMENTS_NEED_ADJUDICATION.csv,P4 exploratory,ARCHIVE,Benchmark và báo cáo trước khi chốt adjudication,b929a708a92b01a80e51e4c58891ab94db157c2114d09abb9e10de678cbf8312
+docs/research/p4/P4_EVALUATION_REPORT.md,P4 exploratory,ARCHIVE,Benchmark và báo cáo trước khi chốt adjudication,00398ae1cc8625d3963c2f5b5504365a285ab9d7ce87f2f00e07b983bab296e2
+docs/research/p4/P4_READINESS_FOR_P5.md,P4 exploratory,ARCHIVE,Benchmark và báo cáo trước khi chốt adjudication,a4340ede7439c1d6fa305409c377df5409dd38854e6d29f1e758319fb6a820e4
+docs/research/p4/P4_REPRODUCIBILITY_MANIFEST.json,P4 exploratory,ARCHIVE,Benchmark và báo cáo trước khi chốt adjudication,a965b47d4532777baf2bf23607545522e6403bbbc845bbef06993637ce6f6eb1
+docs/research/p4/P4_RUNTIME_CAPTURE.json,P4 exploratory,ARCHIVE,Benchmark và báo cáo trước khi chốt adjudication,4fcc37d8c8f51ffa7daa638295a101ddbc1e8811d6b58cee5ea39d1e1f6011bc
+docs/research/p4/P4_SEMANTIC_CAPTURE.json,P4 exploratory,ARCHIVE,Benchmark và báo cáo trước khi chốt adjudication,31958825cbbafa9ded67c7ce7e230a4787011b07bd0148371fe41ac64fc2970f
+docs/research/p4/P4_SENSITIVITY_RESULTS.json,P4 exploratory,ARCHIVE,Benchmark và báo cáo trước khi chốt adjudication,c68d0e7e9cedf0d413cadc3c9756c98b68582982e39836a09ad08bcbf7280ecb
+docs/research/p4/P4_STATISTICAL_TESTS.json,P4 exploratory,ARCHIVE,Benchmark và báo cáo trước khi chốt adjudication,0bb8344c7792eb621b8c50139319d9ddea83cdf6d14c790563fe0bc1016d2fff
+docs/research/p4/fix/P4_ADJUDICATION_APPROVED.csv,P4-FIX,KEEP,"Nhãn, manifest, đánh giá hoặc provenance đã chốt",1b656b29fd5afe7b557336e179e8f0e5dd5e9b30a3c9042b49486eab57c481ef
+docs/research/p4/fix/P4_AI_ADJUDICATION_PILOT_REJECTED.csv,P4-FIX,ARCHIVE,B?ng ch?ng tr??c khi duy?t nh?n ho?c pilot b? lo?i; kh?ng ph?i k?t qu? cu?i,446679867f3967fd47a3c7ae09a4fbbff88d2d062c4be2548b60e680473fcb33
+docs/research/p4/fix/P4_AI_ADJUDICATION_PILOT_REJECTED.json,P4-FIX,ARCHIVE,B?ng ch?ng tr??c khi duy?t nh?n ho?c pilot b? lo?i; kh?ng ph?i k?t qu? cu?i,64c227571b5b77043be79fa7a2c1f83a7421e22d523e4f5e8280db725eaa06e3
+docs/research/p4/fix/P4_AI_ADJUDICATION_PROPOSALS.csv,P4-FIX,KEEP,"Nhãn, manifest, đánh giá hoặc provenance đã chốt",5beac4f8b14f71cce1f219e7bf310a2b5cefd92b7806f20a195bed3aaa4a6188
+docs/research/p4/fix/P4_AI_ADJUDICATION_PROPOSALS.json,P4-FIX,KEEP,"Nhãn, manifest, đánh giá hoặc provenance đã chốt",6b9186aaa9c250a6db02d9e589c383dd7b34fc880277a366cc0978b10debc0f8
+docs/research/p4/fix/P4_AI_ASSISTED_ADJUDICATION_REVIEW.xlsx,P4-FIX,KEEP,"Nhãn, manifest, đánh giá hoặc provenance đã chốt",79c6a7efed211fcb8f79439badcf763cb455b38a7186c4cf8dc200637c037a43
+docs/research/p4/fix/P4_FINAL_RELEVANCE_LABELS.csv,P4-FIX,KEEP,"Nhãn, manifest, đánh giá hoặc provenance đã chốt",1b656b29fd5afe7b557336e179e8f0e5dd5e9b30a3c9042b49486eab57c481ef
+docs/research/p4/fix/P4_FIX_ABLATION.json,P4-FIX,KEEP,"Nhãn, manifest, đánh giá hoặc provenance đã chốt",0be81a4c9d42cf49bf3cc0234bb942e3c22fc280e020ddfab23671ce73d5c92b
+docs/research/p4/fix/P4_FIX_ADJUDICATION_FINAL_MANIFEST.json,P4-FIX,KEEP,"Nhãn, manifest, đánh giá hoặc provenance đã chốt",9595fe2bf0d0c6224f39636d7a0a926f97fd15da4b99f247e67747a6fc003714
+docs/research/p4/fix/P4_FIX_BASELINE_HASHES.json,P4-FIX,KEEP,"Nhãn, manifest, đánh giá hoặc provenance đã chốt",45dafcacab2bc7442166f0650b3fc078a23daa2a02c487343d9628cc0da76e6b
+docs/research/p4/fix/P4_FIX_BEFORE_AFTER.md,P4-FIX,KEEP,"Nhãn, manifest, đánh giá hoặc provenance đã chốt",6a1f449248de63cfa8edfad226b0991bb4495c49dcbaf3ea6d70c8b807a13f21
+docs/research/p4/fix/P4_FIX_BENCHMARK.json,P4-FIX,KEEP,"Nhãn, manifest, đánh giá hoặc provenance đã chốt",e48c5a194efafa5dcef4fa1a2fbb2394621cd3d366591938e2284be784289c2b
+docs/research/p4/fix/P4_FIX_FINAL_EVALUATION.json,P4-FIX,KEEP,"Nhãn, manifest, đánh giá hoặc provenance đã chốt",ef49dda6f537f365edcbde5d25a368f26523f66458bb5a4341ab227c0d8a6a63
+docs/research/p4/fix/P4_FIX_FINAL_STATISTICS.json,P4-FIX,KEEP,"Nhãn, manifest, đánh giá hoặc provenance đã chốt",cffb60e01d8693b1fc3d0797639b678c5787a94719c0d52285713e97b2f63a6e
+docs/research/p4/fix/P4_FIX_READINESS_FOR_P5.md,P4-FIX,KEEP,"Nhãn, manifest, đánh giá hoặc provenance đã chốt",1a7260ccf5a5a4897f6d64784635bcf037f59343940cbb140c0c09f9ba39eb73
+docs/research/p4/fix/P4_FIX_REGRESSION.md,P4-FIX,KEEP,"Nhãn, manifest, đánh giá hoặc provenance đã chốt",ab57abbab85b8d315ac53d34453e9656e4cd2dd9c4380339f913c30290521077
+docs/research/p4/fix/P4_FIX_REPORT.md,P4-FIX,KEEP,"Nhãn, manifest, đánh giá hoặc provenance đã chốt",3fe516b2f62f31f026d31f1cae0d25c17fb994947c3287aa9fdd73a625e39977
+docs/research/p4/fix/P4_FIX_REPRODUCIBILITY.json,P4-FIX,ARCHIVE,B?ng ch?ng tr??c khi duy?t nh?n ho?c pilot b? lo?i; kh?ng ph?i k?t qu? cu?i,b7e58bd870f6c813b3669fea5a8479b5c5dfe099d756d96063dadcf9096a73bc
+docs/research/p4/fix/P4_FIX_RUNTIME_ASSERTIONS.json,P4-FIX,KEEP,"Nhãn, manifest, đánh giá hoặc provenance đã chốt",0f8609905bb356ad7d17072c0732986bd3404939861afa29c2b57208f6bc9613
+docs/research/p4/fix/P4_FIX_RUNTIME_CAPTURE.json,P4-FIX,KEEP,"Nhãn, manifest, đánh giá hoặc provenance đã chốt",fe9e9feb7a6633b8b94b0c20c0e38f594011936afc05e03f8529ff4ac95d820f
+docs/research/p4/fix/P4_FIX_SENSITIVITY.json,P4-FIX,KEEP,"Nhãn, manifest, đánh giá hoặc provenance đã chốt",4af3f7c3b73eec2aa598a924e74a0f1e8489eb3706216fb4b6bd05e21cacf839
+docs/research/p4/fix/P4_FIX_STATISTICS.json,P4-FIX,ARCHIVE,B?ng ch?ng tr??c khi duy?t nh?n ho?c pilot b? lo?i; kh?ng ph?i k?t qu? cu?i,ea227850b9fbe14ef00c223bffc85a9bc148e449fb8c2745725a138bb25087e2
+docs/research/p5/final/P5_ANNOTATION_PROVENANCE.md,P5 final,KEEP,"Holdout, nhãn, đánh giá và manifest P5",59e730ce23a208b987a63abb1a02038561137587fee6669630052001136f6633
+docs/research/p5/final/P5_BENCHMARK_RESULTS.json,P5 final,KEEP,"Holdout, nhãn, đánh giá và manifest P5",f0e9d298b42e76763ebd580b49414daad2016ed63692172d38d43736241ba7e2
+docs/research/p5/final/P5_BENCHMARK_RESULTS_PRELABEL.json,P5 final,ARCHIVE,Bi?u m?u ho?c k?t qu? tr??c nh?n ???c duy?t; gi? ?? ki?m ch?ng provenance,10e02f4d247e8a06e3231df9bc4a389a8b4c1f1ca8c0787eb81d3f68033b8977
+docs/research/p5/final/P5_CANDIDATE_SNAPSHOT.json,P5 final,KEEP,"Holdout, nhãn, đánh giá và manifest P5",9f66d3f2a50f22d3bb1c5dd4128be2336154ccd7b565774f71e1df875bdc104b
+docs/research/p5/final/P5_CANDIDATE_SNAPSHOT_META.json,P5 final,KEEP,"Holdout, nhãn, đánh giá và manifest P5",9706ad3a1c4191ae9da53a36909f6e59850650d5941f94cf31b2687c9a62880d
+docs/research/p5/final/P5_FINAL_HOLDOUT_LABELS.csv,P5 final,KEEP,"Holdout, nhãn, đánh giá và manifest P5",d41e73a873e4907f232f8ff204b50f5d6de171bbe69549802923e7c650376eaf
+docs/research/p5/final/P5_FINAL_RESEARCH_EVALUATION.md,P5 final,KEEP,"Holdout, nhãn, đánh giá và manifest P5",0abdff7c312fe3002d9ee785adfae83f0f7a0cc96d26f70ba0587a398d8170a8
+docs/research/p5/final/P5_HOLDOUT_LABEL_REVIEW.xlsx,P5 final,ARCHIVE,Bi?u m?u ho?c k?t qu? tr??c nh?n ???c duy?t; gi? ?? ki?m ch?ng provenance,61cba36d9eba6da2e418529ea66778f25899934d6d3f179a6994e10387892d43
+docs/research/p5/final/P5_HOLDOUT_LABEL_REVIEW_SUBMITTED.xlsx,P5 final,KEEP,"Holdout, nhãn, đánh giá và manifest P5",36048ee2171c438b44e36fdf5cfcc9142793b4e4e506373244e27b736876baf1
+docs/research/p5/final/P5_HOLDOUT_PROTOCOL.md,P5 final,KEEP,"Holdout, nhãn, đánh giá và manifest P5",82f5fa4b67026e9f9c13daca0ed0357af3d3485fb6504ab23c3bdd0934d8cb4e
+docs/research/p5/final/P5_HOLDOUT_QUERIES.json,P5 final,KEEP,"Holdout, nhãn, đánh giá và manifest P5",50278960214219caaf8039991378ea6952bf0dcc87109fcf032e62195c7de84b
+docs/research/p5/final/P5_LABEL_SUBMISSION_VALIDATION.json,P5 final,KEEP,"Holdout, nhãn, đánh giá và manifest P5",05cb39dbb773eadf329e8a206f1dc5e2fd2d44453e683ff4cc240b89a728bc97
+docs/research/p5/final/P5_LATENCY_RESULTS.json,P5 final,KEEP,"Holdout, nhãn, đánh giá và manifest P5",951a1bc01d69704b3e1a6684eed3a829ddd6bb46277413be94c1f0f527765d77
+docs/research/p5/final/P5_READINESS_FOR_PAPER.md,P5 final,KEEP,"Holdout, nhãn, đánh giá và manifest P5",a9b35f787d621d5820942be9d34458ca36119870f06ba1ec1f5e965f9e0f8897
+docs/research/p5/final/P5_REPRODUCIBILITY_MANIFEST.json,P5 final,KEEP,"Holdout, nhãn, đánh giá và manifest P5",d1cf0a1df65a415a874685e81d0d78361bb91ced5944ff70a58be9a27642c5ee
+docs/research/p5/final/P5_REPRODUCIBILITY_MANIFEST_PRELABEL.json,P5 final,ARCHIVE,Bi?u m?u ho?c k?t qu? tr??c nh?n ???c duy?t; gi? ?? ki?m ch?ng provenance,a16f2812c7672dcd7e5b1e15d3dea6c77b06a809efb846ff73c6388e3830169e
+docs/research/p5/final/P5_REVIEWER_RESPONSE_MATRIX.md,P5 final,KEEP,"Holdout, nhãn, đánh giá và manifest P5",313f43b331602e4de87ff71253fff05817d78e50ac75526b4ec859e79d826bda
+docs/research/p5/final/P5_RUNTIME_CAPTURE.json,P5 final,KEEP,"Holdout, nhãn, đánh giá và manifest P5",0dce5cba983e0e9aee65fd2d7a12c8ad0df084fdcd34a5b05dd303ef588c2932
+docs/research/p5/final/P5_STATISTICAL_TESTS.json,P5 final,KEEP,"Holdout, nhãn, đánh giá và manifest P5",ecfbba9e29058bf36edaca99b19d20e0de541b370b236c145caf5f74b78d5d4f
+docs/research/p5/final/P5_STATISTICAL_TESTS_PRELABEL.json,P5 final,ARCHIVE,Bi?u m?u ho?c k?t qu? tr??c nh?n ???c duy?t; gi? ?? ki?m ch?ng provenance,1f22593aea1b3c5662c6abe67ac871401354b82719e6f4fa6f51a368c0875254
+docs/research/p5/paper/EduConnect-SSRC-P5-Overleaf-revised.zip,Bài báo sửa,KEEP,"Nguồn bài báo, preview hoặc audit bản sửa hiện có",ac1ff5504c9486e2ff95be7a78f041e1fa94dffd01676809aa57fe18c2e8f906
+docs/research/p5/paper/EduConnect-SSRC-P5-preview.pdf,Bài báo sửa,KEEP,"Nguồn bài báo, preview hoặc audit bản sửa hiện có",cd6d8bbf90e0948394c260d3c4236592e7e0a65a7ba95aeaca8f76e62c334fb2
+docs/research/p5/paper/PAPER_REVISION_AUDIT.md,Bài báo sửa,KEEP,"Nguồn bài báo, preview hoặc audit bản sửa hiện có",ccdc7796250e1a90d76af30a289e4caa963018b52ec98c08a43d64a21ca90aa8
+docs/research/p5/paper/overleaf-revision/README.txt,Bài báo sửa,KEEP,"Nguồn bài báo, preview hoặc audit bản sửa hiện có",65f2326f26e3957ccfdd8394d08878e6ea0c26690023f62fabe39c7176679e18
+docs/research/p5/paper/overleaf-revision/main.tex,Bài báo sửa,KEEP,"Nguồn bài báo, preview hoặc audit bản sửa hiện có",3d1424e14ece414c8dc9c4f21ebe38b2ea7da7c66dc5809234d2a4abeca05e44
+docs/research/p5/paper/overleaf-source/README.txt,Bài báo gốc,ARCHIVE,Nguồn Overleaf phiên bản cũ để đối chiếu sửa bài,c4721b8ccd4344055db25d8f2611be2b2ae472bf110c56904f843e31e92a53c5
+docs/research/p5/paper/overleaf-source/eval-flow.tex,Bài báo gốc,ARCHIVE,Nguồn Overleaf phiên bản cũ để đối chiếu sửa bài,3ad4bac7b27310894e619b58ac0ca534ee6d90690e81423b9bd91063024980c6
+docs/research/p5/paper/overleaf-source/extra.tex,Bài báo gốc,ARCHIVE,Nguồn Overleaf phiên bản cũ để đối chiếu sửa bài,40bb00cb1a4bf89eacb1b86ba49fee661978ba3d18cdb4c271c1f85d4481d1d3
+docs/research/p5/paper/overleaf-source/figures/empty-confirm.png,Bài báo gốc,ARCHIVE,Nguồn Overleaf phiên bản cũ để đối chiếu sửa bài,b4755cbbba8ef0b4dc04d40e8ba943834baef536ad39c643a94d037fcb891ec2
+docs/research/p5/paper/overleaf-source/figures/empty-result.png,Bài báo gốc,ARCHIVE,Nguồn Overleaf phiên bản cũ để đối chiếu sửa bài,66d5d9c73d2dab998944120ed30db68f925f623a372b7654eed6e93e4043a471
+docs/research/p5/paper/overleaf-source/figures/hard-confirm.png,Bài báo gốc,ARCHIVE,Nguồn Overleaf phiên bản cũ để đối chiếu sửa bài,b04e411c8e6cce8f52a27a0f10e7cc4f477a50857df3460efab866d97aff440a
+docs/research/p5/paper/overleaf-source/figures/hard-results.png,Bài báo gốc,ARCHIVE,Nguồn Overleaf phiên bản cũ để đối chiếu sửa bài,b2055dd0932d96536a9ca78b94f15602e706d86ed0b049819377d36cffded8b9
+docs/research/p5/paper/overleaf-source/figures/input.png,Bài báo gốc,ARCHIVE,Nguồn Overleaf phiên bản cũ để đối chiếu sửa bài,1c0c256ece044da6492d640e5c235466bca05ab1a0c059660f067341063282ac
+docs/research/p5/paper/overleaf-source/figures/soft-confirm.png,Bài báo gốc,ARCHIVE,Nguồn Overleaf phiên bản cũ để đối chiếu sửa bài,672d4bda4f43e5d0b8fa5f70f669afc4d29b0e284e0b72b7ac0345e200cbd37e
+docs/research/p5/paper/overleaf-source/figures/soft-results.png,Bài báo gốc,ARCHIVE,Nguồn Overleaf phiên bản cũ để đối chiếu sửa bài,e1e2cdc3a20675c580ff3a5a0203480804663b608d871285c944cfcb32bc09c7
+docs/research/p5/paper/overleaf-source/main.tex,Bài báo gốc,ARCHIVE,Nguồn Overleaf phiên bản cũ để đối chiếu sửa bài,59d18f469fef33e235e1467b4d7aa105e964da761d2ab8b15ae870518a34bcbe
+docs/research/p5/paper/overleaf-source/ui.tex,Bài báo gốc,ARCHIVE,Nguồn Overleaf phiên bản cũ để đối chiếu sửa bài,83267ca323a013d5c5a84ec27f60e0ff0d69cd2a82a0a89ce8234b77624dc913
+docs/research/reviewer-response-final/ANNOTATION_PROVENANCE.md,Phản biện,KEEP,Bằng chứng và nội dung phục vụ phản hồi phản biện,2a7423ce6da1e9c697b3d4a75ae50d2f074c0c39a50a76b1030c00db8022d095
+docs/research/reviewer-response-final/B2_B4_CASE_ANALYSIS.md,Phản biện,KEEP,Bằng chứng và nội dung phục vụ phản hồi phản biện,4d9d0ad013ce699d647e608b1467bd190f55d7caf786d1bec16fff1f3b22f8b7
+docs/research/reviewer-response-final/GEMINI_EXTRACTION_AUDIT.md,Phản biện,KEEP,Bằng chứng và nội dung phục vụ phản hồi phản biện,e1eaccf30dcc2186cd3b50e7cc7857f7e649affc7f95628782c66c9431afdfb2
+docs/research/reviewer-response-final/P3_GOLD_HUMAN_REVIEW.xlsx,Phản biện,KEEP,Bằng chứng và nội dung phục vụ phản hồi phản biện,23767ed13797471ba8b1d65f67045ea8768ef7eba9a614069040254def34e1cb
+docs/research/reviewer-response-final/PAPER_READY_TEXT.md,Phản biện,KEEP,Bằng chứng và nội dung phục vụ phản hồi phản biện,50e04a7263ff9a3ae680cbb47ef6101d37516010f025e0edd5210ad8aed9a44c
+docs/research/reviewer-response-final/REPRODUCIBILITY_MANIFEST.json,Phản biện,KEEP,Bằng chứng và nội dung phục vụ phản hồi phản biện,9de5f7afb8aff20a97c52c7e537aca0ff70b9252c63bcfa6c30e85010626f4f4
+docs/research/reviewer-response-final/REVIEWER_FINAL_REPORT.md,Phản biện,KEEP,Bằng chứng và nội dung phục vụ phản hồi phản biện,0a83ef3b8f857cc77a1694e7a1e0c844bf7d911bee4128fea2594f3a73538e85
+docs/research/reviewer-response-final/REVIEWER_RESPONSE_MATRIX.md,Phản biện,KEEP,Bằng chứng và nội dung phục vụ phản hồi phản biện,730299fb5552387161b514e28cde2945aab84a49ac6d71c18748a91f9fda75b3
+docs/research/reviewer-response-final/SENSITIVITY_ANALYSIS.md,Phản biện,KEEP,Bằng chứng và nội dung phục vụ phản hồi phản biện,6689325f54b570938ca97439522cd37a35109f99155ef18e6b1c0a93da499f68
+docs/research/reviewer-response-final/SENSITIVITY_RESULTS.csv,Phản biện,KEEP,Bằng chứng và nội dung phục vụ phản hồi phản biện,1b25a389ed75bd08dbf66bf6cc039fdcdbbd25145b3c53a1fa7f344e91d10a2a
+scripts/research/p1-freeze.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",5301d853290c82ba9e2b3c06026286d79e1cf7f73782ddd072d90a6e85da1c27
+scripts/research/p2-ai-assisted-annotation.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",cbeccefaebbbf327a168e2e74685943483307b2e1c382555172872367ab8da3f
+scripts/research/p2-build-dataset.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",bfa4654fa85703fe0f9ea5538a0445bcca691a3a4b3e343999c12e770ed57293
+scripts/research/p2-build-kltn-snapshot.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",e123657d4c1b3cb7efb178167962480102da7a2ccc604e4a86838acc339ff0e1
+scripts/research/p2-generate-kltn-development-seed.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",85f2468a8821c8f8e5600b1dacc9949e21a78df38ece7f852874be3d70503134
+scripts/research/p2-generate-seed.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",a33d6c69cacd07ebcf9fa2736445591713fc4f98146474702890f8187f1b3687
+scripts/research/p2-kltn-profile-spec.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",b9534a5ccca6e6cc72caa66cb46fd5a856a63965af46d54628512db93d1f35cd
+scripts/research/p2-kltn-runtime-match.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",f6c970a16a9930e39d29d7fd6611c1d297159704c155549e9839998fc80995d8
+scripts/research/p2-kltn-sync-local.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",ed5687f6273a79389ad8beb32e9571c7e3628968fbfdb5a7fd267aa402d24958
+scripts/research/p2-runtime-match.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",1d55ca2538e5cfcc414373408286bd26657afa61f79550c92050d90e0798fbc6
+scripts/research/p2-sync-local.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",8055b3a33658c23a9cdf4d0e789c92ab566a91474481a06052f6f251e28a8f72
+scripts/research/p2-tutor-spec.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",7d54344b0d198783b33a8607f4c9e6a28d950c71ff31bd3502426fc2f95ce9ab
+scripts/research/p2-verify-dataset.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",68c19847087a006b6841939641c073294da46917917aad721524b663e14f9c08
+scripts/research/p2-verify-kltn-snapshot.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",492b4a6b94479ad9f71aca35b5347e09cd505a82b77305f87f66198b099b7252
+scripts/research/p3-extraction.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",195af3ceaeb7061ce3e07a4647954912e4a0e510a278efc644cc008a03779596
+scripts/research/p3-fix-metrics.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",523899ebbde926185375b189c087fbd0e3ada119435e21a8b9696cbe3b1c8b74
+scripts/research/p3-fix-report.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",37de716e5ea3a9329ecf4d9da49e42e018434c49c5fb57862f7d77a49f778796
+scripts/research/p3-fix-runtime.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",42ac0684a8ad084f421a909f071fa4e9c862c697ada371f5d3b2d2c6deaf65ad
+scripts/research/p3-gold-review-audit.py,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",77f20f18ad03c7fdd5405abe5806efe962e7fb695ccccb5c82f5ee8140029c04
+scripts/research/p3-gold-review-workbook.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",d1f29cd164874b9652ccd03a92dbd045060e221bf6bf5dfe2d74f7145d5ab41b
+scripts/research/p3-metrics.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",42330466c59c4dd919924228a92c115f770d41a78038cb4e8eb94c6ff7d66f8f
+scripts/research/p3-negation-runtime.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",a75cd638dde1e65c83e1b297b8a3780e670211b90a01aac1c1ab1d51a2b044a1
+scripts/research/p3-report.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",f9483863e97dcefa595cd1e41ebcfef8dea52e48962b16d87bf751ce85e64f28
+scripts/research/p4-benchmark.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",442b6c695089b3b9b71e9b27a59c47731342c4e58829ed8b3f26721546048280
+scripts/research/p4-benchmark.test.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",ee25536f9b204ec9b76e9f980b50084be12abe20e86557730eb84c540fc98e9c
+scripts/research/p4-fix-adjudication.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",a7733c7fc7de5e2063720853257bdffa590eeed9977e88fd39c6a20a8928390a
+scripts/research/p4-fix-approve-workbook.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",48c5e15f857ee893330809219267cdb4de2e5cf99fe9205cc980aa082a628f42
+scripts/research/p4-fix-benchmark.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",2e46903a04f3621fbfad7dc1274828624ca23cb1fd913b1bc60e7ad151548cd2
+scripts/research/p4-fix-final-evaluation.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",c0bd0d41f019f23e9d45abbea9aaaff71af672f59f49899c2a40e153b71197c0
+scripts/research/p4-fix-final-manifest.py,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",62d19745b011997e4352b87ad90a9903974c89c65e033ff55a67de5db050cad4
+scripts/research/p4-fix-final-statistics.py,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",6086674ffeae7d58226945574ee2b63a09a6b6664c4d49c4dd8748124573d968
+scripts/research/p4-fix-finalize-adjudication.py,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",8ae00320a021b0130b0878ede1dd07550b703ab89ec38954c270439e2d17339a
+scripts/research/p4-fix-manifest.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",50a38ee52914a6995910695a36ca38b6a0153640671081b97d43e1428ef7296a
+scripts/research/p4-fix-review-workbook.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",2a6380dc0c9f7e2056ce48a1b440141ac78e6d6604fff9dc41999dd2f95df4f0
+scripts/research/p4-fix-runtime-assertions.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",630ffd7a6df0d186f1ddc2b58a32ca401907c1d7768716acf1e258bb4be9ed3c
+scripts/research/p4-fix-runtime-capture.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",e875964c0ef2d187667d9fb01fffbeffbc8a6b6917842a3f79aada6b78096892
+scripts/research/p4-fix-statistics.py,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",1a5d0b49b9c9eb5ffef338120045704bb587fde689523d704499dca5771ab93b
+scripts/research/p4-label-audit.py,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",25aeef83cf669b3ca49b9644905aade952802f2a665eab493bca9ef0977c2a90
+scripts/research/p4-manifest.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",043b96af0519a64819a436553f3879b0a21afca61d36fb9acb527ba6f226fd5b
+scripts/research/p4-report.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",ff9d74e55ca20bedb461c5676e62c6e54e422451b4f8031c2fec7411e913d8e1
+scripts/research/p4-runtime-capture.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",f8d30e6f7b653fae63764f469ec0488f23e9ae97f51f9aaf24d554ff8da54537
+scripts/research/p4-semantic-capture.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",e51a7521ed187f53564cd400b8db9968e061df5b23bf6957ed0dc0ff8d9368cc
+scripts/research/p4-statistics.py,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",4ac2635b186b5291125a9bad6ba51bb8a1fa78f9cf1e356d2877988fd9474f89
+scripts/research/p5-final-benchmark.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",f59626c46e1bfd3b0bc76e6d50a13b49229930767450c38bfd2d45b16591caad
+scripts/research/p5-final-build-queries.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",0a50db31e5fb437d46f4ec0c10ed5e4952e950f81b09cae065fca77b0e457f5d
+scripts/research/p5-final-evaluate.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",9a34860a59415c8c420fec355371c4ff655e565df7ead5c5ce5cd11cbb54118e
+scripts/research/p5-final-evidence.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",2c492ec87c1ab8183c83a2a7000758aeea0cd5cf1a66a36680910b5f3f1ed81f
+scripts/research/p5-final-label-workbook.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",2d2811a4c2803d076cf31e15d6ad612b51189edc849a345b4d8ef46a69ad40a4
+scripts/research/p5-final-runtime.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",844bd68c5bd9a6a74944d7bc96d92a178d2f6aa7663e68e4ae3ebae8ac894497
+scripts/research/p5-final-snapshot.mjs,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",062dbf4595e59b2c5605e0fa6aa53a64258fe3100a5a1733474e965a82c557c7
+scripts/research/p5-final-statistics.py,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",9989d3bef73626bfd6bbd69723d71895810299c5d8edda2f2c3987b307a97883
+scripts/research/p5-finalize-labels.py,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",d9a95fa03f0654735f0e353195a2fa38fb44ab9dd627173d5152704f9cf77fe1
+scripts/research/reviewer-final-evidence.py,Research scripts,KEEP,"Công cụ tạo, kiểm tra hoặc tái lập nghiên cứu",be99675cf3e9b153f2bc9cceaade162489f1872c458e666866f60e033be55342

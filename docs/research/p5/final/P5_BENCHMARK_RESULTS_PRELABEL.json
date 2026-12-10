@@ -1,0 +1,1536 @@
+{
+  "schemaVersion": "p5-technical-benchmark-v1",
+  "createdAt": "2026-12-05T08:20:24.011Z",
+  "labelGate": "PENDING_HUMAN_REVIEW",
+  "relevanceMetrics": null,
+  "querySha256": "50278960214219caaf8039991378ea6952bf0dcc87109fcf032e62195c7de84b",
+  "snapshotSha256": "9f66d3f2a50f22d3bb1c5dd4128be2336154ccd7b565774f71e1df875bdc104b",
+  "runtimeSha256": "0dce5cba983e0e9aee65fd2d7a12c8ad0df084fdcd34a5b05dd303ef588c2932",
+  "methods": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "BM25",
+    "RRF",
+    "COSINE"
+  ],
+  "primaryComparison": "B4 versus B2, NDCG@5 when human labels approved",
+  "rankAgreementWithB4": {
+    "B0": {
+      "top1Agreement": 7,
+      "meanTop5Overlap": 0.8
+    },
+    "B1": {
+      "top1Agreement": 2,
+      "meanTop5Overlap": 0.78
+    },
+    "B2": {
+      "top1Agreement": 17,
+      "meanTop5Overlap": 0.8300000000000001
+    },
+    "B3": {
+      "top1Agreement": 14,
+      "meanTop5Overlap": 0.89
+    },
+    "BM25": {
+      "top1Agreement": 11,
+      "meanTop5Overlap": 0.8400000000000001
+    },
+    "RRF": {
+      "top1Agreement": 10,
+      "meanTop5Overlap": 0.85
+    },
+    "COSINE": {
+      "top1Agreement": 14,
+      "meanTop5Overlap": 0.89
+    }
+  },
+  "cases": [
+    {
+      "queryId": "P5H-Q01-1",
+      "intentFamilyId": "P5H-F01",
+      "candidateCount": 10,
+      "eligibleCount": 10,
+      "hardExcluded": 0,
+      "semanticHitCount": 10,
+      "matchLatencyMs": 2496,
+      "semanticLatencyMs": 1760,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T003",
+          "P5-T025",
+          "P5-T017",
+          "P5-T001",
+          "P5-T023",
+          "P5-T026",
+          "P5-T018",
+          "P5-T024",
+          "P5-T002",
+          "P5-T027"
+        ],
+        "B1": [
+          "P5-T001",
+          "P5-T003",
+          "P5-T018",
+          "P5-T002",
+          "P5-T017",
+          "P5-T023",
+          "P5-T024",
+          "P5-T025",
+          "P5-T026",
+          "P5-T027"
+        ],
+        "B2": [
+          "P5-T025",
+          "P5-T023",
+          "P5-T001",
+          "P5-T003",
+          "P5-T002",
+          "P5-T024",
+          "P5-T027",
+          "P5-T026",
+          "P5-T017",
+          "P5-T018"
+        ],
+        "B3": [
+          "P5-T025",
+          "P5-T023",
+          "P5-T001",
+          "P5-T026",
+          "P5-T024",
+          "P5-T002",
+          "P5-T017",
+          "P5-T003",
+          "P5-T027",
+          "P5-T018"
+        ],
+        "B4": [
+          "P5-T025",
+          "P5-T023",
+          "P5-T001",
+          "P5-T026",
+          "P5-T024",
+          "P5-T002",
+          "P5-T003",
+          "P5-T027",
+          "P5-T017",
+          "P5-T018"
+        ],
+        "BM25": [
+          "P5-T025",
+          "P5-T023",
+          "P5-T001",
+          "P5-T024",
+          "P5-T026",
+          "P5-T027",
+          "P5-T002",
+          "P5-T003",
+          "P5-T018",
+          "P5-T017"
+        ],
+        "RRF": [
+          "P5-T001",
+          "P5-T025",
+          "P5-T023",
+          "P5-T024",
+          "P5-T002",
+          "P5-T003",
+          "P5-T026",
+          "P5-T018",
+          "P5-T017",
+          "P5-T027"
+        ],
+        "COSINE": [
+          "P5-T025",
+          "P5-T023",
+          "P5-T001",
+          "P5-T026",
+          "P5-T024",
+          "P5-T002",
+          "P5-T017",
+          "P5-T003",
+          "P5-T027",
+          "P5-T018"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q01-2",
+      "intentFamilyId": "P5H-F01",
+      "candidateCount": 10,
+      "eligibleCount": 10,
+      "hardExcluded": 0,
+      "semanticHitCount": 10,
+      "matchLatencyMs": 2018,
+      "semanticLatencyMs": 1012,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T003",
+          "P5-T025",
+          "P5-T017",
+          "P5-T001",
+          "P5-T023",
+          "P5-T026",
+          "P5-T018",
+          "P5-T024",
+          "P5-T002",
+          "P5-T027"
+        ],
+        "B1": [
+          "P5-T003",
+          "P5-T025",
+          "P5-T001",
+          "P5-T017",
+          "P5-T023",
+          "P5-T027",
+          "P5-T002",
+          "P5-T024",
+          "P5-T018",
+          "P5-T026"
+        ],
+        "B2": [
+          "P5-T025",
+          "P5-T001",
+          "P5-T023",
+          "P5-T027",
+          "P5-T003",
+          "P5-T024",
+          "P5-T026",
+          "P5-T017",
+          "P5-T002",
+          "P5-T018"
+        ],
+        "B3": [
+          "P5-T023",
+          "P5-T025",
+          "P5-T001",
+          "P5-T026",
+          "P5-T024",
+          "P5-T002",
+          "P5-T027",
+          "P5-T017",
+          "P5-T003",
+          "P5-T018"
+        ],
+        "B4": [
+          "P5-T025",
+          "P5-T023",
+          "P5-T001",
+          "P5-T027",
+          "P5-T026",
+          "P5-T024",
+          "P5-T003",
+          "P5-T002",
+          "P5-T017",
+          "P5-T018"
+        ],
+        "BM25": [
+          "P5-T023",
+          "P5-T025",
+          "P5-T026",
+          "P5-T002",
+          "P5-T017",
+          "P5-T027",
+          "P5-T024",
+          "P5-T001",
+          "P5-T003",
+          "P5-T018"
+        ],
+        "RRF": [
+          "P5-T025",
+          "P5-T023",
+          "P5-T001",
+          "P5-T026",
+          "P5-T017",
+          "P5-T002",
+          "P5-T003",
+          "P5-T027",
+          "P5-T024",
+          "P5-T018"
+        ],
+        "COSINE": [
+          "P5-T023",
+          "P5-T025",
+          "P5-T001",
+          "P5-T026",
+          "P5-T024",
+          "P5-T002",
+          "P5-T027",
+          "P5-T017",
+          "P5-T003",
+          "P5-T018"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q02-1",
+      "intentFamilyId": "P5H-F02",
+      "candidateCount": 3,
+      "eligibleCount": 3,
+      "hardExcluded": 0,
+      "semanticHitCount": 3,
+      "matchLatencyMs": 1410,
+      "semanticLatencyMs": 1560,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T028",
+          "P5-T029",
+          "P5-T030"
+        ],
+        "B1": [
+          "P5-T028",
+          "P5-T029",
+          "P5-T030"
+        ],
+        "B2": [
+          "P5-T030",
+          "P5-T028",
+          "P5-T029"
+        ],
+        "B3": [
+          "P5-T030",
+          "P5-T028",
+          "P5-T029"
+        ],
+        "B4": [
+          "P5-T030",
+          "P5-T028",
+          "P5-T029"
+        ],
+        "BM25": [
+          "P5-T030",
+          "P5-T028",
+          "P5-T029"
+        ],
+        "RRF": [
+          "P5-T030",
+          "P5-T028",
+          "P5-T029"
+        ],
+        "COSINE": [
+          "P5-T030",
+          "P5-T028",
+          "P5-T029"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q02-2",
+      "intentFamilyId": "P5H-F02",
+      "candidateCount": 3,
+      "eligibleCount": 3,
+      "hardExcluded": 0,
+      "semanticHitCount": 3,
+      "matchLatencyMs": 1333,
+      "semanticLatencyMs": 1230,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T028",
+          "P5-T029",
+          "P5-T030"
+        ],
+        "B1": [
+          "P5-T028",
+          "P5-T029",
+          "P5-T030"
+        ],
+        "B2": [
+          "P5-T030",
+          "P5-T029",
+          "P5-T028"
+        ],
+        "B3": [
+          "P5-T030",
+          "P5-T028",
+          "P5-T029"
+        ],
+        "B4": [
+          "P5-T030",
+          "P5-T029",
+          "P5-T028"
+        ],
+        "BM25": [
+          "P5-T030",
+          "P5-T029",
+          "P5-T028"
+        ],
+        "RRF": [
+          "P5-T030",
+          "P5-T028",
+          "P5-T029"
+        ],
+        "COSINE": [
+          "P5-T030",
+          "P5-T028",
+          "P5-T029"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q03-1",
+      "intentFamilyId": "P5H-F03",
+      "candidateCount": 7,
+      "eligibleCount": 7,
+      "hardExcluded": 0,
+      "semanticHitCount": 7,
+      "matchLatencyMs": 1203,
+      "semanticLatencyMs": 1371,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T007",
+          "P5-T031",
+          "P5-T032",
+          "P5-T009",
+          "P5-T019",
+          "P5-T006",
+          "P5-T033"
+        ],
+        "B1": [
+          "P5-T009",
+          "P5-T006",
+          "P5-T007",
+          "P5-T019",
+          "P5-T031",
+          "P5-T032",
+          "P5-T033"
+        ],
+        "B2": [
+          "P5-T032",
+          "P5-T007",
+          "P5-T033",
+          "P5-T009",
+          "P5-T006",
+          "P5-T019",
+          "P5-T031"
+        ],
+        "B3": [
+          "P5-T032",
+          "P5-T019",
+          "P5-T007",
+          "P5-T033",
+          "P5-T009",
+          "P5-T031",
+          "P5-T006"
+        ],
+        "B4": [
+          "P5-T032",
+          "P5-T007",
+          "P5-T033",
+          "P5-T019",
+          "P5-T009",
+          "P5-T031",
+          "P5-T006"
+        ],
+        "BM25": [
+          "P5-T032",
+          "P5-T033",
+          "P5-T031",
+          "P5-T006",
+          "P5-T009",
+          "P5-T019",
+          "P5-T007"
+        ],
+        "RRF": [
+          "P5-T032",
+          "P5-T009",
+          "P5-T019",
+          "P5-T006",
+          "P5-T033",
+          "P5-T007",
+          "P5-T031"
+        ],
+        "COSINE": [
+          "P5-T032",
+          "P5-T019",
+          "P5-T007",
+          "P5-T033",
+          "P5-T009",
+          "P5-T031",
+          "P5-T006"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q03-2",
+      "intentFamilyId": "P5H-F03",
+      "candidateCount": 7,
+      "eligibleCount": 7,
+      "hardExcluded": 0,
+      "semanticHitCount": 7,
+      "matchLatencyMs": 1269,
+      "semanticLatencyMs": 1251,
+      "top1B4DiffersFromB2": true,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T007",
+          "P5-T031",
+          "P5-T032",
+          "P5-T009",
+          "P5-T019",
+          "P5-T006",
+          "P5-T033"
+        ],
+        "B1": [
+          "P5-T006",
+          "P5-T031",
+          "P5-T033",
+          "P5-T032",
+          "P5-T007",
+          "P5-T009",
+          "P5-T019"
+        ],
+        "B2": [
+          "P5-T031",
+          "P5-T033",
+          "P5-T032",
+          "P5-T007",
+          "P5-T006",
+          "P5-T009",
+          "P5-T019"
+        ],
+        "B3": [
+          "P5-T007",
+          "P5-T032",
+          "P5-T019",
+          "P5-T033",
+          "P5-T031",
+          "P5-T009",
+          "P5-T006"
+        ],
+        "B4": [
+          "P5-T007",
+          "P5-T032",
+          "P5-T033",
+          "P5-T031",
+          "P5-T019",
+          "P5-T009",
+          "P5-T006"
+        ],
+        "BM25": [
+          "P5-T032",
+          "P5-T007",
+          "P5-T031",
+          "P5-T006",
+          "P5-T033",
+          "P5-T009",
+          "P5-T019"
+        ],
+        "RRF": [
+          "P5-T032",
+          "P5-T007",
+          "P5-T031",
+          "P5-T006",
+          "P5-T033",
+          "P5-T019",
+          "P5-T009"
+        ],
+        "COSINE": [
+          "P5-T007",
+          "P5-T032",
+          "P5-T019",
+          "P5-T033",
+          "P5-T031",
+          "P5-T009",
+          "P5-T006"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q04-1",
+      "intentFamilyId": "P5H-F04",
+      "candidateCount": 5,
+      "eligibleCount": 5,
+      "hardExcluded": 0,
+      "semanticHitCount": 5,
+      "matchLatencyMs": 1055,
+      "semanticLatencyMs": 1406,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T035",
+          "P5-T034",
+          "P5-T018",
+          "P5-T002",
+          "P5-T004"
+        ],
+        "B1": [
+          "P5-T018",
+          "P5-T004",
+          "P5-T002",
+          "P5-T034",
+          "P5-T035"
+        ],
+        "B2": [
+          "P5-T035",
+          "P5-T018",
+          "P5-T034",
+          "P5-T004",
+          "P5-T002"
+        ],
+        "B3": [
+          "P5-T035",
+          "P5-T002",
+          "P5-T004",
+          "P5-T034",
+          "P5-T018"
+        ],
+        "B4": [
+          "P5-T035",
+          "P5-T018",
+          "P5-T034",
+          "P5-T002",
+          "P5-T004"
+        ],
+        "BM25": [
+          "P5-T035",
+          "P5-T004",
+          "P5-T002",
+          "P5-T034",
+          "P5-T018"
+        ],
+        "RRF": [
+          "P5-T035",
+          "P5-T004",
+          "P5-T002",
+          "P5-T018",
+          "P5-T034"
+        ],
+        "COSINE": [
+          "P5-T035",
+          "P5-T002",
+          "P5-T004",
+          "P5-T034",
+          "P5-T018"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q04-2",
+      "intentFamilyId": "P5H-F04",
+      "candidateCount": 5,
+      "eligibleCount": 5,
+      "hardExcluded": 0,
+      "semanticHitCount": 5,
+      "matchLatencyMs": 2362,
+      "semanticLatencyMs": 1691,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T035",
+          "P5-T034",
+          "P5-T018",
+          "P5-T002",
+          "P5-T004"
+        ],
+        "B1": [
+          "P5-T004",
+          "P5-T034",
+          "P5-T035",
+          "P5-T002",
+          "P5-T018"
+        ],
+        "B2": [
+          "P5-T035",
+          "P5-T004",
+          "P5-T034",
+          "P5-T002",
+          "P5-T018"
+        ],
+        "B3": [
+          "P5-T035",
+          "P5-T002",
+          "P5-T004",
+          "P5-T034",
+          "P5-T018"
+        ],
+        "B4": [
+          "P5-T035",
+          "P5-T002",
+          "P5-T004",
+          "P5-T034",
+          "P5-T018"
+        ],
+        "BM25": [
+          "P5-T035",
+          "P5-T034",
+          "P5-T018",
+          "P5-T004",
+          "P5-T002"
+        ],
+        "RRF": [
+          "P5-T035",
+          "P5-T004",
+          "P5-T034",
+          "P5-T002",
+          "P5-T018"
+        ],
+        "COSINE": [
+          "P5-T035",
+          "P5-T002",
+          "P5-T004",
+          "P5-T034",
+          "P5-T018"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q05-1",
+      "intentFamilyId": "P5H-F05",
+      "candidateCount": 3,
+      "eligibleCount": 3,
+      "hardExcluded": 0,
+      "semanticHitCount": 3,
+      "matchLatencyMs": 1298,
+      "semanticLatencyMs": 1891,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ],
+        "B1": [
+          "P5-T005",
+          "P5-T036",
+          "P5-T037"
+        ],
+        "B2": [
+          "P5-T005",
+          "P5-T036",
+          "P5-T037"
+        ],
+        "B3": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ],
+        "B4": [
+          "P5-T005",
+          "P5-T036",
+          "P5-T037"
+        ],
+        "BM25": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ],
+        "RRF": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ],
+        "COSINE": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q05-2",
+      "intentFamilyId": "P5H-F05",
+      "candidateCount": 3,
+      "eligibleCount": 3,
+      "hardExcluded": 0,
+      "semanticHitCount": 3,
+      "matchLatencyMs": 1259,
+      "semanticLatencyMs": 1470,
+      "top1B4DiffersFromB2": true,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ],
+        "B1": [
+          "P5-T036",
+          "P5-T005",
+          "P5-T037"
+        ],
+        "B2": [
+          "P5-T005",
+          "P5-T037",
+          "P5-T036"
+        ],
+        "B3": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ],
+        "B4": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ],
+        "BM25": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ],
+        "RRF": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ],
+        "COSINE": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q06-1",
+      "intentFamilyId": "P5H-F06",
+      "candidateCount": 6,
+      "eligibleCount": 6,
+      "hardExcluded": 0,
+      "semanticHitCount": 6,
+      "matchLatencyMs": 1563,
+      "semanticLatencyMs": 1471,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T007",
+          "P5-T038",
+          "P5-T020",
+          "P5-T008",
+          "P5-T019",
+          "P5-T039"
+        ],
+        "B1": [
+          "P5-T020",
+          "P5-T007",
+          "P5-T019",
+          "P5-T008",
+          "P5-T038",
+          "P5-T039"
+        ],
+        "B2": [
+          "P5-T008",
+          "P5-T039",
+          "P5-T038",
+          "P5-T020",
+          "P5-T007",
+          "P5-T019"
+        ],
+        "B3": [
+          "P5-T008",
+          "P5-T007",
+          "P5-T038",
+          "P5-T039",
+          "P5-T020",
+          "P5-T019"
+        ],
+        "B4": [
+          "P5-T008",
+          "P5-T039",
+          "P5-T038",
+          "P5-T007",
+          "P5-T020",
+          "P5-T019"
+        ],
+        "BM25": [
+          "P5-T039",
+          "P5-T038",
+          "P5-T007",
+          "P5-T008",
+          "P5-T020",
+          "P5-T019"
+        ],
+        "RRF": [
+          "P5-T007",
+          "P5-T008",
+          "P5-T038",
+          "P5-T039",
+          "P5-T020",
+          "P5-T019"
+        ],
+        "COSINE": [
+          "P5-T008",
+          "P5-T007",
+          "P5-T038",
+          "P5-T039",
+          "P5-T020",
+          "P5-T019"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q06-2",
+      "intentFamilyId": "P5H-F06",
+      "candidateCount": 6,
+      "eligibleCount": 6,
+      "hardExcluded": 0,
+      "semanticHitCount": 6,
+      "matchLatencyMs": 1253,
+      "semanticLatencyMs": 1130,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T007",
+          "P5-T038",
+          "P5-T020",
+          "P5-T008",
+          "P5-T019",
+          "P5-T039"
+        ],
+        "B1": [
+          "P5-T008",
+          "P5-T039",
+          "P5-T020",
+          "P5-T038",
+          "P5-T007",
+          "P5-T019"
+        ],
+        "B2": [
+          "P5-T038",
+          "P5-T008",
+          "P5-T039",
+          "P5-T007",
+          "P5-T020",
+          "P5-T019"
+        ],
+        "B3": [
+          "P5-T007",
+          "P5-T008",
+          "P5-T038",
+          "P5-T020",
+          "P5-T039",
+          "P5-T019"
+        ],
+        "B4": [
+          "P5-T038",
+          "P5-T007",
+          "P5-T008",
+          "P5-T039",
+          "P5-T020",
+          "P5-T019"
+        ],
+        "BM25": [
+          "P5-T039",
+          "P5-T038",
+          "P5-T007",
+          "P5-T008",
+          "P5-T020",
+          "P5-T019"
+        ],
+        "RRF": [
+          "P5-T008",
+          "P5-T039",
+          "P5-T007",
+          "P5-T038",
+          "P5-T020",
+          "P5-T019"
+        ],
+        "COSINE": [
+          "P5-T007",
+          "P5-T008",
+          "P5-T038",
+          "P5-T020",
+          "P5-T039",
+          "P5-T019"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q07-1",
+      "intentFamilyId": "P5H-F07",
+      "candidateCount": 6,
+      "eligibleCount": 6,
+      "hardExcluded": 0,
+      "semanticHitCount": 6,
+      "matchLatencyMs": 1770,
+      "semanticLatencyMs": 999,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T041",
+          "P5-T010",
+          "P5-T016",
+          "P5-T022",
+          "P5-T040",
+          "P5-T011"
+        ],
+        "B1": [
+          "P5-T010",
+          "P5-T011",
+          "P5-T016",
+          "P5-T022",
+          "P5-T040",
+          "P5-T041"
+        ],
+        "B2": [
+          "P5-T040",
+          "P5-T010",
+          "P5-T011",
+          "P5-T022",
+          "P5-T016",
+          "P5-T041"
+        ],
+        "B3": [
+          "P5-T010",
+          "P5-T040",
+          "P5-T011",
+          "P5-T016",
+          "P5-T041",
+          "P5-T022"
+        ],
+        "B4": [
+          "P5-T040",
+          "P5-T010",
+          "P5-T011",
+          "P5-T016",
+          "P5-T041",
+          "P5-T022"
+        ],
+        "BM25": [
+          "P5-T010",
+          "P5-T040",
+          "P5-T011",
+          "P5-T016",
+          "P5-T041",
+          "P5-T022"
+        ],
+        "RRF": [
+          "P5-T010",
+          "P5-T011",
+          "P5-T040",
+          "P5-T016",
+          "P5-T022",
+          "P5-T041"
+        ],
+        "COSINE": [
+          "P5-T010",
+          "P5-T040",
+          "P5-T011",
+          "P5-T016",
+          "P5-T041",
+          "P5-T022"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q07-2",
+      "intentFamilyId": "P5H-F07",
+      "candidateCount": 6,
+      "eligibleCount": 6,
+      "hardExcluded": 0,
+      "semanticHitCount": 6,
+      "matchLatencyMs": 1843,
+      "semanticLatencyMs": 1899,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T041",
+          "P5-T010",
+          "P5-T016",
+          "P5-T022",
+          "P5-T040",
+          "P5-T011"
+        ],
+        "B1": [
+          "P5-T010",
+          "P5-T041",
+          "P5-T011",
+          "P5-T022",
+          "P5-T040",
+          "P5-T016"
+        ],
+        "B2": [
+          "P5-T011",
+          "P5-T010",
+          "P5-T040",
+          "P5-T022",
+          "P5-T016",
+          "P5-T041"
+        ],
+        "B3": [
+          "P5-T010",
+          "P5-T040",
+          "P5-T011",
+          "P5-T041",
+          "P5-T016",
+          "P5-T022"
+        ],
+        "B4": [
+          "P5-T011",
+          "P5-T010",
+          "P5-T040",
+          "P5-T016",
+          "P5-T041",
+          "P5-T022"
+        ],
+        "BM25": [
+          "P5-T040",
+          "P5-T016",
+          "P5-T010",
+          "P5-T011",
+          "P5-T022",
+          "P5-T041"
+        ],
+        "RRF": [
+          "P5-T010",
+          "P5-T040",
+          "P5-T011",
+          "P5-T041",
+          "P5-T016",
+          "P5-T022"
+        ],
+        "COSINE": [
+          "P5-T010",
+          "P5-T040",
+          "P5-T011",
+          "P5-T041",
+          "P5-T016",
+          "P5-T022"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q08-1",
+      "intentFamilyId": "P5H-F08",
+      "candidateCount": 5,
+      "eligibleCount": 5,
+      "hardExcluded": 0,
+      "semanticHitCount": 5,
+      "matchLatencyMs": 1830,
+      "semanticLatencyMs": 1107,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T022",
+          "P5-T013",
+          "P5-T042",
+          "P5-T014",
+          "P5-T043"
+        ],
+        "B1": [
+          "P5-T014",
+          "P5-T013",
+          "P5-T022",
+          "P5-T042",
+          "P5-T043"
+        ],
+        "B2": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T022",
+          "P5-T042"
+        ],
+        "B3": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T042",
+          "P5-T022"
+        ],
+        "B4": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T042",
+          "P5-T022"
+        ],
+        "BM25": [
+          "P5-T043",
+          "P5-T042",
+          "P5-T014",
+          "P5-T022",
+          "P5-T013"
+        ],
+        "RRF": [
+          "P5-T014",
+          "P5-T043",
+          "P5-T013",
+          "P5-T042",
+          "P5-T022"
+        ],
+        "COSINE": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T042",
+          "P5-T022"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q08-2",
+      "intentFamilyId": "P5H-F08",
+      "candidateCount": 5,
+      "eligibleCount": 5,
+      "hardExcluded": 0,
+      "semanticHitCount": 5,
+      "matchLatencyMs": 1023,
+      "semanticLatencyMs": 1005,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T022",
+          "P5-T013",
+          "P5-T042",
+          "P5-T014",
+          "P5-T043"
+        ],
+        "B1": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T022",
+          "P5-T042"
+        ],
+        "B2": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T022",
+          "P5-T042"
+        ],
+        "B3": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T022",
+          "P5-T042"
+        ],
+        "B4": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T022",
+          "P5-T042"
+        ],
+        "BM25": [
+          "P5-T043",
+          "P5-T042",
+          "P5-T022",
+          "P5-T013",
+          "P5-T014"
+        ],
+        "RRF": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T022",
+          "P5-T042"
+        ],
+        "COSINE": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T022",
+          "P5-T042"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q09-1",
+      "intentFamilyId": "P5H-F09",
+      "candidateCount": 4,
+      "eligibleCount": 4,
+      "hardExcluded": 0,
+      "semanticHitCount": 4,
+      "matchLatencyMs": 1075,
+      "semanticLatencyMs": 1069,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T044",
+          "P5-T021",
+          "P5-T012",
+          "P5-T011"
+        ],
+        "B1": [
+          "P5-T012",
+          "P5-T021",
+          "P5-T011",
+          "P5-T044"
+        ],
+        "B2": [
+          "P5-T011",
+          "P5-T044",
+          "P5-T021",
+          "P5-T012"
+        ],
+        "B3": [
+          "P5-T011",
+          "P5-T021",
+          "P5-T012",
+          "P5-T044"
+        ],
+        "B4": [
+          "P5-T011",
+          "P5-T021",
+          "P5-T044",
+          "P5-T012"
+        ],
+        "BM25": [
+          "P5-T044",
+          "P5-T021",
+          "P5-T012",
+          "P5-T011"
+        ],
+        "RRF": [
+          "P5-T021",
+          "P5-T012",
+          "P5-T011",
+          "P5-T044"
+        ],
+        "COSINE": [
+          "P5-T011",
+          "P5-T021",
+          "P5-T012",
+          "P5-T044"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q09-2",
+      "intentFamilyId": "P5H-F09",
+      "candidateCount": 4,
+      "eligibleCount": 4,
+      "hardExcluded": 0,
+      "semanticHitCount": 4,
+      "matchLatencyMs": 944,
+      "semanticLatencyMs": 1093,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T044",
+          "P5-T021",
+          "P5-T012",
+          "P5-T011"
+        ],
+        "B1": [
+          "P5-T011",
+          "P5-T044",
+          "P5-T021",
+          "P5-T012"
+        ],
+        "B2": [
+          "P5-T044",
+          "P5-T021",
+          "P5-T012",
+          "P5-T011"
+        ],
+        "B3": [
+          "P5-T021",
+          "P5-T012",
+          "P5-T044",
+          "P5-T011"
+        ],
+        "B4": [
+          "P5-T044",
+          "P5-T021",
+          "P5-T012",
+          "P5-T011"
+        ],
+        "BM25": [
+          "P5-T021",
+          "P5-T044",
+          "P5-T012",
+          "P5-T011"
+        ],
+        "RRF": [
+          "P5-T021",
+          "P5-T044",
+          "P5-T011",
+          "P5-T012"
+        ],
+        "COSINE": [
+          "P5-T021",
+          "P5-T012",
+          "P5-T044",
+          "P5-T011"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q10-1",
+      "intentFamilyId": "P5H-F10",
+      "candidateCount": 5,
+      "eligibleCount": 5,
+      "hardExcluded": 0,
+      "semanticHitCount": 5,
+      "matchLatencyMs": 1566,
+      "semanticLatencyMs": 1296,
+      "top1B4DiffersFromB2": true,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T045",
+          "P5-T021",
+          "P5-T012",
+          "P5-T015",
+          "P5-T014"
+        ],
+        "B1": [
+          "P5-T012",
+          "P5-T015",
+          "P5-T021",
+          "P5-T014",
+          "P5-T045"
+        ],
+        "B2": [
+          "P5-T012",
+          "P5-T021",
+          "P5-T045",
+          "P5-T015",
+          "P5-T014"
+        ],
+        "B3": [
+          "P5-T045",
+          "P5-T015",
+          "P5-T021",
+          "P5-T012",
+          "P5-T014"
+        ],
+        "B4": [
+          "P5-T045",
+          "P5-T021",
+          "P5-T012",
+          "P5-T015",
+          "P5-T014"
+        ],
+        "BM25": [
+          "P5-T045",
+          "P5-T021",
+          "P5-T015",
+          "P5-T012",
+          "P5-T014"
+        ],
+        "RRF": [
+          "P5-T045",
+          "P5-T015",
+          "P5-T021",
+          "P5-T012",
+          "P5-T014"
+        ],
+        "COSINE": [
+          "P5-T045",
+          "P5-T015",
+          "P5-T021",
+          "P5-T012",
+          "P5-T014"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q10-2",
+      "intentFamilyId": "P5H-F10",
+      "candidateCount": 5,
+      "eligibleCount": 5,
+      "hardExcluded": 0,
+      "semanticHitCount": 5,
+      "matchLatencyMs": 1787,
+      "semanticLatencyMs": 1052,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T045",
+          "P5-T021",
+          "P5-T012",
+          "P5-T015",
+          "P5-T014"
+        ],
+        "B1": [
+          "P5-T015",
+          "P5-T045",
+          "P5-T021",
+          "P5-T014",
+          "P5-T012"
+        ],
+        "B2": [
+          "P5-T045",
+          "P5-T015",
+          "P5-T021",
+          "P5-T014",
+          "P5-T012"
+        ],
+        "B3": [
+          "P5-T045",
+          "P5-T015",
+          "P5-T012",
+          "P5-T021",
+          "P5-T014"
+        ],
+        "B4": [
+          "P5-T045",
+          "P5-T015",
+          "P5-T012",
+          "P5-T021",
+          "P5-T014"
+        ],
+        "BM25": [
+          "P5-T045",
+          "P5-T021",
+          "P5-T015",
+          "P5-T014",
+          "P5-T012"
+        ],
+        "RRF": [
+          "P5-T045",
+          "P5-T015",
+          "P5-T021",
+          "P5-T012",
+          "P5-T014"
+        ],
+        "COSINE": [
+          "P5-T045",
+          "P5-T015",
+          "P5-T012",
+          "P5-T021",
+          "P5-T014"
+        ]
+      }
+    }
+  ]
+}

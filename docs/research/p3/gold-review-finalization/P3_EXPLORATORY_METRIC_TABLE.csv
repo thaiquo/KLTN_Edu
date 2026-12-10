@@ -1,0 +1,21 @@
+﻿component,metric,numerator,denominator,status
+Raw Gemini,full semantic (historic policy),29,100,EXPLORATORY_RULE_GOLD
+Analyze Java,full semantic (historic policy),80,100,EXPLORATORY_RULE_GOLD
+Raw Gemini,strict full (historic policy),27,100,EXPLORATORY_RULE_GOLD
+Analyze Java,strict full (historic policy),71,100,EXPLORATORY_RULE_GOLD
+Analyze Java,full semantic; max-only target checked,32,100,EXPLORATORY_DIAGNOSTIC_NOT_OFFICIAL
+Analyze Java,strict full; max-only target checked,29,100,EXPLORATORY_DIAGNOSTIC_NOT_OFFICIAL
+Analyze Java,invented target on max-only Gold,59,60,ERROR_COUNT_NOT_ACCURACY
+Ground,subject ID vs P2 catalog metadata,95,100,EXPLORATORY_CATALOG_REFERENCE
+Ground,level ID vs P2 catalog metadata,90,100,EXPLORATORY_CATALOG_REFERENCE
+Ground,budget preserved from Analyze,100,100,PRESERVATION_NOT_ACCURACY
+Analyze Java,subject,100,100,EXPLORATORY_RULE_GOLD
+Analyze Java,level,95,100,EXPLORATORY_RULE_GOLD
+Analyze Java,scheduleDay,100,100,EXPLORATORY_RULE_GOLD
+Analyze Java,scheduleTime,100,100,EXPLORATORY_RULE_GOLD
+Analyze Java,budgetMin,100,100,EXPLORATORY_RULE_GOLD
+Analyze Java,budgetMax,100,100,EXPLORATORY_RULE_GOLD
+Analyze Java,budgetTarget,40,40,EXPLORATORY_RULE_GOLD; TARGET_MAX_ONLY_EXCLUDED
+Analyze Java,weakTopic,81,100,EXPLORATORY_RULE_GOLD
+Analyze Java,scheduleMode,100,100,EXPLORATORY_RULE_GOLD
+Analyze Java,budgetMode,100,100,EXPLORATORY_RULE_GOLD

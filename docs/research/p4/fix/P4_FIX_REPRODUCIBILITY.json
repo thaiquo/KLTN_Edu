@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "p4-fix-reproducibility-v1",
+  "createdAt": "2026-12-05T07:42:26.853Z",
+  "status": "DATA_SNAPSHOT_VERIFIED",
+  "branch": "community-moderation-fix",
+  "head": "7fb2628f8cf2f4407d0ec0744263d045cd7ff2d5",
+  "dirtyWorktree": true,
+  "aiJarSha256": "42ba8559da084016f9e445d63df8cd5839d36aa28b31b9542253c5bb9c8957e5",
+  "sourceFilesSha256": {
+    "backend/ai-service/src/main/java/iuh/fit/ai_service/service/TutorMatchingService.java": "f1f6c767aa13e7a635944fce66d7f492cb71050effe8f8f6b5fe3a499fd2d634",
+    "backend/ai-service/src/main/java/iuh/fit/ai_service/service/NaturalLanguageRequirementAnalyzer.java": "6ed47dbdbd4764d40ef895ad3b8531b9bc171799e348a246e36466f8f35b8e61",
+    "backend/ai-service/src/main/java/iuh/fit/ai_service/service/CatalogGroundingService.java": "c338b1b84c2911cc265262cc284bfc3c587b5db4c1fc8ddf3cf9d8dc9b90f0af",
+    "backend/ai-service/src/main/java/iuh/fit/ai_service/service/GeminiService.java": "8655334e9395e14f7f2b23ec1d997a85a288ab82964f7ca4b7e2c5216635efdc",
+    "backend/ai-service/src/main/java/iuh/fit/ai_service/service/HybridMatchingProperties.java": "9d7bdc0bb2b65e4a7ff25eaa738af38d8e9a2640ab0f03076f837ca2f84ef76a",
+    "backend/ai-service/src/main/java/iuh/fit/ai_service/service/semantic/StudentSemanticSearchService.java": "21e9bb6786b4a697a0377efdc2900bccb378ffe39c75f32550e17b8640d04aed"
+  },
+  "experimentScriptsSha256": {
+    "scripts/research/p4-fix-adjudication.mjs": "a7733c7fc7de5e2063720853257bdffa590eeed9977e88fd39c6a20a8928390a",
+    "scripts/research/p4-fix-review-workbook.mjs": "2a6380dc0c9f7e2056ce48a1b440141ac78e6d6604fff9dc41999dd2f95df4f0",
+    "scripts/research/p4-fix-runtime-capture.mjs": "e875964c0ef2d187667d9fb01fffbeffbc8a6b6917842a3f79aada6b78096892",
+    "scripts/research/p4-fix-runtime-assertions.mjs": "630ffd7a6df0d186f1ddc2b58a32ca401907c1d7768716acf1e258bb4be9ed3c",
+    "scripts/research/p4-fix-benchmark.mjs": "be0c5e4e56e6b47749e91347844a74862e1d8e1299d1a7a22285ab6be9b15727",
+    "scripts/research/p4-fix-statistics.py": "1a5d0b49b9c9eb5ffef338120045704bb587fde689523d704499dca5771ab93b",
+    "scripts/research/p4-fix-manifest.mjs": "50a38ee52914a6995910695a36ca38b6a0153640671081b97d43e1428ef7296a"
+  },
+  "dataFilesSha256": {
+    "docs/research/p2/P2_QUERIES.json": "1903d08d7293c1d8e1a879c1cfb671806def6ab18d3016aaa45e2d8ef60fc5c1",
+    "docs/research/p2/kltn-v2/manifest.json": "70f8a799035c309dabf093b819a90eca4ca4dbe376ab1fce8eca0e9205d37409",
+    "docs/research/p2/kltn-v2/candidate-snapshot.json": "fd1bb476b0f25b4e8e9eb3c9a9cba99d8ea43da2d22c14ac0a81c46d9e79d9c1",
+    "docs/research/p2/kltn-v2/qdrant-inventory.json": "0e670f2ea586f7efe4bb5bb55920223bbd0587df79d0de5a5ab1a9f1b262a4a3",
+    "docs/research/p2/kltn-v2/annotation-a-reviewed.csv": "458924217ac3cc7de63d1514eb73061af44ad6de34fb6d53688c3319f76690cc",
+    "docs/research/p2/kltn-v2/annotation-b-reviewed.csv": "c2f996c271b61a7d2752d8d3941bf0cf1151a4362fb353b74a758006d2a22a6a",
+    "docs/research/p2/kltn-v2/adjudication.csv": "818c285d332fa3f8473936d0b37806d240913d8d4ff7f41c7c18623c7a41ae5d",
+    "docs/research/p4/fix/P4_FIX_RUNTIME_CAPTURE.json": "fe9e9feb7a6633b8b94b0c20c0e38f594011936afc05e03f8529ff4ac95d820f",
+    "docs/research/p4/P4_SEMANTIC_CAPTURE.json": "31958825cbbafa9ded67c7ce7e230a4787011b07bd0148371fe41ac64fc2970f",
+    "docs/research/p4/fix/P4_AI_ADJUDICATION_PROPOSALS.csv": "5beac4f8b14f71cce1f219e7bf310a2b5cefd92b7806f20a195bed3aaa4a6188",
+    "docs/research/p4/fix/P4_AI_ADJUDICATION_PROPOSALS.json": "6b9186aaa9c250a6db02d9e589c383dd7b34fc880277a366cc0978b10debc0f8",
+    "docs/research/p4/fix/P4_AI_ADJUDICATION_PILOT_REJECTED.csv": "446679867f3967fd47a3c7ae09a4fbbff88d2d062c4be2548b60e680473fcb33",
+    "docs/research/p4/fix/P4_AI_ADJUDICATION_PILOT_REJECTED.json": "64c227571b5b77043be79fa7a2c1f83a7421e22d523e4f5e8280db725eaa06e3",
+    "docs/research/p4/fix/P4_FIX_BASELINE_HASHES.json": "45dafcacab2bc7442166f0650b3fc078a23daa2a02c487343d9628cc0da76e6b",
+    "docs/research/p4/fix/P4_AI_ASSISTED_ADJUDICATION_REVIEW.xlsx": "017995df6d22347c9ffd8895531e70b8671a9f060baf86e09fe3345737b03799",
+    "docs/research/p4/fix/P4_FIX_RUNTIME_ASSERTIONS.json": "0f8609905bb356ad7d17072c0732986bd3404939861afa29c2b57208f6bc9613",
+    "docs/research/p4/fix/P4_FIX_BENCHMARK.json": "e48c5a194efafa5dcef4fa1a2fbb2394621cd3d366591938e2284be784289c2b",
+    "docs/research/p4/fix/P4_FIX_ABLATION.json": "0be81a4c9d42cf49bf3cc0234bb942e3c22fc280e020ddfab23671ce73d5c92b",
+    "docs/research/p4/fix/P4_FIX_STATISTICS.json": "ea227850b9fbe14ef00c223bffc85a9bc148e449fb8c2745725a138bb25087e2",
+    "docs/research/p4/fix/P4_FIX_SENSITIVITY.json": "4af3f7c3b73eec2aa598a924e74a0f1e8489eb3706216fb4b6bd05e21cacf839",
+    "docs/research/p4/fix/P4_FIX_REPORT.md": "020597f74d79a41cc93e7d97a223e3401276998dc18ad8982454109b1ec6971d",
+    "docs/research/p4/fix/P4_FIX_BEFORE_AFTER.md": "8dae70d658135542751bbbf2c3cbdc02dbb4610635d9b13dbdb5cab73fe35b87",
+    "docs/research/p4/fix/P4_FIX_REGRESSION.md": "ab57abbab85b8d315ac53d34453e9656e4cd2dd9c4380339f913c30290521077",
+    "docs/research/p4/fix/P4_FIX_READINESS_FOR_P5.md": "b0de4e1de192a00f752fa4200e36e48a3f5df7ad5d8a7dc43708bcc160249466"
+  },
+  "originalP2P3P4HashChanges": [],
+  "qdrant": {
+    "collection": "tutor_capabilities_v1",
+    "livePointCount": 161,
+    "expectedPointCount": 161,
+    "historicalPointDocumentHashDigest": "00a1d2c3ca08af36cf70c252fca387fc9e11207aae4c2a374d2ad6902fbf6a6d",
+    "livePointDocumentHashDigest": "00a1d2c3ca08af36cf70c252fca387fc9e11207aae4c2a374d2ad6902fbf6a6d",
+    "unchanged": true,
+    "vectorConfig": {
+      "size": 768,
+      "distance": "Cosine"
+    }
+  },
+  "accountSearchV2TutorCount": 60,
+  "model": {
+    "generation": "gemini-3.5-flash-lite",
+    "embedding": "gemini-embedding-2",
+    "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737"
+  },
+  "scoring": {
+    "subject": 22,
+    "schedule": 20,
+    "budget": 18,
+    "location": 14,
+    "experience": 16,
+    "rating": 12,
+    "specialty": 34,
+    "maxSemanticRankBoost": 3,
+    "semanticSpecialtyApplied": true,
+    "semanticSpecialtyMaximumPoints": 1,
+    "semanticRankMaximumPoints": 2,
+    "combinedSemanticMaximumPoints": 3
+  },
+  "labelGate": "LABEL_GATE_BLOCKED: 33 disagreements without human adjudication; AI-assisted reviewed provenance",
+  "historicalP4P5ArtifactsOverwritten": false
+}

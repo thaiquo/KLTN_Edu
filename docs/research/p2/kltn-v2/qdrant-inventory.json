@@ -1,0 +1,2711 @@
+{
+  "capturedAt": "2026-12-05T04:51:33.369Z",
+  "collection": "tutor_capabilities_v1",
+  "points": [
+    {
+      "id": "012826ad-661d-3f9b-b027-bfa523c98673",
+      "tutorId": 920030,
+      "userId": 920030,
+      "capabilityId": 32,
+      "subjectId": 94,
+      "levelId": 415,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "83f36b57abe4c56729695da9b3ecfb2378e0dfdd9dbf5535f07063fd097cad0a",
+      "indexedAt": "2026-12-05T03:06:26.868984400Z"
+    },
+    {
+      "id": "01574a46-515c-3577-8deb-53daf24fbdf2",
+      "tutorId": 920017,
+      "userId": 920017,
+      "capabilityId": 34,
+      "subjectId": 94,
+      "levelId": 415,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "ec450ca2e334e03476242482e8453cd81fa0cb3fca93ac014d91648a54945c49",
+      "indexedAt": "2026-12-05T03:06:27.517908700Z"
+    },
+    {
+      "id": "023b907a-35f0-3cee-ba68-909f37d0837d",
+      "tutorId": 920007,
+      "userId": 920007,
+      "capabilityId": 7,
+      "subjectId": 1,
+      "levelId": 139,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "5ef592f5404e933de6f82174dbf328b27f176020a47aedc1c24c1d525907de69",
+      "indexedAt": "2026-12-05T03:06:28.163251600Z"
+    },
+    {
+      "id": "033db1ee-123d-36db-931a-1e10e8ef98dc",
+      "tutorId": 920039,
+      "userId": 920039,
+      "capabilityId": 53,
+      "subjectId": 2,
+      "levelId": 155,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "c3575581411d8502455511060048cf222a9abbee724e803e50a9cace4eca7b7e",
+      "indexedAt": "2026-12-05T04:50:22.814146200Z"
+    },
+    {
+      "id": "08b7f8e1-fa5d-3905-9312-a7a19f8d6727",
+      "tutorId": 920010,
+      "userId": 920010,
+      "capabilityId": 38,
+      "subjectId": 7,
+      "levelId": 641,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "e14f5f748192d1519a4722782fbeaf27d1e1c1112c5f54af559b5a3b216297ef",
+      "indexedAt": "2026-12-05T03:06:28.841037100Z"
+    },
+    {
+      "id": "0a0e23c0-9241-3c70-8417-e869c1937949",
+      "tutorId": 920026,
+      "userId": 920026,
+      "capabilityId": 40,
+      "subjectId": 8,
+      "levelId": 14,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "932b8549509333715cbaff70b93c8d402366b870865b7a1b0050c79d6c32ac69",
+      "indexedAt": "2026-12-05T03:06:29.499830Z"
+    },
+    {
+      "id": "0a8d9501-5bf6-315a-9067-4258c828dbfd",
+      "tutorId": 920026,
+      "userId": 920026,
+      "capabilityId": 3,
+      "subjectId": 1,
+      "levelId": 139,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "354bdcf9413fe5882b8724da21234d3183be72c1cb6a3a4a1343f70f1ff8d594",
+      "indexedAt": "2026-12-05T03:06:30.122216500Z"
+    },
+    {
+      "id": "0bae27a4-3b33-37e9-b8f0-d866492093e1",
+      "tutorId": 920023,
+      "userId": 920023,
+      "capabilityId": 15,
+      "subjectId": 5,
+      "levelId": 9,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "6784d108d738f243dbe12ded4b58ebdfef3b249cd1c0232735b4bc9d6a5e699c",
+      "indexedAt": "2026-12-05T03:06:30.756695800Z"
+    },
+    {
+      "id": "0c15b96d-e023-384a-9e1b-40b87b2f8a4c",
+      "tutorId": 920002,
+      "userId": 920002,
+      "capabilityId": 18,
+      "subjectId": 5,
+      "levelId": 9,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "ec8853096916a738f65943a10197aa7dc7a12d8fb81f3f7a613d182bc8dc56bb",
+      "indexedAt": "2026-12-05T03:06:31.409921300Z"
+    },
+    {
+      "id": "0d09b32f-bb86-32c0-9210-c18ea98d53e9",
+      "tutorId": 920037,
+      "userId": 920037,
+      "capabilityId": 61,
+      "subjectId": 5,
+      "levelId": 9,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "5bacad0e26485649563a514d09e67d6794d30a9213311306892bc2166a43c668",
+      "indexedAt": "2026-12-05T04:50:23.946500900Z"
+    },
+    {
+      "id": "0d7a500a-176e-38a9-ae0c-eff207b97fbe",
+      "tutorId": 920058,
+      "userId": 920058,
+      "capabilityId": 72,
+      "subjectId": 94,
+      "levelId": 415,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "7895713bc6b255346743947b611b3bf8bb1944fcc426e2c74bfec8fe4a510810",
+      "indexedAt": "2026-12-05T04:50:24.716758200Z"
+    },
+    {
+      "id": "0fe6ea8c-461a-3e36-b0fc-9179a116388e",
+      "tutorId": 920009,
+      "userId": 920009,
+      "capabilityId": 41,
+      "subjectId": 8,
+      "levelId": 636,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "78500f6411187de3a4b6484d5d848c4320b7f720426783c368cd4e11d20e9742",
+      "indexedAt": "2026-12-05T03:06:32.042418400Z"
+    },
+    {
+      "id": "10f921f1-72bf-3900-8ff5-a7b551daffbb",
+      "tutorId": 920004,
+      "userId": 920004,
+      "capabilityId": 10,
+      "subjectId": 3,
+      "levelId": 4,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "67b803536b34fad0fadc9ccb1776ba4b3c3b3be21bb291f79074d32bec865222",
+      "indexedAt": "2026-12-05T03:06:32.680983500Z"
+    },
+    {
+      "id": "1221bdee-c1c4-3a1c-aa7b-a594c8676b0c",
+      "tutorId": 920015,
+      "userId": 920015,
+      "capabilityId": 29,
+      "subjectId": 93,
+      "levelId": 414,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "3485c547719478917ac44f88a36792d828c95127877a9d3aff03fde602d813ff",
+      "indexedAt": "2026-12-05T03:06:33.312531Z"
+    },
+    {
+      "id": "126553a6-8ff1-35dd-80f3-de6de949b38e",
+      "tutorId": 920044,
+      "userId": 920044,
+      "capabilityId": 48,
+      "subjectId": 1,
+      "levelId": 138,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "bc55c4450076538f56c2886c57ed3498f35cc0ab66f7813177c135586d46a6e7",
+      "indexedAt": "2026-12-05T04:50:25.497634Z"
+    },
+    {
+      "id": "12a8e99e-16fb-3b7e-b07f-3c95e4c37b3c",
+      "tutorId": 920027,
+      "userId": 920027,
+      "capabilityId": 39,
+      "subjectId": 8,
+      "levelId": 636,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "1881df65c899049aedfc92041ea3c3e3bf82c1e74ec5f69cc43e4490a49f271e",
+      "indexedAt": "2026-12-05T03:06:33.982407400Z"
+    },
+    {
+      "id": "134c5a2f-c6d6-3bc7-b059-97def9c82366",
+      "tutorId": 920016,
+      "userId": 920016,
+      "capabilityId": 35,
+      "subjectId": 94,
+      "levelId": 378,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "d2b2502014e82757febf5ac86607da629e2720ea5e4995286672b6580a7d86ff",
+      "indexedAt": "2026-12-05T03:06:34.626735Z"
+    },
+    {
+      "id": "156fa315-2ace-32d5-83f4-bb89ae142357",
+      "tutorId": 920017,
+      "userId": 920017,
+      "capabilityId": 34,
+      "subjectId": 94,
+      "levelId": 452,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "79790df4daa8e37a8fd847557fbbd1407e97a25b61e8948ce23e2dd6e56545b5",
+      "indexedAt": "2026-12-05T03:06:35.281859300Z"
+    },
+    {
+      "id": "15bd2497-90e0-3072-99cb-3af5ea0c66ca",
+      "tutorId": 920009,
+      "userId": 920009,
+      "capabilityId": 41,
+      "subjectId": 8,
+      "levelId": 638,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "54b781e7723ccb9a0277cec1b1b4499fbe1bc34ed9c3aaba60ba5b7bd553d6ba",
+      "indexedAt": "2026-12-05T03:06:35.940809300Z"
+    },
+    {
+      "id": "18071772-77d6-36ef-944a-7368d3fae9f5",
+      "tutorId": 920004,
+      "userId": 920004,
+      "capabilityId": 10,
+      "subjectId": 3,
+      "levelId": 5,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "0bcd4ab154bdd7397d0bdc7c8cef9e2b6bb2789469cdf0df5a4f980aa291ec22",
+      "indexedAt": "2026-12-05T03:06:36.604139400Z"
+    },
+    {
+      "id": "18d75ab2-f687-3229-a109-1cfa2ac4ae62",
+      "tutorId": 920008,
+      "userId": 920008,
+      "capabilityId": 6,
+      "subjectId": 1,
+      "levelId": 139,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "505d7cb64b1883f5740870967b5cc419bd100e2097245e1d129c9560570d3a93",
+      "indexedAt": "2026-12-05T03:06:37.227189300Z"
+    },
+    {
+      "id": "19f153f0-66ee-3299-9bd2-f98fa43e68c6",
+      "tutorId": 920038,
+      "userId": 920038,
+      "capabilityId": 54,
+      "subjectId": 2,
+      "levelId": 155,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "2c58eebf7b05e611816bc3949882d7b71d52667778b7d53f25e5dd4bd9bf1eb9",
+      "indexedAt": "2026-12-05T04:50:26.605278800Z"
+    },
+    {
+      "id": "1a3ded40-487a-37a3-bcc0-1a56093a9603",
+      "tutorId": 920014,
+      "userId": 920014,
+      "capabilityId": 45,
+      "subjectId": 9,
+      "levelId": 509,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "4417f86623beb6b5101e4aae764977380961aea4d51e2d7513fe99823d9fc2b8",
+      "indexedAt": "2026-12-05T03:06:37.861413100Z"
+    },
+    {
+      "id": "1c934ae3-cc9d-3d43-979f-a44806c9c84f",
+      "tutorId": 920020,
+      "userId": 920020,
+      "capabilityId": 22,
+      "subjectId": 54,
+      "levelId": 243,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "579c34db1275b40555836446f74b7cfcb3441c6109ebf14aca3b7abfc7ce9e96",
+      "indexedAt": "2026-12-05T03:06:38.469311900Z"
+    },
+    {
+      "id": "1cd68f72-0432-33ab-8d23-1a6b283bc428",
+      "tutorId": 920015,
+      "userId": 920015,
+      "capabilityId": 44,
+      "subjectId": 9,
+      "levelId": 509,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "b25dd7ce7c3540ebb27b7c7e5a8bb136e8179d311fca6b7bdb8b0f201a7dcc9a",
+      "indexedAt": "2026-12-05T03:06:39.077061800Z"
+    },
+    {
+      "id": "1e058410-5c30-3ad6-9538-604a89ac5248",
+      "tutorId": 920060,
+      "userId": 920060,
+      "capabilityId": 76,
+      "subjectId": 9,
+      "levelId": 509,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "a44e5571d026cd7dd6dd2e2bdad035f3c5fc5c7a2280adafba61e2781431ab63",
+      "indexedAt": "2026-12-05T04:50:27.450553100Z"
+    },
+    {
+      "id": "1fcd27cb-3879-390e-9fa5-92fcb8fc7311",
+      "tutorId": 920008,
+      "userId": 920008,
+      "capabilityId": 42,
+      "subjectId": 8,
+      "levelId": 636,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "8c946bdac677fff44f62dcb659bf2dac4b5a978084140d3f413ffae517372f09",
+      "indexedAt": "2026-12-05T03:06:39.708559700Z"
+    },
+    {
+      "id": "20099973-8fed-3679-b64c-7d65ad3c5a32",
+      "tutorId": 920015,
+      "userId": 920015,
+      "capabilityId": 44,
+      "subjectId": 9,
+      "levelId": 398,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "297cba9628c747c23d506c70430fc51d4b8e1f1a111bcd9c400f574dae9b2df8",
+      "indexedAt": "2026-12-05T03:06:40.325544500Z"
+    },
+    {
+      "id": "24290737-4fd3-3854-820a-ac6abaf1ecd1",
+      "tutorId": 920025,
+      "userId": 920025,
+      "capabilityId": 11,
+      "subjectId": 4,
+      "levelId": 6,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "5a537a6a331956e49986a463d81e4a7d98332cea42add256364c6cda9eab640e",
+      "indexedAt": "2026-12-05T03:06:40.985609500Z"
+    },
+    {
+      "id": "2467db4a-7012-3e54-b632-07ba78a18124",
+      "tutorId": 920024,
+      "userId": 920024,
+      "capabilityId": 8,
+      "subjectId": 3,
+      "levelId": 5,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "18bc7c8d722524c1d689bcb3344beb2c0a7dce60dde5ac262a47559a04a22305",
+      "indexedAt": "2026-12-05T03:06:41.620407500Z"
+    },
+    {
+      "id": "256b564f-8b04-3903-81af-766de68f2ca6",
+      "tutorId": 920045,
+      "userId": 920045,
+      "capabilityId": 47,
+      "subjectId": 1,
+      "levelId": 139,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "f57b8b60d2ebc8313387b07075c308d0841c808776c96fa7fa703098edfcb402",
+      "indexedAt": "2026-12-05T04:50:28.311518500Z"
+    },
+    {
+      "id": "291f5ec1-3aec-3cb2-8e9a-d4876d71486f",
+      "tutorId": 920040,
+      "userId": 920040,
+      "capabilityId": 52,
+      "subjectId": 2,
+      "levelId": 154,
+      "teachingModes": [
+        "OFFLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "d82c7d7c07b93af38d0790a7b3f00fbf7efba0c072ca5c8be19368b2b9c5923f",
+      "indexedAt": "2026-12-05T04:50:28.968527500Z"
+    },
+    {
+      "id": "2c49d737-71db-38fa-9980-a43d228c9db2",
+      "tutorId": 920002,
+      "userId": 920002,
+      "capabilityId": 13,
+      "subjectId": 4,
+      "levelId": 8,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "a2c4c7c605db3819ffa773c9ec352430e601bab800f9a346026a97bdc00aa94a",
+      "indexedAt": "2026-12-05T03:06:42.252020Z"
+    },
+    {
+      "id": "2cd57be9-0638-3bdc-a7b4-0c7ca3a5605a",
+      "tutorId": 920024,
+      "userId": 920024,
+      "capabilityId": 8,
+      "subjectId": 3,
+      "levelId": 4,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "cb40ca2fe203a61b3dff22dfe78c251c17d71ac79a80ed7da595b48c8944e226",
+      "indexedAt": "2026-12-05T03:06:42.923361400Z"
+    },
+    {
+      "id": "2d1b29ff-7415-3d33-869d-fe48016e8411",
+      "tutorId": 920060,
+      "userId": 920060,
+      "capabilityId": 76,
+      "subjectId": 9,
+      "levelId": 17,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "523d2f8754399682bba136bcc4026987968d88f807f41a7a8048077ef900d80c",
+      "indexedAt": "2026-12-05T04:50:29.701790200Z"
+    },
+    {
+      "id": "2e0aecac-ae1e-3c34-8f20-7411ce753df0",
+      "tutorId": 920006,
+      "userId": 920006,
+      "capabilityId": 9,
+      "subjectId": 3,
+      "levelId": 4,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "21e4ee9d7be717dcb2cc1fca1f501c60622319807794d939ae4be88d0540c5a2",
+      "indexedAt": "2026-12-05T03:06:43.581891800Z"
+    },
+    {
+      "id": "2f239ecb-3ab4-324b-9040-8c43e36da576",
+      "tutorId": 920049,
+      "userId": 920049,
+      "capabilityId": 57,
+      "subjectId": 3,
+      "levelId": 4,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "22daae62e8ae60261edccd3c1bf4ff2eaaefb1c02939495f56c2013f7077c52d",
+      "indexedAt": "2026-12-05T04:50:30.439639300Z"
+    },
+    {
+      "id": "30984002-7a0c-3b0b-86d4-671a9311175c",
+      "tutorId": 920027,
+      "userId": 920027,
+      "capabilityId": 36,
+      "subjectId": 7,
+      "levelId": 641,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "e9a94ce172ea6fada687d31e83351912d021b7087d9ddc615e1d8f07628d5036",
+      "indexedAt": "2026-12-05T03:06:44.266712600Z"
+    },
+    {
+      "id": "30cc9cb8-f116-3535-a46e-d0a1053e8dc9",
+      "tutorId": 920046,
+      "userId": 920046,
+      "capabilityId": 60,
+      "subjectId": 4,
+      "levelId": 7,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "82f80edff421c256664d326e3fe2004a9f9cb073bd9bcec6588a05f7f1d8108d",
+      "indexedAt": "2026-12-05T04:50:31.143987100Z"
+    },
+    {
+      "id": "34ee7612-532b-3ca8-8752-bf7032c7bc44",
+      "tutorId": 920057,
+      "userId": 920057,
+      "capabilityId": 68,
+      "subjectId": 93,
+      "levelId": 414,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "97b8a1cc3b45d15485725a7adfaf033a51796b656f96c3e0ee4d0bc7f5458b2f",
+      "indexedAt": "2026-12-05T04:50:31.782928200Z"
+    },
+    {
+      "id": "34fef262-8119-323f-b18d-d712a10cfd2b",
+      "tutorId": 920026,
+      "userId": 920026,
+      "capabilityId": 40,
+      "subjectId": 8,
+      "levelId": 15,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "10a655245e2663d8dc474543a3d0e948a0638940c452bb57bc2c9d22a91bcb9f",
+      "indexedAt": "2026-12-05T03:06:44.892663900Z"
+    },
+    {
+      "id": "35fc73dd-51a1-3ed2-8456-9c1a3d677205",
+      "tutorId": 920056,
+      "userId": 920056,
+      "capabilityId": 69,
+      "subjectId": 93,
+      "levelId": 525,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "a8a4f9ff367d15d185684224ce478da1d870ba0563c98704e2c86fb88ebbf2ed",
+      "indexedAt": "2026-12-05T04:50:32.542283300Z"
+    },
+    {
+      "id": "36dfd075-a5db-3901-b791-96abb12b8154",
+      "tutorId": 920036,
+      "userId": 920036,
+      "capabilityId": 62,
+      "subjectId": 5,
+      "levelId": 10,
+      "teachingModes": [
+        "OFFLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "149bc218e5f297f72d591300eb683c8aff40f44504fa134138fc960568e59379",
+      "indexedAt": "2026-12-05T04:50:33.255563Z"
+    },
+    {
+      "id": "380637ed-cd39-3630-b4c3-71a41ecd99f6",
+      "tutorId": 920042,
+      "userId": 920042,
+      "capabilityId": 50,
+      "subjectId": 1,
+      "levelId": 138,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "b019dad991f80ca610316ade3301ce87f42ad02ffdb1c3368aa62992e2bf480b",
+      "indexedAt": "2026-12-05T04:50:33.925148100Z"
+    },
+    {
+      "id": "3af1aacb-c948-3386-b84f-3c200c8a1794",
+      "tutorId": 920023,
+      "userId": 920023,
+      "capabilityId": 15,
+      "subjectId": 5,
+      "levelId": 11,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "c33b6f61b87af351a9e18f2365e3a01a4c370341e4e80ecf0e4c55a95ca9eb2d",
+      "indexedAt": "2026-12-05T03:06:45.509490400Z"
+    },
+    {
+      "id": "4031a45a-f053-3a9d-b2f1-e3c19b5380fb",
+      "tutorId": 920015,
+      "userId": 920015,
+      "capabilityId": 24,
+      "subjectId": 54,
+      "levelId": 243,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "05601d36dcf9074e32661e16be005c58b1ed331f4f7586336a5e37229d2f5e99",
+      "indexedAt": "2026-12-05T03:06:46.145763200Z"
+    },
+    {
+      "id": "415a255c-8806-38cb-909e-4816cce14a0c",
+      "tutorId": 920010,
+      "userId": 920010,
+      "capabilityId": 5,
+      "subjectId": 1,
+      "levelId": 138,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "2ab23b7b819d793b2065551f91de395c1cf779bfe5dc94ba2d85a9f33b666e80",
+      "indexedAt": "2026-12-05T03:06:46.793358800Z"
+    },
+    {
+      "id": "42035851-415a-391f-9594-1e72ddf1088b",
+      "tutorId": 920055,
+      "userId": 920055,
+      "capabilityId": 70,
+      "subjectId": 93,
+      "levelId": 414,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "9ef4a8f5de5c4d969c2e89c8f857fcfdb7e3a7df9c88217db642543da906bbfd",
+      "indexedAt": "2026-12-05T04:50:34.687509300Z"
+    },
+    {
+      "id": "45895e9c-6e9a-379e-a62c-082f3df45532",
+      "tutorId": 920051,
+      "userId": 920051,
+      "capabilityId": 55,
+      "subjectId": 3,
+      "levelId": 5,
+      "teachingModes": [
+        "OFFLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "25f5f3754f373e9437eeea5724e8835225ba588e7888aed93bcb690335a525cb",
+      "indexedAt": "2026-12-05T04:50:35.397934500Z"
+    },
+    {
+      "id": "4907d864-6c31-372b-854d-690cf025530e",
+      "tutorId": 920043,
+      "userId": 920043,
+      "capabilityId": 49,
+      "subjectId": 1,
+      "levelId": 139,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "b5b34a229a652de60d67fe158a43b59ab99565836892330b058860c0823ce2e4",
+      "indexedAt": "2026-12-05T04:50:36.010242400Z"
+    },
+    {
+      "id": "4d00300b-1124-3a71-80e9-be7040ec1ac8",
+      "tutorId": 920029,
+      "userId": 920029,
+      "capabilityId": 2,
+      "subjectId": 1,
+      "levelId": 138,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "00b2bcfb1d7ac2676b2a4c33bbcdf9bfa2f75de1d2ddaa9b43892f4c26f5c7d5",
+      "indexedAt": "2026-12-05T03:06:47.408507400Z"
+    },
+    {
+      "id": "4dee7b34-cfb7-3e98-b7b7-0d39ec2a6991",
+      "tutorId": 920010,
+      "userId": 920010,
+      "capabilityId": 5,
+      "subjectId": 1,
+      "levelId": 139,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "2f78dc04012deafc50ffad22aa2df5b38c726175ebab9c62e37ab3a9ad4f3daa",
+      "indexedAt": "2026-12-05T03:06:48.040179400Z"
+    },
+    {
+      "id": "508bebd7-5f6e-3665-bd19-1e0f77c9657c",
+      "tutorId": 920002,
+      "userId": 920002,
+      "capabilityId": 18,
+      "subjectId": 5,
+      "levelId": 11,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "afa48907e2cfbf0719bb1fa6a8cffd558125b5000b46efcd15e58b05db7546bb",
+      "indexedAt": "2026-12-05T03:06:48.723384100Z"
+    },
+    {
+      "id": "523252bc-1317-32dd-9c6e-1ac9c1fed24c",
+      "tutorId": 920061,
+      "userId": 920061,
+      "capabilityId": 67,
+      "subjectId": 54,
+      "levelId": 243,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "b1d49bfd515faa99d66fc5d8c9286b8b0a770eb9b8b8bb5048983d946e0f76ed",
+      "indexedAt": "2026-12-05T04:50:36.795568Z"
+    },
+    {
+      "id": "533d51a1-a07d-391a-8adc-eca22a74db85",
+      "tutorId": 920025,
+      "userId": 920025,
+      "capabilityId": 14,
+      "subjectId": 5,
+      "levelId": 168,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "79a4b5a55798c788f43bb02acf4222cdf72b11ae3b381f1c0f401084fb8af3c2",
+      "indexedAt": "2026-12-05T03:06:49.373892400Z"
+    },
+    {
+      "id": "55645f25-2458-3fc1-b6b1-2c344665cc12",
+      "tutorId": 920026,
+      "userId": 920026,
+      "capabilityId": 40,
+      "subjectId": 8,
+      "levelId": 636,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "610a5178902dc937577014aa102719146447b30299de39ea21f68fdc5a1f89b6",
+      "indexedAt": "2026-12-05T03:06:49.999505100Z"
+    },
+    {
+      "id": "57797e6b-2303-3447-a482-09370d1ac79a",
+      "tutorId": 920033,
+      "userId": 920033,
+      "capabilityId": 65,
+      "subjectId": 5,
+      "levelId": 9,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "4bf74318e26b75a5f2ecfcc6db32f0f62319b28635aa1392ec0003034807d7ef",
+      "indexedAt": "2026-12-05T04:50:37.530269400Z"
+    },
+    {
+      "id": "58463bcf-3346-36b3-ad37-e4a24267013c",
+      "tutorId": 920030,
+      "userId": 920030,
+      "capabilityId": 27,
+      "subjectId": 93,
+      "levelId": 377,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "8afac0da1e63cb5ed8d5849380e99adbf787703f6ba458a3876fd43c28c0a9d3",
+      "indexedAt": "2026-12-05T03:06:50.636521Z"
+    },
+    {
+      "id": "594cae4c-3b26-35cb-a397-681655c543d8",
+      "tutorId": 920011,
+      "userId": 920011,
+      "capabilityId": 37,
+      "subjectId": 7,
+      "levelId": 13,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "e86bba2d355322ebbd776e30833343b44361680bf85278d7613abef5f28a0598",
+      "indexedAt": "2026-12-05T03:06:51.255435Z"
+    },
+    {
+      "id": "59a663c9-eb14-3a69-a68e-a723bd3f4455",
+      "tutorId": 920030,
+      "userId": 920030,
+      "capabilityId": 32,
+      "subjectId": 94,
+      "levelId": 378,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "d18b2234c222a0a8992f278f365d8b8569cb007f35f21d14d54afdab7ed1309b",
+      "indexedAt": "2026-12-05T03:06:51.888390700Z"
+    },
+    {
+      "id": "5a51901e-3835-3155-9239-b4ee1185be61",
+      "tutorId": 920015,
+      "userId": 920015,
+      "capabilityId": 29,
+      "subjectId": 93,
+      "levelId": 525,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "29a54abf1f7067af80a456eb8b8a24401bd82006dc1fe1f0cd61a768caceb35d",
+      "indexedAt": "2026-12-05T03:06:52.509814Z"
+    },
+    {
+      "id": "5c882199-5789-37a7-84fa-980fe7719018",
+      "tutorId": 920035,
+      "userId": 920035,
+      "capabilityId": 63,
+      "subjectId": 5,
+      "levelId": 9,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "b6a4b12175a238a929c9f0377e123b2e130cda2d1405a2ce979ccfc62ba7ae60",
+      "indexedAt": "2026-12-05T04:50:38.368849800Z"
+    },
+    {
+      "id": "5daaf742-44ef-3b04-96b1-589ca2112295",
+      "tutorId": 920041,
+      "userId": 920041,
+      "capabilityId": 51,
+      "subjectId": 2,
+      "levelId": 155,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "9ee23e80385636bd34ba10aa1d1c8095c3ee5e7ea389c1645804864cb4743815",
+      "indexedAt": "2026-12-05T04:50:39.039733400Z"
+    },
+    {
+      "id": "5e83c32c-e982-30eb-8589-1c1d89330122",
+      "tutorId": 920013,
+      "userId": 920013,
+      "capabilityId": 31,
+      "subjectId": 93,
+      "levelId": 377,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "9c312a31294767af0595be117ce17849320e48cc5ef32c8452b59b9415c628ac",
+      "indexedAt": "2026-12-05T03:06:53.125749400Z"
+    },
+    {
+      "id": "60db3aee-8495-363f-9c25-2b5b2c82c672",
+      "tutorId": 920053,
+      "userId": 920053,
+      "capabilityId": 74,
+      "subjectId": 8,
+      "levelId": 636,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "ed4ff338716bf76de3aa013cca67eba9654770c9f0a6cf91d692e5d0d9c06c53",
+      "indexedAt": "2026-12-05T04:50:39.721925100Z"
+    },
+    {
+      "id": "62345fa5-233c-3dad-99a5-ddcee15a97ea",
+      "tutorId": 920002,
+      "userId": 920002,
+      "capabilityId": 13,
+      "subjectId": 4,
+      "levelId": 7,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "967278e85a39fa01d5694c0eb48444eb09f982c269e90044d1dc86e01af92d0f",
+      "indexedAt": "2026-12-05T03:06:53.704697500Z"
+    },
+    {
+      "id": "6235d86f-b6ef-3e06-96dc-7376809eb055",
+      "tutorId": 920013,
+      "userId": 920013,
+      "capabilityId": 31,
+      "subjectId": 93,
+      "levelId": 525,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "ca717c3dea530e1171dad9bd27b732cb58e8cdcc8f7ac10bc18ab40342eef68b",
+      "indexedAt": "2026-12-05T03:06:54.333856200Z"
+    },
+    {
+      "id": "672809b6-68c5-356c-837e-387b6e79319f",
+      "tutorId": 920003,
+      "userId": 920003,
+      "capabilityId": 17,
+      "subjectId": 5,
+      "levelId": 168,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "b269d8675b11fcd3ccf800a74756aa4d75edd336c77d9ce1a5329488e58005bf",
+      "indexedAt": "2026-12-05T03:06:54.960230900Z"
+    },
+    {
+      "id": "67ac53a6-86a7-3cfc-9b29-607b9f1e3a46",
+      "tutorId": 920015,
+      "userId": 920015,
+      "capabilityId": 24,
+      "subjectId": 54,
+      "levelId": 242,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "ee0d1c62a5570ab33abe165c0a8d47c93e6df1aa3a17e438d6f3cc56bdc76122",
+      "indexedAt": "2026-12-05T03:06:55.586930100Z"
+    },
+    {
+      "id": "68dcf84f-1780-33ad-b85e-1512c58c1c79",
+      "tutorId": 920023,
+      "userId": 920023,
+      "capabilityId": 15,
+      "subjectId": 5,
+      "levelId": 10,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "da4493bd3d75ac94cc20605ee705bacb8716eca7aabe51303bb2050a3eb81bb6",
+      "indexedAt": "2026-12-05T03:06:56.198494600Z"
+    },
+    {
+      "id": "694b9a4f-e139-3ad3-825c-71d38234397c",
+      "tutorId": 920014,
+      "userId": 920014,
+      "capabilityId": 30,
+      "subjectId": 93,
+      "levelId": 377,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "de5959fededc5cf8da3211e3c7673d990d1cb24c15e21e4df1172264e8afb737",
+      "indexedAt": "2026-12-05T03:06:56.824764700Z"
+    },
+    {
+      "id": "6ad4dc9c-6769-3dc5-a206-53ed8f2f31a6",
+      "tutorId": 920022,
+      "userId": 920022,
+      "capabilityId": 33,
+      "subjectId": 94,
+      "levelId": 378,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "9aabd02281ad5bd7f56a8121468e2087e6c1d6346bfc3882f416f947e0bad762",
+      "indexedAt": "2026-12-05T03:06:57.444291100Z"
+    },
+    {
+      "id": "6be86a76-9d9e-31ef-9683-6246d5609200",
+      "tutorId": 920023,
+      "userId": 920023,
+      "capabilityId": 15,
+      "subjectId": 5,
+      "levelId": 168,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "a4d0622076e4c9797f4e32d749f59b983465aad9be262cc9f2a13d35f908e7f5",
+      "indexedAt": "2026-12-05T03:06:58.086398Z"
+    },
+    {
+      "id": "717fbf65-be24-3ef4-8424-d2039d410e3c",
+      "tutorId": 920055,
+      "userId": 920055,
+      "capabilityId": 70,
+      "subjectId": 93,
+      "levelId": 377,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "e048c17d50edc1449b2651bfae5a0d3e60b7cf58bd21163ceb50bc041354058e",
+      "indexedAt": "2026-12-05T04:50:40.717407600Z"
+    },
+    {
+      "id": "7258a503-541a-3037-8018-e31f9768b741",
+      "tutorId": 920029,
+      "userId": 920029,
+      "capabilityId": 2,
+      "subjectId": 1,
+      "levelId": 1,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "3dab9c40869654bcb2777033646895e2307c1f6263bc92272d49cc1d41ab3e3a",
+      "indexedAt": "2026-12-05T03:06:58.723651500Z"
+    },
+    {
+      "id": "74c3c973-8793-3747-8b5a-80d37a40dcd9",
+      "tutorId": 920054,
+      "userId": 920054,
+      "capabilityId": 73,
+      "subjectId": 8,
+      "levelId": 14,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "a50920dc55735a42ac3a13e51284d23acf024dd109ea3c052aa7069266ab8025",
+      "indexedAt": "2026-12-05T04:50:41.636962100Z"
+    },
+    {
+      "id": "758a3444-6750-312e-bd99-330ed9ef57f9",
+      "tutorId": 920016,
+      "userId": 920016,
+      "capabilityId": 35,
+      "subjectId": 94,
+      "levelId": 415,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "b7b45a67302fe1dbc862665431b198480ee4e725d279a1f81d12ccbeb9d475bd",
+      "indexedAt": "2026-12-05T03:06:59.339692300Z"
+    },
+    {
+      "id": "7650145d-ec10-3941-a0b4-90a638f465d0",
+      "tutorId": 920011,
+      "userId": 920011,
+      "capabilityId": 37,
+      "subjectId": 7,
+      "levelId": 640,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "bb18061742c5bffae44bbb12b27a8d99f6b9e402fa513189a43b2ee647d7f6f0",
+      "indexedAt": "2026-12-05T03:06:59.994943200Z"
+    },
+    {
+      "id": "7bd25a22-92b8-31d9-8705-cc5377cc7553",
+      "tutorId": 920028,
+      "userId": 920028,
+      "capabilityId": 20,
+      "subjectId": 54,
+      "levelId": 244,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "f52feca8bc2b69169f5b11feca57b2eb03fb08f5716ced2a4a36fe34876268f8",
+      "indexedAt": "2026-12-05T03:07:00.622480100Z"
+    },
+    {
+      "id": "7c7d9efc-e18a-3406-86ce-8299fb7cb033",
+      "tutorId": 920034,
+      "userId": 920034,
+      "capabilityId": 64,
+      "subjectId": 5,
+      "levelId": 9,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "ee90d501b4d4b574ce3189d67ca9757c8c0b43cfb5a0f2245d8c1632c5e85cfe",
+      "indexedAt": "2026-12-05T04:50:42.411114400Z"
+    },
+    {
+      "id": "7eb58d2e-1bcd-3c0e-b3f6-cb81b0664a00",
+      "tutorId": 920017,
+      "userId": 920017,
+      "capabilityId": 23,
+      "subjectId": 54,
+      "levelId": 242,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "116c2f290a9406b5476ee6a82454e47e06fe13b18c684c8ef85abbbcacec5c3f",
+      "indexedAt": "2026-12-05T03:07:01.311572500Z"
+    },
+    {
+      "id": "81cc814d-129d-3b04-8012-e8b5e3302596",
+      "tutorId": 920050,
+      "userId": 920050,
+      "capabilityId": 56,
+      "subjectId": 3,
+      "levelId": 164,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "8c5209ea5fd0a79b6fbb9ffc1ac104151ca79306c73d6b852cf4c12c3de7c9a8",
+      "indexedAt": "2026-12-05T04:50:43.117485800Z"
+    },
+    {
+      "id": "823a5a78-ea0c-3d03-9233-aef89713cda9",
+      "tutorId": 920005,
+      "userId": 920005,
+      "capabilityId": 12,
+      "subjectId": 4,
+      "levelId": 172,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "4bb4e6341f3f6059a89536c4cc130c0ba224992cd721909aff6ae5fa72233abe",
+      "indexedAt": "2026-12-05T03:07:02.019084300Z"
+    },
+    {
+      "id": "83c0fcbd-db40-3cb1-b17b-c230cc74d16d",
+      "tutorId": 920004,
+      "userId": 920004,
+      "capabilityId": 16,
+      "subjectId": 5,
+      "levelId": 10,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "51361b432d153ed7e6a67945c3b34798b044013a7f3a10c14eb091df2ef5db28",
+      "indexedAt": "2026-12-05T03:07:02.639972300Z"
+    },
+    {
+      "id": "843d0be5-ffdd-3062-b7e3-f3b0952d53c8",
+      "tutorId": 920020,
+      "userId": 920020,
+      "capabilityId": 22,
+      "subjectId": 54,
+      "levelId": 242,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "9fa6dfd46e3db83ac0abb1b6ba2d5785b86d5321ef5327796f9f59076dbc6099",
+      "indexedAt": "2026-12-05T03:07:03.245091200Z"
+    },
+    {
+      "id": "86394e91-6e2a-3aea-bb3c-223d362db92b",
+      "tutorId": 920048,
+      "userId": 920048,
+      "capabilityId": 58,
+      "subjectId": 4,
+      "levelId": 7,
+      "teachingModes": [
+        "OFFLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "bb03a7619df91e08564d5879af70dc38e7435b398abd534a631039dd591af2bb",
+      "indexedAt": "2026-12-05T04:50:43.912897500Z"
+    },
+    {
+      "id": "8d899533-694f-3dd7-ad9b-f017b6d5d91e",
+      "tutorId": 920015,
+      "userId": 920015,
+      "capabilityId": 24,
+      "subjectId": 54,
+      "levelId": 244,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "8a5f6dacc4ba9ac9548e90567bff1fab736a3e39af0e2d4e6525a71792ae806c",
+      "indexedAt": "2026-12-05T03:07:03.862381500Z"
+    },
+    {
+      "id": "8e526cec-b2fd-3418-a0ff-6298d9c0f120",
+      "tutorId": 920054,
+      "userId": 920054,
+      "capabilityId": 73,
+      "subjectId": 8,
+      "levelId": 638,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "6c420564e095e329d1456df0c2f21e0af708e8dab2d51b0e9c0caf324a29a63f",
+      "indexedAt": "2026-12-05T04:50:44.610001500Z"
+    },
+    {
+      "id": "8e836289-06d2-3dc2-994a-3c2c8fbb383a",
+      "tutorId": 920018,
+      "userId": 920018,
+      "capabilityId": 26,
+      "subjectId": 82,
+      "levelId": 366,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "c5ba21e9cc1c18b8bfcf64a50350b6c489a9e66a8fca81e10d732a02a3aa7b28",
+      "indexedAt": "2026-12-05T03:07:04.485230200Z"
+    },
+    {
+      "id": "8fb13d5c-95a8-3856-985c-0ff98d04c39b",
+      "tutorId": 920008,
+      "userId": 920008,
+      "capabilityId": 42,
+      "subjectId": 8,
+      "levelId": 14,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "3c0ac42440355095ae2adb06ee22d96970026f469bbaca2692ee2afb168ac1c6",
+      "indexedAt": "2026-12-05T03:07:05.096961300Z"
+    },
+    {
+      "id": "8fc61a86-1600-3854-9925-a09fcff60b67",
+      "tutorId": 920028,
+      "userId": 920028,
+      "capabilityId": 43,
+      "subjectId": 9,
+      "levelId": 398,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "9ed4df78fd75aa403982ce2eb6a03330e561580ddb213390319c2696740c399e",
+      "indexedAt": "2026-12-05T03:07:05.725135100Z"
+    },
+    {
+      "id": "8fe7fa4c-c9a7-3247-b4c4-1c073b7dbcd6",
+      "tutorId": 920048,
+      "userId": 920048,
+      "capabilityId": 58,
+      "subjectId": 4,
+      "levelId": 8,
+      "teachingModes": [
+        "OFFLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "b1af763545a3f94439130466ad726d625fad084bc8e5df9fc0db6525df932391",
+      "indexedAt": "2026-12-05T04:50:45.431198400Z"
+    },
+    {
+      "id": "91bb9270-8fa9-33be-a19b-c925602c7a97",
+      "tutorId": 920008,
+      "userId": 920008,
+      "capabilityId": 42,
+      "subjectId": 8,
+      "levelId": 15,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "286baf397ca6aa103e143e5781829c48b6b002c06c34f82753c5ae1ee8154cec",
+      "indexedAt": "2026-12-05T03:07:06.368365600Z"
+    },
+    {
+      "id": "9336d754-a39e-3393-a712-8bdcf7a5a876",
+      "tutorId": 920047,
+      "userId": 920047,
+      "capabilityId": 59,
+      "subjectId": 4,
+      "levelId": 6,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "9ac4a1010fe3b924ba4bf6efe6d337a0d2c000f9a7f88230d57eb621701df54f",
+      "indexedAt": "2026-12-05T04:50:46.132742800Z"
+    },
+    {
+      "id": "954f9467-2856-34a7-ba73-30812e85b430",
+      "tutorId": 920002,
+      "userId": 920002,
+      "capabilityId": 18,
+      "subjectId": 5,
+      "levelId": 10,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "1513428f330ea31d8abda06f47fde066d786172d26cdf6337b5b232dce6a8db2",
+      "indexedAt": "2026-12-05T03:07:07.007490500Z"
+    },
+    {
+      "id": "96edfcc4-fafc-3ae0-bb7b-14fde1c41d81",
+      "tutorId": 920050,
+      "userId": 920050,
+      "capabilityId": 56,
+      "subjectId": 3,
+      "levelId": 3,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "74f0676cc7d227e8e1f24af086ebd2ef8e73abac504a41bc409c043bfa7419f6",
+      "indexedAt": "2026-12-05T04:50:46.813274400Z"
+    },
+    {
+      "id": "98186203-0b36-3327-8f5d-d3b203d04449",
+      "tutorId": 920018,
+      "userId": 920018,
+      "capabilityId": 26,
+      "subjectId": 82,
+      "levelId": 403,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "24ba194e1afed78d6776eb250889c4f097af5f7702d90b9a24388f9ae96d8c35",
+      "indexedAt": "2026-12-05T03:07:07.605345800Z"
+    },
+    {
+      "id": "9872ee98-b9bd-3d66-aa28-d8e43ff4a1b2",
+      "tutorId": 920028,
+      "userId": 920028,
+      "capabilityId": 20,
+      "subjectId": 54,
+      "levelId": 242,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "1ed5575abca2d4faaf40fa0294a453153d57e80aaa7171b5a31520825cbfe20b",
+      "indexedAt": "2026-12-05T03:07:08.204113400Z"
+    },
+    {
+      "id": "98a9dbb3-52c5-3870-804e-a0ad09a59f45",
+      "tutorId": 920008,
+      "userId": 920008,
+      "capabilityId": 6,
+      "subjectId": 1,
+      "levelId": 138,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "51d8c5c212e476392224ce651cfd5c9055a5d3cfa8b7f0201e2ea5af87b2c813",
+      "indexedAt": "2026-12-05T03:07:08.782985300Z"
+    },
+    {
+      "id": "98ac3020-e224-3924-a028-af7634b3e254",
+      "tutorId": 920021,
+      "userId": 920021,
+      "capabilityId": 21,
+      "subjectId": 54,
+      "levelId": 241,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "66e59cd9a7fe2c1d8e11cc131383f3a7b0befa85b2d95ccafc0aaa0b4dd0dc52",
+      "indexedAt": "2026-12-05T03:07:09.375577300Z"
+    },
+    {
+      "id": "9a701030-afa0-3727-982b-7c57df1cb369",
+      "tutorId": 920001,
+      "userId": 920001,
+      "capabilityId": 19,
+      "subjectId": 5,
+      "levelId": 9,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "3c2e666edb6c1de625991bc9fdd2cb63a4562a1dcf4266eec416d186b1f1748e",
+      "indexedAt": "2026-12-05T03:07:09.995658Z"
+    },
+    {
+      "id": "9a86509d-a67b-3e56-890b-8d14ede5f096",
+      "tutorId": 920053,
+      "userId": 920053,
+      "capabilityId": 74,
+      "subjectId": 8,
+      "levelId": 14,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "40ebfdaf88548c5fb9df269b3cc6e6aac27d5df1e0c80aedcfc57b39c1f3156a",
+      "indexedAt": "2026-12-05T04:50:47.676606700Z"
+    },
+    {
+      "id": "9ab69f59-8723-3e36-921a-0e322b0d8158",
+      "tutorId": 920025,
+      "userId": 920025,
+      "capabilityId": 14,
+      "subjectId": 5,
+      "levelId": 9,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "858fd14a5eff04adcb2fe0a872836c78b3ee368260d007b0973aadaf2b17d245",
+      "indexedAt": "2026-12-05T03:07:10.589131700Z"
+    },
+    {
+      "id": "9b02a1d6-e3ef-3f3b-bdcb-7ae350738005",
+      "tutorId": 920003,
+      "userId": 920003,
+      "capabilityId": 17,
+      "subjectId": 5,
+      "levelId": 9,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "4815e849b4e0ff4483c389f3eaba450bf8231f9536efabd8782bf4f1c6ba556b",
+      "indexedAt": "2026-12-05T03:07:11.213426Z"
+    },
+    {
+      "id": "9ebec5d1-d499-3e23-acd1-1067a33c712c",
+      "tutorId": 920046,
+      "userId": 920046,
+      "capabilityId": 60,
+      "subjectId": 4,
+      "levelId": 6,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "7a4d944f2a792f9c9b1d229275fee53f54fb56c3678636191ec240d0820ff2b6",
+      "indexedAt": "2026-12-05T04:50:48.389004500Z"
+    },
+    {
+      "id": "9f697f13-95e8-3406-b8b2-d0ee5dd9f7cf",
+      "tutorId": 920028,
+      "userId": 920028,
+      "capabilityId": 20,
+      "subjectId": 54,
+      "levelId": 243,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "5a309bb8b49c83ecbc998882e11d707d22d3bb714d78d65ac708e35792540d22",
+      "indexedAt": "2026-12-05T03:07:11.950195900Z"
+    },
+    {
+      "id": "a1d75e6a-2af6-378f-8460-b36217ff1e7e",
+      "tutorId": 920032,
+      "userId": 920032,
+      "capabilityId": 66,
+      "subjectId": 5,
+      "levelId": 168,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "179e94a253cddbaa188649ac7f80f067327f11aa09be4bb1e79aade54b9b6db9",
+      "indexedAt": "2026-12-05T04:50:49.305602200Z"
+    },
+    {
+      "id": "a60eff51-de3c-36c6-954b-e58efa39fd6d",
+      "tutorId": 920021,
+      "userId": 920021,
+      "capabilityId": 21,
+      "subjectId": 54,
+      "levelId": 242,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "5beda4e0195e034fc9216a34e70a152d18e6ac50693848231829cd49e2cad256",
+      "indexedAt": "2026-12-05T03:07:12.586257200Z"
+    },
+    {
+      "id": "a6f5410e-751c-3908-a0e1-00995504c813",
+      "tutorId": 920042,
+      "userId": 920042,
+      "capabilityId": 50,
+      "subjectId": 1,
+      "levelId": 1,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "468a5150a4da31435f56f6220b7b2257974e519d13fb74678b69454ded4a5b2a",
+      "indexedAt": "2026-12-05T04:50:49.971484300Z"
+    },
+    {
+      "id": "a76f22e9-f4b9-3e88-88f2-35a11081ffeb",
+      "tutorId": 920049,
+      "userId": 920049,
+      "capabilityId": 57,
+      "subjectId": 3,
+      "levelId": 3,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "96e37ea5ef9f09b52b5078523334c18e703d9bf8a652d44aac5d9c249da16b76",
+      "indexedAt": "2026-12-05T04:50:50.638095200Z"
+    },
+    {
+      "id": "a92a6bb1-654e-35f7-bcdc-cf93bef27a82",
+      "tutorId": 920059,
+      "userId": 920059,
+      "capabilityId": 71,
+      "subjectId": 94,
+      "levelId": 452,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "30376a5cb2f50d6b9363b46f23415415717bbcb5485a7db9e5d0de7474c83ef0",
+      "indexedAt": "2026-12-05T04:50:51.265437400Z"
+    },
+    {
+      "id": "aaae9d12-287f-3c8b-b63e-cdc28b994d39",
+      "tutorId": 920026,
+      "userId": 920026,
+      "capabilityId": 3,
+      "subjectId": 1,
+      "levelId": 138,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "91f0edfaaac4bd172c032a6765db7defe99153436f16a4d823a70016f011790a",
+      "indexedAt": "2026-12-05T03:07:13.273644200Z"
+    },
+    {
+      "id": "ac7480ba-b57a-3778-ad00-be485f54b46f",
+      "tutorId": 920014,
+      "userId": 920014,
+      "capabilityId": 45,
+      "subjectId": 9,
+      "levelId": 17,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "ef6fce44074bd474fad99c621793dec18bbe08d8fc18aa483f22ead793dff2ca",
+      "indexedAt": "2026-12-05T03:07:13.927170800Z"
+    },
+    {
+      "id": "af8b9fad-5e78-30e5-b810-a37df7fe706f",
+      "tutorId": 920005,
+      "userId": 920005,
+      "capabilityId": 12,
+      "subjectId": 4,
+      "levelId": 7,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "6b36e2216de15f2d9413413ba8d2434df0fc2538fc25190a8b9cac66212656fb",
+      "indexedAt": "2026-12-05T03:07:14.537410700Z"
+    },
+    {
+      "id": "b1b0f2c5-a602-3178-8805-ed0541d18207",
+      "tutorId": 920030,
+      "userId": 920030,
+      "capabilityId": 27,
+      "subjectId": 93,
+      "levelId": 414,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "ac37d53cd9b26d33c8d230deae6f24764e8ea374e2b34aae8e818db2d1ecc806",
+      "indexedAt": "2026-12-05T03:07:15.276038900Z"
+    },
+    {
+      "id": "b235d546-e042-3d96-a0ef-36801111e281",
+      "tutorId": 920017,
+      "userId": 920017,
+      "capabilityId": 23,
+      "subjectId": 54,
+      "levelId": 243,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "08f44400b9bca4024d4370268f325a614a4818920db99cf946aabc8bec1c4e2c",
+      "indexedAt": "2026-12-05T03:07:15.870931400Z"
+    },
+    {
+      "id": "b6a3c71f-33c7-348b-ac31-16e285d17bf7",
+      "tutorId": 920027,
+      "userId": 920027,
+      "capabilityId": 36,
+      "subjectId": 7,
+      "levelId": 640,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "fabe4479f3f6ba68e447dd06586a5399709d69bcd103c5412731cdf475dce915",
+      "indexedAt": "2026-12-05T03:07:16.497459Z"
+    },
+    {
+      "id": "b6c59b44-40b3-3b49-b8b7-0406422d605b",
+      "tutorId": 920006,
+      "userId": 920006,
+      "capabilityId": 9,
+      "subjectId": 3,
+      "levelId": 3,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "ea0b93422f43a925daf1921674fa1352af5a757c2aed9c9cd01216966caf5940",
+      "indexedAt": "2026-12-05T03:07:17.099630500Z"
+    },
+    {
+      "id": "b7e2cb92-0e28-3ddc-b190-cd4660b4b3e1",
+      "tutorId": 920010,
+      "userId": 920010,
+      "capabilityId": 38,
+      "subjectId": 7,
+      "levelId": 642,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "973ecd4d1d8e8782e8d2d24c8f7ded61b6abdb2a1836373c947037168781fc52",
+      "indexedAt": "2026-12-05T03:07:17.712933700Z"
+    },
+    {
+      "id": "bb068059-49d7-32c1-9e82-349aae3ade26",
+      "tutorId": 920002,
+      "userId": 920002,
+      "capabilityId": 13,
+      "subjectId": 4,
+      "levelId": 6,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "4e04b440269aff163b7148658f383b4ea9e76ee8a8f020cb750e0949f0f6494a",
+      "indexedAt": "2026-12-05T03:07:18.332726200Z"
+    },
+    {
+      "id": "bc75261e-f832-36b0-926a-d89ece3905cd",
+      "tutorId": 920025,
+      "userId": 920025,
+      "capabilityId": 11,
+      "subjectId": 4,
+      "levelId": 172,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "e59d96da7e476671d6ef52003608049db4585435628ad85a3952757129707764",
+      "indexedAt": "2026-12-05T03:07:19.056254600Z"
+    },
+    {
+      "id": "bf57dbc1-4429-30fa-99f5-06d2f98f8f8b",
+      "tutorId": 920012,
+      "userId": 920012,
+      "capabilityId": 4,
+      "subjectId": 1,
+      "levelId": 1,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "fe3bb3c8edc3505a3480cdbf21ebf7111c9c7bc9225f4885b1b729e47fe322b8",
+      "indexedAt": "2026-12-05T03:07:19.742373800Z"
+    },
+    {
+      "id": "c0651b87-0b12-3c32-861f-dde7780b8bfc",
+      "tutorId": 920027,
+      "userId": 920027,
+      "capabilityId": 39,
+      "subjectId": 8,
+      "levelId": 14,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "be581201f3b2e86933b05ec824447ada09bb61511f834876db9fe7a8bc1aaafe",
+      "indexedAt": "2026-12-05T03:07:20.391665800Z"
+    },
+    {
+      "id": "c1875a0f-8e48-3ed4-b884-46d57c02e407",
+      "tutorId": 920028,
+      "userId": 920028,
+      "capabilityId": 43,
+      "subjectId": 9,
+      "levelId": 509,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "758732bbad84e062940e8c91cc7e0c0ed83378fb9c7e492678bf1739ab57829a",
+      "indexedAt": "2026-12-05T03:07:21.008941400Z"
+    },
+    {
+      "id": "c32b174b-e55b-3116-a1dd-b9cae724491a",
+      "tutorId": 920026,
+      "userId": 920026,
+      "capabilityId": 3,
+      "subjectId": 1,
+      "levelId": 1,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "24631be54289de37f569b172cb9d00cefb5832189f33bab8952545aaf1af6d87",
+      "indexedAt": "2026-12-05T03:07:21.599403600Z"
+    },
+    {
+      "id": "c39fee64-a374-38e9-b8cf-992b9d9b68bd",
+      "tutorId": 920006,
+      "userId": 920006,
+      "capabilityId": 9,
+      "subjectId": 3,
+      "levelId": 5,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "e7bf54e2578309c7ee5161f5118e6838eb9288165498a29c418db412f6b5a6ae",
+      "indexedAt": "2026-12-05T03:07:22.242402500Z"
+    },
+    {
+      "id": "c4e7e622-dd4f-37ab-b28c-cb4901609bc9",
+      "tutorId": 920007,
+      "userId": 920007,
+      "capabilityId": 7,
+      "subjectId": 1,
+      "levelId": 1,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "192e2842e78a25f0d9b9d505a0eabccb4bc2dd3dd8e44087d8796563ad8714e5",
+      "indexedAt": "2026-12-05T03:07:22.844903600Z"
+    },
+    {
+      "id": "c6b3f007-20bb-30dc-909c-d42bf2118d9b",
+      "tutorId": 920051,
+      "userId": 920051,
+      "capabilityId": 55,
+      "subjectId": 3,
+      "levelId": 4,
+      "teachingModes": [
+        "OFFLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "dd11a0d02e24da036d9d7ae6530a9cce56f47726e999bf71ed59b822c7584045",
+      "indexedAt": "2026-12-05T04:50:52.605207300Z"
+    },
+    {
+      "id": "c7d3a7ae-a26a-3dc4-8e3d-16be93ec2b98",
+      "tutorId": 920018,
+      "userId": 920018,
+      "capabilityId": 26,
+      "subjectId": 82,
+      "levelId": 514,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "8670ff0191872de45c437a6aafa8f7ff490ce89dd8713d9249ab88336dfe7ffb",
+      "indexedAt": "2026-12-05T03:07:23.474998300Z"
+    },
+    {
+      "id": "cab56484-eb77-332d-96b1-3d5fe6276376",
+      "tutorId": 920056,
+      "userId": 920056,
+      "capabilityId": 69,
+      "subjectId": 93,
+      "levelId": 414,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "1e056ec2f0f9a0290f016c966a86b2551e4e676524e6ff1da4264480ad28ef02",
+      "indexedAt": "2026-12-05T04:50:53.287619400Z"
+    },
+    {
+      "id": "cbe27f77-337b-3c7d-9578-cdce2c58083a",
+      "tutorId": 920040,
+      "userId": 920040,
+      "capabilityId": 52,
+      "subjectId": 2,
+      "levelId": 2,
+      "teachingModes": [
+        "OFFLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "3a23d356db5cb55366a02c663d1be2a3b17b0740ea26dc7bc256b01c4ab1179b",
+      "indexedAt": "2026-12-05T04:50:53.916357100Z"
+    },
+    {
+      "id": "cca670d2-8c11-3594-af60-07ad3baf8878",
+      "tutorId": 920012,
+      "userId": 920012,
+      "capabilityId": 4,
+      "subjectId": 1,
+      "levelId": 138,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "f20e102a6c2a6c6dff733a32ed7d318b7b2d5d0cbd42f86700d29f3b0fcffb63",
+      "indexedAt": "2026-12-05T03:07:24.067606Z"
+    },
+    {
+      "id": "cd82d3d0-4688-3791-b864-32d6fd87d2ab",
+      "tutorId": 920052,
+      "userId": 920052,
+      "capabilityId": 75,
+      "subjectId": 8,
+      "levelId": 636,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "f1bd0fa886a363d5238836668fc396c1f6224f0dd2fee0bdf960d2a8f56db162",
+      "indexedAt": "2026-12-05T04:50:54.605092900Z"
+    },
+    {
+      "id": "cfd3e2e8-4174-3181-8f16-83d2310d02c9",
+      "tutorId": 920007,
+      "userId": 920007,
+      "capabilityId": 7,
+      "subjectId": 1,
+      "levelId": 138,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "d2cdaaae79fde6638f8d56f27016e5f40660728538a1b7e9c70621d95a3affe9",
+      "indexedAt": "2026-12-05T03:07:24.671765400Z"
+    },
+    {
+      "id": "cfedbcda-f960-343e-a523-0b8453e57caa",
+      "tutorId": 920034,
+      "userId": 920034,
+      "capabilityId": 64,
+      "subjectId": 5,
+      "levelId": 168,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "fe801481e6f6141c72a864bdff7b90f790417248948f15269fc57a8bc1926e0f",
+      "indexedAt": "2026-12-05T04:50:55.278515100Z"
+    },
+    {
+      "id": "d0581ede-52c3-3937-bb5f-ce0fcc96836f",
+      "tutorId": 920005,
+      "userId": 920005,
+      "capabilityId": 12,
+      "subjectId": 4,
+      "levelId": 6,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "f914ea4a5ce64795fb9f7a9d87d04ea3f79438db4d7668d4ce77f17b017874e2",
+      "indexedAt": "2026-12-05T03:07:25.411248800Z"
+    },
+    {
+      "id": "d30e6552-8a1a-3215-8f65-cbd908a264b9",
+      "tutorId": 920021,
+      "userId": 920021,
+      "capabilityId": 28,
+      "subjectId": 93,
+      "levelId": 414,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "077658e6c53dd934a39f2489c7a4d3bb237d287acdb53d319620b8a5a3aa4b41",
+      "indexedAt": "2026-12-05T03:07:25.987900600Z"
+    },
+    {
+      "id": "d35034d4-d51e-304a-a4a7-acd791d67f96",
+      "tutorId": 920009,
+      "userId": 920009,
+      "capabilityId": 41,
+      "subjectId": 8,
+      "levelId": 14,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "73a2fc4ff7b19d010fb793a10d01c7b726bce989853cf0c7ae040dd515cef69c",
+      "indexedAt": "2026-12-05T03:07:26.582838700Z"
+    },
+    {
+      "id": "d41d8be5-da70-369e-ab8f-f4fa18819b75",
+      "tutorId": 920001,
+      "userId": 920001,
+      "capabilityId": 19,
+      "subjectId": 5,
+      "levelId": 168,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "19057cbc97dbd78d5af6680863b9237def33dee4ebdbe440ddc6cac0a0852591",
+      "indexedAt": "2026-12-05T03:07:27.210414500Z"
+    },
+    {
+      "id": "d470a849-f8ca-3deb-b5ca-ceb1044c63e8",
+      "tutorId": 920021,
+      "userId": 920021,
+      "capabilityId": 28,
+      "subjectId": 93,
+      "levelId": 377,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "6a422909fbe1917f1b4db03b8bccb4cf0b3d1bdde9181c0e0ad4609296cb7916",
+      "indexedAt": "2026-12-05T03:07:27.820583300Z"
+    },
+    {
+      "id": "d63322f2-775e-32b3-8428-83f23384a0d9",
+      "tutorId": 920010,
+      "userId": 920010,
+      "capabilityId": 38,
+      "subjectId": 7,
+      "levelId": 640,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "f64f05cae5a9230b34952c996ea6cc103d589093910b9f113492d8ed24b4a596",
+      "indexedAt": "2026-12-05T03:07:28.462949400Z"
+    },
+    {
+      "id": "d64167ef-2acb-3383-b392-81988a9cf7f7",
+      "tutorId": 920020,
+      "userId": 920020,
+      "capabilityId": 22,
+      "subjectId": 54,
+      "levelId": 244,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "a703e4f3093d3a24088accfbcf319c61dcd5a09d37ae92d5d5f9d31ee7c189fc",
+      "indexedAt": "2026-12-05T03:07:29.096662100Z"
+    },
+    {
+      "id": "e25de2aa-e273-3698-9e66-ccbda881c313",
+      "tutorId": 920036,
+      "userId": 920036,
+      "capabilityId": 62,
+      "subjectId": 5,
+      "levelId": 11,
+      "teachingModes": [
+        "OFFLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "a521d4306bd9630cbad5225878de02db93008dd7654783c37d528a0b6e4a31f2",
+      "indexedAt": "2026-12-05T04:50:56.201419400Z"
+    },
+    {
+      "id": "e31479b0-5f4b-31ad-9751-8418c96e558e",
+      "tutorId": 920019,
+      "userId": 920019,
+      "capabilityId": 25,
+      "subjectId": 82,
+      "levelId": 440,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "9bef7be14938b4b5d345f766985a03efb1b2f1b8c42cee4e3aa8982955256351",
+      "indexedAt": "2026-12-05T03:07:29.760957900Z"
+    },
+    {
+      "id": "e463816e-096c-3f46-9499-c3b3025e40cf",
+      "tutorId": 920032,
+      "userId": 920032,
+      "capabilityId": 66,
+      "subjectId": 5,
+      "levelId": 9,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "1a8cb21c74e78e45e1db1b1f8c40f833c5cc6f6e88f6cb61af51b44fc8f17cc2",
+      "indexedAt": "2026-12-05T04:50:56.855019200Z"
+    },
+    {
+      "id": "e4831eef-d950-3cad-ac5d-f52790e3bca1",
+      "tutorId": 920019,
+      "userId": 920019,
+      "capabilityId": 25,
+      "subjectId": 82,
+      "levelId": 403,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "67f1918f102edab670e86dea6e1c67858d4fedb1f7b5d1fc0e507860a50221b3",
+      "indexedAt": "2026-12-05T03:07:30.468136300Z"
+    },
+    {
+      "id": "e4bc0fd8-1b74-3b3e-9da5-d002f77e5434",
+      "tutorId": 920013,
+      "userId": 920013,
+      "capabilityId": 31,
+      "subjectId": 93,
+      "levelId": 414,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "3ce969dc94f2eaaea9bb1b3366cf2c0549ebca463781351b62ae2bc531444d62",
+      "indexedAt": "2026-12-05T03:07:31.089994200Z"
+    },
+    {
+      "id": "e8293e4e-bc0d-33e7-9fc6-528f43364a8f",
+      "tutorId": 920057,
+      "userId": 920057,
+      "capabilityId": 68,
+      "subjectId": 93,
+      "levelId": 377,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "1f2e0a130e97cd28a70f9548d42445c16050314216714e32bd4726481ff1ff61",
+      "indexedAt": "2026-12-05T04:50:57.778120800Z"
+    },
+    {
+      "id": "e890114f-2f7e-36a6-b4a1-87db17979dc3",
+      "tutorId": 920047,
+      "userId": 920047,
+      "capabilityId": 59,
+      "subjectId": 4,
+      "levelId": 172,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "ac2186e27f27b8933e291a072ba5e35188e9d9ed63835050838f3efb1585d94e",
+      "indexedAt": "2026-12-05T04:50:58.409851100Z"
+    },
+    {
+      "id": "ea41c48f-987a-32f9-b64d-c1157ebc0775",
+      "tutorId": 920014,
+      "userId": 920014,
+      "capabilityId": 30,
+      "subjectId": 93,
+      "levelId": 414,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "b9983726faf7651b67ffb547097209b0d46b7dc3b860f7bfe1f486b189d843ac",
+      "indexedAt": "2026-12-05T03:07:31.770290400Z"
+    },
+    {
+      "id": "eb54614d-5a64-34b1-ae85-4b264b17bdcc",
+      "tutorId": 920019,
+      "userId": 920019,
+      "capabilityId": 25,
+      "subjectId": 82,
+      "levelId": 514,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "afafd55e246080a8d3e82d55484995c4d6da54c1eddcec684fe8a958b6d07e08",
+      "indexedAt": "2026-12-05T03:07:32.410110700Z"
+    },
+    {
+      "id": "ebc1f991-3578-3378-be00-f79cd241352f",
+      "tutorId": 920061,
+      "userId": 920061,
+      "capabilityId": 67,
+      "subjectId": 54,
+      "levelId": 242,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "33c73549ba4d9a0e5945adfea37952dec5f70c79e155f76300323f84253fc68b",
+      "indexedAt": "2026-12-05T04:50:59.175829300Z"
+    },
+    {
+      "id": "ecdaf246-7e5b-3445-8da4-cb27b6ffbe3c",
+      "tutorId": 920059,
+      "userId": 920059,
+      "capabilityId": 71,
+      "subjectId": 94,
+      "levelId": 415,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "e4c09cd4e7ba0df07739ffa201e41900d03b78b079801694c864e5989a804be9",
+      "indexedAt": "2026-12-05T04:50:59.787929300Z"
+    },
+    {
+      "id": "ed7f9d09-ee99-3a41-952d-4aaef40165c2",
+      "tutorId": 920004,
+      "userId": 920004,
+      "capabilityId": 16,
+      "subjectId": 5,
+      "levelId": 11,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "6ff731442d14236a993b7a7c77ea66f727d3ffc5306f9546a77c68999fbf2b5e",
+      "indexedAt": "2026-12-05T03:07:33.023822Z"
+    },
+    {
+      "id": "ee498fc6-e557-3a07-8e67-3af945f2db2a",
+      "tutorId": 920044,
+      "userId": 920044,
+      "capabilityId": 48,
+      "subjectId": 1,
+      "levelId": 139,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "55d6db7ff7f6f72eb0248b1a9ac443314235a6295e2e7c0aedc8cc18ed6b1c85",
+      "indexedAt": "2026-12-05T04:51:00.455959800Z"
+    },
+    {
+      "id": "f36ee4af-09d9-3f07-b95d-55605d3dc910",
+      "tutorId": 920058,
+      "userId": 920058,
+      "capabilityId": 72,
+      "subjectId": 94,
+      "levelId": 378,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "e79bdc2e6d7ae6a0011dc14ce0b8f761b5b8d1687769096afc60ff7be49ce331",
+      "indexedAt": "2026-12-05T04:51:01.123695300Z"
+    },
+    {
+      "id": "f986b5ae-c390-3385-8975-453f9edb8248",
+      "tutorId": 920039,
+      "userId": 920039,
+      "capabilityId": 53,
+      "subjectId": 2,
+      "levelId": 156,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "8f911f49cfb41634fc80bdb61a6a7ca360b5425ec04c19aa8f2eed7e59f2b39f",
+      "indexedAt": "2026-12-05T04:51:01.770983200Z"
+    },
+    {
+      "id": "fcda4eca-6894-35d6-ac66-0ae25c99f297",
+      "tutorId": 920015,
+      "userId": 920015,
+      "capabilityId": 29,
+      "subjectId": 93,
+      "levelId": 451,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "a17d4472d513e198461bf4e1e7da97463a168735438d82eb503705b418adb99d",
+      "indexedAt": "2026-12-05T03:07:33.617874700Z"
+    },
+    {
+      "id": "fd25cc6f-3924-3792-a19c-b38cb20a7074",
+      "tutorId": 920008,
+      "userId": 920008,
+      "capabilityId": 6,
+      "subjectId": 1,
+      "levelId": 1,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "1f652f62bd2dde02c53f182d11f1878c34a328948325f50833f04df930507912",
+      "indexedAt": "2026-12-05T03:07:34.229443700Z"
+    },
+    {
+      "id": "fd54e0e9-0561-3945-9863-9c45f820a9a7",
+      "tutorId": 920038,
+      "userId": 920038,
+      "capabilityId": 54,
+      "subjectId": 2,
+      "levelId": 154,
+      "teachingModes": [
+        "OFFLINE",
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "aea25b99c431438250dfe684ca27012af25306f4b009224acb2e003abef1e202",
+      "indexedAt": "2026-12-05T04:51:02.650756300Z"
+    },
+    {
+      "id": "feb01142-f719-3261-a766-528cc9df2a3a",
+      "tutorId": 920052,
+      "userId": 920052,
+      "capabilityId": 75,
+      "subjectId": 8,
+      "levelId": 15,
+      "teachingModes": [
+        "ONLINE"
+      ],
+      "semanticDocumentVersion": 1,
+      "embeddingModel": "gemini-embedding-2",
+      "embeddingDimensions": 768,
+      "documentHash": "4ecda26eb0457a29b88237c02bd54458dfb413e5c1663581259d8c3dea6d75fc",
+      "indexedAt": "2026-12-05T04:51:03.782685300Z"
+    }
+  ]
+}

@@ -257,13 +257,12 @@ public class ChatTutorMatchingAdapter {
             ExtractedRequirement requirement
     ) {
         Budget budget = requirement.budget();
-        BigDecimal target = budget == null ? null : budget.target();
         return new TutorMatchingRequest(
                 subject.id(),
                 level.id(),
                 mode,
-                budget == null ? null : firstNonNull(budget.min(), target),
-                budget == null ? null : firstNonNull(budget.max(), target),
+                budget == null ? null : budget.min(),
+                budget == null ? null : budget.max(),
                 null,
                 null,
                 toPreferredSchedules(requirement.preferredSchedules()),
@@ -383,13 +382,12 @@ public class ChatTutorMatchingAdapter {
 
     private TutorMatchingRequest toMatchingRequest(GroundedRequirement requirement) {
         Budget budget = requirement.budget();
-        BigDecimal target = budget == null ? null : budget.target();
         return new TutorMatchingRequest(
                 requirement.subject().id(),
                 requirement.level().id(),
                 requirement.teachingMode(),
-                budget == null ? null : firstNonNull(budget.min(), target),
-                budget == null ? null : firstNonNull(budget.max(), target),
+                budget == null ? null : budget.min(),
+                budget == null ? null : budget.max(),
                 requirement.teachingMode() == TeachingMode.OFFLINE && requirement.location() != null
                         ? requirement.location().provinceCode()
                         : null,
@@ -462,10 +460,6 @@ public class ChatTutorMatchingAdapter {
                 .filter(this::hasText)
                 .findFirst()
                 .orElse(fallback);
-    }
-
-    private BigDecimal firstNonNull(BigDecimal first, BigDecimal second) {
-        return first == null ? second : first;
     }
 
     private <T> List<T> safeList(Iterable<T> values) {

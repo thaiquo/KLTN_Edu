@@ -799,7 +799,7 @@ function getInitials(value) {
   return (value || 'Tutor')
     .trim()
     .split(/\s+/)
-    .slice(0, 2)
+    .slice(-2)
     .map((part) => part[0])
     .join('')
     .toUpperCase();

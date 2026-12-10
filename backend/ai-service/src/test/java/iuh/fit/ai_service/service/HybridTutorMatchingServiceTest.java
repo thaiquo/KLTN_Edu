@@ -126,7 +126,8 @@ class HybridTutorMatchingServiceTest {
         assertThat(hybrid.results()).extracting("tutorId").containsExactly(3L, 1L, 2L, 4L);
         assertThat(hybrid.results().getFirst().scoreBreakdown().semantic().used()).isTrue();
         assertThat(hybrid.results().getFirst().matchingReasons())
-                .anyMatch(reason -> reason.contains("Qdrant") && reason.contains("3.0000"));
+                .anyMatch(reason -> reason.contains("Qdrant") && reason.contains("2.0000")
+                        && reason.contains("1.0000"));
         assertThat(hybrid.results()).allSatisfy(result ->
                 assertThat(result.scoreBreakdown().semantic().rankBoost())
                         .isBetween(BigDecimal.ZERO.setScale(4), BigDecimal.valueOf(3).setScale(4))
@@ -135,9 +136,11 @@ class HybridTutorMatchingServiceTest {
                 .filter(result -> result.tutorId().equals(3L))
                 .findFirst()
                 .orElseThrow();
-        assertThat(hybrid.results().getFirst().scoreBreakdown().criteria())
+        assertThat(hybrid.results().getFirst().scoreBreakdown().criteria().stream()
+                .filter(criterion -> !criterion.criterion().equals("specialty")).toList())
                 .usingRecursiveComparison()
-                .isEqualTo(structuredTutorThree.scoreBreakdown().criteria());
+                .isEqualTo(structuredTutorThree.scoreBreakdown().criteria().stream()
+                        .filter(criterion -> !criterion.criterion().equals("specialty")).toList());
         assertThat(hybrid.results().getLast().tutorId()).isEqualTo(4L);
         assertThat(hybrid.results()).allSatisfy(result -> assertThat(result.matchPercentage()).isBetween(0, 100));
         assertThat(hybrid.results()).allSatisfy(result -> assertThat(result.scoreBreakdown().criteria())
@@ -160,6 +163,76 @@ class HybridTutorMatchingServiceTest {
         TutorMatchingResponse hybrid = hybridService(candidates, semantic).match(semanticRequest());
 
         assertThat(hybrid.results()).extracting("tutorId").containsExactly(1L, 2L);
+    }
+
+    @Test
+    void semanticHitDoesNotBoostTopicMentionedOnlyAsTutorLimitation() {
+        SubjectCapability capability = new SubjectCapability(1000L, SUBJECT_ID, "Toán", 30L, "Tự nhiên",
+                List.of(new Level(LEVEL_ID, "Lớp 12")), 5, BigDecimal.valueOf(170_000),
+                BigDecimal.valueOf(230_000), "Thế mạnh đại số. Chưa có nhiều kinh nghiệm hình học không gian.");
+        TutorCandidate tutor = new TutorCandidate(920033L, 920033L, "P2 tutor", null,
+                "Tôi chưa có nhiều kinh nghiệm hướng dẫn hình học không gian.", true,
+                new SafeLocation("79", "TP.HCM", "26734", "Phường 1", null), Set.of("ONLINE"),
+                List.of(capability), capability.tuitionMin(), List.of(slot(2, "17:00", "21:00")),
+                4.8, 30L, 2L, null);
+        TutorMatchingRequest request = new TutorMatchingRequest(SUBJECT_ID, LEVEL_ID, TeachingMode.ONLINE,
+                null, null, null, null, List.of(), null, List.of("hình học không gian"), List.of());
+        FakeSemanticSearchService semantic = new FakeSemanticSearchService(applicable(List.of(
+                semanticCandidate(920033L, 0.9))));
+
+        var result = hybridService(List.of(tutor), semantic).match(request).results().getFirst();
+
+        assertThat(result.scoreBreakdown().semantic().used()).isFalse();
+        assertThat(result.scoreBreakdown().semantic().rankBoost()).isEqualByComparingTo("0.0000");
+        assertThat(result.matchingReasons()).noneMatch(reason -> reason.contains("nhấn mạnh")
+                && reason.contains("hình học không gian"));
+        assertThat(result.mismatchReasons()).anySatisfy(reason -> assertThat(reason).contains("hình học không gian"));
+    }
+
+    @Test
+    void compositeWeakTopicDoesNotTurnLimitationIntoPositiveEvidence() {
+        SubjectCapability capability = new SubjectCapability(1000L, SUBJECT_ID, "Toán", 30L, "Tự nhiên",
+                List.of(new Level(LEVEL_ID, "Lớp 12")), 5, BigDecimal.valueOf(170_000),
+                BigDecimal.valueOf(230_000), "Thế mạnh đại số. Chưa có nhiều kinh nghiệm hình học không gian.");
+        TutorCandidate tutor = new TutorCandidate(920033L, 920033L, "P2 tutor", null,
+                "Tôi chưa có nhiều kinh nghiệm hướng dẫn hình học không gian.", true,
+                new SafeLocation("79", "TP.HCM", "26734", "Phường 1", null), Set.of("ONLINE"),
+                List.of(capability), capability.tuitionMin(), List.of(slot(2, "17:00", "21:00")),
+                4.8, 30L, 2L, null);
+        String topic = "hình học không gian và khoảng cách đến mặt phẳng";
+        TutorMatchingRequest request = new TutorMatchingRequest(SUBJECT_ID, LEVEL_ID, TeachingMode.ONLINE,
+                null, null, null, null, List.of(), null, List.of(topic), List.of());
+        FakeSemanticSearchService semantic = new FakeSemanticSearchService(applicable(List.of(
+                semanticCandidate(920033L, 0.9))));
+
+        var result = hybridService(List.of(tutor), semantic).match(request).results().getFirst();
+
+        assertThat(result.scoreBreakdown().semantic().used()).isFalse();
+        assertThat(result.scoreBreakdown().semantic().rankBoost()).isEqualByComparingTo("0.0000");
+        assertThat(result.matchingReasons()).noneMatch(reason -> reason.contains(topic));
+        assertThat(result.mismatchReasons()).anySatisfy(reason -> assertThat(reason).contains(topic));
+    }
+
+    @Test
+    void validSemanticHitUpdatesSpecialtyWithinSharedThreePointBudget() {
+        List<TutorCandidate> candidates = evaluationCandidates();
+        FakeSemanticSearchService semantic = new FakeSemanticSearchService(applicable(List.of(
+                semanticCandidate(3L, 0.88), semanticCandidate(1L, 0.84))));
+        var structured = v1Service(candidates).match(semanticRequest()).results().stream()
+                .filter(result -> result.tutorId().equals(3L)).findFirst().orElseThrow();
+        var hybrid = hybridService(candidates, semantic).match(semanticRequest()).results().stream()
+                .filter(result -> result.tutorId().equals(3L)).findFirst().orElseThrow();
+        var before = structured.scoreBreakdown().criteria().stream()
+                .filter(criterion -> criterion.criterion().equals("specialty")).findFirst().orElseThrow();
+        var after = hybrid.scoreBreakdown().criteria().stream()
+                .filter(criterion -> criterion.criterion().equals("specialty")).findFirst().orElseThrow();
+
+        assertThat(after.contribution()).isGreaterThan(before.contribution());
+        assertThat(hybrid.scoreBreakdown().semantic().used()).isTrue();
+        assertThat(hybrid.scoreBreakdown().semantic().rankBoost()).isLessThanOrEqualTo(BigDecimal.valueOf(2));
+        assertThat(hybrid.scoreBreakdown().rawScore().subtract(structured.scoreBreakdown().rawScore())
+                .add(hybrid.scoreBreakdown().semantic().rankBoost()))
+                .isLessThanOrEqualTo(BigDecimal.valueOf(3));
     }
 
     private TutorMatchingService v1Service(List<TutorCandidate> candidates) {

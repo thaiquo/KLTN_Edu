@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "p4-fix-ablation-v1",
+  "status": "LABEL_FREE_TECHNICAL",
+  "semanticSpecialtyProductionStatus": "ACTIVE_WITHIN_SHARED_SEMANTIC_BUDGET",
+  "variants": {
+    "structuredOnly": {
+      "queryCount": 100,
+      "top1Changed": 29,
+      "rankOrderChanged": 48,
+      "meanPairwiseDiscordance": 0.18904761904761902
+    },
+    "structuredLexical": {
+      "queryCount": 100,
+      "top1Changed": 12,
+      "rankOrderChanged": 32,
+      "meanPairwiseDiscordance": 0.08328571428571427
+    },
+    "structuredSemanticSpecialty": {
+      "queryCount": 100,
+      "top1Changed": 1,
+      "rankOrderChanged": 19,
+      "meanPairwiseDiscordance": 0.02295238095238095
+    },
+    "structuredSemanticRankBoost": {
+      "queryCount": 100,
+      "top1Changed": 0,
+      "rankOrderChanged": 10,
+      "meanPairwiseDiscordance": 0.009476190476190475
+    },
+    "fullHybrid": {
+      "queryCount": 100,
+      "top1Changed": 0,
+      "rankOrderChanged": 0,
+      "meanPairwiseDiscordance": 0
+    },
+    "fullWithoutSemanticSpecialty": {
+      "queryCount": 100,
+      "top1Changed": 0,
+      "rankOrderChanged": 10,
+      "meanPairwiseDiscordance": 0.009476190476190475
+    },
+    "fullWithoutRankBoost": {
+      "queryCount": 100,
+      "top1Changed": 1,
+      "rankOrderChanged": 19,
+      "meanPairwiseDiscordance": 0.02295238095238095
+    }
+  },
+  "negationCases": [
+    {
+      "queryId": "P2-Q01-1",
+      "tutor": {
+        "applicable": true,
+        "used": false,
+        "normalizedSignal": null,
+        "rankBoost": 0,
+        "policy": "Truy hồi ngữ nghĩa có kết quả nhưng hồ sơ chỉ nhắc chủ đề trong ngữ cảnh hạn chế; không cộng điểm ngữ nghĩa.",
+        "status": "APPLICABLE"
+      },
+      "reasons": [
+        "Đã được duyệt dạy Toán - Lớp 12.",
+        "Lịch rảnh trùng Thứ 2 với lịch bạn mong muốn.",
+        "Có hỗ trợ học online theo đúng hình thức bạn chọn.",
+        "Mức nhận dạy nằm trong khoảng ngân sách bạn đã nêu."
+      ],
+      "mismatches": [
+        "Hồ sơ nêu hạn chế hoặc chưa đủ bằng chứng về “hình học không gian và khoảng cách đến mặt phẳng”.",
+        "Hồ sơ chưa nêu rõ “hình học không gian và khoảng cách đến mặt phẳng”."
+      ]
+    },
+    {
+      "queryId": "P2-Q01-2",
+      "tutor": {
+        "applicable": true,
+        "used": false,
+        "normalizedSignal": null,
+        "rankBoost": 0,
+        "policy": "Truy hồi ngữ nghĩa có kết quả nhưng hồ sơ chỉ nhắc chủ đề trong ngữ cảnh hạn chế; không cộng điểm ngữ nghĩa.",
+        "status": "APPLICABLE"
+      },
+      "reasons": [
+        "Đã được duyệt dạy Toán - Lớp 12.",
+        "Lịch rảnh trùng Thứ 2 với lịch bạn mong muốn.",
+        "Có hỗ trợ học online theo đúng hình thức bạn chọn.",
+        "Mức nhận dạy nằm trong khoảng ngân sách bạn đã nêu."
+      ],
+      "mismatches": [
+        "Hồ sơ nêu hạn chế hoặc chưa đủ bằng chứng về “hình học không gian và khoảng cách đến mặt phẳng”.",
+        "Hồ sơ chưa nêu rõ “hình học không gian và khoảng cách đến mặt phẳng”."
+      ]
+    },
+    {
+      "queryId": "P2-Q01-3"
+    },
+    {
+      "queryId": "P2-Q01-4",
+      "tutor": {
+        "applicable": true,
+        "used": false,
+        "normalizedSignal": null,
+        "rankBoost": 0,
+        "policy": "Truy hồi ngữ nghĩa có kết quả nhưng hồ sơ chỉ nhắc chủ đề trong ngữ cảnh hạn chế; không cộng điểm ngữ nghĩa.",
+        "status": "APPLICABLE"
+      },
+      "reasons": [
+        "Đã được duyệt dạy Toán - Lớp 12.",
+        "Có hỗ trợ học online theo đúng hình thức bạn chọn.",
+        "Mức nhận dạy nằm trong khoảng ngân sách bạn đã nêu."
+      ],
+      "mismatches": [
+        "Hồ sơ nêu hạn chế hoặc chưa đủ bằng chứng về “hình học không gian và khoảng cách đến mặt phẳng”.",
+        "Lịch rảnh chưa trùng với các ngày bạn đã chọn."
+      ]
+    },
+    {
+      "queryId": "P2-Q01-5"
+    }
+  ]
+}

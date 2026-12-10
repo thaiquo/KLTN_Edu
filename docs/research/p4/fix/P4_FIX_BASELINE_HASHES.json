@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "p4-fix-baseline-v1",
+  "hashes": {
+    "docs/research/p2/kltn-v2/annotation-a-reviewed.csv": "458924217ac3cc7de63d1514eb73061af44ad6de34fb6d53688c3319f76690cc",
+    "docs/research/p2/kltn-v2/annotation-b-reviewed.csv": "c2f996c271b61a7d2752d8d3941bf0cf1151a4362fb353b74a758006d2a22a6a",
+    "docs/research/p2/kltn-v2/adjudication.csv": "818c285d332fa3f8473936d0b37806d240913d8d4ff7f41c7c18623c7a41ae5d",
+    "docs/research/p2/kltn-v2/candidate-snapshot.json": "fd1bb476b0f25b4e8e9eb3c9a9cba99d8ea43da2d22c14ac0a81c46d9e79d9c1",
+    "docs/research/p2/kltn-v2/manifest.json": "70f8a799035c309dabf093b819a90eca4ca4dbe376ab1fce8eca0e9205d37409",
+    "docs/research/p3/fix/P3_FIX_BUILD_PROVENANCE.json": "2b5b9d0b46d2fd5ddf59d808304314bc41b78f3150d7d9cc9874f2502cc55229",
+    "docs/research/p4/P4_ABLATION_RESULTS.json": "35685a135d846a681f9c192a7032fd8832afd40e367af6a2bf69b4e8bc35c3b4",
+    "docs/research/p4/P4_ANNOTATION_AGREEMENT_REPORT.md": "f0e5bba33b5fd3dc7d98f4e8d6f4db0efa906661ac12398dfb283203ea2d5d43",
+    "docs/research/p4/P4_ANNOTATION_AUDIT.json": "222205b8ba5cf40cac8d0ae129b953faf0e81b09927cb69c00361e11d09b71c6",
+    "docs/research/p4/P4_BENCHMARK_RESULTS.json": "7ecb9d36a21d1222c77ec780f1bbd877d79bc57b0824d2a5c14beedcd40172fe",
+    "docs/research/p4/P4_DISAGREEMENTS_NEED_ADJUDICATION.csv": "b929a708a92b01a80e51e4c58891ab94db157c2114d09abb9e10de678cbf8312",
+    "docs/research/p4/P4_EVALUATION_REPORT.md": "580d5dc2ae4d736a912c6194059486f518a97366fd1ae48c40d9e512928db054",
+    "docs/research/p4/P4_READINESS_FOR_P5.md": "a4340ede7439c1d6fa305409c377df5409dd38854e6d29f1e758319fb6a820e4",
+    "docs/research/p4/P4_REPRODUCIBILITY_MANIFEST.json": "a965b47d4532777baf2bf23607545522e6403bbbc845bbef06993637ce6f6eb1",
+    "docs/research/p4/P4_RUNTIME_CAPTURE.json": "4fcc37d8c8f51ffa7daa638295a101ddbc1e8811d6b58cee5ea39d1e1f6011bc",
+    "docs/research/p4/P4_SEMANTIC_CAPTURE.json": "31958825cbbafa9ded67c7ce7e230a4787011b07bd0148371fe41ac64fc2970f",
+    "docs/research/p4/P4_SENSITIVITY_RESULTS.json": "c68d0e7e9cedf0d413cadc3c9756c98b68582982e39836a09ad08bcbf7280ecb",
+    "docs/research/p4/P4_STATISTICAL_TESTS.json": "0bb8344c7792eb621b8c50139319d9ddea83cdf6d14c790563fe0bc1016d2fff"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "p3-gold-review-audit-v1",
+  "goldStatus": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+  "totalQueries": 100,
+  "reviewStatusCounts": {
+    "PENDING": 100
+  },
+  "userGeneralFeedback": {
+    "status": "CONFIRMED_GENERAL_REVIEW_WITH_REQUESTED_CLARIFICATIONS",
+    "source": "user messages 2026-12-05; feedback is not a per-row workbook decision"
+  },
+  "rowsWithoutFlaggedIssue": 75,
+  "flaggedReviewRows": 25,
+  "flagTypes": {
+    "TOPIC_COMPARISON": 19,
+    "TOEIC_TARGET_VS_CATALOG_LABEL": 10,
+    "SPRING_GOAL_VS_LEVEL": 5
+  },
+  "topicFamilyConsistency": 20,
+  "maxOnlyGoldRows": 60,
+  "maxOnlyAnalyzeInventedTargetRows": 59,
+  "topicComparisonMismatches": 19,
+  "oldExploratory": {
+    "full": 80,
+    "strict": 71
+  },
+  "exploratoryWithMaxOnlyTargetChecked": {
+    "full": 32,
+    "strict": 29
+  },
+  "humanValidatedMetricStatus": "BLOCKED_PENDING_100_REVIEW_DECISIONS",
+  "officialFinalGoldCreated": false,
+  "officialAccuracyCalculated": false,
+  "inputSha256": {
+    "docs/research/reviewer-response-final/P3_GOLD_HUMAN_REVIEW.xlsx": "23767ed13797471ba8b1d65f67045ea8768ef7eba9a614069040254def34e1cb",
+    "docs/research/p3/P3_GOLD_REFERENCE.json": "5099f1e233526cf40d47379f50b66ccaed825e5e92f086fb7eccb03dcc0a25e8",
+    "docs/research/p2/P2_QUERIES.json": "1903d08d7293c1d8e1a879c1cfb671806def6ab18d3016aaa45e2d8ef60fc5c1",
+    "docs/research/p3/fix/P3_FIX_RUNTIME_RESULTS.json": "37804777d2ea20ae2d92d5d44958a87e043e422d336c4ca78bca84fd25f05df1",
+    "docs/research/p3/fix/P3_FIX_FIELD_METRICS.json": "32bc840961a4f0aa730e7e170dfb1d3151346def7de6f0595f30f9cb82cc76ef",
+    "docs/research/p3/fix/P3_FIX_RAW_GEMINI.json": "4543286ed2f0cf1fe4f70f89f1013c556cb747ec8f0410e4096c54a5ea33fa54",
+    "backend/learning-service/src/main/resources/db/migration/V4__teaching_catalog_reference_data.sql": "1bbf9bd04aa924359049b3d0c85028aba8f9b551290d0eab02fbed8128e0ac0a"
+  },
+  "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91"
+}

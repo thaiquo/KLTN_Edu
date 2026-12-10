@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-05T06:07:21.668Z",
+  "hashes": {
+    "docs/research/p3/P3_GEMINI_EXTRACTION_REPORT.md": "9d7fee757e7929839a3a3e775491be0e524031efd41186e256475ff86da66649",
+    "docs/research/p3/P3_GOLD_REFERENCE.json": "5099f1e233526cf40d47379f50b66ccaed825e5e92f086fb7eccb03dcc0a25e8",
+    "docs/research/p3/P3_EXTRACTION_RESULTS.json": "72c6a1dc011329c851738f873c5edcc2def299e6d7c8bd749ac2faff8dbcb9d1",
+    "docs/research/p3/P3_FIELD_METRICS.json": "dad278b1b5f262abe375dcc0d3327a30a019474ed01cfdc2920f3565ef63b293",
+    "docs/research/p3/P3_NEGATION_ANALYSIS.md": "b138a51363f5855e87a3e3f6269d09cc8ae656ab2d9338a74913c5a8cbff717c",
+    "docs/research/p3/P3_READINESS_FOR_P4.md": "989e8420e5fe8b52ab8783eb5138c85e95f06809834e1a7b178b0164c4ae6d34",
+    "docs/research/p2/P2_QUERIES.json": "1903d08d7293c1d8e1a879c1cfb671806def6ab18d3016aaa45e2d8ef60fc5c1",
+    "docs/research/p2/kltn-v2/manifest.json": "70f8a799035c309dabf093b819a90eca4ca4dbe376ab1fce8eca0e9205d37409",
+    "docs/research/p2/kltn-v2/annotation-a.csv": "d382126ce95b3f184596b9dc50a5c53d883e24f9268704664b7b2855d3bf316e",
+    "docs/research/p2/kltn-v2/annotation-b.csv": "d382126ce95b3f184596b9dc50a5c53d883e24f9268704664b7b2855d3bf316e",
+    "docs/research/p2/kltn-v2/adjudication.csv": "818c285d332fa3f8473936d0b37806d240913d8d4ff7f41c7c18623c7a41ae5d"
+  }
+}
