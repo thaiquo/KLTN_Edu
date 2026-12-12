@@ -8,6 +8,7 @@ import org.web3j.crypto.TransactionEncoder;
 import org.web3j.protocol.Web3j;
 import org.web3j.protocol.core.DefaultBlockParameterName;
 import org.web3j.protocol.core.methods.response.EthBlockNumber;
+import org.web3j.protocol.core.methods.response.EthBlock;
 import org.web3j.protocol.core.methods.response.EthGetTransactionCount;
 import org.web3j.protocol.core.methods.response.EthGetTransactionReceipt;
 import org.web3j.protocol.core.methods.response.EthGasPrice;
@@ -20,6 +21,7 @@ import java.util.Locale;
 import java.util.Optional;
 
 public class Web3jOperatorTransactionGateway implements OperatorTransactionGateway {
+    private static final BigInteger BPS_DENOMINATOR = BigInteger.valueOf(10_000L);
     private final Web3j web3j;
     private final Credentials credentials;
     private final OperatorSignerProperties properties;
@@ -61,25 +63,67 @@ public class Web3jOperatorTransactionGateway implements OperatorTransactionGatew
             EthGetTransactionCount nonceResponse = web3j.ethGetTransactionCount(
                     fromAddress, DefaultBlockParameterName.PENDING).send();
             EthGasPrice gasPriceResponse = web3j.ethGasPrice().send();
+            EthBlock latestBlockResponse = web3j.ethGetBlockByNumber(
+                    DefaultBlockParameterName.LATEST, false).send();
             requireNoError(nonceResponse.hasError(), nonceResponse.getError() == null
                     ? null : nonceResponse.getError().getMessage(), "eth_getTransactionCount");
             requireNoError(gasPriceResponse.hasError(), gasPriceResponse.getError() == null
                     ? null : gasPriceResponse.getError().getMessage(), "eth_gasPrice");
+            requireNoError(latestBlockResponse.hasError(), latestBlockResponse.getError() == null
+                    ? null : latestBlockResponse.getError().getMessage(), "eth_getBlockByNumber");
+
+            BigInteger baseFee = latestBlockResponse.getBlock() == null
+                    ? null : latestBlockResponse.getBlock().getBaseFeePerGas();
+            if (baseFee == null || baseFee.signum() < 0) {
+                throw new OperatorTransactionException("Latest block does not expose an EIP-1559 base fee");
+            }
+
+            BigInteger feeCap = properties.getMaxFeePerGasCapWei();
+            if (feeCap.compareTo(baseFee) <= 0) {
+                throw new OperatorTransactionException("Configured operator max fee cap is not above the current base fee");
+            }
+            BigInteger suggestedPriorityFee = suggestedPriorityFee(baseFee, gasPriceResponse.getGasPrice());
+            BigInteger priorityFee = suggestedPriorityFee.max(properties.getMinPriorityFeePerGasWei());
+            priorityFee = priorityFee.min(feeCap.subtract(baseFee));
+            BigInteger maxFee = baseFee
+                    .multiply(BigInteger.valueOf(properties.getBaseFeeMultiplierBps()))
+                    .add(BPS_DENOMINATOR.subtract(BigInteger.ONE))
+                    .divide(BPS_DENOMINATOR)
+                    .add(priorityFee)
+                    .min(feeCap);
 
             BigInteger nonce = nonceResponse.getTransactionCount();
             RawTransaction rawTransaction = RawTransaction.createTransaction(
+                    chainId,
                     nonce,
-                    gasPriceResponse.getGasPrice(),
                     BigInteger.valueOf(properties.getGasLimit()),
                     toAddress,
                     BigInteger.ZERO,
-                    calldata);
+                    calldata,
+                    priorityFee,
+                    maxFee);
             String signed = Numeric.toHexString(TransactionEncoder.signMessage(rawTransaction, chainId, credentials));
             return new PreparedOperatorTransaction(nonce, Hash.sha3(signed), signed);
         } catch (IOException exception) {
             String detail = exception.getMessage() != null ? exception.getMessage() : exception.getClass().getSimpleName();
             throw new OperatorTransactionException("Cannot prepare operator transaction: " + detail, exception);
         }
+    }
+
+    private BigInteger suggestedPriorityFee(BigInteger baseFee, BigInteger legacyGasPrice) {
+        try {
+            var response = web3j.ethMaxPriorityFeePerGas().send();
+            if (!response.hasError() && response.getMaxPriorityFeePerGas() != null
+                    && response.getMaxPriorityFeePerGas().signum() >= 0) {
+                return response.getMaxPriorityFeePerGas();
+            }
+        } catch (IOException ignored) {
+            // eth_gasPrice remains a safe compatibility fallback for this optional quote.
+        }
+        if (legacyGasPrice == null) {
+            return BigInteger.ZERO;
+        }
+        return legacyGasPrice.subtract(baseFee).max(BigInteger.ZERO);
     }
 
     @Override

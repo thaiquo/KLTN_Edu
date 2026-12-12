@@ -176,7 +176,8 @@ Mỗi write là durable `blockchain_transaction` intent:
 2. Pessimistic lock và serialize transaction theo operator sender.
 3. Kiểm tra operational funding/lifecycle.
 4. Kiểm tra chain/role/gas khi startup; `eth_call` preflight trước ký.
-5. Prepare ký, lưu nonce/expected hash/signed bytes.
+5. Prepare EIP-1559 transaction, dùng base fee mới nhất cùng priority-fee floor,
+   base-fee headroom và fee cap cấu hình; lưu nonce/expected hash/signed bytes.
 6. Broadcast và watch receipt.
 7. Poll escrow logs, deduplicate `processed_event`, rồi chuyển domain state. Định kỳ đối soát receipt của các transaction đã `CONFIRMED` để phục hồi event bị RPC bỏ sót; vẫn chống trùng theo `(chainId, transactionHash, logIndex)` và kiểm tra block hash.
 
@@ -190,6 +191,13 @@ Trạng thái transaction: `CREATED → DISPATCHING → SUBMITTED → CONFIRMED|
 ## 11. Restart/catch-up
 
 Yêu cầu runtime: `BLOCKCHAIN_ENABLED=true`, `BLOCKCHAIN_OPERATOR_ENABLED=true`, đúng address/signing key (raw `BLOCKCHAIN_OPERATOR_PRIVATE_KEY` trên VPS hoặc keystore/password cục bộ), RPC, role và ETH gas.
+
+Operator fee controls: `BLOCKCHAIN_OPERATOR_MIN_PRIORITY_FEE_PER_GAS_WEI` đặt sàn tip,
+`BLOCKCHAIN_OPERATOR_BASE_FEE_MULTIPLIER_BPS` tạo headroom cho base fee và
+`BLOCKCHAIN_OPERATOR_MAX_FEE_PER_GAS_CAP_WEI` giới hạn chi phí. Runtime log công khai ba
+giá trị này khi khởi động nhưng không log signing key. Bản vá này giảm nguy cơ transaction
+thứ hai bị kẹt do quote phí legacy quá thấp; fee-bump/replacement cho transaction đã pending
+vẫn là hạng mục hardening riêng vì cần quản lý replacement theo cùng nonce an toàn.
 
 - Learning quét session quá giờ khi application ready và mỗi 60 giây.
 - Learning gửi lại completed session chưa acknowledged sau initial 5 giây và mỗi 30 giây.

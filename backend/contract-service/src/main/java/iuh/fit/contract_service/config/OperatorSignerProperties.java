@@ -1,10 +1,12 @@
 package iuh.fit.contract_service.config;
 
 import jakarta.validation.constraints.AssertTrue;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
+import java.math.BigInteger;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.regex.Pattern;
@@ -23,6 +25,19 @@ public class OperatorSignerProperties {
 
     @Min(21_000)
     private long gasLimit = 1_500_000;
+
+    /** 0.01 gwei: prevents testnet RPC estimates close to zero from stranding a nonce. */
+    @Min(1)
+    private BigInteger minPriorityFeePerGasWei = BigInteger.valueOf(10_000_000L);
+
+    /** Use twice the current base fee so normal base-fee movement does not make the tx invalid. */
+    @Min(10_000)
+    @Max(100_000)
+    private int baseFeeMultiplierBps = 20_000;
+
+    /** 5 gwei safety ceiling for the configured operator. */
+    @Min(1)
+    private BigInteger maxFeePerGasCapWei = BigInteger.valueOf(5_000_000_000L);
 
     @AssertTrue(message = "enabled operator requires a valid address, and either a private key or a readable keystore with runtime password")
     public boolean isCompleteWhenEnabled() {
@@ -61,4 +76,10 @@ public class OperatorSignerProperties {
     }
     public long getGasLimit() { return gasLimit; }
     public void setGasLimit(long gasLimit) { this.gasLimit = gasLimit; }
+    public BigInteger getMinPriorityFeePerGasWei() { return minPriorityFeePerGasWei; }
+    public void setMinPriorityFeePerGasWei(BigInteger value) { this.minPriorityFeePerGasWei = value; }
+    public int getBaseFeeMultiplierBps() { return baseFeeMultiplierBps; }
+    public void setBaseFeeMultiplierBps(int value) { this.baseFeeMultiplierBps = value; }
+    public BigInteger getMaxFeePerGasCapWei() { return maxFeePerGasCapWei; }
+    public void setMaxFeePerGasCapWei(BigInteger value) { this.maxFeePerGasCapWei = value; }
 }
