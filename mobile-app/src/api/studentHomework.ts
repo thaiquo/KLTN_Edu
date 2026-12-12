@@ -35,6 +35,7 @@ export interface StudentHomeworkItem {
   endTime?: string | null;
   assignmentTitle?: string | null;
   assignmentDescription?: string | null;
+  assignmentFileUrl?: string | null;
   assignmentDueAt?: string | null;
   submissionRequired?: boolean | null;
   lateSubmissionAllowed?: boolean | null;
@@ -49,6 +50,8 @@ export interface StudentHomeworkItem {
   assignmentFiles?: SessionFile[];
   materialFiles?: SessionFile[];
   assignmentExternalUrl?: string | null;
+  materialUrl?: string | null;
+  materialDescription?: string | null;
   materialExternalUrl?: string | null;
   submissionFileName?: string | null;
   submissionFileSize?: number | null;
