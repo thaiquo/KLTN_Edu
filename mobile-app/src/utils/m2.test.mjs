@@ -27,6 +27,7 @@ test('AI clarification patches analyzed hints then match payload uses grounded I
     location: { provinceCode: '79', communeCode: '123' } }, { weakTopics: 'Hình học, Hàm số', tutorPreferences: 'giảng chậm' });
   assert.equal(payload.subjectId, 5); assert.equal(payload.levelId, 9);
   assert.equal(payload.provinceCode, null); assert.equal(payload.budgetMin, 250000);
+  assert.equal(payload.scheduleConstraintMode, 'SOFT'); assert.equal(payload.budgetConstraintMode, 'SOFT');
   assert.deepEqual(payload.weakTopics, ['Hình học', 'Hàm số']);
   assert.deepEqual(payload.preferredSchedules, [{ dayOfWeek: 2, startTime: '19:00', endTime: '20:00', timeOfDayHint: null }]);
 });

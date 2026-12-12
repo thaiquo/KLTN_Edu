@@ -1,11 +1,12 @@
 import React from 'react';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { BookOpen, Compass, FileSignature, GraduationCap, House, Layers3, MessageCircle, UserRound } from 'lucide-react-native';
+import { BookOpen, BriefcaseBusiness, Compass, FileSignature, GraduationCap, House, Layers3, MessageCircle, UserRound } from 'lucide-react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { base, themeForRole } from '../theme/tokens';
+import { NotificationBell } from './notifications/NotificationBell';
 
-type Tab = 'home' | 'explore' | 'learning' | 'contracts' | 'messages' | 'management' | 'account';
+type Tab = 'home' | 'explore' | 'learning' | 'contracts' | 'messages' | 'teaching' | 'management' | 'account';
 type Props = { children: React.ReactNode; role?: 'STUDENT' | 'TUTOR' | null; active: Tab; title: string };
 
 export function AppShell({ children, role = null, active, title }: Props) {
@@ -13,7 +14,8 @@ export function AppShell({ children, role = null, active, title }: Props) {
   const tabs = role === 'TUTOR'
     ? [
         { key: 'home' as const, label: 'Tổng quan', icon: House, href: '/(app)' as const },
-        { key: 'management' as const, label: 'Môn học', icon: BookOpen, href: '/(app)/management' as const },
+        { key: 'teaching' as const, label: 'Lớp dạy', icon: BriefcaseBusiness, href: '/(app)/teaching' as const },
+        { key: 'management' as const, label: 'Môn', icon: BookOpen, href: '/(app)/management' as const },
         { key: 'account' as const, label: 'Tài khoản', icon: UserRound, href: '/(app)/profile' as const },
       ]
     : role === 'STUDENT'
@@ -36,7 +38,7 @@ export function AppShell({ children, role = null, active, title }: Props) {
         <View style={[styles.mark, { backgroundColor: color }]}><GraduationCap size={21} color="#fff" /></View>
         <Text style={styles.brand}>EduConnect</Text>
       </Pressable>
-      <Text numberOfLines={1} style={styles.pageTitle}>{title}</Text>
+      <View style={styles.topActions}><Text numberOfLines={1} style={styles.pageTitle}>{title}</Text>{role ? <NotificationBell color={color} /> : null}</View>
     </View>
     <View style={styles.body}>{children}</View>
     <View style={styles.tabBar}>
@@ -58,7 +60,7 @@ const styles = StyleSheet.create({
   identity: { flexDirection: 'row', alignItems: 'center', gap: 9, flexShrink: 0 },
   mark: { width: 34, height: 34, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
   brand: { color: base.ink, fontWeight: '800', fontSize: 17 },
-  pageTitle: { color: base.muted, fontWeight: '700', fontSize: 13, flexShrink: 1 },
+  topActions: { flex: 1, minWidth: 0, flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', gap: 9 }, pageTitle: { color: base.muted, fontWeight: '700', fontSize: 13, flexShrink: 1 },
   body: { flex: 1 },
   tabBar: { height: 62, flexDirection: 'row', alignItems: 'stretch', borderTopWidth: 1, borderTopColor: base.line, backgroundColor: '#fff' },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4, minWidth: 0 },

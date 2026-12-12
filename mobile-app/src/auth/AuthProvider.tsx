@@ -5,6 +5,7 @@ import { secureSession } from '../storage/secureSession';
 import { RealtimeClient } from '../realtime/RealtimeClient';
 import type { MobileSession, UserProfile } from '../types/session';
 import { pendingOperationStore } from '../wallet/pendingOperation';
+import { useQueryClient } from '@tanstack/react-query';
 
 type State = { user: UserProfile | null; restoring: boolean; error: string | null };
 type AuthContextValue = State & {
@@ -19,6 +20,7 @@ type AuthContextValue = State & {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const queryClient = useQueryClient();
   const [state, setState] = useState<State>({ user: null, restoring: true, error: null });
   const realtime = useMemo(() => new RealtimeClient(), []);
 
@@ -43,14 +45,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [loadUser]);
 
   useEffect(() => {
-    api.onSessionLost = () => { realtime.setToken(null); setState({ user: null, restoring: false, error: null }); };
+    api.onSessionLost = () => { realtime.setToken(null); queryClient.clear(); setState({ user: null, restoring: false, error: null }); };
     api.onTokenChanged = token => realtime.setToken(token);
     void restore();
     const lifecycle = AppState.addEventListener('change', state => {
       if (state === 'active' && api.getToken()) void loadUser().catch(() => {});
     });
     return () => { lifecycle.remove(); api.onSessionLost = null; api.onTokenChanged = null; realtime.dispose(); };
-  }, [loadUser, realtime, restore]);
+  }, [loadUser, queryClient, realtime, restore]);
 
   const value: AuthContextValue = {
     ...state,
@@ -58,10 +60,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     retry: restore,
     refreshUser: loadUser,
     async login(email, password, tutorMode) {
+      queryClient.clear();
       const session = await api.request<MobileSession>('/api/auth/mobile/login', {
         method: 'POST', body: JSON.stringify({ email, password, tutorMode }), skipRefresh: true, anonymous: true,
       });
       await api.setSession(session);
+      queryClient.clear();
       await loadUser();
     },
     async switchRole(targetRole) {
@@ -81,6 +85,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         session = await performSwitch();
       }
       await api.setSession(session);
+      queryClient.clear();
       await loadUser();
     },
     async logout() {
@@ -92,6 +97,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       } finally {
         realtime.setToken(null);
         await api.clearSession();
+        queryClient.clear();
         setState({ user: null, restoring: false, error: null });
       }
     },

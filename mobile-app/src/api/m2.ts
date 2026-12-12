@@ -53,6 +53,7 @@ export interface AiRequirement {
   budget?: { min?: number | null; max?: number | null; target?: number | null; approximate?: boolean };
   preferredSchedules?: Array<{ dayOfWeek?: number; startTime?: string; endTime?: string; timeOfDayHint?: string }>;
   learningGoal?: string; weakTopics?: string[]; tutorPreferences?: string[]; locationHint?: string;
+  scheduleConstraintMode?: 'SOFT' | 'HARD'; budgetConstraintMode?: 'SOFT' | 'HARD';
 }
 export interface GroundedRequirement extends AiRequirement {
   subject?: CatalogItem | null; level?: CatalogItem | null;

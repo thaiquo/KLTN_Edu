@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { Redirect, router, useFocusEffect } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { ArrowRight, BookOpen, Compass, FileCheck2, FileSignature, Layers3, MessageCircle, Newspaper, Sparkles, UserRound, UsersRound } from 'lucide-react-native';
+import { ArrowRight, BookOpen, BriefcaseBusiness, ClipboardCheck, Compass, FileCheck2, FileSignature, Layers3, MessageCircle, Newspaper, Sparkles, UserRound, UsersRound } from 'lucide-react-native';
 import { useAuth } from '../../src/auth/AuthProvider';
 import { api } from '../../src/api/client';
 import { AppShell } from '../../src/components/AppShell';
@@ -38,6 +38,8 @@ export default function Home() {
           <View style={styles.summaryItem}><Text style={[styles.summaryNumber, { color: theme.primary }]}>{registrationSummary.pending}</Text><Text style={styles.summaryLabel}>Chờ xét duyệt</Text></View>
         </View> : null}
         <Text style={styles.section}>Quản lý giảng dạy</Text>
+        <ActionRow icon={BriefcaseBusiness} title="Lớp giảng dạy" detail="Điểm danh, giao bài và theo dõi từng buổi học" color={theme.primary} onPress={() => router.push('/(app)/teaching')} />
+        <ActionRow icon={ClipboardCheck} title="Bài tập & chấm điểm" detail="Xem bài nộp và chấm học viên ngay trên điện thoại" color={theme.primary} onPress={() => router.push('/(app)/teaching')} />
         <ActionRow icon={BookOpen} title="Môn giảng dạy" detail="Hồ sơ đăng ký và môn đã gửi" color={theme.primary} onPress={() => router.push('/(app)/management')} />
         <ActionRow icon={UserRound} title="Hồ sơ gia sư" detail="Thông tin xét duyệt và giấy tờ" color={theme.primary} onPress={() => router.push('/(app)/tutor-onboarding')} />
         <ActionRow icon={Newspaper} title="Cộng đồng" detail="Bài viết, khảo sát và lớp học" color={theme.primary} onPress={() => router.push('/community')} />

@@ -24,7 +24,7 @@
   - `GET /api/learning/public/classes?page=0&size=2` trả dữ liệu production, tại thời điểm audit có lớp công khai ID `51`.
   - `GET /api/learning/public/classes/51` và route share UUID của lớp này đều trả HTTP `200`.
 - Mobile hiện có Auth/Profile/Tutor onboarding/Tutor search/AI Tutor Matching/Community, nền WebSocket và Student Learning workspace read-only native.
-- Baseline local sau triển khai: `npm run typecheck` PASS; 45 unit tests PASS; Expo Doctor 17/17 PASS;
+- Baseline local sau triển khai: `npm run typecheck` PASS; 62 unit tests PASS; Expo Doctor 17/17 PASS;
   Android Expo export/Hermes bundle PASS.
 
 ### 0.4. Tiến độ triển khai source
@@ -35,12 +35,12 @@
 | M4 | IMPLEMENTED LOCALLY | Native class list/filter/detail/share, AI Class Matching; live public list/detail/share APIs verified. |
 | M5 | IMPLEMENTED LOCALLY, RUNTIME PENDING | Learning Hub, requests/classes, schedule, sessions/materials and homework read-only. Cần Student credential/device để đối chiếu authenticated production data. |
 | M6 | IMPLEMENTED LOCALLY, PARTIAL DEVICE VERIFIED | Đã có gửi/thu hồi yêu cầu học bằng API thật, mã mời, xác nhận gửi gọn, fail-closed khi chưa tải được request/schedule, refetch preflight ngay trước gửi, kiểm tra hồ sơ-ví MetaMask khớp-ví hồ sơ, duplicate cùng lớp và xung đột ngày/giờ với mọi reservation `PENDING/ACCEPTED/ENROLLED`; cùng với điểm danh/mở phòng, nộp-thay-gỡ bài tập và đánh giá. Gửi yêu cầu happy path đã được kiểm tra trên Android thật; các mutation học tập còn lại vẫn cần smoke trọn luồng. |
-| M7 | PARTIAL LOCALLY, RUNTIME PENDING | Chat có list/phân trang, text/ảnh/video, read/unread, realtime/reconnect, chat-view presence, mở share card và bắt đầu từ Tutor profile; Bell, gửi share card từ Mobile và smoke hai thiết bị còn thiếu. |
+| M7 | IMPLEMENTED LOCALLY, RUNTIME PENDING | Chat có list/phân trang, text/ảnh/video, read/unread, realtime/reconnect, chat-view presence, mở share card và bắt đầu từ Tutor profile. Bell Student/Tutor có badge, danh sách/lọc/đọc tất cả, toast foreground và điều hướng theo vai trò; gửi share card từ Mobile và smoke hai thiết bị còn thiếu. |
 | Contract read-only | IMPLEMENTED LOCALLY, PARTIAL DEVICE VERIFIED | Danh sách, lọc, chi tiết và luồng trạng thái đã được quan sát bằng Student credential trên Android thật; xem/tải PDF và các trạng thái lỗi vẫn cần device matrix. |
 | M9.0–M9.3 | IMPLEMENTED LOCALLY, HAPPY PATH DEVICE VERIFIED | Wallet Identity, immutable-wallet/chain gate, ký EIP-712, exact approve USDC, preflight `fundAgreement`, receipt recovery và `payment-submitted` đã có source. Một giao dịch Sepolia thật đã đi qua happy path đến lúc backend kích hoạt hợp đồng; các nhánh sai ví/sai chain/reject/revert/mất mạng vẫn pending. |
 | M9.4 | IMPLEMENTED LOCALLY, RUNTIME PENDING | “Ví của tôi” nằm trong Tài khoản theo quyết định mới nhất: đọc ETH/USDC trực tiếp từ ví Sepolia đang chọn; tổng escrow, funding, settlement và refund đọc từ Contract Service/DB; có bộ lọc, trạng thái, phân bổ, thời gian, tx hash và Etherscan. Dữ liệu lỗi tải sẽ fail closed thay vì hiển thị ledger một phần. |
 | M9.5a | IMPLEMENTED LOCALLY, RUNTIME/CHAIN PENDING | Student xem buổi đủ điều kiện, gửi khiếu nại text/file, lịch sử/chi tiết tiến trình và mở minh chứng có Bearer. Backend operator gửi giao dịch; Mobile không yêu cầu MetaMask cho thao tác mở đơn. |
-| M8 | NOT STARTED | AI Chatbot/đổi mật khẩu và tiện ích còn lại chưa hoàn tất; Bell cũng còn thiếu trong M7. |
+| M8 | PARTIAL LOCALLY, RUNTIME PENDING | AI Chatbox native đã dùng cùng API/tool contract với Web, có lịch sử cô lập tài khoản/vai trò, nguồn, action và thẻ kết quả. Đổi mật khẩu/deep-link còn lại chưa hoàn tất; chatbot cần device/runtime smoke. |
 
 ### 0.2. Thứ tự ưu tiên đã chốt
 
@@ -50,7 +50,7 @@
 4. **P3 — Realtime:** Bell Notification và Chat.
 5. **P4 — Tiện ích:** AI Chatbot, đổi mật khẩu và hoàn thiện deep link. AI Class Matching được làm sau class list cơ bản trong P1/M4 vì đây là read-like flow.
 6. **P5 — Hợp đồng và Web3 Student:** xem hợp đồng/PDF, Wallet Identity, ký EIP-712, approve + ký quỹ USDC, ví/ledger và session dispute; source local đã có nhưng vẫn cần Development Build/Sepolia smoke.
-7. **Deferred:** termination trên Mobile, Bell/OS push còn thiếu và các flow Staff/Admin Mobile.
+7. **Deferred:** termination, OS push khi ứng dụng đóng và các flow Staff/Admin Mobile.
 
 Không được bắt đầu P2 chỉ vì UI P1 đã xuất hiện. P1 chỉ hoàn thành khi dữ liệu mobile đối chiếu khớp Web trên cùng tài khoản và có đủ loading/empty/error/partial/offline state.
 
@@ -112,10 +112,12 @@ Phạm vi hiện tại:
 
 ## 2. Bảng đối chiếu Web vs Mobile cho Học viên (Gap Analysis)
 
+> **Bổ sung Tutor learning parity (triển khai local ngày 2026-12-12):** Mobile đã có không gian `Lớp giảng dạy` cho role Tutor, dùng trực tiếp API Learning hiện hữu để xem lớp/buổi, Tutor tự điểm danh, soạn bài tập và hạn nộp, bật/tắt nhận bài trễ, chụp/chọn tối đa năm ảnh hoặc file đề, xem danh sách điểm danh và bài nộp, tải bài làm, chấm điểm kèm nhận xét. Phạm vi Tutor Mobile được chốt ở thao tác cơ bản; giao diện ghi rõ và mở Web cho giáo trình, tài liệu nâng cao, bảng điểm toàn lớp và AI nhận xét. Student Mobile có chụp/chọn ảnh bài làm, tìm kiếm/thống kê, ghi chú-tài liệu tương thích Web và deep-link theo buổi. Tutor/Class AI Matching đều dùng Analyze → Ground → Match; Class flow có clarification/review/enrichment như Web. Bell và AI Chatbox Student/Tutor dùng API hiện hữu; cache, lịch sử AI và kết nối ví được cô lập khi đổi phiên. Launcher AI kéo được trong vùng an toàn, nép mép và composer né bàn phím Android. Không có migration hay thay đổi DB/backend. Local evidence: TypeScript PASS, 62/62 test PASS, Android/Hermes export PASS; smoke hai tài khoản Tutor/Student và AI ngoài trên thiết bị còn pending.
+
 | Nhóm chức năng | Đường dẫn Web | API Backend chuẩn | Trạng thái Mobile hiện tại | Mục tiêu trong kế hoạch |
 | --- | --- | --- | --- | --- |
 | **Tìm lớp & Chi tiết lớp** | `/classes`, `/classes/:classId`, `/share/classes/:publicShareId` | `/api/learning/public/classes`, `/api/learning/public/classes/{id}`, `/shared/{publicShareId}` | Đang mở link Web (`PublicExplore.tsx`) | **Read-only native trước** (M4) |
-| **AI Matching Lớp học** | `AiClassSearchModal` trong `/classes` | `/api/ai/classes/analyze`, `/ground`, `/match` | Chưa có | **Read-like POST sau class list cơ bản** (M4) |
+| **AI Matching Lớp học** | `AiClassSearchModal` trong `/classes` | `/api/ai/classes/analyze`, `/ground`, `/match` | Đã triển khai local đủ Analyze → Ground → clarification/review/enrichment → Match; runtime pending | **Đối chiếu thiết bị với cùng prompt Web** |
 | **Gửi / Hủy yêu cầu học** | `PublicClassDetailModal`, `/my-classes` | `POST /api/learning/v1/classes/{id}/enroll`, `POST /api/learning/v1/enrollment-requests/{id}/cancel`, `GET .../my-requests` | Đã triển khai local, runtime pending | **M6 mutation có gate hồ sơ/lịch/ví và refetch server** |
 | **Lớp học của tôi** | `/my-classes` (`StudentMyClassesPage`) | `GET /api/learning/student/classes`, `GET /api/learning/classes/{id}/sessions`, `GET /api/contracts/agreements` (optional) | Chưa có | **Read-only native** (M5) |
 | **Lịch học tuần & Buổi học** | `/my-schedule` (`StudentSchedulePage`) | `GET /api/learning/v1/student/schedule` | Chưa có | **Làm native đầy đủ** (M5) |
@@ -123,11 +125,11 @@ Phạm vi hiện tại:
 | **Tự điểm danh & Link phòng học** | `ClassSessionsTimeline` | `POST /api/learning/sessions/{id}/student-checkin`, `GET /api/learning/sessions/{id}/student-meeting-link` | Chưa có | **M5 đọc trạng thái; M6 mới check-in** |
 | **Bài tập & Nộp bài** | `/my-homework` (`StudentHomeworkPage`) | `GET /api/learning/student/homework-overview`, `POST .../homework-submission-file`, `POST .../homework-submission`, `DELETE .../homework-submission`, download URLs | Chưa có | **M5 read-only; M6 submit/delete** |
 | **Đánh giá lớp / gia sư** | `StudentMyClassesPage` (review card) | `GET/POST/PUT /api/learning/reviews/classes/{id}/my` | Chỉ mới xem review công khai của Tutor | **Làm native đầy đủ** (M6) |
-| **Thông báo Bell** | `NotificationBell` trong `HomeHeader` | `GET /api/notifications`, `.../unread-count`, `PATCH .../read`, `PATCH .../read-all` + WS `notifications` | Mới có `RealtimeClient` nền | **Làm native đầy đủ** (M7) |
+| **Thông báo Bell** | `NotificationBell` trong `HomeHeader` | `GET /api/notifications`, `.../unread-count`, `PATCH .../read`, `PATCH .../read-all` + WS `notifications` | Đã triển khai local cho Student/Tutor: badge, trung tâm thông báo, toast foreground, đọc/đọc tất cả và điều hướng | **Device smoke hai vai trò** (M7) |
 | **OS Push notification** | Chưa tương đương Web Bell | Chưa có device-token/push delivery flow được xác nhận | Chưa có | **Deferred; không gộp với Bell M7** |
 | **Tin nhắn trực tiếp** | `/messages` (`MessagesView`) | `/api/chat/conversations*`, `/api/chat/messages`, `/attachments`, `/read` + WS `chat` + `PUT /api/notifications/chat-view-context` | Đã triển khai local list/phòng chat/text/ảnh/video/read/realtime/presence và nút từ TutorDetail; runtime pending | **Hoàn tất smoke hai tài khoản, Bell và gửi share card ở M7** |
 | **Follow Gia sư từ hồ sơ** | `PublicTutorProfilePage`, `PublicClassDetailModal` | `PUT/DELETE /api/community/tutors/{id}/follow`, follow status | Có API ở `community.ts`, nhưng nút ở `tutors/[id].tsx` đang là placeholder | **M4 resolve/hiển thị; M6 mới mutation** |
-| **Trợ lý AI Chatbot** | `AiChatWidget` | `POST /api/ai/chat` | Chưa có | **Làm native ở M8** |
+| **Trợ lý AI Chatbot** | `AiChatWidget` | `POST /api/ai/chat`, `GET /knowledge-status` | Đã triển khai local global native widget: lịch sử scoped, gợi ý/retry, nguồn, action, Tutor/Class/private tool cards | **Device/runtime smoke Student, Tutor và Guest ở M8** |
 | **Đổi mật khẩu & Hoàn thiện Auth** | `/profile/password`, Turnstile | `PUT /api/users/me/password` | Chưa có màn hình đổi mật khẩu trong app; chưa có Turnstile native UI | **Đổi mật khẩu ở M8** (Turnstile khi deploy challenge) |
 | **Hợp đồng / Ví / Khiếu nại on-chain** | `/contracts`, `/student/wallet`, `/student/complaints` | `/api/contracts/*`, `/api/users/me/wallet*` | Wallet Identity + ký EIP-712 + approve/fund + Ví/ledger/refund + Student dispute đã triển khai local; termination còn thiếu | **M9.0–M9.5a runtime/chain pending; M9.5b chưa làm** |
 
@@ -328,8 +330,10 @@ Screen/Route
 ### Milestone M8 — Trợ lý AI Chatbot, Đổi mật khẩu & Đồng bộ chất lượng
 *Mục tiêu: Hoàn thiện các tiện ích còn lại cho Học viên, cập nhật tài liệu & kiểm thử.*
 
-1. **AI Chatbot (`src/api/chatbot.ts`, `app/ai-chat.tsx`)**:
-   - Kết nối `POST /api/ai/chat` (truyền `message`, `conversation`, `pageContext`), hỗ trợ gợi ý câu hỏi nhanh và điều hướng tới gia sư/lớp học được bot nhắc đến.
+1. **AI Chatbot (`src/api/aiChat.ts`, `src/components/ai-chat/AiChatWidget.tsx`) — IMPLEMENTED LOCALLY, RUNTIME PENDING**:
+   - Kết nối `POST /api/ai/chat` (truyền `message`, tối đa tám tin `conversation`, `pageContext`) và `GET /knowledge-status` dùng cùng contract với Web.
+   - Có nút nổi kéo tự do trong vùng an toàn rồi tự nép mép, không đè tab dưới; modal co theo bàn phím Android để giữ ô nhập luôn thao tác được. Có gợi ý, retry, trạng thái kho tri thức, nguồn, action điều hướng, thẻ Tutor/Class Matching và thẻ dữ liệu riêng Student/Tutor theo authorization backend.
+   - Lịch sử AsyncStorage giới hạn 30 tin và tách theo Guest hoặc `userId + activeRole`; chỉ ghi sau khi đúng storage key đã tải, tránh rò lịch sử khi A đăng xuất và B đăng nhập nhanh.
 2. **Đổi mật khẩu (`app/(app)/change-password.tsx`)**:
    - Port [ChangePasswordPage.jsx](../frontend-web/src/pages/ChangePasswordPage.jsx) gọi `PUT /api/users/me/password`, sau khi đổi thành công thì clear session và yêu cầu đăng nhập lại giống Web.
    - Thêm lối vào từ [profile.tsx](<../mobile-app/app/(app)/profile.tsx>).

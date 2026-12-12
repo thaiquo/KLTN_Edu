@@ -21,6 +21,7 @@ export interface AiClarification {
   blocking: boolean;
   question?: string;
   options?: Array<{ id?: number; name?: string; value?: string; code?: string }>;
+  freeTextAllowed?: boolean;
 }
 
 export interface AiClassGrounding {

@@ -89,10 +89,13 @@ export interface ClassSession {
   endTime: string;
   assignmentTitle?: string | null;
   assignmentDescription?: string | null;
+  assignmentFileUrl?: string | null;
   assignmentDueAt?: string | null;
   submissionRequired?: boolean | null;
   lateSubmissionAllowed?: boolean | null;
   assignmentExternalUrl?: string | null;
+  materialUrl?: string | null;
+  materialDescription?: string | null;
   materialExternalUrl?: string | null;
   status: string;
   myCheckedIn?: boolean | null;
@@ -107,6 +110,10 @@ export interface SessionAttendance {
   id: number;
   sessionId: number;
   studentId: number;
+  studentName?: string | null;
+  studentEmail?: string | null;
+  tutorChecked?: boolean | null;
+  tutorCheckedAt?: string | null;
   studentChecked?: boolean | null;
   studentCheckedAt?: string | null;
   submissionText?: string | null;
@@ -116,6 +123,7 @@ export interface SessionAttendance {
   tutorFeedback?: string | null;
   gradedAt?: string | null;
   isLateSubmission?: boolean | null;
+  attendanceLocked?: boolean | null;
   submissionFileName?: string | null;
   submissionFileSize?: number | null;
 }

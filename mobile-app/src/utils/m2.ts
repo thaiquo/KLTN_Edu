@@ -56,5 +56,7 @@ export function buildTutorMatchPayload(requirement: GroundedRequirement, optiona
     learningGoal: requirement.learningGoal || optional.learningGoal?.trim() || null,
     weakTopics: requirement.weakTopics?.length ? requirement.weakTopics : list(optional.weakTopics),
     tutorPreferences: requirement.tutorPreferences?.length ? requirement.tutorPreferences : list(optional.tutorPreferences),
+    scheduleConstraintMode: requirement.scheduleConstraintMode || 'SOFT',
+    budgetConstraintMode: requirement.budgetConstraintMode || 'SOFT',
   };
 }
