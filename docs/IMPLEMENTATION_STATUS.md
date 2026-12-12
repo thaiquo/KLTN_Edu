@@ -130,6 +130,13 @@
   reconciliation), catch-up theo batch logic 50 nhưng chia `eth_getLogs` thành
   request tối đa 10 block; receipt reconciliation batch 10 dùng dấu mốc
   `event_reconciled_at`, tránh lặp lại receipt đã xử lý trọn vẹn.
+- IMPLEMENTED LOCALLY, NOT DEPLOYED (2026-12-12): operator registration transactions use
+  EIP-1559 with a configurable priority-fee floor, base-fee headroom and hard fee cap. This
+  addresses the observed back-to-back agreement delay where the second legacy-fee transaction
+  was broadcast immediately but remained pending for about 42 minutes. No database migration,
+  ABI, API or agreement-state change is involved; automatic same-nonce fee replacement remains
+  future hardening. Local evidence: Contract suite 352 tests run, 0 failures/errors and 8
+  environment-gated Anvil tests skipped.
 - PARTIAL: production blockchain monitoring and signer HA remain future hardening.
 
 ## 7. Notification and Human Messaging

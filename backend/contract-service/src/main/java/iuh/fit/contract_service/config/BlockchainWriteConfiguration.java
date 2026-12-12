@@ -93,13 +93,16 @@ public class BlockchainWriteConfiguration {
                 throw new IllegalStateException("Cannot start escrow operator without a verified ETH gas balance");
             }
             log.info(
-                "Blockchain write runtime enabled for chainId={} operator={} dispatchBatch={} receiptBatch={} confirmations={} staleTimeoutMs={}",
+                "Blockchain write runtime enabled for chainId={} operator={} dispatchBatch={} receiptBatch={} confirmations={} staleTimeoutMs={} minPriorityFeeWei={} baseFeeMultiplierBps={} maxFeeCapWei={}",
                 blockchainProperties.getChainId(),
                 operatorProperties.getAddress(),
                 blockchainProperties.getDispatcherBatchSize(),
                 blockchainProperties.getReceiptWatchBatchSize(),
                 blockchainProperties.getConfirmations(),
-                blockchainProperties.getTransactionStaleTimeoutMs());
+                blockchainProperties.getTransactionStaleTimeoutMs(),
+                operatorProperties.getMinPriorityFeePerGasWei(),
+                operatorProperties.getBaseFeeMultiplierBps(),
+                operatorProperties.getMaxFeePerGasCapWei());
         };
     }
 }
