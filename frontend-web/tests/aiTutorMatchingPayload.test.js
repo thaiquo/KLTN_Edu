@@ -35,4 +35,23 @@ test('reviewed HARD modes are sent without changing schedule or budget', () => {
     timeOfDayHint: null
   });
   assert.equal(payload.budgetMax, 200000);
+  assert.equal(payload.budgetMin, null);
 });
+
+for (const [name, budget, expectedMin, expectedMax] of [
+  ['maximum only with target', { min: null, max: 260000, target: 260000 }, null, 260000],
+  ['minimum only with target', { min: 200000, max: null, target: 200000 }, 200000, null],
+  ['range with target', { min: 200000, max: 260000, target: 230000 }, 200000, 260000],
+  ['target only', { min: null, max: null, target: 250000 }, null, null],
+  ['no budget', null, null, null]
+]) {
+  test(`${name} preserves explicit budget bounds`, () => {
+    const payload = buildTutorMatchingPayload(requirement({ budget, budgetConstraintMode: 'HARD' }));
+    assert.equal(payload.budgetMin, expectedMin);
+    assert.equal(payload.budgetMax, expectedMax);
+    assert.equal(payload.budgetConstraintMode, expectedMin === null && expectedMax === null ? 'SOFT' : 'HARD');
+    assert.equal(payload.subjectId, 5);
+    assert.equal(payload.levelId, 9);
+    assert.equal(payload.preferredSchedules[0].dayOfWeek, 2);
+  });
+}

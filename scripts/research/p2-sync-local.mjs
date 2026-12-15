@@ -1,0 +1,25 @@
+// Local-only runtime check. Reads development credentials from environment; never logs cookies/tokens.
+import { writeFileSync } from 'node:fs';
+if (!process.env.P2_DEV_PASSWORD) throw new Error('Set P2_DEV_PASSWORD for the local development staff fixture');
+const base='http://localhost:8081';
+const csrf=await fetch(`${base}/api/auth/csrf`);
+const xsrf=csrf.headers.get('set-cookie')?.match(/XSRF-TOKEN=([^;]+)/)?.[1];
+if (csrf.status!==204 || !xsrf) throw new Error(`CSRF setup failed: ${csrf.status}`);
+const login=await fetch(`${base}/api/auth/login`,{method:'POST',headers:{'content-type':'application/json','cookie':`XSRF-TOKEN=${xsrf}`,'x-xsrf-token':decodeURIComponent(xsrf)},body:JSON.stringify({email:'tanthinh@gmail.com',password:process.env.P2_DEV_PASSWORD})});
+const body=await login.json();
+const token=login.headers.get('set-cookie')?.match(/access_token=([^;]+)/)?.[1];
+if(login.status!==200 || body.activeRole!=='STAFF' || !token) throw new Error(`Staff login failed: ${login.status}, role=${body.activeRole}`);
+const endpoint='http://localhost:8085/api/ai/semantic';
+const headers={'authorization':`Bearer ${token}`,'content-type':'application/json'};
+const before=await fetch(`${endpoint}/health`,{headers});
+const beforeBody=await before.json();
+if(before.status!==200 || beforeBody.pointCount!==107) throw new Error(`Unexpected semantic baseline ${before.status}/${beforeBody.pointCount}`);
+const started=Date.now();
+const sync=await fetch(`${endpoint}/index/sync`,{method:'POST',headers,body:JSON.stringify({})});
+const result=await sync.json();
+const after=await fetch(`${endpoint}/health`,{headers});
+const afterBody=await after.json();
+const evidence={at:new Date().toISOString(),login:{status:login.status,role:body.activeRole},before:{status:before.status,pointCount:beforeBody.pointCount},sync:{status:sync.status,durationMs:Date.now()-started,...result},after:{status:after.status,pointCount:afterBody.pointCount}};
+writeFileSync('.runtime/p2-sync-evidence.json',JSON.stringify(evidence,null,2));
+console.log(JSON.stringify(evidence));
+if(sync.status!==200 || result.failed!==0 || afterBody.pointCount<beforeBody.pointCount) process.exitCode=1;

@@ -1,0 +1,3549 @@
+{
+  "schemaVersion": "p5-labeled-benchmark-v1",
+  "createdAt": "2026-12-05T08:20:24.011Z",
+  "labelGate": "USER_SUBMITTED_AI_ASSISTED_HUMAN_REVIEWED",
+  "relevanceMetrics": {
+    "B0": {
+      "ndcg5": 0.7540759870822175,
+      "ndcgDenominator": 20,
+      "recall5": 0.8891666666666668,
+      "recallDenominator": 20,
+      "precision5": 0.6599999999999999,
+      "mrr5": 0.8333333333333333,
+      "perQuery": [
+        {
+          "queryId": "P5H-Q01-1",
+          "family": "P5H-F01",
+          "candidateCount": 10,
+          "eligibleCount": 10,
+          "relevantCount": 8,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.8025392158797567,
+          "recall5": 0.625,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q01-2",
+          "family": "P5H-F01",
+          "candidateCount": 10,
+          "eligibleCount": 10,
+          "relevantCount": 8,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.8025392158797567,
+          "recall5": 0.625,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q02-1",
+          "family": "P5H-F02",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.6885288809404666,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q02-2",
+          "family": "P5H-F02",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.6885288809404666,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q03-1",
+          "family": "P5H-F03",
+          "candidateCount": 7,
+          "eligibleCount": 7,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 4,
+          "ndcg5": 0.5177338737413085,
+          "recall5": 0.6666666666666666,
+          "precision5": 0.4,
+          "mrr5": 0.3333333333333333
+        },
+        {
+          "queryId": "P5H-Q03-2",
+          "family": "P5H-F03",
+          "candidateCount": 7,
+          "eligibleCount": 7,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 4,
+          "ndcg5": 0.5177338737413085,
+          "recall5": 0.6666666666666666,
+          "precision5": 0.4,
+          "mrr5": 0.3333333333333333
+        },
+        {
+          "queryId": "P5H-Q04-1",
+          "family": "P5H-F04",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 0,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q04-2",
+          "family": "P5H-F04",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 0,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q05-1",
+          "family": "P5H-F05",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q05-2",
+          "family": "P5H-F05",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q06-1",
+          "family": "P5H-F06",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.511871076652115,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q06-2",
+          "family": "P5H-F06",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.511871076652115,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q07-1",
+          "family": "P5H-F07",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.6608397947263839,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 0.5
+        },
+        {
+          "queryId": "P5H-Q07-2",
+          "family": "P5H-F07",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.6608397947263839,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 0.5
+        },
+        {
+          "queryId": "P5H-Q08-1",
+          "family": "P5H-F08",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.5379333142683604,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 0.5
+        },
+        {
+          "queryId": "P5H-Q08-2",
+          "family": "P5H-F08",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.5379333142683604,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 0.5
+        },
+        {
+          "queryId": "P5H-Q09-1",
+          "family": "P5H-F09",
+          "candidateCount": 4,
+          "eligibleCount": 4,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.8213137146137828,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q09-2",
+          "family": "P5H-F09",
+          "candidateCount": 4,
+          "eligibleCount": 4,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.8213137146137828,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q10-1",
+          "family": "P5H-F10",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q10-2",
+          "family": "P5H-F10",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        }
+      ]
+    },
+    "B1": {
+      "ndcg5": 0.7132540502557341,
+      "ndcgDenominator": 20,
+      "recall5": 0.8762500000000001,
+      "recallDenominator": 20,
+      "precision5": 0.65,
+      "mrr5": 0.8916666666666666,
+      "perQuery": [
+        {
+          "queryId": "P5H-Q01-1",
+          "family": "P5H-F01",
+          "candidateCount": 10,
+          "eligibleCount": 10,
+          "relevantCount": 8,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.4054192244269168,
+          "recall5": 0.5,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q01-2",
+          "family": "P5H-F01",
+          "candidateCount": 10,
+          "eligibleCount": 10,
+          "relevantCount": 8,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.8025392158797567,
+          "recall5": 0.625,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q02-1",
+          "family": "P5H-F02",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.6885288809404666,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q02-2",
+          "family": "P5H-F02",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.6885288809404666,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q03-1",
+          "family": "P5H-F03",
+          "candidateCount": 7,
+          "eligibleCount": 7,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 4,
+          "ndcg5": 0.5562983930884396,
+          "recall5": 0.3333333333333333,
+          "precision5": 0.2,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q03-2",
+          "family": "P5H-F03",
+          "candidateCount": 7,
+          "eligibleCount": 7,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 4,
+          "ndcg5": 0.33230107604516196,
+          "recall5": 0.6666666666666666,
+          "precision5": 0.4,
+          "mrr5": 0.3333333333333333
+        },
+        {
+          "queryId": "P5H-Q04-1",
+          "family": "P5H-F04",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 0,
+          "ndcg5": 0.7521866188906461,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q04-2",
+          "family": "P5H-F04",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 0,
+          "ndcg5": 0.7979168917078058,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q05-1",
+          "family": "P5H-F05",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.6885288809404666,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q05-2",
+          "family": "P5H-F05",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.58688267143572,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 0.5
+        },
+        {
+          "queryId": "P5H-Q06-1",
+          "family": "P5H-F06",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.5511729162250785,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q06-2",
+          "family": "P5H-F06",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.9306514554231109,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q07-1",
+          "family": "P5H-F07",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q07-2",
+          "family": "P5H-F07",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.7860137352654724,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q08-1",
+          "family": "P5H-F08",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.6757530003655132,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q08-2",
+          "family": "P5H-F08",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q09-1",
+          "family": "P5H-F09",
+          "candidateCount": 4,
+          "eligibleCount": 4,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.804532155482531,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q09-2",
+          "family": "P5H-F09",
+          "candidateCount": 4,
+          "eligibleCount": 4,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.6201040599710453,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 0.5
+        },
+        {
+          "queryId": "P5H-Q10-1",
+          "family": "P5H-F10",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.8854598815714874,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q10-2",
+          "family": "P5H-F10",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.7122630665145961,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 0.5
+        }
+      ]
+    },
+    "B2": {
+      "ndcg5": 0.8776392640251938,
+      "ndcgDenominator": 20,
+      "recall5": 0.9195833333333334,
+      "recallDenominator": 20,
+      "precision5": 0.6799999999999999,
+      "mrr5": 0.925,
+      "perQuery": [
+        {
+          "queryId": "P5H-Q01-1",
+          "family": "P5H-F01",
+          "candidateCount": 10,
+          "eligibleCount": 10,
+          "relevantCount": 8,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.937708058067494,
+          "recall5": 0.5,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q01-2",
+          "family": "P5H-F01",
+          "candidateCount": 10,
+          "eligibleCount": 10,
+          "relevantCount": 8,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.9578347709816888,
+          "recall5": 0.625,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q02-1",
+          "family": "P5H-F02",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q02-2",
+          "family": "P5H-F02",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.9639404333166532,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q03-1",
+          "family": "P5H-F03",
+          "candidateCount": 7,
+          "eligibleCount": 7,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 4,
+          "ndcg5": 0.8885994691336017,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q03-2",
+          "family": "P5H-F03",
+          "candidateCount": 7,
+          "eligibleCount": 7,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 4,
+          "ndcg5": 0.3951442658987156,
+          "recall5": 0.6666666666666666,
+          "precision5": 0.4,
+          "mrr5": 0.5
+        },
+        {
+          "queryId": "P5H-Q04-1",
+          "family": "P5H-F04",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 0,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q04-2",
+          "family": "P5H-F04",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 0,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q05-1",
+          "family": "P5H-F05",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.6885288809404666,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q05-2",
+          "family": "P5H-F05",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.7967075809905066,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q06-1",
+          "family": "P5H-F06",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.9194888330036862,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q06-2",
+          "family": "P5H-F06",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.6779553320147448,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 0.5
+        },
+        {
+          "queryId": "P5H-Q07-1",
+          "family": "P5H-F07",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q07-2",
+          "family": "P5H-F07",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q08-1",
+          "family": "P5H-F08",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q08-2",
+          "family": "P5H-F08",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q09-1",
+          "family": "P5H-F09",
+          "candidateCount": 4,
+          "eligibleCount": 4,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.6201040599710453,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 0.5
+        },
+        {
+          "queryId": "P5H-Q09-2",
+          "family": "P5H-F09",
+          "candidateCount": 4,
+          "eligibleCount": 4,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.8213137146137828,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q10-1",
+          "family": "P5H-F10",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q10-2",
+          "family": "P5H-F10",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.8854598815714874,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        }
+      ]
+    },
+    "B3": {
+      "ndcg5": 0.8976463155352779,
+      "ndcgDenominator": 20,
+      "recall5": 0.8933333333333335,
+      "recallDenominator": 20,
+      "precision5": 0.65,
+      "mrr5": 0.95,
+      "perQuery": [
+        {
+          "queryId": "P5H-Q01-1",
+          "family": "P5H-F01",
+          "candidateCount": 10,
+          "eligibleCount": 10,
+          "relevantCount": 8,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.937708058067494,
+          "recall5": 0.5,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q01-2",
+          "family": "P5H-F01",
+          "candidateCount": 10,
+          "eligibleCount": 10,
+          "relevantCount": 8,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.937708058067494,
+          "recall5": 0.5,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q02-1",
+          "family": "P5H-F02",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q02-2",
+          "family": "P5H-F02",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q03-1",
+          "family": "P5H-F03",
+          "candidateCount": 7,
+          "eligibleCount": 7,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 4,
+          "ndcg5": 0.8513655471804633,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q03-2",
+          "family": "P5H-F03",
+          "candidateCount": 7,
+          "eligibleCount": 7,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 4,
+          "ndcg5": 0.4308467671291832,
+          "recall5": 0.6666666666666666,
+          "precision5": 0.4,
+          "mrr5": 0.5
+        },
+        {
+          "queryId": "P5H-Q04-1",
+          "family": "P5H-F04",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 0,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q04-2",
+          "family": "P5H-F04",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 0,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q05-1",
+          "family": "P5H-F05",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q05-2",
+          "family": "P5H-F05",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q06-1",
+          "family": "P5H-F06",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.8549983591465258,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q06-2",
+          "family": "P5H-F06",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.7220280488834429,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q07-1",
+          "family": "P5H-F07",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.8687949224876582,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q07-2",
+          "family": "P5H-F07",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.8539316501572937,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q08-1",
+          "family": "P5H-F08",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q08-2",
+          "family": "P5H-F08",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q09-1",
+          "family": "P5H-F09",
+          "candidateCount": 4,
+          "eligibleCount": 4,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.68349402851663,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 0.5
+        },
+        {
+          "queryId": "P5H-Q09-2",
+          "family": "P5H-F09",
+          "candidateCount": 4,
+          "eligibleCount": 4,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q10-1",
+          "family": "P5H-F10",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.9060254355346823,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q10-2",
+          "family": "P5H-F10",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.9060254355346823,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        }
+      ]
+    },
+    "B4": {
+      "ndcg5": 0.8789738040500351,
+      "ndcgDenominator": 20,
+      "recall5": 0.8995833333333335,
+      "recallDenominator": 20,
+      "precision5": 0.6599999999999999,
+      "mrr5": 0.925,
+      "perQuery": [
+        {
+          "queryId": "P5H-Q01-1",
+          "family": "P5H-F01",
+          "candidateCount": 10,
+          "eligibleCount": 10,
+          "relevantCount": 8,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.937708058067494,
+          "recall5": 0.5,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q01-2",
+          "family": "P5H-F01",
+          "candidateCount": 10,
+          "eligibleCount": 10,
+          "relevantCount": 8,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 1,
+          "recall5": 0.625,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q02-1",
+          "family": "P5H-F02",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q02-2",
+          "family": "P5H-F02",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.9639404333166532,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q03-1",
+          "family": "P5H-F03",
+          "candidateCount": 7,
+          "eligibleCount": 7,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 4,
+          "ndcg5": 0.8642203869628404,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q03-2",
+          "family": "P5H-F03",
+          "candidateCount": 7,
+          "eligibleCount": 7,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 4,
+          "ndcg5": 0.4437016069115603,
+          "recall5": 0.6666666666666666,
+          "precision5": 0.4,
+          "mrr5": 0.5
+        },
+        {
+          "queryId": "P5H-Q04-1",
+          "family": "P5H-F04",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 0,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q04-2",
+          "family": "P5H-F04",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 0,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q05-1",
+          "family": "P5H-F05",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.6885288809404666,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q05-2",
+          "family": "P5H-F05",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q06-1",
+          "family": "P5H-F06",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.9194888330036862,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q06-2",
+          "family": "P5H-F06",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.6134648581575844,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 0.5
+        },
+        {
+          "queryId": "P5H-Q07-1",
+          "family": "P5H-F07",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.8687949224876582,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q07-2",
+          "family": "P5H-F07",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.8687949224876582,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q08-1",
+          "family": "P5H-F08",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q08-2",
+          "family": "P5H-F08",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q09-1",
+          "family": "P5H-F09",
+          "candidateCount": 4,
+          "eligibleCount": 4,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.68349402851663,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 0.5
+        },
+        {
+          "queryId": "P5H-Q09-2",
+          "family": "P5H-F09",
+          "candidateCount": 4,
+          "eligibleCount": 4,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.8213137146137828,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q10-1",
+          "family": "P5H-F10",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q10-2",
+          "family": "P5H-F10",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.9060254355346823,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        }
+      ]
+    },
+    "BM25": {
+      "ndcg5": 0.9239567253821026,
+      "ndcgDenominator": 20,
+      "recall5": 0.9033333333333335,
+      "recallDenominator": 20,
+      "precision5": 0.6599999999999999,
+      "mrr5": 1,
+      "perQuery": [
+        {
+          "queryId": "P5H-Q01-1",
+          "family": "P5H-F01",
+          "candidateCount": 10,
+          "eligibleCount": 10,
+          "relevantCount": 8,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.9306514554231109,
+          "recall5": 0.5,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q01-2",
+          "family": "P5H-F01",
+          "candidateCount": 10,
+          "eligibleCount": 10,
+          "relevantCount": 8,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.9306514554231109,
+          "recall5": 0.5,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q02-1",
+          "family": "P5H-F02",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q02-2",
+          "family": "P5H-F02",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.9639404333166532,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q03-1",
+          "family": "P5H-F03",
+          "candidateCount": 7,
+          "eligibleCount": 7,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 4,
+          "ndcg5": 0.8884990574692628,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q03-2",
+          "family": "P5H-F03",
+          "candidateCount": 7,
+          "eligibleCount": 7,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 4,
+          "ndcg5": 0.6280335914305488,
+          "recall5": 0.6666666666666666,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q04-1",
+          "family": "P5H-F04",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 0,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q04-2",
+          "family": "P5H-F04",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 0,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q05-1",
+          "family": "P5H-F05",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q05-2",
+          "family": "P5H-F05",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q06-1",
+          "family": "P5H-F06",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.8339157446373701,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q06-2",
+          "family": "P5H-F06",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.8339157446373701,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q07-1",
+          "family": "P5H-F07",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.8687949224876582,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q07-2",
+          "family": "P5H-F07",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q08-1",
+          "family": "P5H-F08",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.940914767159646,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q08-2",
+          "family": "P5H-F08",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.924133208028394,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q09-1",
+          "family": "P5H-F09",
+          "candidateCount": 4,
+          "eligibleCount": 4,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.8213137146137828,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q09-2",
+          "family": "P5H-F09",
+          "candidateCount": 4,
+          "eligibleCount": 4,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q10-1",
+          "family": "P5H-F10",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.9674679834891693,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q10-2",
+          "family": "P5H-F10",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.9469024295259745,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        }
+      ]
+    },
+    "RRF": {
+      "ndcg5": 0.9217457698797912,
+      "ndcgDenominator": 20,
+      "recall5": 0.9033333333333335,
+      "recallDenominator": 20,
+      "precision5": 0.6599999999999999,
+      "mrr5": 1,
+      "perQuery": [
+        {
+          "queryId": "P5H-Q01-1",
+          "family": "P5H-F01",
+          "candidateCount": 10,
+          "eligibleCount": 10,
+          "relevantCount": 8,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.7073371794979774,
+          "recall5": 0.375,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q01-2",
+          "family": "P5H-F01",
+          "candidateCount": 10,
+          "eligibleCount": 10,
+          "relevantCount": 8,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 1,
+          "recall5": 0.625,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q02-1",
+          "family": "P5H-F02",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q02-2",
+          "family": "P5H-F02",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q03-1",
+          "family": "P5H-F03",
+          "candidateCount": 7,
+          "eligibleCount": 7,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 4,
+          "ndcg5": 0.9790187994940358,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q03-2",
+          "family": "P5H-F03",
+          "candidateCount": 7,
+          "eligibleCount": 7,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 4,
+          "ndcg5": 0.6280335914305488,
+          "recall5": 0.6666666666666666,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q04-1",
+          "family": "P5H-F04",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 0,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q04-2",
+          "family": "P5H-F04",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 0,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q05-1",
+          "family": "P5H-F05",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q05-2",
+          "family": "P5H-F05",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q06-1",
+          "family": "P5H-F06",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.7361412541722094,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q06-2",
+          "family": "P5H-F06",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.9306514554231109,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q07-1",
+          "family": "P5H-F07",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q07-2",
+          "family": "P5H-F07",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.8539316501572937,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q08-1",
+          "family": "P5H-F08",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.8213137146137828,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q08-2",
+          "family": "P5H-F08",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q09-1",
+          "family": "P5H-F09",
+          "candidateCount": 4,
+          "eligibleCount": 4,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.9832184408687481,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q09-2",
+          "family": "P5H-F09",
+          "candidateCount": 4,
+          "eligibleCount": 4,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.9832184408687481,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q10-1",
+          "family": "P5H-F10",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.9060254355346823,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q10-2",
+          "family": "P5H-F10",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.9060254355346823,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        }
+      ]
+    },
+    "COSINE": {
+      "ndcg5": 0.8976463155352779,
+      "ndcgDenominator": 20,
+      "recall5": 0.8933333333333335,
+      "recallDenominator": 20,
+      "precision5": 0.65,
+      "mrr5": 0.95,
+      "perQuery": [
+        {
+          "queryId": "P5H-Q01-1",
+          "family": "P5H-F01",
+          "candidateCount": 10,
+          "eligibleCount": 10,
+          "relevantCount": 8,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.937708058067494,
+          "recall5": 0.5,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q01-2",
+          "family": "P5H-F01",
+          "candidateCount": 10,
+          "eligibleCount": 10,
+          "relevantCount": 8,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.937708058067494,
+          "recall5": 0.5,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q02-1",
+          "family": "P5H-F02",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q02-2",
+          "family": "P5H-F02",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q03-1",
+          "family": "P5H-F03",
+          "candidateCount": 7,
+          "eligibleCount": 7,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 4,
+          "ndcg5": 0.8513655471804633,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q03-2",
+          "family": "P5H-F03",
+          "candidateCount": 7,
+          "eligibleCount": 7,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 4,
+          "ndcg5": 0.4308467671291832,
+          "recall5": 0.6666666666666666,
+          "precision5": 0.4,
+          "mrr5": 0.5
+        },
+        {
+          "queryId": "P5H-Q04-1",
+          "family": "P5H-F04",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 0,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q04-2",
+          "family": "P5H-F04",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 0,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 1,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q05-1",
+          "family": "P5H-F05",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q05-2",
+          "family": "P5H-F05",
+          "candidateCount": 3,
+          "eligibleCount": 3,
+          "relevantCount": 2,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.4,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q06-1",
+          "family": "P5H-F06",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.8549983591465258,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q06-2",
+          "family": "P5H-F06",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.7220280488834429,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q07-1",
+          "family": "P5H-F07",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.8687949224876582,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q07-2",
+          "family": "P5H-F07",
+          "candidateCount": 6,
+          "eligibleCount": 6,
+          "relevantCount": 5,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.8539316501572937,
+          "recall5": 0.8,
+          "precision5": 0.8,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q08-1",
+          "family": "P5H-F08",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q08-2",
+          "family": "P5H-F08",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q09-1",
+          "family": "P5H-F09",
+          "candidateCount": 4,
+          "eligibleCount": 4,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 0.68349402851663,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 0.5
+        },
+        {
+          "queryId": "P5H-Q09-2",
+          "family": "P5H-F09",
+          "candidateCount": 4,
+          "eligibleCount": 4,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 1,
+          "ndcg5": 1,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q10-1",
+          "family": "P5H-F10",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.9060254355346823,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        },
+        {
+          "queryId": "P5H-Q10-2",
+          "family": "P5H-F10",
+          "candidateCount": 5,
+          "eligibleCount": 5,
+          "relevantCount": 3,
+          "zeroLabeledEligibleCount": 2,
+          "ndcg5": 0.9060254355346823,
+          "recall5": 1,
+          "precision5": 0.6,
+          "mrr5": 1
+        }
+      ]
+    }
+  },
+  "querySha256": "50278960214219caaf8039991378ea6952bf0dcc87109fcf032e62195c7de84b",
+  "snapshotSha256": "9f66d3f2a50f22d3bb1c5dd4128be2336154ccd7b565774f71e1df875bdc104b",
+  "runtimeSha256": "0dce5cba983e0e9aee65fd2d7a12c8ad0df084fdcd34a5b05dd303ef588c2932",
+  "methods": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "BM25",
+    "RRF",
+    "COSINE"
+  ],
+  "primaryComparison": "B4 versus B2, NDCG@5 when human labels approved",
+  "rankAgreementWithB4": {
+    "B0": {
+      "top1Agreement": 7,
+      "meanTop5Overlap": 0.8
+    },
+    "B1": {
+      "top1Agreement": 2,
+      "meanTop5Overlap": 0.78
+    },
+    "B2": {
+      "top1Agreement": 17,
+      "meanTop5Overlap": 0.8300000000000001
+    },
+    "B3": {
+      "top1Agreement": 14,
+      "meanTop5Overlap": 0.89
+    },
+    "BM25": {
+      "top1Agreement": 11,
+      "meanTop5Overlap": 0.8400000000000001
+    },
+    "RRF": {
+      "top1Agreement": 10,
+      "meanTop5Overlap": 0.85
+    },
+    "COSINE": {
+      "top1Agreement": 14,
+      "meanTop5Overlap": 0.89
+    }
+  },
+  "cases": [
+    {
+      "queryId": "P5H-Q01-1",
+      "intentFamilyId": "P5H-F01",
+      "candidateCount": 10,
+      "eligibleCount": 10,
+      "hardExcluded": 0,
+      "semanticHitCount": 10,
+      "matchLatencyMs": 2496,
+      "semanticLatencyMs": 1760,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T003",
+          "P5-T025",
+          "P5-T017",
+          "P5-T001",
+          "P5-T023",
+          "P5-T026",
+          "P5-T018",
+          "P5-T024",
+          "P5-T002",
+          "P5-T027"
+        ],
+        "B1": [
+          "P5-T001",
+          "P5-T003",
+          "P5-T018",
+          "P5-T002",
+          "P5-T017",
+          "P5-T023",
+          "P5-T024",
+          "P5-T025",
+          "P5-T026",
+          "P5-T027"
+        ],
+        "B2": [
+          "P5-T025",
+          "P5-T023",
+          "P5-T001",
+          "P5-T003",
+          "P5-T002",
+          "P5-T024",
+          "P5-T027",
+          "P5-T026",
+          "P5-T017",
+          "P5-T018"
+        ],
+        "B3": [
+          "P5-T025",
+          "P5-T023",
+          "P5-T001",
+          "P5-T026",
+          "P5-T024",
+          "P5-T002",
+          "P5-T017",
+          "P5-T003",
+          "P5-T027",
+          "P5-T018"
+        ],
+        "B4": [
+          "P5-T025",
+          "P5-T023",
+          "P5-T001",
+          "P5-T026",
+          "P5-T024",
+          "P5-T002",
+          "P5-T003",
+          "P5-T027",
+          "P5-T017",
+          "P5-T018"
+        ],
+        "BM25": [
+          "P5-T025",
+          "P5-T023",
+          "P5-T001",
+          "P5-T024",
+          "P5-T026",
+          "P5-T027",
+          "P5-T002",
+          "P5-T003",
+          "P5-T018",
+          "P5-T017"
+        ],
+        "RRF": [
+          "P5-T001",
+          "P5-T025",
+          "P5-T023",
+          "P5-T024",
+          "P5-T002",
+          "P5-T003",
+          "P5-T026",
+          "P5-T018",
+          "P5-T017",
+          "P5-T027"
+        ],
+        "COSINE": [
+          "P5-T025",
+          "P5-T023",
+          "P5-T001",
+          "P5-T026",
+          "P5-T024",
+          "P5-T002",
+          "P5-T017",
+          "P5-T003",
+          "P5-T027",
+          "P5-T018"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q01-2",
+      "intentFamilyId": "P5H-F01",
+      "candidateCount": 10,
+      "eligibleCount": 10,
+      "hardExcluded": 0,
+      "semanticHitCount": 10,
+      "matchLatencyMs": 2018,
+      "semanticLatencyMs": 1012,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T003",
+          "P5-T025",
+          "P5-T017",
+          "P5-T001",
+          "P5-T023",
+          "P5-T026",
+          "P5-T018",
+          "P5-T024",
+          "P5-T002",
+          "P5-T027"
+        ],
+        "B1": [
+          "P5-T003",
+          "P5-T025",
+          "P5-T001",
+          "P5-T017",
+          "P5-T023",
+          "P5-T027",
+          "P5-T002",
+          "P5-T024",
+          "P5-T018",
+          "P5-T026"
+        ],
+        "B2": [
+          "P5-T025",
+          "P5-T001",
+          "P5-T023",
+          "P5-T027",
+          "P5-T003",
+          "P5-T024",
+          "P5-T026",
+          "P5-T017",
+          "P5-T002",
+          "P5-T018"
+        ],
+        "B3": [
+          "P5-T023",
+          "P5-T025",
+          "P5-T001",
+          "P5-T026",
+          "P5-T024",
+          "P5-T002",
+          "P5-T027",
+          "P5-T017",
+          "P5-T003",
+          "P5-T018"
+        ],
+        "B4": [
+          "P5-T025",
+          "P5-T023",
+          "P5-T001",
+          "P5-T027",
+          "P5-T026",
+          "P5-T024",
+          "P5-T003",
+          "P5-T002",
+          "P5-T017",
+          "P5-T018"
+        ],
+        "BM25": [
+          "P5-T023",
+          "P5-T025",
+          "P5-T026",
+          "P5-T002",
+          "P5-T017",
+          "P5-T027",
+          "P5-T024",
+          "P5-T001",
+          "P5-T003",
+          "P5-T018"
+        ],
+        "RRF": [
+          "P5-T025",
+          "P5-T023",
+          "P5-T001",
+          "P5-T026",
+          "P5-T017",
+          "P5-T002",
+          "P5-T003",
+          "P5-T027",
+          "P5-T024",
+          "P5-T018"
+        ],
+        "COSINE": [
+          "P5-T023",
+          "P5-T025",
+          "P5-T001",
+          "P5-T026",
+          "P5-T024",
+          "P5-T002",
+          "P5-T027",
+          "P5-T017",
+          "P5-T003",
+          "P5-T018"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q02-1",
+      "intentFamilyId": "P5H-F02",
+      "candidateCount": 3,
+      "eligibleCount": 3,
+      "hardExcluded": 0,
+      "semanticHitCount": 3,
+      "matchLatencyMs": 1410,
+      "semanticLatencyMs": 1560,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T028",
+          "P5-T029",
+          "P5-T030"
+        ],
+        "B1": [
+          "P5-T028",
+          "P5-T029",
+          "P5-T030"
+        ],
+        "B2": [
+          "P5-T030",
+          "P5-T028",
+          "P5-T029"
+        ],
+        "B3": [
+          "P5-T030",
+          "P5-T028",
+          "P5-T029"
+        ],
+        "B4": [
+          "P5-T030",
+          "P5-T028",
+          "P5-T029"
+        ],
+        "BM25": [
+          "P5-T030",
+          "P5-T028",
+          "P5-T029"
+        ],
+        "RRF": [
+          "P5-T030",
+          "P5-T028",
+          "P5-T029"
+        ],
+        "COSINE": [
+          "P5-T030",
+          "P5-T028",
+          "P5-T029"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q02-2",
+      "intentFamilyId": "P5H-F02",
+      "candidateCount": 3,
+      "eligibleCount": 3,
+      "hardExcluded": 0,
+      "semanticHitCount": 3,
+      "matchLatencyMs": 1333,
+      "semanticLatencyMs": 1230,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T028",
+          "P5-T029",
+          "P5-T030"
+        ],
+        "B1": [
+          "P5-T028",
+          "P5-T029",
+          "P5-T030"
+        ],
+        "B2": [
+          "P5-T030",
+          "P5-T029",
+          "P5-T028"
+        ],
+        "B3": [
+          "P5-T030",
+          "P5-T028",
+          "P5-T029"
+        ],
+        "B4": [
+          "P5-T030",
+          "P5-T029",
+          "P5-T028"
+        ],
+        "BM25": [
+          "P5-T030",
+          "P5-T029",
+          "P5-T028"
+        ],
+        "RRF": [
+          "P5-T030",
+          "P5-T028",
+          "P5-T029"
+        ],
+        "COSINE": [
+          "P5-T030",
+          "P5-T028",
+          "P5-T029"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q03-1",
+      "intentFamilyId": "P5H-F03",
+      "candidateCount": 7,
+      "eligibleCount": 7,
+      "hardExcluded": 0,
+      "semanticHitCount": 7,
+      "matchLatencyMs": 1203,
+      "semanticLatencyMs": 1371,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T007",
+          "P5-T031",
+          "P5-T032",
+          "P5-T009",
+          "P5-T019",
+          "P5-T006",
+          "P5-T033"
+        ],
+        "B1": [
+          "P5-T009",
+          "P5-T006",
+          "P5-T007",
+          "P5-T019",
+          "P5-T031",
+          "P5-T032",
+          "P5-T033"
+        ],
+        "B2": [
+          "P5-T032",
+          "P5-T007",
+          "P5-T033",
+          "P5-T009",
+          "P5-T006",
+          "P5-T019",
+          "P5-T031"
+        ],
+        "B3": [
+          "P5-T032",
+          "P5-T019",
+          "P5-T007",
+          "P5-T033",
+          "P5-T009",
+          "P5-T031",
+          "P5-T006"
+        ],
+        "B4": [
+          "P5-T032",
+          "P5-T007",
+          "P5-T033",
+          "P5-T019",
+          "P5-T009",
+          "P5-T031",
+          "P5-T006"
+        ],
+        "BM25": [
+          "P5-T032",
+          "P5-T033",
+          "P5-T031",
+          "P5-T006",
+          "P5-T009",
+          "P5-T019",
+          "P5-T007"
+        ],
+        "RRF": [
+          "P5-T032",
+          "P5-T009",
+          "P5-T019",
+          "P5-T006",
+          "P5-T033",
+          "P5-T007",
+          "P5-T031"
+        ],
+        "COSINE": [
+          "P5-T032",
+          "P5-T019",
+          "P5-T007",
+          "P5-T033",
+          "P5-T009",
+          "P5-T031",
+          "P5-T006"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q03-2",
+      "intentFamilyId": "P5H-F03",
+      "candidateCount": 7,
+      "eligibleCount": 7,
+      "hardExcluded": 0,
+      "semanticHitCount": 7,
+      "matchLatencyMs": 1269,
+      "semanticLatencyMs": 1251,
+      "top1B4DiffersFromB2": true,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T007",
+          "P5-T031",
+          "P5-T032",
+          "P5-T009",
+          "P5-T019",
+          "P5-T006",
+          "P5-T033"
+        ],
+        "B1": [
+          "P5-T006",
+          "P5-T031",
+          "P5-T033",
+          "P5-T032",
+          "P5-T007",
+          "P5-T009",
+          "P5-T019"
+        ],
+        "B2": [
+          "P5-T031",
+          "P5-T033",
+          "P5-T032",
+          "P5-T007",
+          "P5-T006",
+          "P5-T009",
+          "P5-T019"
+        ],
+        "B3": [
+          "P5-T007",
+          "P5-T032",
+          "P5-T019",
+          "P5-T033",
+          "P5-T031",
+          "P5-T009",
+          "P5-T006"
+        ],
+        "B4": [
+          "P5-T007",
+          "P5-T032",
+          "P5-T033",
+          "P5-T031",
+          "P5-T019",
+          "P5-T009",
+          "P5-T006"
+        ],
+        "BM25": [
+          "P5-T032",
+          "P5-T007",
+          "P5-T031",
+          "P5-T006",
+          "P5-T033",
+          "P5-T009",
+          "P5-T019"
+        ],
+        "RRF": [
+          "P5-T032",
+          "P5-T007",
+          "P5-T031",
+          "P5-T006",
+          "P5-T033",
+          "P5-T019",
+          "P5-T009"
+        ],
+        "COSINE": [
+          "P5-T007",
+          "P5-T032",
+          "P5-T019",
+          "P5-T033",
+          "P5-T031",
+          "P5-T009",
+          "P5-T006"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q04-1",
+      "intentFamilyId": "P5H-F04",
+      "candidateCount": 5,
+      "eligibleCount": 5,
+      "hardExcluded": 0,
+      "semanticHitCount": 5,
+      "matchLatencyMs": 1055,
+      "semanticLatencyMs": 1406,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T035",
+          "P5-T034",
+          "P5-T018",
+          "P5-T002",
+          "P5-T004"
+        ],
+        "B1": [
+          "P5-T018",
+          "P5-T004",
+          "P5-T002",
+          "P5-T034",
+          "P5-T035"
+        ],
+        "B2": [
+          "P5-T035",
+          "P5-T018",
+          "P5-T034",
+          "P5-T004",
+          "P5-T002"
+        ],
+        "B3": [
+          "P5-T035",
+          "P5-T002",
+          "P5-T004",
+          "P5-T034",
+          "P5-T018"
+        ],
+        "B4": [
+          "P5-T035",
+          "P5-T018",
+          "P5-T034",
+          "P5-T002",
+          "P5-T004"
+        ],
+        "BM25": [
+          "P5-T035",
+          "P5-T004",
+          "P5-T002",
+          "P5-T034",
+          "P5-T018"
+        ],
+        "RRF": [
+          "P5-T035",
+          "P5-T004",
+          "P5-T002",
+          "P5-T018",
+          "P5-T034"
+        ],
+        "COSINE": [
+          "P5-T035",
+          "P5-T002",
+          "P5-T004",
+          "P5-T034",
+          "P5-T018"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q04-2",
+      "intentFamilyId": "P5H-F04",
+      "candidateCount": 5,
+      "eligibleCount": 5,
+      "hardExcluded": 0,
+      "semanticHitCount": 5,
+      "matchLatencyMs": 2362,
+      "semanticLatencyMs": 1691,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T035",
+          "P5-T034",
+          "P5-T018",
+          "P5-T002",
+          "P5-T004"
+        ],
+        "B1": [
+          "P5-T004",
+          "P5-T034",
+          "P5-T035",
+          "P5-T002",
+          "P5-T018"
+        ],
+        "B2": [
+          "P5-T035",
+          "P5-T004",
+          "P5-T034",
+          "P5-T002",
+          "P5-T018"
+        ],
+        "B3": [
+          "P5-T035",
+          "P5-T002",
+          "P5-T004",
+          "P5-T034",
+          "P5-T018"
+        ],
+        "B4": [
+          "P5-T035",
+          "P5-T002",
+          "P5-T004",
+          "P5-T034",
+          "P5-T018"
+        ],
+        "BM25": [
+          "P5-T035",
+          "P5-T034",
+          "P5-T018",
+          "P5-T004",
+          "P5-T002"
+        ],
+        "RRF": [
+          "P5-T035",
+          "P5-T004",
+          "P5-T034",
+          "P5-T002",
+          "P5-T018"
+        ],
+        "COSINE": [
+          "P5-T035",
+          "P5-T002",
+          "P5-T004",
+          "P5-T034",
+          "P5-T018"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q05-1",
+      "intentFamilyId": "P5H-F05",
+      "candidateCount": 3,
+      "eligibleCount": 3,
+      "hardExcluded": 0,
+      "semanticHitCount": 3,
+      "matchLatencyMs": 1298,
+      "semanticLatencyMs": 1891,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ],
+        "B1": [
+          "P5-T005",
+          "P5-T036",
+          "P5-T037"
+        ],
+        "B2": [
+          "P5-T005",
+          "P5-T036",
+          "P5-T037"
+        ],
+        "B3": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ],
+        "B4": [
+          "P5-T005",
+          "P5-T036",
+          "P5-T037"
+        ],
+        "BM25": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ],
+        "RRF": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ],
+        "COSINE": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q05-2",
+      "intentFamilyId": "P5H-F05",
+      "candidateCount": 3,
+      "eligibleCount": 3,
+      "hardExcluded": 0,
+      "semanticHitCount": 3,
+      "matchLatencyMs": 1259,
+      "semanticLatencyMs": 1470,
+      "top1B4DiffersFromB2": true,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ],
+        "B1": [
+          "P5-T036",
+          "P5-T005",
+          "P5-T037"
+        ],
+        "B2": [
+          "P5-T005",
+          "P5-T037",
+          "P5-T036"
+        ],
+        "B3": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ],
+        "B4": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ],
+        "BM25": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ],
+        "RRF": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ],
+        "COSINE": [
+          "P5-T037",
+          "P5-T005",
+          "P5-T036"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q06-1",
+      "intentFamilyId": "P5H-F06",
+      "candidateCount": 6,
+      "eligibleCount": 6,
+      "hardExcluded": 0,
+      "semanticHitCount": 6,
+      "matchLatencyMs": 1563,
+      "semanticLatencyMs": 1471,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T007",
+          "P5-T038",
+          "P5-T020",
+          "P5-T008",
+          "P5-T019",
+          "P5-T039"
+        ],
+        "B1": [
+          "P5-T020",
+          "P5-T007",
+          "P5-T019",
+          "P5-T008",
+          "P5-T038",
+          "P5-T039"
+        ],
+        "B2": [
+          "P5-T008",
+          "P5-T039",
+          "P5-T038",
+          "P5-T020",
+          "P5-T007",
+          "P5-T019"
+        ],
+        "B3": [
+          "P5-T008",
+          "P5-T007",
+          "P5-T038",
+          "P5-T039",
+          "P5-T020",
+          "P5-T019"
+        ],
+        "B4": [
+          "P5-T008",
+          "P5-T039",
+          "P5-T038",
+          "P5-T007",
+          "P5-T020",
+          "P5-T019"
+        ],
+        "BM25": [
+          "P5-T039",
+          "P5-T038",
+          "P5-T007",
+          "P5-T008",
+          "P5-T020",
+          "P5-T019"
+        ],
+        "RRF": [
+          "P5-T007",
+          "P5-T008",
+          "P5-T038",
+          "P5-T039",
+          "P5-T020",
+          "P5-T019"
+        ],
+        "COSINE": [
+          "P5-T008",
+          "P5-T007",
+          "P5-T038",
+          "P5-T039",
+          "P5-T020",
+          "P5-T019"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q06-2",
+      "intentFamilyId": "P5H-F06",
+      "candidateCount": 6,
+      "eligibleCount": 6,
+      "hardExcluded": 0,
+      "semanticHitCount": 6,
+      "matchLatencyMs": 1253,
+      "semanticLatencyMs": 1130,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T007",
+          "P5-T038",
+          "P5-T020",
+          "P5-T008",
+          "P5-T019",
+          "P5-T039"
+        ],
+        "B1": [
+          "P5-T008",
+          "P5-T039",
+          "P5-T020",
+          "P5-T038",
+          "P5-T007",
+          "P5-T019"
+        ],
+        "B2": [
+          "P5-T038",
+          "P5-T008",
+          "P5-T039",
+          "P5-T007",
+          "P5-T020",
+          "P5-T019"
+        ],
+        "B3": [
+          "P5-T007",
+          "P5-T008",
+          "P5-T038",
+          "P5-T020",
+          "P5-T039",
+          "P5-T019"
+        ],
+        "B4": [
+          "P5-T038",
+          "P5-T007",
+          "P5-T008",
+          "P5-T039",
+          "P5-T020",
+          "P5-T019"
+        ],
+        "BM25": [
+          "P5-T039",
+          "P5-T038",
+          "P5-T007",
+          "P5-T008",
+          "P5-T020",
+          "P5-T019"
+        ],
+        "RRF": [
+          "P5-T008",
+          "P5-T039",
+          "P5-T007",
+          "P5-T038",
+          "P5-T020",
+          "P5-T019"
+        ],
+        "COSINE": [
+          "P5-T007",
+          "P5-T008",
+          "P5-T038",
+          "P5-T020",
+          "P5-T039",
+          "P5-T019"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q07-1",
+      "intentFamilyId": "P5H-F07",
+      "candidateCount": 6,
+      "eligibleCount": 6,
+      "hardExcluded": 0,
+      "semanticHitCount": 6,
+      "matchLatencyMs": 1770,
+      "semanticLatencyMs": 999,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T041",
+          "P5-T010",
+          "P5-T016",
+          "P5-T022",
+          "P5-T040",
+          "P5-T011"
+        ],
+        "B1": [
+          "P5-T010",
+          "P5-T011",
+          "P5-T016",
+          "P5-T022",
+          "P5-T040",
+          "P5-T041"
+        ],
+        "B2": [
+          "P5-T040",
+          "P5-T010",
+          "P5-T011",
+          "P5-T022",
+          "P5-T016",
+          "P5-T041"
+        ],
+        "B3": [
+          "P5-T010",
+          "P5-T040",
+          "P5-T011",
+          "P5-T016",
+          "P5-T041",
+          "P5-T022"
+        ],
+        "B4": [
+          "P5-T040",
+          "P5-T010",
+          "P5-T011",
+          "P5-T016",
+          "P5-T041",
+          "P5-T022"
+        ],
+        "BM25": [
+          "P5-T010",
+          "P5-T040",
+          "P5-T011",
+          "P5-T016",
+          "P5-T041",
+          "P5-T022"
+        ],
+        "RRF": [
+          "P5-T010",
+          "P5-T011",
+          "P5-T040",
+          "P5-T016",
+          "P5-T022",
+          "P5-T041"
+        ],
+        "COSINE": [
+          "P5-T010",
+          "P5-T040",
+          "P5-T011",
+          "P5-T016",
+          "P5-T041",
+          "P5-T022"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q07-2",
+      "intentFamilyId": "P5H-F07",
+      "candidateCount": 6,
+      "eligibleCount": 6,
+      "hardExcluded": 0,
+      "semanticHitCount": 6,
+      "matchLatencyMs": 1843,
+      "semanticLatencyMs": 1899,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T041",
+          "P5-T010",
+          "P5-T016",
+          "P5-T022",
+          "P5-T040",
+          "P5-T011"
+        ],
+        "B1": [
+          "P5-T010",
+          "P5-T041",
+          "P5-T011",
+          "P5-T022",
+          "P5-T040",
+          "P5-T016"
+        ],
+        "B2": [
+          "P5-T011",
+          "P5-T010",
+          "P5-T040",
+          "P5-T022",
+          "P5-T016",
+          "P5-T041"
+        ],
+        "B3": [
+          "P5-T010",
+          "P5-T040",
+          "P5-T011",
+          "P5-T041",
+          "P5-T016",
+          "P5-T022"
+        ],
+        "B4": [
+          "P5-T011",
+          "P5-T010",
+          "P5-T040",
+          "P5-T016",
+          "P5-T041",
+          "P5-T022"
+        ],
+        "BM25": [
+          "P5-T040",
+          "P5-T016",
+          "P5-T010",
+          "P5-T011",
+          "P5-T022",
+          "P5-T041"
+        ],
+        "RRF": [
+          "P5-T010",
+          "P5-T040",
+          "P5-T011",
+          "P5-T041",
+          "P5-T016",
+          "P5-T022"
+        ],
+        "COSINE": [
+          "P5-T010",
+          "P5-T040",
+          "P5-T011",
+          "P5-T041",
+          "P5-T016",
+          "P5-T022"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q08-1",
+      "intentFamilyId": "P5H-F08",
+      "candidateCount": 5,
+      "eligibleCount": 5,
+      "hardExcluded": 0,
+      "semanticHitCount": 5,
+      "matchLatencyMs": 1830,
+      "semanticLatencyMs": 1107,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T022",
+          "P5-T013",
+          "P5-T042",
+          "P5-T014",
+          "P5-T043"
+        ],
+        "B1": [
+          "P5-T014",
+          "P5-T013",
+          "P5-T022",
+          "P5-T042",
+          "P5-T043"
+        ],
+        "B2": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T022",
+          "P5-T042"
+        ],
+        "B3": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T042",
+          "P5-T022"
+        ],
+        "B4": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T042",
+          "P5-T022"
+        ],
+        "BM25": [
+          "P5-T043",
+          "P5-T042",
+          "P5-T014",
+          "P5-T022",
+          "P5-T013"
+        ],
+        "RRF": [
+          "P5-T014",
+          "P5-T043",
+          "P5-T013",
+          "P5-T042",
+          "P5-T022"
+        ],
+        "COSINE": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T042",
+          "P5-T022"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q08-2",
+      "intentFamilyId": "P5H-F08",
+      "candidateCount": 5,
+      "eligibleCount": 5,
+      "hardExcluded": 0,
+      "semanticHitCount": 5,
+      "matchLatencyMs": 1023,
+      "semanticLatencyMs": 1005,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T022",
+          "P5-T013",
+          "P5-T042",
+          "P5-T014",
+          "P5-T043"
+        ],
+        "B1": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T022",
+          "P5-T042"
+        ],
+        "B2": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T022",
+          "P5-T042"
+        ],
+        "B3": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T022",
+          "P5-T042"
+        ],
+        "B4": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T022",
+          "P5-T042"
+        ],
+        "BM25": [
+          "P5-T043",
+          "P5-T042",
+          "P5-T022",
+          "P5-T013",
+          "P5-T014"
+        ],
+        "RRF": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T022",
+          "P5-T042"
+        ],
+        "COSINE": [
+          "P5-T043",
+          "P5-T014",
+          "P5-T013",
+          "P5-T022",
+          "P5-T042"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q09-1",
+      "intentFamilyId": "P5H-F09",
+      "candidateCount": 4,
+      "eligibleCount": 4,
+      "hardExcluded": 0,
+      "semanticHitCount": 4,
+      "matchLatencyMs": 1075,
+      "semanticLatencyMs": 1069,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T044",
+          "P5-T021",
+          "P5-T012",
+          "P5-T011"
+        ],
+        "B1": [
+          "P5-T012",
+          "P5-T021",
+          "P5-T011",
+          "P5-T044"
+        ],
+        "B2": [
+          "P5-T011",
+          "P5-T044",
+          "P5-T021",
+          "P5-T012"
+        ],
+        "B3": [
+          "P5-T011",
+          "P5-T021",
+          "P5-T012",
+          "P5-T044"
+        ],
+        "B4": [
+          "P5-T011",
+          "P5-T021",
+          "P5-T044",
+          "P5-T012"
+        ],
+        "BM25": [
+          "P5-T044",
+          "P5-T021",
+          "P5-T012",
+          "P5-T011"
+        ],
+        "RRF": [
+          "P5-T021",
+          "P5-T012",
+          "P5-T011",
+          "P5-T044"
+        ],
+        "COSINE": [
+          "P5-T011",
+          "P5-T021",
+          "P5-T012",
+          "P5-T044"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q09-2",
+      "intentFamilyId": "P5H-F09",
+      "candidateCount": 4,
+      "eligibleCount": 4,
+      "hardExcluded": 0,
+      "semanticHitCount": 4,
+      "matchLatencyMs": 944,
+      "semanticLatencyMs": 1093,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T044",
+          "P5-T021",
+          "P5-T012",
+          "P5-T011"
+        ],
+        "B1": [
+          "P5-T011",
+          "P5-T044",
+          "P5-T021",
+          "P5-T012"
+        ],
+        "B2": [
+          "P5-T044",
+          "P5-T021",
+          "P5-T012",
+          "P5-T011"
+        ],
+        "B3": [
+          "P5-T021",
+          "P5-T012",
+          "P5-T044",
+          "P5-T011"
+        ],
+        "B4": [
+          "P5-T044",
+          "P5-T021",
+          "P5-T012",
+          "P5-T011"
+        ],
+        "BM25": [
+          "P5-T021",
+          "P5-T044",
+          "P5-T012",
+          "P5-T011"
+        ],
+        "RRF": [
+          "P5-T021",
+          "P5-T044",
+          "P5-T011",
+          "P5-T012"
+        ],
+        "COSINE": [
+          "P5-T021",
+          "P5-T012",
+          "P5-T044",
+          "P5-T011"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q10-1",
+      "intentFamilyId": "P5H-F10",
+      "candidateCount": 5,
+      "eligibleCount": 5,
+      "hardExcluded": 0,
+      "semanticHitCount": 5,
+      "matchLatencyMs": 1566,
+      "semanticLatencyMs": 1296,
+      "top1B4DiffersFromB2": true,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T045",
+          "P5-T021",
+          "P5-T012",
+          "P5-T015",
+          "P5-T014"
+        ],
+        "B1": [
+          "P5-T012",
+          "P5-T015",
+          "P5-T021",
+          "P5-T014",
+          "P5-T045"
+        ],
+        "B2": [
+          "P5-T012",
+          "P5-T021",
+          "P5-T045",
+          "P5-T015",
+          "P5-T014"
+        ],
+        "B3": [
+          "P5-T045",
+          "P5-T015",
+          "P5-T021",
+          "P5-T012",
+          "P5-T014"
+        ],
+        "B4": [
+          "P5-T045",
+          "P5-T021",
+          "P5-T012",
+          "P5-T015",
+          "P5-T014"
+        ],
+        "BM25": [
+          "P5-T045",
+          "P5-T021",
+          "P5-T015",
+          "P5-T012",
+          "P5-T014"
+        ],
+        "RRF": [
+          "P5-T045",
+          "P5-T015",
+          "P5-T021",
+          "P5-T012",
+          "P5-T014"
+        ],
+        "COSINE": [
+          "P5-T045",
+          "P5-T015",
+          "P5-T021",
+          "P5-T012",
+          "P5-T014"
+        ]
+      }
+    },
+    {
+      "queryId": "P5H-Q10-2",
+      "intentFamilyId": "P5H-F10",
+      "candidateCount": 5,
+      "eligibleCount": 5,
+      "hardExcluded": 0,
+      "semanticHitCount": 5,
+      "matchLatencyMs": 1787,
+      "semanticLatencyMs": 1052,
+      "top1B4DiffersFromB2": false,
+      "cosineDuplicatesB3": true,
+      "b4DisagreementWithProductionOrder": false,
+      "rankings": {
+        "B0": [
+          "P5-T045",
+          "P5-T021",
+          "P5-T012",
+          "P5-T015",
+          "P5-T014"
+        ],
+        "B1": [
+          "P5-T015",
+          "P5-T045",
+          "P5-T021",
+          "P5-T014",
+          "P5-T012"
+        ],
+        "B2": [
+          "P5-T045",
+          "P5-T015",
+          "P5-T021",
+          "P5-T014",
+          "P5-T012"
+        ],
+        "B3": [
+          "P5-T045",
+          "P5-T015",
+          "P5-T012",
+          "P5-T021",
+          "P5-T014"
+        ],
+        "B4": [
+          "P5-T045",
+          "P5-T015",
+          "P5-T012",
+          "P5-T021",
+          "P5-T014"
+        ],
+        "BM25": [
+          "P5-T045",
+          "P5-T021",
+          "P5-T015",
+          "P5-T014",
+          "P5-T012"
+        ],
+        "RRF": [
+          "P5-T045",
+          "P5-T015",
+          "P5-T021",
+          "P5-T012",
+          "P5-T014"
+        ],
+        "COSINE": [
+          "P5-T045",
+          "P5-T015",
+          "P5-T012",
+          "P5-T021",
+          "P5-T014"
+        ]
+      }
+    }
+  ],
+  "evaluatedAt": "2026-12-05T08:31:31.216Z",
+  "labelProvenance": "reviewer and AI assistance as declared in submitted workbook; user submitted as completed; no external verification",
+  "finalLabelsSha256": "d41e73a873e4907f232f8ff204b50f5d6de171bbe69549802923e7c650376eaf",
+  "submittedWorkbookSha256": "36048ee2171c438b44e36fdf5cfcc9142793b4e4e506373244e27b736876baf1",
+  "technical": {
+    "hardViolationRate": 0,
+    "emptyResultQueries": 0,
+    "zeroLabeledHardEligiblePairs": 30,
+    "queryCount": 20,
+    "pairCount": 108,
+    "cosineDuplicatesB3": true
+  }
+}

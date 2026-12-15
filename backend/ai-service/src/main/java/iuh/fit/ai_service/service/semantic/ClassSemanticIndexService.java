@@ -48,7 +48,7 @@ public class ClassSemanticIndexService {
         this.vectorStore = vectorStore;
     }
 
-    public ClassSyncResult sync(Integer maxClasses) {
+    public synchronized ClassSyncResult sync(Integer maxClasses) {
         vectorStore.initializeCollection();
         List<PublicClassSource> sourceClasses = sourceClient.findSemanticSources(null, null, null, null, false, maxClasses);
         List<ClassSemanticDocument> documents = sourceClasses.stream()
@@ -89,7 +89,8 @@ public class ClassSemanticIndexService {
                 errors.add(document.pointId() + ": " + safeMessage(exception));
             }
         }
-        int staleRemoved = removeStale(documents);
+        int staleRemoved = (maxClasses == null || maxClasses <= 0) && failed == 0
+                ? removeStale(documents) : 0;
         if (failed == 0) {
             lastSuccessfulSyncAt = Instant.now();
         }

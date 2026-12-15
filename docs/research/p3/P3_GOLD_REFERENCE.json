@@ -1,0 +1,3215 @@
+{
+  "schemaVersion": "p3-gold-v1",
+  "sourceFile": "docs/research/p2/P2_QUERIES.json",
+  "sourceSha256": "1903d08d7293c1d8e1a879c1cfb671806def6ab18d3016aaa45e2d8ef60fc5c1",
+  "labelStatus": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+  "rules": [
+    "Text between subject phrase and “để học” supplies subject/level.",
+    "Text after “để học” up to first period supplies topic.",
+    "“chỉ học được” is HARD schedule; “ưu tiên học” is SOFT.",
+    "“ngân sách không quá” is max-only HARD; “mong muốn khoảng” is target-only SOFT.",
+    "Unstated teaching mode and location are null."
+  ],
+  "queries": [
+    {
+      "queryId": "P2-Q01-1",
+      "intentFamilyId": "P2-F01",
+      "split": "TEST",
+      "text": "Tìm gia sư Toán lớp 12 để học hình học không gian và khoảng cách đến mặt phẳng. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "hình học không gian và khoảng cách đến mặt phẳng"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q01-2",
+      "intentFamilyId": "P2-F01",
+      "split": "TEST",
+      "text": "Mình cần người hướng dẫn Toán lớp 12 để học hình học không gian và khoảng cách đến mặt phẳng. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "hình học không gian và khoảng cách đến mặt phẳng"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q01-3",
+      "intentFamilyId": "P2-F01",
+      "split": "TEST",
+      "text": "Muốn học cùng gia sư về Toán lớp 12 để học hình học không gian và khoảng cách đến mặt phẳng. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "hình học không gian và khoảng cách đến mặt phẳng"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q01-4",
+      "intentFamilyId": "P2-F01",
+      "split": "TEST",
+      "text": "Cần hỗ trợ chuyên sâu về Toán lớp 12 để học hình học không gian và khoảng cách đến mặt phẳng. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "hình học không gian và khoảng cách đến mặt phẳng"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q01-5",
+      "intentFamilyId": "P2-F01",
+      "split": "TEST",
+      "text": "Chỉ có thể học với chi phí rất thấp về Toán lớp 12 để học hình học không gian và khoảng cách đến mặt phẳng. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "hình học không gian và khoảng cách đến mặt phẳng"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q02-1",
+      "intentFamilyId": "P2-F02",
+      "split": "TUNING",
+      "text": "Tìm gia sư Toán lớp 12 để học hàm số, cực trị và mũ logarit. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "hàm số, cực trị và mũ logarit"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q02-2",
+      "intentFamilyId": "P2-F02",
+      "split": "TUNING",
+      "text": "Mình cần người hướng dẫn Toán lớp 12 để học hàm số, cực trị và mũ logarit. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "hàm số, cực trị và mũ logarit"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q02-3",
+      "intentFamilyId": "P2-F02",
+      "split": "TUNING",
+      "text": "Muốn học cùng gia sư về Toán lớp 12 để học hàm số, cực trị và mũ logarit. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "hàm số, cực trị và mũ logarit"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q02-4",
+      "intentFamilyId": "P2-F02",
+      "split": "TUNING",
+      "text": "Cần hỗ trợ chuyên sâu về Toán lớp 12 để học hàm số, cực trị và mũ logarit. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "hàm số, cực trị và mũ logarit"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q02-5",
+      "intentFamilyId": "P2-F02",
+      "split": "TUNING",
+      "text": "Chỉ có thể học với chi phí rất thấp về Toán lớp 12 để học hàm số, cực trị và mũ logarit. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "hàm số, cực trị và mũ logarit"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q03-1",
+      "intentFamilyId": "P2-F03",
+      "split": "TUNING",
+      "text": "Tìm gia sư Toán lớp 10 để học phương trình bậc hai và bất đẳng thức cơ bản. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 10",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "phương trình bậc hai và bất đẳng thức cơ bản"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q03-2",
+      "intentFamilyId": "P2-F03",
+      "split": "TUNING",
+      "text": "Mình cần người hướng dẫn Toán lớp 10 để học phương trình bậc hai và bất đẳng thức cơ bản. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 10",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "phương trình bậc hai và bất đẳng thức cơ bản"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q03-3",
+      "intentFamilyId": "P2-F03",
+      "split": "TUNING",
+      "text": "Muốn học cùng gia sư về Toán lớp 10 để học phương trình bậc hai và bất đẳng thức cơ bản. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 10",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "phương trình bậc hai và bất đẳng thức cơ bản"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q03-4",
+      "intentFamilyId": "P2-F03",
+      "split": "TUNING",
+      "text": "Cần hỗ trợ chuyên sâu về Toán lớp 10 để học phương trình bậc hai và bất đẳng thức cơ bản. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 10",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "phương trình bậc hai và bất đẳng thức cơ bản"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q03-5",
+      "intentFamilyId": "P2-F03",
+      "split": "TUNING",
+      "text": "Chỉ có thể học với chi phí rất thấp về Toán lớp 10 để học phương trình bậc hai và bất đẳng thức cơ bản. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 10",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "phương trình bậc hai và bất đẳng thức cơ bản"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q04-1",
+      "intentFamilyId": "P2-F04",
+      "split": "TUNING",
+      "text": "Tìm gia sư Toán lớp 12 để học luyện đề thi tốt nghiệp với lời giải hình học. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "luyện đề thi tốt nghiệp với lời giải hình học"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q04-2",
+      "intentFamilyId": "P2-F04",
+      "split": "TUNING",
+      "text": "Mình cần người hướng dẫn Toán lớp 12 để học luyện đề thi tốt nghiệp với lời giải hình học. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "luyện đề thi tốt nghiệp với lời giải hình học"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q04-3",
+      "intentFamilyId": "P2-F04",
+      "split": "TUNING",
+      "text": "Muốn học cùng gia sư về Toán lớp 12 để học luyện đề thi tốt nghiệp với lời giải hình học. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "luyện đề thi tốt nghiệp với lời giải hình học"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q04-4",
+      "intentFamilyId": "P2-F04",
+      "split": "TUNING",
+      "text": "Cần hỗ trợ chuyên sâu về Toán lớp 12 để học luyện đề thi tốt nghiệp với lời giải hình học. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "luyện đề thi tốt nghiệp với lời giải hình học"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q04-5",
+      "intentFamilyId": "P2-F04",
+      "split": "TUNING",
+      "text": "Chỉ có thể học với chi phí rất thấp về Toán lớp 12 để học luyện đề thi tốt nghiệp với lời giải hình học. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Toán",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "luyện đề thi tốt nghiệp với lời giải hình học"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q05-1",
+      "intentFamilyId": "P2-F05",
+      "split": "TEST",
+      "text": "Tìm gia sư Ngữ văn lớp 12 để học phân tích hình tượng nhân vật trong truyện hiện đại. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Ngữ văn",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "phân tích hình tượng nhân vật trong truyện hiện đại"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q05-2",
+      "intentFamilyId": "P2-F05",
+      "split": "TEST",
+      "text": "Mình cần người hướng dẫn Ngữ văn lớp 12 để học phân tích hình tượng nhân vật trong truyện hiện đại. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Ngữ văn",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "phân tích hình tượng nhân vật trong truyện hiện đại"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q05-3",
+      "intentFamilyId": "P2-F05",
+      "split": "TEST",
+      "text": "Muốn học cùng gia sư về Ngữ văn lớp 12 để học phân tích hình tượng nhân vật trong truyện hiện đại. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Ngữ văn",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "phân tích hình tượng nhân vật trong truyện hiện đại"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q05-4",
+      "intentFamilyId": "P2-F05",
+      "split": "TEST",
+      "text": "Cần hỗ trợ chuyên sâu về Ngữ văn lớp 12 để học phân tích hình tượng nhân vật trong truyện hiện đại. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Ngữ văn",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "phân tích hình tượng nhân vật trong truyện hiện đại"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q05-5",
+      "intentFamilyId": "P2-F05",
+      "split": "TEST",
+      "text": "Chỉ có thể học với chi phí rất thấp về Ngữ văn lớp 12 để học phân tích hình tượng nhân vật trong truyện hiện đại. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Ngữ văn",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "phân tích hình tượng nhân vật trong truyện hiện đại"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q06-1",
+      "intentFamilyId": "P2-F06",
+      "split": "TUNING",
+      "text": "Tìm gia sư Ngữ văn lớp 12 để học viết đoạn nghị luận xã hội có phản biện. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Ngữ văn",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "viết đoạn nghị luận xã hội có phản biện"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q06-2",
+      "intentFamilyId": "P2-F06",
+      "split": "TUNING",
+      "text": "Mình cần người hướng dẫn Ngữ văn lớp 12 để học viết đoạn nghị luận xã hội có phản biện. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Ngữ văn",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "viết đoạn nghị luận xã hội có phản biện"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q06-3",
+      "intentFamilyId": "P2-F06",
+      "split": "TUNING",
+      "text": "Muốn học cùng gia sư về Ngữ văn lớp 12 để học viết đoạn nghị luận xã hội có phản biện. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Ngữ văn",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "viết đoạn nghị luận xã hội có phản biện"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q06-4",
+      "intentFamilyId": "P2-F06",
+      "split": "TUNING",
+      "text": "Cần hỗ trợ chuyên sâu về Ngữ văn lớp 12 để học viết đoạn nghị luận xã hội có phản biện. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Ngữ văn",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "viết đoạn nghị luận xã hội có phản biện"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q06-5",
+      "intentFamilyId": "P2-F06",
+      "split": "TUNING",
+      "text": "Chỉ có thể học với chi phí rất thấp về Ngữ văn lớp 12 để học viết đoạn nghị luận xã hội có phản biện. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Ngữ văn",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "viết đoạn nghị luận xã hội có phản biện"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q07-1",
+      "intentFamilyId": "P2-F07",
+      "split": "TUNING",
+      "text": "Tìm gia sư Tiếng Anh lớp 12 để học đọc hiểu văn bản dài và suy luận ngữ cảnh. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Tiếng Anh",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "đọc hiểu văn bản dài và suy luận ngữ cảnh"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q07-2",
+      "intentFamilyId": "P2-F07",
+      "split": "TUNING",
+      "text": "Mình cần người hướng dẫn Tiếng Anh lớp 12 để học đọc hiểu văn bản dài và suy luận ngữ cảnh. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Tiếng Anh",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "đọc hiểu văn bản dài và suy luận ngữ cảnh"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q07-3",
+      "intentFamilyId": "P2-F07",
+      "split": "TUNING",
+      "text": "Muốn học cùng gia sư về Tiếng Anh lớp 12 để học đọc hiểu văn bản dài và suy luận ngữ cảnh. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Tiếng Anh",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "đọc hiểu văn bản dài và suy luận ngữ cảnh"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q07-4",
+      "intentFamilyId": "P2-F07",
+      "split": "TUNING",
+      "text": "Cần hỗ trợ chuyên sâu về Tiếng Anh lớp 12 để học đọc hiểu văn bản dài và suy luận ngữ cảnh. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Tiếng Anh",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "đọc hiểu văn bản dài và suy luận ngữ cảnh"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q07-5",
+      "intentFamilyId": "P2-F07",
+      "split": "TUNING",
+      "text": "Chỉ có thể học với chi phí rất thấp về Tiếng Anh lớp 12 để học đọc hiểu văn bản dài và suy luận ngữ cảnh. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Tiếng Anh",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "đọc hiểu văn bản dài và suy luận ngữ cảnh"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q08-1",
+      "intentFamilyId": "P2-F08",
+      "split": "TUNING",
+      "text": "Tìm gia sư Tiếng Anh lớp 12 để học sửa bản nháp viết tiếng Anh và lập luận đoạn văn. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Tiếng Anh",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "sửa bản nháp viết tiếng Anh và lập luận đoạn văn"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q08-2",
+      "intentFamilyId": "P2-F08",
+      "split": "TUNING",
+      "text": "Mình cần người hướng dẫn Tiếng Anh lớp 12 để học sửa bản nháp viết tiếng Anh và lập luận đoạn văn. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Tiếng Anh",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "sửa bản nháp viết tiếng Anh và lập luận đoạn văn"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q08-3",
+      "intentFamilyId": "P2-F08",
+      "split": "TUNING",
+      "text": "Muốn học cùng gia sư về Tiếng Anh lớp 12 để học sửa bản nháp viết tiếng Anh và lập luận đoạn văn. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Tiếng Anh",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "sửa bản nháp viết tiếng Anh và lập luận đoạn văn"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q08-4",
+      "intentFamilyId": "P2-F08",
+      "split": "TUNING",
+      "text": "Cần hỗ trợ chuyên sâu về Tiếng Anh lớp 12 để học sửa bản nháp viết tiếng Anh và lập luận đoạn văn. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Tiếng Anh",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "sửa bản nháp viết tiếng Anh và lập luận đoạn văn"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q08-5",
+      "intentFamilyId": "P2-F08",
+      "split": "TUNING",
+      "text": "Chỉ có thể học với chi phí rất thấp về Tiếng Anh lớp 12 để học sửa bản nháp viết tiếng Anh và lập luận đoạn văn. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Tiếng Anh",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "sửa bản nháp viết tiếng Anh và lập luận đoạn văn"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q09-1",
+      "intentFamilyId": "P2-F09",
+      "split": "TEST",
+      "text": "Tìm gia sư Tiếng Anh lớp 10 để học phát âm âm cuối và phản xạ hội thoại. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Tiếng Anh",
+      "levelHint": "lớp 10",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "phát âm âm cuối và phản xạ hội thoại"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q09-2",
+      "intentFamilyId": "P2-F09",
+      "split": "TEST",
+      "text": "Mình cần người hướng dẫn Tiếng Anh lớp 10 để học phát âm âm cuối và phản xạ hội thoại. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Tiếng Anh",
+      "levelHint": "lớp 10",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "phát âm âm cuối và phản xạ hội thoại"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q09-3",
+      "intentFamilyId": "P2-F09",
+      "split": "TEST",
+      "text": "Muốn học cùng gia sư về Tiếng Anh lớp 10 để học phát âm âm cuối và phản xạ hội thoại. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Tiếng Anh",
+      "levelHint": "lớp 10",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "phát âm âm cuối và phản xạ hội thoại"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q09-4",
+      "intentFamilyId": "P2-F09",
+      "split": "TEST",
+      "text": "Cần hỗ trợ chuyên sâu về Tiếng Anh lớp 10 để học phát âm âm cuối và phản xạ hội thoại. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Tiếng Anh",
+      "levelHint": "lớp 10",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "phát âm âm cuối và phản xạ hội thoại"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q09-5",
+      "intentFamilyId": "P2-F09",
+      "split": "TEST",
+      "text": "Chỉ có thể học với chi phí rất thấp về Tiếng Anh lớp 10 để học phát âm âm cuối và phản xạ hội thoại. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Tiếng Anh",
+      "levelHint": "lớp 10",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "phát âm âm cuối và phản xạ hội thoại"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q10-1",
+      "intentFamilyId": "P2-F10",
+      "split": "TUNING",
+      "text": "Tìm gia sư Vật lý lớp 12 để học điện xoay chiều và mạch RLC qua thí nghiệm. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Vật lý",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "điện xoay chiều và mạch RLC qua thí nghiệm"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q10-2",
+      "intentFamilyId": "P2-F10",
+      "split": "TUNING",
+      "text": "Mình cần người hướng dẫn Vật lý lớp 12 để học điện xoay chiều và mạch RLC qua thí nghiệm. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Vật lý",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "điện xoay chiều và mạch RLC qua thí nghiệm"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q10-3",
+      "intentFamilyId": "P2-F10",
+      "split": "TUNING",
+      "text": "Muốn học cùng gia sư về Vật lý lớp 12 để học điện xoay chiều và mạch RLC qua thí nghiệm. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Vật lý",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "điện xoay chiều và mạch RLC qua thí nghiệm"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q10-4",
+      "intentFamilyId": "P2-F10",
+      "split": "TUNING",
+      "text": "Cần hỗ trợ chuyên sâu về Vật lý lớp 12 để học điện xoay chiều và mạch RLC qua thí nghiệm. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Vật lý",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "điện xoay chiều và mạch RLC qua thí nghiệm"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q10-5",
+      "intentFamilyId": "P2-F10",
+      "split": "TUNING",
+      "text": "Chỉ có thể học với chi phí rất thấp về Vật lý lớp 12 để học điện xoay chiều và mạch RLC qua thí nghiệm. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Vật lý",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "điện xoay chiều và mạch RLC qua thí nghiệm"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q11-1",
+      "intentFamilyId": "P2-F11",
+      "split": "TUNING",
+      "text": "Tìm gia sư Vật lý lớp 12 để học dao động con lắc và bảo toàn năng lượng. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Vật lý",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "dao động con lắc và bảo toàn năng lượng"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q11-2",
+      "intentFamilyId": "P2-F11",
+      "split": "TUNING",
+      "text": "Mình cần người hướng dẫn Vật lý lớp 12 để học dao động con lắc và bảo toàn năng lượng. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Vật lý",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "dao động con lắc và bảo toàn năng lượng"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q11-3",
+      "intentFamilyId": "P2-F11",
+      "split": "TUNING",
+      "text": "Muốn học cùng gia sư về Vật lý lớp 12 để học dao động con lắc và bảo toàn năng lượng. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Vật lý",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "dao động con lắc và bảo toàn năng lượng"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q11-4",
+      "intentFamilyId": "P2-F11",
+      "split": "TUNING",
+      "text": "Cần hỗ trợ chuyên sâu về Vật lý lớp 12 để học dao động con lắc và bảo toàn năng lượng. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Vật lý",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "dao động con lắc và bảo toàn năng lượng"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q11-5",
+      "intentFamilyId": "P2-F11",
+      "split": "TUNING",
+      "text": "Chỉ có thể học với chi phí rất thấp về Vật lý lớp 12 để học dao động con lắc và bảo toàn năng lượng. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Vật lý",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "dao động con lắc và bảo toàn năng lượng"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q12-1",
+      "intentFamilyId": "P2-F12",
+      "split": "TUNING",
+      "text": "Tìm gia sư Hóa học lớp 12 để học sơ đồ phản ứng hữu cơ và chuỗi chuyển hóa. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Hóa học",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "sơ đồ phản ứng hữu cơ và chuỗi chuyển hóa"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q12-2",
+      "intentFamilyId": "P2-F12",
+      "split": "TUNING",
+      "text": "Mình cần người hướng dẫn Hóa học lớp 12 để học sơ đồ phản ứng hữu cơ và chuỗi chuyển hóa. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Hóa học",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "sơ đồ phản ứng hữu cơ và chuỗi chuyển hóa"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q12-3",
+      "intentFamilyId": "P2-F12",
+      "split": "TUNING",
+      "text": "Muốn học cùng gia sư về Hóa học lớp 12 để học sơ đồ phản ứng hữu cơ và chuỗi chuyển hóa. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Hóa học",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "sơ đồ phản ứng hữu cơ và chuỗi chuyển hóa"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q12-4",
+      "intentFamilyId": "P2-F12",
+      "split": "TUNING",
+      "text": "Cần hỗ trợ chuyên sâu về Hóa học lớp 12 để học sơ đồ phản ứng hữu cơ và chuỗi chuyển hóa. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Hóa học",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "sơ đồ phản ứng hữu cơ và chuỗi chuyển hóa"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q12-5",
+      "intentFamilyId": "P2-F12",
+      "split": "TUNING",
+      "text": "Chỉ có thể học với chi phí rất thấp về Hóa học lớp 12 để học sơ đồ phản ứng hữu cơ và chuỗi chuyển hóa. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Hóa học",
+      "levelHint": "lớp 12",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "sơ đồ phản ứng hữu cơ và chuỗi chuyển hóa"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q13-1",
+      "intentFamilyId": "P2-F13",
+      "split": "TEST",
+      "text": "Tìm gia sư Hóa học lớp 11 để học tính số mol và nồng độ dung dịch. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Hóa học",
+      "levelHint": "lớp 11",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "tính số mol và nồng độ dung dịch"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q13-2",
+      "intentFamilyId": "P2-F13",
+      "split": "TEST",
+      "text": "Mình cần người hướng dẫn Hóa học lớp 11 để học tính số mol và nồng độ dung dịch. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Hóa học",
+      "levelHint": "lớp 11",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "tính số mol và nồng độ dung dịch"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q13-3",
+      "intentFamilyId": "P2-F13",
+      "split": "TEST",
+      "text": "Muốn học cùng gia sư về Hóa học lớp 11 để học tính số mol và nồng độ dung dịch. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Hóa học",
+      "levelHint": "lớp 11",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "tính số mol và nồng độ dung dịch"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q13-4",
+      "intentFamilyId": "P2-F13",
+      "split": "TEST",
+      "text": "Cần hỗ trợ chuyên sâu về Hóa học lớp 11 để học tính số mol và nồng độ dung dịch. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Hóa học",
+      "levelHint": "lớp 11",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "tính số mol và nồng độ dung dịch"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q13-5",
+      "intentFamilyId": "P2-F13",
+      "split": "TEST",
+      "text": "Chỉ có thể học với chi phí rất thấp về Hóa học lớp 11 để học tính số mol và nồng độ dung dịch. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Hóa học",
+      "levelHint": "lớp 11",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "tính số mol và nồng độ dung dịch"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q14-1",
+      "intentFamilyId": "P2-F14",
+      "split": "TUNING",
+      "text": "Tìm gia sư TOEIC mục tiêu 650 để học nghe Part 2 đến Part 4 và nhận diện paraphrase. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "TOEIC",
+      "levelHint": "mục tiêu 650",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "nghe Part 2 đến Part 4 và nhận diện paraphrase"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q14-2",
+      "intentFamilyId": "P2-F14",
+      "split": "TUNING",
+      "text": "Mình cần người hướng dẫn TOEIC mục tiêu 650 để học nghe Part 2 đến Part 4 và nhận diện paraphrase. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "TOEIC",
+      "levelHint": "mục tiêu 650",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "nghe Part 2 đến Part 4 và nhận diện paraphrase"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q14-3",
+      "intentFamilyId": "P2-F14",
+      "split": "TUNING",
+      "text": "Muốn học cùng gia sư về TOEIC mục tiêu 650 để học nghe Part 2 đến Part 4 và nhận diện paraphrase. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "TOEIC",
+      "levelHint": "mục tiêu 650",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "nghe Part 2 đến Part 4 và nhận diện paraphrase"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q14-4",
+      "intentFamilyId": "P2-F14",
+      "split": "TUNING",
+      "text": "Cần hỗ trợ chuyên sâu về TOEIC mục tiêu 650 để học nghe Part 2 đến Part 4 và nhận diện paraphrase. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "TOEIC",
+      "levelHint": "mục tiêu 650",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "nghe Part 2 đến Part 4 và nhận diện paraphrase"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q14-5",
+      "intentFamilyId": "P2-F14",
+      "split": "TUNING",
+      "text": "Chỉ có thể học với chi phí rất thấp về TOEIC mục tiêu 650 để học nghe Part 2 đến Part 4 và nhận diện paraphrase. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "TOEIC",
+      "levelHint": "mục tiêu 650",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "nghe Part 2 đến Part 4 và nhận diện paraphrase"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q15-1",
+      "intentFamilyId": "P2-F15",
+      "split": "TUNING",
+      "text": "Tìm gia sư TOEIC mục tiêu 750 để học đọc email và thông báo Part 7 trong thời gian giới hạn. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "TOEIC",
+      "levelHint": "mục tiêu 750",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "đọc email và thông báo Part 7 trong thời gian giới hạn"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q15-2",
+      "intentFamilyId": "P2-F15",
+      "split": "TUNING",
+      "text": "Mình cần người hướng dẫn TOEIC mục tiêu 750 để học đọc email và thông báo Part 7 trong thời gian giới hạn. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "TOEIC",
+      "levelHint": "mục tiêu 750",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "đọc email và thông báo Part 7 trong thời gian giới hạn"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q15-3",
+      "intentFamilyId": "P2-F15",
+      "split": "TUNING",
+      "text": "Muốn học cùng gia sư về TOEIC mục tiêu 750 để học đọc email và thông báo Part 7 trong thời gian giới hạn. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "TOEIC",
+      "levelHint": "mục tiêu 750",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "đọc email và thông báo Part 7 trong thời gian giới hạn"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q15-4",
+      "intentFamilyId": "P2-F15",
+      "split": "TUNING",
+      "text": "Cần hỗ trợ chuyên sâu về TOEIC mục tiêu 750 để học đọc email và thông báo Part 7 trong thời gian giới hạn. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "TOEIC",
+      "levelHint": "mục tiêu 750",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "đọc email và thông báo Part 7 trong thời gian giới hạn"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q15-5",
+      "intentFamilyId": "P2-F15",
+      "split": "TUNING",
+      "text": "Chỉ có thể học với chi phí rất thấp về TOEIC mục tiêu 750 để học đọc email và thông báo Part 7 trong thời gian giới hạn. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "TOEIC",
+      "levelHint": "mục tiêu 750",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "đọc email và thông báo Part 7 trong thời gian giới hạn"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q16-1",
+      "intentFamilyId": "P2-F16",
+      "split": "TUNING",
+      "text": "Tìm gia sư Java cho người mới để học OOP, kế thừa và interface qua mini project. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Java",
+      "levelHint": "cho người mới",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "OOP, kế thừa và interface qua mini project"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q16-2",
+      "intentFamilyId": "P2-F16",
+      "split": "TUNING",
+      "text": "Mình cần người hướng dẫn Java cho người mới để học OOP, kế thừa và interface qua mini project. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Java",
+      "levelHint": "cho người mới",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "OOP, kế thừa và interface qua mini project"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q16-3",
+      "intentFamilyId": "P2-F16",
+      "split": "TUNING",
+      "text": "Muốn học cùng gia sư về Java cho người mới để học OOP, kế thừa và interface qua mini project. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Java",
+      "levelHint": "cho người mới",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "OOP, kế thừa và interface qua mini project"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q16-4",
+      "intentFamilyId": "P2-F16",
+      "split": "TUNING",
+      "text": "Cần hỗ trợ chuyên sâu về Java cho người mới để học OOP, kế thừa và interface qua mini project. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Java",
+      "levelHint": "cho người mới",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "OOP, kế thừa và interface qua mini project"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q16-5",
+      "intentFamilyId": "P2-F16",
+      "split": "TUNING",
+      "text": "Chỉ có thể học với chi phí rất thấp về Java cho người mới để học OOP, kế thừa và interface qua mini project. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Java",
+      "levelHint": "cho người mới",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "OOP, kế thừa và interface qua mini project"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q17-1",
+      "intentFamilyId": "P2-F17",
+      "split": "TEST",
+      "text": "Tìm gia sư Java trung cấp để học thread safety và transaction cho REST service. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Java",
+      "levelHint": "trung cấp",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "thread safety và transaction cho REST service"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q17-2",
+      "intentFamilyId": "P2-F17",
+      "split": "TEST",
+      "text": "Mình cần người hướng dẫn Java trung cấp để học thread safety và transaction cho REST service. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Java",
+      "levelHint": "trung cấp",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "thread safety và transaction cho REST service"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q17-3",
+      "intentFamilyId": "P2-F17",
+      "split": "TEST",
+      "text": "Muốn học cùng gia sư về Java trung cấp để học thread safety và transaction cho REST service. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Java",
+      "levelHint": "trung cấp",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "thread safety và transaction cho REST service"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q17-4",
+      "intentFamilyId": "P2-F17",
+      "split": "TEST",
+      "text": "Cần hỗ trợ chuyên sâu về Java trung cấp để học thread safety và transaction cho REST service. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Java",
+      "levelHint": "trung cấp",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "thread safety và transaction cho REST service"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q17-5",
+      "intentFamilyId": "P2-F17",
+      "split": "TEST",
+      "text": "Chỉ có thể học với chi phí rất thấp về Java trung cấp để học thread safety và transaction cho REST service. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Java",
+      "levelHint": "trung cấp",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "thread safety và transaction cho REST service"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q18-1",
+      "intentFamilyId": "P2-F18",
+      "split": "TUNING",
+      "text": "Tìm gia sư Python trung cấp để học pandas làm sạch dữ liệu và biểu đồ. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Python",
+      "levelHint": "trung cấp",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "pandas làm sạch dữ liệu và biểu đồ"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q18-2",
+      "intentFamilyId": "P2-F18",
+      "split": "TUNING",
+      "text": "Mình cần người hướng dẫn Python trung cấp để học pandas làm sạch dữ liệu và biểu đồ. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Python",
+      "levelHint": "trung cấp",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "pandas làm sạch dữ liệu và biểu đồ"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q18-3",
+      "intentFamilyId": "P2-F18",
+      "split": "TUNING",
+      "text": "Muốn học cùng gia sư về Python trung cấp để học pandas làm sạch dữ liệu và biểu đồ. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Python",
+      "levelHint": "trung cấp",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "pandas làm sạch dữ liệu và biểu đồ"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q18-4",
+      "intentFamilyId": "P2-F18",
+      "split": "TUNING",
+      "text": "Cần hỗ trợ chuyên sâu về Python trung cấp để học pandas làm sạch dữ liệu và biểu đồ. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Python",
+      "levelHint": "trung cấp",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "pandas làm sạch dữ liệu và biểu đồ"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q18-5",
+      "intentFamilyId": "P2-F18",
+      "split": "TUNING",
+      "text": "Chỉ có thể học với chi phí rất thấp về Python trung cấp để học pandas làm sạch dữ liệu và biểu đồ. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Python",
+      "levelHint": "trung cấp",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "pandas làm sạch dữ liệu và biểu đồ"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q19-1",
+      "intentFamilyId": "P2-F19",
+      "split": "TUNING",
+      "text": "Tìm gia sư Spring Boot làm dự án để học JWT cookie, CSRF và RBAC cho Spring Boot API. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Spring Boot",
+      "levelHint": "làm dự án",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "JWT cookie, CSRF và RBAC cho Spring Boot API"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q19-2",
+      "intentFamilyId": "P2-F19",
+      "split": "TUNING",
+      "text": "Mình cần người hướng dẫn Spring Boot làm dự án để học JWT cookie, CSRF và RBAC cho Spring Boot API. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Spring Boot",
+      "levelHint": "làm dự án",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "JWT cookie, CSRF và RBAC cho Spring Boot API"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q19-3",
+      "intentFamilyId": "P2-F19",
+      "split": "TUNING",
+      "text": "Muốn học cùng gia sư về Spring Boot làm dự án để học JWT cookie, CSRF và RBAC cho Spring Boot API. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Spring Boot",
+      "levelHint": "làm dự án",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "JWT cookie, CSRF và RBAC cho Spring Boot API"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q19-4",
+      "intentFamilyId": "P2-F19",
+      "split": "TUNING",
+      "text": "Cần hỗ trợ chuyên sâu về Spring Boot làm dự án để học JWT cookie, CSRF và RBAC cho Spring Boot API. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Spring Boot",
+      "levelHint": "làm dự án",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "JWT cookie, CSRF và RBAC cho Spring Boot API"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q19-5",
+      "intentFamilyId": "P2-F19",
+      "split": "TUNING",
+      "text": "Chỉ có thể học với chi phí rất thấp về Spring Boot làm dự án để học JWT cookie, CSRF và RBAC cho Spring Boot API. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Spring Boot",
+      "levelHint": "làm dự án",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "JWT cookie, CSRF và RBAC cho Spring Boot API"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q20-1",
+      "intentFamilyId": "P2-F20",
+      "split": "TUNING",
+      "text": "Tìm gia sư Cơ sở dữ liệu năm 3 để học chuẩn hóa 3NF, khóa ngoại và execution plan SQL. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Cơ sở dữ liệu",
+      "levelHint": "năm 3",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 260000,
+        "target": null
+      },
+      "weakTopics": [
+        "chuẩn hóa 3NF, khóa ngoại và execution plan SQL"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q20-2",
+      "intentFamilyId": "P2-F20",
+      "split": "TUNING",
+      "text": "Mình cần người hướng dẫn Cơ sở dữ liệu năm 3 để học chuẩn hóa 3NF, khóa ngoại và execution plan SQL. Tôi ưu tiên học thứ 2 19:00-21:00; mong muốn khoảng 260000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Cơ sở dữ liệu",
+      "levelHint": "năm 3",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 260000
+      },
+      "weakTopics": [
+        "chuẩn hóa 3NF, khóa ngoại và execution plan SQL"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q20-3",
+      "intentFamilyId": "P2-F20",
+      "split": "TUNING",
+      "text": "Muốn học cùng gia sư về Cơ sở dữ liệu năm 3 để học chuẩn hóa 3NF, khóa ngoại và execution plan SQL. Tôi chỉ học được thứ 3 19:00-21:00; mong muốn khoảng 220000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Cơ sở dữ liệu",
+      "levelHint": "năm 3",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 3,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": null,
+        "target": 220000
+      },
+      "weakTopics": [
+        "chuẩn hóa 3NF, khóa ngoại và execution plan SQL"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "SOFT",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q20-4",
+      "intentFamilyId": "P2-F20",
+      "split": "TUNING",
+      "text": "Cần hỗ trợ chuyên sâu về Cơ sở dữ liệu năm 3 để học chuẩn hóa 3NF, khóa ngoại và execution plan SQL. Tôi ưu tiên học thứ 7 09:00-11:00; ngân sách không quá 350000 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Cơ sở dữ liệu",
+      "levelHint": "năm 3",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 7,
+          "startTime": "09:00",
+          "endTime": "11:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 350000,
+        "target": null
+      },
+      "weakTopics": [
+        "chuẩn hóa 3NF, khóa ngoại và execution plan SQL"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "SOFT",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    },
+    {
+      "queryId": "P2-Q20-5",
+      "intentFamilyId": "P2-F20",
+      "split": "TUNING",
+      "text": "Chỉ có thể học với chi phí rất thấp về Cơ sở dữ liệu năm 3 để học chuẩn hóa 3NF, khóa ngoại và execution plan SQL. Tôi chỉ học được thứ 2 19:00-21:00; ngân sách không quá 1 đồng mỗi buổi.",
+      "status": "RULE_DRAFT_NOT_HUMAN_ADJUDICATED",
+      "source": "P2 query text only; no Gemini output or P2 metadata used to derive labels",
+      "subjectHint": "Cơ sở dữ liệu",
+      "levelHint": "năm 3",
+      "teachingMode": null,
+      "preferredSchedules": [
+        {
+          "dayOfWeek": 2,
+          "startTime": "19:00",
+          "endTime": "21:00"
+        }
+      ],
+      "budget": {
+        "min": null,
+        "max": 1,
+        "target": null
+      },
+      "weakTopics": [
+        "chuẩn hóa 3NF, khóa ngoại và execution plan SQL"
+      ],
+      "locationHint": null,
+      "scheduleConstraintMode": "HARD",
+      "budgetConstraintMode": "HARD",
+      "notes": [
+        "Teaching mode ONLINE exists in P2 metadata but not in query text; absent is the extraction gold."
+      ]
+    }
+  ]
+}

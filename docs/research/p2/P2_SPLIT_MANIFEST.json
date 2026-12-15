@@ -1,0 +1,28 @@
+{
+  "algorithm": "intent-family-modulo-4-v1",
+  "assignedBeforeLabels": true,
+  "tuningFamilies": [
+    "P2-F02",
+    "P2-F03",
+    "P2-F04",
+    "P2-F06",
+    "P2-F07",
+    "P2-F08",
+    "P2-F10",
+    "P2-F11",
+    "P2-F12",
+    "P2-F14",
+    "P2-F15",
+    "P2-F16",
+    "P2-F18",
+    "P2-F19",
+    "P2-F20"
+  ],
+  "testFamilies": [
+    "P2-F01",
+    "P2-F05",
+    "P2-F09",
+    "P2-F13",
+    "P2-F17"
+  ]
+}

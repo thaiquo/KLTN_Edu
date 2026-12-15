@@ -307,7 +307,7 @@ public class TutorMatchingService {
 
         SpecialtyDraft specialty = SpecialtyDraft.inactive();
         if (context.hasSemanticContext()) {
-            specialty = specialtyScore(context, capability, candidate, null);
+            specialty = specialtyScore(context, capability, candidate, null, 0);
             drafts.add(specialty.toCriterion(SPECIALTY_WEIGHT));
         }
 
@@ -352,7 +352,9 @@ public class TutorMatchingService {
                 score.rawScore(),
                 score.rawScore(),
                 specialty.normalizedSignal(),
-                BigDecimal.ZERO.setScale(4, RoundingMode.HALF_UP)
+                BigDecimal.ZERO.setScale(4, RoundingMode.HALF_UP),
+                candidate,
+                capability
         ));
     }
 
@@ -384,7 +386,7 @@ public class TutorMatchingService {
 
         Map<Long, SemanticCandidateRank> semanticByTutorId = semanticRanks(semanticResult.candidates());
         return structuredResults.stream()
-                .map(result -> applySemanticRankBoost(result, semanticByTutorId.get(result.result().tutorId())))
+                .map(result -> applySemanticRankBoost(request, result, semanticByTutorId.get(result.result().tutorId())))
                 .toList();
     }
 
@@ -427,7 +429,8 @@ public class TutorMatchingService {
                 current.matchPercentage(), breakdown, current.matchingReasons(), current.mismatchReasons(),
                 current.missingData(), current.relaxedCriteria()
         );
-        return new ScoredTutorMatch(updated, scored.structuredScore(), scored.hybridScore(), scored.semanticSignal(), scored.semanticBoost());
+        return new ScoredTutorMatch(updated, scored.structuredScore(), scored.hybridScore(), scored.semanticSignal(), scored.semanticBoost(),
+                scored.candidate(), scored.capability());
     }
 
     private SemanticSearchRequest toSemanticRequest(TutorMatchingRequest request, List<ScoredTutorMatch> structuredResults) {
@@ -459,13 +462,22 @@ public class TutorMatchingService {
         return ranks;
     }
 
-    private ScoredTutorMatch applySemanticRankBoost(ScoredTutorMatch scored, SemanticCandidateRank semanticRank) {
+    private ScoredTutorMatch applySemanticRankBoost(TutorMatchingRequest request, ScoredTutorMatch scored,
+                                                   SemanticCandidateRank semanticRank) {
         TutorMatchResult current = scored.result();
         ScoreBreakdown currentBreakdown = current.scoreBreakdown();
         SemanticScoreComponent semantic;
         Double semanticSignal = null;
         BigDecimal boost = BigDecimal.ZERO.setScale(4, RoundingMode.HALF_UP);
-        if (semanticRank == null) {
+        BigDecimal specialtyIncrement = BigDecimal.ZERO.setScale(4, RoundingMode.HALF_UP);
+        List<CriterionScore> criteria = currentBreakdown.criteria();
+        if (semanticRank != null && negativeOnlyTopicEvidence(request.weakTopics(),
+                current.matchedSubject() == null ? null : current.matchedSubject().description(), current.bio())) {
+            semantic = new SemanticScoreComponent(
+                    true, false, null, boost,
+                    "Truy hồi ngữ nghĩa có kết quả nhưng hồ sơ chỉ nhắc chủ đề trong ngữ cảnh hạn chế; không cộng điểm ngữ nghĩa."
+            );
+        } else if (semanticRank == null) {
             semantic = new SemanticScoreComponent(
                     true,
                     false,
@@ -475,18 +487,36 @@ public class TutorMatchingService {
             );
         } else {
             semanticSignal = semanticRank.normalizedSignal();
+            CriterionScore oldSpecialty = criteria.stream()
+                    .filter(criterion -> "specialty".equals(criterion.criterion()))
+                    .findFirst().orElse(null);
+            if (oldSpecialty != null && oldSpecialty.weight() > 0) {
+                SpecialtyDraft semanticSpecialty = specialtyScore(scoringContext(request), scored.capability(),
+                        scored.candidate(), semanticRank, oldSpecialty.weight());
+                BigDecimal newContribution = BigDecimal.valueOf(semanticSpecialty.normalizedScore())
+                        .multiply(BigDecimal.valueOf(oldSpecialty.weight()))
+                        .setScale(4, RoundingMode.HALF_UP);
+                specialtyIncrement = newContribution.subtract(oldSpecialty.contribution()).max(BigDecimal.ZERO)
+                        .setScale(4, RoundingMode.HALF_UP);
+                CriterionScore updatedSpecialty = new CriterionScore(
+                        oldSpecialty.criterion(), oldSpecialty.label(), oldSpecialty.requested(),
+                        semanticSpecialty.evidence(), oldSpecialty.weight(), round(semanticSpecialty.normalizedScore()),
+                        newContribution, semanticSpecialty.status(), semanticSpecialty.policy());
+                criteria = criteria.stream().map(item -> item == oldSpecialty ? updatedSpecialty : item).toList();
+            }
             boost = BigDecimal.valueOf(semanticSignal)
-                    .multiply(BigDecimal.valueOf(hybridProperties.maxSemanticRankBoost()))
+                    .multiply(BigDecimal.valueOf(Math.max(0.0, hybridProperties.maxSemanticRankBoost() - 1.0)))
                     .setScale(4, RoundingMode.HALF_UP);
             semantic = new SemanticScoreComponent(
                     true,
                     boost.compareTo(BigDecimal.ZERO) > 0,
                     semanticSignal,
                     boost,
-                    "Ứng viên ngữ nghĩa đã xác thực nhận điểm cộng theo thứ hạng có giới hạn; cosine thô không được đổi thành phần trăm."
+                    "Ứng viên ngữ nghĩa đã xác thực: tối đa một điểm cho specialty và phần còn lại cho thứ hạng; cosine thô không được đổi thành phần trăm."
             );
         }
-        BigDecimal hybridScore = scored.structuredScore().add(boost).setScale(4, RoundingMode.HALF_UP);
+        BigDecimal hybridScore = scored.structuredScore().add(specialtyIncrement).add(boost)
+                .setScale(4, RoundingMode.HALF_UP);
         ScoreBreakdown breakdown = new ScoreBreakdown(
                 currentBreakdown.schedule(),
                 currentBreakdown.budget(),
@@ -494,9 +524,9 @@ public class TutorMatchingService {
                 currentBreakdown.experience(),
                 currentBreakdown.ratingConfidence(),
                 semantic,
-                currentBreakdown.rawScore(),
+                currentBreakdown.rawScore().add(specialtyIncrement),
                 currentBreakdown.weights(),
-                currentBreakdown.criteria(),
+                criteria,
                 currentBreakdown.totalWeight()
         );
         TutorMatchResult updated = new TutorMatchResult(
@@ -519,14 +549,16 @@ public class TutorMatchingService {
                         ? distinctLimited(java.util.stream.Stream.concat(
                                 current.matchingReasons().stream(),
                                 java.util.stream.Stream.of("Tìm kiếm ngữ nghĩa đã tham gia và cộng "
-                                        + semantic.rankBoost() + " điểm giới hạn từ bằng chứng Qdrant hợp lệ."))
+                                 + semantic.rankBoost() + " điểm thứ hạng từ bằng chứng Qdrant hợp lệ; "
+                                 + specialtyIncrement + " điểm thuộc tiêu chí specialty."))
                                 .toList(), 5)
                         : current.matchingReasons(),
                 current.mismatchReasons(),
                 current.missingData(),
                 current.relaxedCriteria()
         );
-        return new ScoredTutorMatch(updated, scored.structuredScore(), hybridScore, semanticSignal, boost);
+        return new ScoredTutorMatch(updated, scored.structuredScore(), hybridScore, semanticSignal, boost,
+                scored.candidate(), scored.capability());
     }
 
     private boolean isEligible(TutorMatchingRequest request, TutorCandidate candidate) {
@@ -574,13 +606,16 @@ public class TutorMatchingService {
             return 0.45;
         }
 
-        BigDecimal studentMin = budgetMin == null ? BigDecimal.ZERO : budgetMin;
-        BigDecimal studentMax = budgetMax == null ? budgetMin : budgetMax;
-        if (studentMax == null) {
-            studentMax = capability.tuitionMax();
-        }
         BigDecimal tutorMin = capability.tuitionMin();
         BigDecimal tutorMax = capability.tuitionMax();
+        if (budgetMax == null) {
+            if (tutorMax.compareTo(budgetMin) >= 0) {
+                return tutorMin.compareTo(budgetMin) >= 0 ? 1.0 : 0.85;
+            }
+            return budgetGapScore(budgetMin.subtract(tutorMax), budgetMin);
+        }
+        BigDecimal studentMin = budgetMin == null ? BigDecimal.ZERO : budgetMin;
+        BigDecimal studentMax = budgetMax;
 
         if (rangesOverlap(studentMin, studentMax, tutorMin, tutorMax)) {
             BigDecimal overlapStart = studentMin.max(tutorMin);
@@ -594,7 +629,11 @@ public class TutorMatchingService {
         BigDecimal gap = tutorMin.compareTo(studentMax) > 0
                 ? tutorMin.subtract(studentMax)
                 : studentMin.subtract(tutorMax);
-        BigDecimal reference = studentMax.max(BigDecimal.ONE);
+        return budgetGapScore(gap, studentMax);
+    }
+
+    private double budgetGapScore(BigDecimal gap, BigDecimal referenceAmount) {
+        BigDecimal reference = referenceAmount.max(BigDecimal.ONE);
         double ratio = gap.divide(reference, 6, RoundingMode.HALF_UP).doubleValue();
         if (ratio <= 0.10) {
             return 0.70;
@@ -732,12 +771,12 @@ public class TutorMatchingService {
     }
 
     private SpecialtyDraft specialtyScore(ScoringContext context, SubjectCapability capability, TutorCandidate candidate,
-                                         SemanticCandidateRank semanticRank) {
+                                         SemanticCandidateRank semanticRank, int normalizedWeight) {
         String evidenceText = normalize(String.join(" ",
-                nullToEmpty(capability.description()),
+                affirmativeClauses(capability.description()),
                 nullToEmpty(capability.subjectName()),
                 nullToEmpty(capability.categoryName()),
-                nullToEmpty(candidate.bio()),
+                affirmativeClauses(candidate.bio()),
                 nullToEmpty(candidate.fullName())
         ));
         double lexicalScore = lexicalSpecialtyScore(context, evidenceText);
@@ -747,9 +786,9 @@ public class TutorMatchingService {
         String policy = "So khớp mục tiêu/chủ đề yếu với mô tả hồ sơ gia sư.";
         if (semanticRank != null) {
             semanticSignal = semanticRank.normalizedSignal();
-            score = Math.max(score, clamp(0.82 + semanticSignal * 0.18));
+            score = Math.min(1.0, score + semanticSignal / Math.max(1, normalizedWeight));
             evidence = "Truy hồi ngữ nghĩa xác nhận hồ sơ có nội dung gần với mục tiêu học tập đã nêu.";
-            policy = "Ngữ nghĩa được dùng làm bằng chứng cho tiêu chí mục tiêu/chủ đề yếu, không cộng như một phần trăm riêng biệt.";
+            policy = "Ngữ nghĩa bổ sung tối đa một điểm vào tiêu chí specialty trong cùng giới hạn điểm semantic.";
         }
         return new SpecialtyDraft(
                 context.semanticText(),
@@ -923,8 +962,18 @@ public class TutorMatchingService {
         matches.add("Đã được duyệt dạy " + joinedSubjectLevel(capability.subjectName(), levelName) + ".");
 
         Set<String> profileTerms = profileEvidenceTerms(candidate, capability);
-        List<String> matchedTopics = supportedPhrases(context.weakTopics(), profileTerms);
+        List<String> matchedTopics = context.weakTopics().stream()
+                .filter(topic -> topicSegments(topic).stream().allMatch(segment -> phraseSupported(segment, profileTerms)))
+                .filter(topic -> !negativeOnlyTopicEvidence(List.of(topic), capability.description(), candidate.bio()))
+                .toList();
         List<String> matchedPreferences = supportedPhrases(context.tutorPreferences(), profileTerms);
+        List<String> limitedTopics = context.weakTopics().stream()
+                .filter(topic -> !matchedTopics.contains(topic) && negativeTopicMention(topic,
+                        capability.description(), candidate.bio()))
+                .toList();
+        if (!limitedTopics.isEmpty()) {
+            mismatches.add("Hồ sơ nêu hạn chế hoặc chưa đủ bằng chứng về " + quotedList(limitedTopics, 2) + ".");
+        }
         if (!matchedTopics.isEmpty()) {
             matches.add("Hồ sơ giảng dạy nhấn mạnh " + quotedList(matchedTopics, 2) + ".");
         } else if (!matchedPreferences.isEmpty()) {
@@ -995,11 +1044,54 @@ public class TutorMatchingService {
 
     private Set<String> profileEvidenceTerms(TutorCandidate candidate, SubjectCapability capability) {
         return new LinkedHashSet<>(significantTerms(String.join(" ",
-                nullToEmpty(capability.description()),
+                affirmativeClauses(capability.description()),
                 nullToEmpty(capability.subjectName()),
                 nullToEmpty(capability.categoryName()),
-                nullToEmpty(candidate.bio())
+                affirmativeClauses(candidate.bio())
         )));
+    }
+
+    private boolean negativeOnlyTopicEvidence(List<String> topics, String description, String bio) {
+        if (topics == null || topics.isEmpty()) return false;
+        Set<String> positiveTerms = new LinkedHashSet<>(significantTerms(
+                affirmativeClauses(description) + " " + affirmativeClauses(bio)));
+        return topics.stream().flatMap(topic -> topicSegments(topic).stream())
+                .anyMatch(segment -> !phraseSupported(segment, positiveTerms)
+                        && negativeTopicMention(segment, description, bio));
+    }
+
+    private boolean negativeTopicMention(String topic, String description, String bio) {
+        for (String segment : topicSegments(topic)) {
+            for (String clause : evidenceClauses(nullToEmpty(description) + ". " + nullToEmpty(bio))) {
+                if (isLimitationClause(clause)
+                        && phraseSupported(segment, new LinkedHashSet<>(significantTerms(clause)))) return true;
+            }
+        }
+        return false;
+    }
+
+    private List<String> topicSegments(String topic) {
+        if (!StringUtils.hasText(topic)) return List.of();
+        return java.util.Arrays.stream(topic.split("(?iu)\\s+(?:và|va|and)\\s+|[,;/]+"))
+                .map(String::trim).filter(StringUtils::hasText).toList();
+    }
+
+    private String affirmativeClauses(String text) {
+        return evidenceClauses(text).stream()
+                .filter(clause -> !isLimitationClause(clause))
+                .collect(java.util.stream.Collectors.joining(" "));
+    }
+
+    private List<String> evidenceClauses(String text) {
+        if (!StringUtils.hasText(text)) return List.of();
+        return java.util.Arrays.stream(text.split("(?iu)[.!?;,\\r\\n]+|\\bnhưng\\b|\\btuy nhiên\\b"))
+                .map(String::trim).filter(StringUtils::hasText).toList();
+    }
+
+    private boolean isLimitationClause(String clause) {
+        String normalized = normalize(clause);
+        return normalized.matches(".*\\b(?:chua co|khong co|khong chuyen|khong day|thieu bang chung|"
+                + "thieu kinh nghiem|han che|chua tu tin)\\b.*");
     }
 
     private List<String> supportedPhrases(List<String> phrases, Set<String> profileTerms) {
@@ -1186,11 +1278,15 @@ public class TutorMatchingService {
     }
 
     private String budgetRequested(BigDecimal budgetMin, BigDecimal budgetMax) {
-        if (budgetMin != null && budgetMax != null && budgetMin.compareTo(budgetMax) != 0) {
-            return money(budgetMin) + " - " + money(budgetMax) + "/buổi";
+        if (budgetMin != null && budgetMax == null) {
+            return "Từ " + money(budgetMin) + "/buổi";
         }
-        BigDecimal value = budgetMax == null ? budgetMin : budgetMax;
-        return value == null ? "Ngân sách đã nêu" : "Tối đa khoảng " + money(value) + "/buổi";
+        if (budgetMin != null && budgetMax != null) {
+            return budgetMin.compareTo(budgetMax) == 0
+                    ? "Đúng " + money(budgetMin) + "/buổi"
+                    : money(budgetMin) + " - " + money(budgetMax) + "/buổi";
+        }
+        return budgetMax == null ? "Ngân sách đã nêu" : "Tối đa " + money(budgetMax) + "/buổi";
     }
 
     private String budgetEvidence(SubjectCapability capability) {
@@ -1362,7 +1458,9 @@ public class TutorMatchingService {
             BigDecimal structuredScore,
             BigDecimal hybridScore,
             Double semanticSignal,
-            BigDecimal semanticBoost
+            BigDecimal semanticBoost,
+            TutorCandidate candidate,
+            SubjectCapability capability
     ) {
     }
 

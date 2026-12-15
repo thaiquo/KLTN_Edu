@@ -58,7 +58,7 @@ Vì vậy, Trợ lý chỉ nên giải thích phạm vi đã được tài liệ
 
 Hỗ trợ người dùng là nhu cầu cần hướng dẫn hoặc trợ giúp trong quá trình dùng hệ thống. Khiếu nại/tranh chấp là quy trình chính thức hơn, dùng khi có vấn đề cần ghi nhận, giữ khoản quyết toán hoặc phân xử.
 
-Tài liệu hiện tại cho biết hệ thống phiếu hỗ trợ riêng chưa phải chức năng đầy đủ. Vì vậy, với câu hỏi hỗ trợ cụ thể, người dùng nên dùng các kênh hiện có trong hệ thống hoặc liên hệ Staff theo luồng được cung cấp trên giao diện.
+EduConnect có phiếu hỗ trợ riêng. Student và Tutor đã đăng nhập có thể tạo phiếu, xem danh sách phiếu của mình, đọc nội dung và trao đổi trong phiếu. Staff xem phiếu chưa được giao hoặc được giao cho mình, có thể nhận xử lý; Admin xem toàn bộ và có thể phân công lại cho Staff. Trạng thái phiếu được cập nhật trong quá trình xử lý và có cơ chế chuyển lên Admin. Nếu vấn đề liên quan trực tiếp đến buổi học hoặc quyết toán, hãy dùng đúng quy trình khiếu nại/tranh chấp thay vì chỉ tạo phiếu hỗ trợ.
 
 <!-- Source references:
 - docs/BUSINESS_RULES.md
@@ -66,4 +66,6 @@ Tài liệu hiện tại cho biết hệ thống phiếu hỗ trợ riêng chưa
 - docs/session/EDUCONNECT_SESSION_IMPLEMENTATION_STATUS.md
 - docs/IMPLEMENTATION_STATUS.md
 - docs/API.md
+- backend/account-service/src/main/java/iuh/fit/account_service/controller/SupportTicketController.java
+- backend/account-service/src/main/java/iuh/fit/account_service/service/SupportTicketService.java
 -->

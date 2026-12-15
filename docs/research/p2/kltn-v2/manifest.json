@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "p2-kltn-v2",
+  "createdAt": "2026-12-05T04:51:33.369Z",
+  "sourceP2ManifestSha256": "b8f6c517f9281241fefe331aa209868ee24b64acf08aac32f3ebff2e7ab68af5",
+  "sourceP2CandidateCanonicalSha256": "82bc964a44cc7291ada0122396aa1fd758aa97a7ba13f0a0e429230682d985c4",
+  "queryFile": "../P2_QUERIES.json",
+  "queryFileSha256": "1903d08d7293c1d8e1a879c1cfb671806def6ab18d3016aaa45e2d8ef60fc5c1",
+  "queryCount": 100,
+  "pairCount": 700,
+  "changedEvidenceRows": 410,
+  "unchangedEvidenceRows": 290,
+  "candidateSnapshotSha256": "9c0ab9256e599dc853c18f5e2157d8199305d6905c861214e0ee7df5f44e56be",
+  "qdrantPoints": 161,
+  "changedP2PointHashes": 54,
+  "oldPointMetadataUnchanged": true,
+  "files": {
+    "candidate-snapshot.json": "fd1bb476b0f25b4e8e9eb3c9a9cba99d8ea43da2d22c14ac0a81c46d9e79d9c1",
+    "annotation-a.csv": "d382126ce95b3f184596b9dc50a5c53d883e24f9268704664b7b2855d3bf316e",
+    "annotation-b.csv": "d382126ce95b3f184596b9dc50a5c53d883e24f9268704664b7b2855d3bf316e",
+    "adjudication.csv": "818c285d332fa3f8473936d0b37806d240913d8d4ff7f41c7c18623c7a41ae5d",
+    "qdrant-inventory.json": "0e670f2ea586f7efe4bb5bb55920223bbd0587df79d0de5a5ab1a9f1b262a4a3"
+  },
+  "humanLabels": "PENDING"
+}

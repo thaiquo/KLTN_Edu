@@ -1,0 +1,67 @@
+{
+  "mockedApis": false,
+  "cases": [
+    {
+      "step": "analyze-ground",
+      "analyzeHttp": 200,
+      "groundHttp": 200,
+      "analyzed": {
+        "subjectHint": "Toán",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "scheduleConstraintMode": "HARD",
+        "budget": {
+          "min": null,
+          "max": 260000,
+          "target": 260000,
+          "currency": "VND",
+          "unit": "SESSION",
+          "approximate": false
+        }
+      },
+      "grounded": {
+        "subjectId": 5,
+        "levelId": 9,
+        "ready": false,
+        "clarificationFields": [
+          "TEACHING_MODE"
+        ]
+      }
+    },
+    {
+      "step": "mode-confirmed",
+      "http": 200,
+      "ready": true,
+      "teachingMode": "ONLINE"
+    },
+    {
+      "step": "match",
+      "http": 200,
+      "request": {
+        "teachingMode": "ONLINE",
+        "scheduleConstraintMode": "HARD",
+        "budgetMin": null,
+        "budgetMax": 260000
+      },
+      "resultCount": 6,
+      "tutor920033": {
+        "matchPercentage": 81,
+        "reasons": [
+          "Đã được duyệt dạy Toán - Lớp 12.",
+          "Lịch rảnh trùng Thứ 2 với lịch bạn mong muốn.",
+          "Có hỗ trợ học online theo đúng hình thức bạn chọn.",
+          "Mức nhận dạy nằm trong khoảng ngân sách bạn đã nêu."
+        ],
+        "mismatches": [
+          "Hồ sơ nêu hạn chế hoặc chưa đủ bằng chứng về “hình học không gian”.",
+          "Hồ sơ chưa nêu rõ “hình học không gian”."
+        ]
+      }
+    }
+  ],
+  "auth": {
+    "http": 200,
+    "role": "STUDENT",
+    "accessCookieHttpOnly": true
+  }
+}

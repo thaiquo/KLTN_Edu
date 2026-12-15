@@ -1,0 +1,180 @@
+% !TeX program = xelatex
+% Overleaf: Settings > Compiler > XeLaTeX; Main document: main.tex.
+% Revised from the author-supplied SSRC-II'2026 source; evidence frozen 2026-12-05.
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[left=16.51mm,right=16.51mm,top=18.5mm,bottom=17.78mm,headheight=11pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{texgyretermes-regular.otf}[
+  BoldFont=texgyretermes-bold.otf,
+  ItalicFont=texgyretermes-italic.otf,
+  BoldItalicFont=texgyretermes-bolditalic.otf]
+\usepackage{amsmath,amssymb,booktabs,tabularx,array}
+\usepackage{caption}
+\captionsetup{font=footnotesize,labelsep=period}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\footnotesize STUDENT SCIENTIFIC RESEARCH COMMUNICATION, VOLUME II, 2026}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[C]{\footnotesize STUDENT SCIENTIFIC RESEARCH COMMUNICATION, VOLUME II, 2026}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\thetable}{\Roman{table}}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\setlength{\columnsep}{5.08mm}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.5em}
+
+\title{\fontsize{19}{22}\selectfont Phương pháp gợi ý gia sư kết hợp truy xuất ngữ nghĩa và xếp hạng đa tiêu chí có xét ràng buộc}
+\author{Nguyễn Tấn Thịnh \qquad Huỳnh Ngọc Quốc Thái}
+\date{\small Khoa Công nghệ Thông tin, Trường Đại học Công nghiệp Thành phố Hồ Chí Minh\\[2pt]
+\footnotesize \href{mailto:nguyentanthinh0611@gmail.com}{nguyentanthinh0611@gmail.com}\quad
+\href{mailto:ngocquocthai.004@gmail.com}{ngocquocthai.004@gmail.com}}
+\hypersetup{pdftitle={Phương pháp gợi ý gia sư kết hợp truy xuất ngữ nghĩa và xếp hạng đa tiêu chí có xét ràng buộc},pdfauthor={Nguyễn Tấn Thịnh; Huỳnh Ngọc Quốc Thái}}
+
+\begin{document}
+\maketitle
+\begingroup\small
+\noindent\textbf{Abstract—}
+Finding a tutor requires both eligibility under mandatory constraints and relevance to a learner's specific topic. We study an EduConnect pipeline that extracts Vietnamese requests with Gemini, grounds them in service-owned catalogs, applies hard eligibility rules, and ranks tutors with structured, lexical and bounded semantic signals. We re-evaluate the fixed P4-FIX algorithm on 20 newly written synthetic queries in ten intent families, comprising 108 query--tutor pairs from 45 distinct tutors. A user-submitted review workbook provides 30/56/22 labels at relevance levels 0/1/2; the declared reviewer used AI to assist an initial draft. All 30 label-0 pairs pass the hard filters, exposing specialty mismatch that eligibility alone cannot remove. On this holdout, NDCG@5 is 0.8790 for the hybrid method (B4), 0.8776 for structured lexical scoring (B2), 0.9240 for BM25 and 0.9217 for reciprocal rank fusion. The prespecified B4--B2 difference is 0.00133 (family-clustered 95\% bootstrap interval $[-0.03633,0.03260]$; Holm-adjusted $p=1$). Thus, the new labels do not establish superiority of the hybrid ranking. We report label provenance, extraction accuracy limitations, runtime latency and the bounds of generalization rather than treating scores as probabilities or claiming bilateral matching success.
+
+\medskip\noindent\textbf{Index Terms—} Tutor recommendation, mandatory constraints, hybrid ranking, semantic retrieval, graded relevance.
+
+\medskip\noindent\textbf{Tóm tắt—}
+Tìm gia sư đòi hỏi vừa đáp ứng điều kiện bắt buộc vừa phù hợp với chuyên đề học viên cần. EduConnect phân tích yêu cầu tiếng Việt bằng Gemini, chuẩn hóa theo danh mục nghiệp vụ, lọc điều kiện bắt buộc rồi xếp hạng bằng điểm đa tiêu chí, bằng chứng từ khóa và tín hiệu ngữ nghĩa có giới hạn. Nghiên cứu kiểm tra lại thuật toán P4-FIX đã cố định trên 20 truy vấn tổng hợp mới thuộc 10 nhóm mục tiêu, gồm 108 cặp truy vấn--gia sư của 45 gia sư khác nhau. Workbook người dùng gửi có 30/56/22 nhãn ở mức 0/1/2; người duyệt được khai báo có dùng AI hỗ trợ bản nháp. Cả 30 cặp nhãn 0 đều qua lọc bắt buộc, cho thấy đủ điều kiện không đồng nghĩa đúng chuyên đề. NDCG@5 trên tập mới của B4 là 0,8790; B2 đạt 0,8776, BM25 đạt 0,9240 và RRF đạt 0,9217. Chênh lệch B4--B2 định trước là 0,00133 (khoảng tin cậy bootstrap 95\% theo nhóm $[-0,03633;0,03260]$; $p$ hiệu chỉnh Holm bằng 1). Kết quả không chứng minh B4 vượt B2. Bài báo trình bày nguồn nhãn, giới hạn phép đo trích xuất, độ trễ và khả năng khái quát hóa.
+
+\medskip\noindent\textbf{Từ khóa—} Gợi ý gia sư, điều kiện bắt buộc, xếp hạng kết hợp, truy xuất ngữ nghĩa, mức độ phù hợp.
+\par\endgroup
+
+\section{Giới thiệu}
+Gia sư đúng môn và cấp độ vẫn có thể không phù hợp với chuyên đề cụ thể hoặc lịch học của học viên. Gộp mọi tiêu chí vào một tổng điểm có nguy cơ để chuyên môn bù cho việc vi phạm yêu cầu bắt buộc. EduConnect tách tập gia sư \emph{khả thi} khỏi bước xếp hạng theo mức phù hợp: môn, cấp độ, hình thức dạy và lịch/ngân sách được học viên xác nhận là bắt buộc được kiểm tra trước khi cộng điểm. Lịch và ngân sách ở chế độ ưu tiên chỉ tác động điểm, không tự loại ứng viên.
+
+Truy xuất ngữ nghĩa có thể nối những cách diễn đạt khác nhau của cùng mục tiêu, nhưng cũng có thể nâng hồ sơ chỉ nhắc chủ đề như một hạn chế. Vì vậy câu hỏi chính là liệu tín hiệu vector có cải thiện chất lượng khi điểm cấu trúc đã dùng bằng chứng từ khóa. Bài này trình bày ba đóng góp: (i) mô tả đúng thuật toán P4-FIX đã triển khai cùng nguồn xác thực điều kiện; (ii) kiểm tra trên một tập truy vấn/nhãn mới có các gia sư đủ điều kiện nhưng bị chấm 0 về chuyên đề; và (iii) so sánh B0--B4, BM25, RRF, báo khoảng tin cậy ghép cặp, nguồn nhãn và độ trễ. Nghiên cứu không đề xuất mô hình embedding mới, không đo sự hài lòng hai phía hoặc kết quả học tập sau ghép nối.
+
+\section{Nghiên cứu liên quan}
+Achón và cộng sự \cite{achon} xét gợi ý gia sư có tính đa dạng. Hai khảo sát về hệ gợi ý giáo dục \cite{edusurvey,teachers} cho thấy nhu cầu đánh giá ngoài độ chính xác và bối cảnh hỗ trợ giảng dạy. Burke \cite{burke} hệ thống hóa các cách kết hợp tín hiệu gợi ý; Felfernig và Burke \cite{constraints} mô tả gợi ý dựa trên ràng buộc. EduConnect áp dụng tách điều kiện loại và điểm xếp hạng trong một hệ thống dịch vụ, không coi đây là mô hình học mới. Nghiên cứu gợi ý hai chiều của Palomares và cộng sự \cite{reciprocal} liên quan đến ghép nối giữa người với người, nhưng phép thử hiện tại chỉ đo mức phù hợp từ yêu cầu học viên, chưa kiểm định sự chấp nhận của gia sư.
+
+BM25 có nền tảng truy xuất xác suất \cite{bm25}, RRF tổng hợp thứ hạng \cite{rrf}, còn NDCG thưởng việc đặt hồ sơ phù hợp cao ở đầu danh sách \cite{ndcg}. Sentence-BERT \cite{sbert} và PhoBERT \cite{phobert} là công trình biểu diễn ngôn ngữ liên quan; EduConnect \emph{không} dùng hai mô hình này. Hệ thống dùng Gemini Embeddings và Qdrant theo tài liệu chính thức \cite{geminidoc,qdrantdoc}. Cohen's kappa \cite{cohen} đo đồng thuận giữa hai bộ nhãn. Công trình về LLM-as-a-judge \cite{judge} gợi ý phải nêu nguồn và thiên lệch nhãn AI; nó không xác nhận tính đúng của nhãn gia sư trong nghiên cứu này.
+
+\begin{table}[!t]
+\centering\footnotesize\caption{Phạm vi so với nghiên cứu liên quan}\label{tab:related}
+\begin{tabularx}{\columnwidth}{@{}p{.23\columnwidth}X@{}}\toprule
+Nhóm công trình & Điểm được dùng và giới hạn của EduConnect \\ \midrule
+Gợi ý gia sư, giáo dục \cite{achon,edusurvey,teachers} & Bối cảnh người học--người dạy; chưa đo kết quả học tập sau ghép nối. \\
+Hybrid, ràng buộc \cite{burke,constraints} & Kết hợp tín hiệu sau lọc HARD; không học trọng số từ phản hồi người dùng. \\
+Truy xuất và ngôn ngữ \cite{bm25,rrf,sbert,phobert} & Đối chứng BM25/RRF và biểu diễn văn bản; không triển khai SBERT/PhoBERT. \\
+Hai phía \cite{reciprocal} & Ghép người với người; chưa đo mức chấp nhận phía gia sư. \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Phương pháp EduConnect}
+\subsection{Phân tích, chuẩn hóa và lọc}
+Giao diện cho học viên nhập câu tiếng Việt, kiểm tra kết quả Analyze/Ground và xác nhận điều kiện trước khi Match. Gemini chỉ đề xuất cấu trúc yêu cầu; danh mục môn/cấp do dịch vụ nghiệp vụ cung cấp, còn hồ sơ gia sư và trạng thái phê duyệt được kiểm tra bằng dữ liệu sở hữu nghiệp vụ. Qdrant lưu vector năng lực để truy xuất bổ trợ, không quyết định điều kiện hợp lệ. Mô hình embedding cấu hình là \texttt{gemini-embedding-2}, đầu ra 768 chiều; collection Qdrant dùng cosine và có 161 điểm tại thời điểm snapshot P5 \cite{geminidoc,qdrantdoc}. Số điểm vector không phải số gia sư.
+
+Gọi $C(q)$ là tập hồ sơ công khai cùng phạm vi và $H(q,t)$ là điều kiện HARD đã xác nhận. Tập đủ điều kiện là
+\begin{equation} E(q)=\{t\in C(q):H(q,t)=1\}. \end{equation}
+Học phí tối thiểu/tối đa chỉ là hai biên được nêu rõ. Truy vấn chỉ có biên trên không tự tạo biên dưới; \emph{target} chỉ dùng hiển thị mức mong muốn và không được suy thành một khoảng chính xác. SOFT không loại gia sư chỉ vì ngân sách. Với HARD, hai khoảng học phí được kiểm tra khả năng giao nhau; lịch HARD đòi hỏi bao phủ khung học. Nếu không còn ứng viên, giao diện trả rỗng và gợi ý nới điều kiện, không tự đổi HARD thành SOFT.
+
+\subsection{Điểm cấu trúc và ngữ nghĩa}
+Điểm cấu trúc dùng các tiêu chí đang kích hoạt $A(q)$; trọng số cơ sở được chuẩn hóa lại trên tập đó:
+\begin{equation}S_{\rm struct}(q,t)=100\frac{\sum_{i\in A(q)}a_i s_i(q,t)}{\sum_{i\in A(q)}a_i},\quad 0\le s_i\le1.\end{equation}
+Bảng~\ref{tab:weights} ghi hệ số từ source; không cộng tất cả như một bộ trọng số cố định cho mọi truy vấn. B1 bỏ specialty; B2 dùng specialty theo bằng chứng lexical. Ở B4 P4-FIX, hit vector phải qua xác thực ứng viên và kiểm tra phủ định. Tác động ngữ nghĩa tổng bị giới hạn bởi $\lambda=3$: tối đa 1 điểm tăng trong specialty và tối đa 2 điểm từ thứ hạng semantic. Với $n>1$ hit hợp lệ, tín hiệu hạng $r_j=1-(j-1)/(n-1)$, còn $n=1$ cho $r_1=1$. Cosine thô dùng truy xuất, không được đổi thành xác suất phù hợp. Trường hợp không có hit hợp lệ giữ điểm cấu trúc.
+\begin{align}
+S_{B4}&=S_{B2}+\delta_{\rm specialty}+b_{\rm rank},\\
+0&\le\delta_{\rm specialty}\le1,\quad 0\le b_{\rm rank}\le2.
+\end{align}
+Đây là mô tả giới hạn điểm trong cấu hình đã kiểm chứng, không phải lời hứa ngữ nghĩa luôn tăng độ chính xác. Điểm hiển thị làm tròn và giới hạn ở 0--100; không phải xác suất hai bên sẽ ký hợp đồng.
+
+\begin{table}[!t]\centering\footnotesize\caption{Hệ số cơ sở từ source AI Matching}\label{tab:weights}
+\begin{tabularx}{\columnwidth}{@{}XrX@{}}\toprule Tiêu chí & $a_i$ & Kích hoạt khi \\ \midrule
+Môn và cấp độ & 22 & Qua lọc phạm vi \\
+Lịch & 20 & Có lịch yêu cầu \\
+Ngân sách & 18 & Có biên học phí \\
+Khu vực & 14 & Học trực tiếp, có vùng \\
+Kinh nghiệm & 16 & Có ưu tiên tương ứng \\
+Đánh giá & 12 & Có ưu tiên tương ứng \\
+Chuyên môn & 34 & Có mục tiêu/chủ đề \\ \bottomrule\end{tabularx}\end{table}
+
+\section{Thiết kế thực nghiệm}
+\subsection{Tập dữ liệu, nhãn và đối chứng}
+Tập P4-FIX lịch sử có 100 truy vấn, 20 family, 700 cặp; 400 cặp bị HARD loại. Hai người A (Nguyễn Tấn Thịnh) và B (Huỳnh Ngọc Quốc Thái) mỗi người có 700 nhãn, đồng thuận 667/700 (95,2857\%), Cohen $\kappa=0{,}9112$ và quadratic weighted $\kappa=0{,}9362$ \cite{cohen}. Theo xác nhận người dùng, hai người chấm riêng, không xem nhãn nhau; mức chứng cứ là \texttt{USER\_REPORTED\_INDEPENDENT\_ANNOTATION}, chưa xác minh bằng log ngoài. Cả hai có thể dùng AI hỗ trợ và đã xem/chấp nhận nhãn của mình. Với 33 bất đồng, \texttt{gemini-3.5-flash-lite} đề xuất theo prompt \texttt{p4-fix-adjudication-v2-budget-hard} (SHA-256 bắt đầu \texttt{59870602}); Nguyễn Tấn Thịnh xác nhận duyệt 33 đề xuất ngày 05/12/2026. Đây là AI-assisted, human-approved, không phải người chấm thứ ba. Tập TEST P2 cũ đã được quan sát, không gọi là blind holdout.
+
+Tập P5 mới được soạn và khóa trước khi gọi Match: 20 truy vấn tiếng Việt tổng hợp, 10 family mới, hai biến thể/family. Candidate snapshot gồm 108 cặp trên 45 gia sư khác nhau từ 60 hồ sơ Search V2 hiện có. Mọi cặp đều qua HARD; ngân sách HARD ở biến thể thứ hai không loại ai trong tập này. Workbook gốc không có nhãn/ranking; bản gửi lại có 30 nhãn 0, 56 nhãn 1, 22 nhãn 2. Người dùng nói đã hoàn tất; workbook khai Huỳnh Ngọc Quốc Thái duyệt tất cả, có AI hỗ trợ bản nháp và một thời điểm lặp chung. Kiểm tra cấu trúc xác nhận 108 cặp duy nhất, nội dung query/hồ sơ không đổi và đủ lý do. Không có log ngoài xác minh thao tác duyệt từng hàng hoặc chứng minh người chấm không xem ranking. Chỉ có một bộ nhãn P5 nên không tính kappa P5. Query do Agent thiết kế với hiểu biết về source/hồ sơ, vì thế chỉ gọi là \emph{family mới}, không gọi blind đối với người thiết kế.
+
+Các phương pháp dùng cùng snapshot và cùng HARD: B0 theo Search V2; B1 điểm cấu trúc không specialty; B2 điểm cấu trúc với lexical specialty; B3 semantic retrieval; B4 hybrid P4-FIX; BM25 trên văn bản hồ sơ; RRF hợp nhất B1, BM25, B3. Baseline cosine xếp theo similarity thật của semantic API; ở P5 nó trùng B3 trong 20/20 truy vấn nên không là đối chứng độc lập. Nhãn không đi vào bất kỳ phép xếp hạng nào. Phép so sánh \emph{định trước} là B4 so với B2 theo NDCG@5.
+
+\subsection{Chỉ số và kiểm định}
+Nhãn 0/1/2 biểu thị không phù hợp, một phần, cao; nhãn 0 có thể là gia sư đúng môn/cấp nhưng không có bằng chứng chuyên đề. NDCG@5 dùng gain $2^y-1$ \cite{ndcg}. Với Precision@5, Recall@5 và MRR@5, nhãn $y\ge1$ là relevant; Precision chia cố định cho 5 ngay cả khi có ít hơn 5 ứng viên. Khi không có relevant, NDCG/Recall không xác định và bị loại khỏi macro; Precision/MRR bằng 0. Cả 20 truy vấn P5 đều có relevant. Hard-violation rate, coverage, empty-result và P50/P95 được báo riêng.
+
+Hiệu số theo từng truy vấn được kiểm định bằng paired bootstrap percentile CI 95\% và sign-flip permutation hai phía, 2.000 mẫu với seed cố định. Vì hai biến thể cùng family có liên hệ, báo cả kiểm định theo query và gom cụm 10 family; áp dụng Holm cho 12 so sánh B4 với sáu baseline trên NDCG@5/Recall@5. Cosine trùng B3 không được tính thêm trong họ kiểm định. Không chọn lại $\lambda$ hoặc tập con theo nhãn P5.
+
+\section{Kết quả}
+\subsection{Trích xuất và giới hạn của Gemini}
+P3-FIX đã chạy API Analyze/Ground thật trên 100 câu P2 đã quan sát. So với gold do parser quy tắc tạo, \emph{chưa được người đánh giá độc lập duyệt}, raw Gemini đạt 29/100 yêu cầu đầy đủ theo ngưỡng tương đương; Analyze sau chuẩn hóa Java đạt 80/100 (strict 71/100). Ground đúng subject ID 95/100 và level ID 90/100. Model provider được ghi là \texttt{gemini-3.5-flash-lite}; raw capture tách khỏi output sau Java. Các tỷ lệ này không phải độ chính xác của Gemini thuần trên yêu cầu người dùng thực. P5 nhận các trường có cấu trúc đã khóa, không chạy Analyze/Ground hàng loạt, nên kết quả P5 đo ranking \emph{có điều kiện trên yêu cầu đúng}, không đo lỗi lan truyền của bước trích xuất.
+
+\subsection{Chất lượng thứ hạng trên holdout mới}
+Match và semantic API đều trả HTTP 200 ở 20/20 query; Search V2 10/10 scope. Danh sách Match khớp toàn bộ ứng viên HARD trong snapshot; B4 tái dựng khớp thứ tự production 20/20. Có 30/108 cặp nhãn 0 dù đủ HARD, giải quyết khoảng trống về độ phân biệt chuyên đề ở tập cũ. Bảng~\ref{tab:p5} dùng cùng 20 query và cùng nhãn đã khóa.
+
+\begin{table}[!t]\centering\scriptsize\caption{Kết quả P5 trên 20 truy vấn có nhãn đã gửi}\label{tab:p5}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Phương pháp & NDCG@5 & R@5 & P@5 & MRR@5 \\ \midrule
+B0 Search V2 & 0,7541 & 0,8892 & 0,6600 & 0,8333 \\
+B1 structured & 0,7133 & 0,8763 & 0,6500 & 0,8917 \\
+B2 lexical & 0,8776 & \textbf{0,9196} & \textbf{0,6800} & 0,9250 \\
+B3 semantic & 0,8976 & 0,8933 & 0,6500 & 0,9500 \\
+B4 hybrid & 0,8790 & 0,8996 & 0,6600 & 0,9250 \\
+BM25 & \textbf{0,9240} & 0,9033 & 0,6600 & \textbf{1,0000} \\
+RRF & 0,9217 & 0,9033 & 0,6600 & \textbf{1,0000} \\ \bottomrule
+\end{tabular}\end{table}
+
+B4 hơn B2 trung bình chỉ 0,00133 NDCG@5: 5 truy vấn thắng, 11 hòa, 4 thua. CI bootstrap theo family là $[-0{,}03633;0{,}03260]$; permutation $p=0{,}9020$, Holm $p=1$. Effect size ghép cặp là 0,0195. Không có bằng chứng B4 vượt B2. BM25 và RRF có NDCG trung bình cao hơn B4 lần lượt 0,04498 và 0,04277. Với B4--BM25, CI theo family là $[-0{,}09173;0{,}00038]$, $p=0{,}1144$, Holm $p=1$; không kết luận BM25 vượt B4 có ý nghĩa sau hiệu chỉnh. Không biến thứ tự trung bình thành tuyên bố ưu thế thống kê.
+
+\begin{table}[!t]\centering\footnotesize\caption{Kiểm định NDCG@5 theo family (B4 trừ đối chứng)}\label{tab:inference}
+\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\columnwidth}{@{}Xrrr@{}}\toprule
+Đối chứng & $\Delta$ & CI 95\% & Holm $p$ \\ \midrule
+B2 & 0,0013 & $[-0{,}036;0{,}033]$ & 1,000 \\
+BM25 & $-0{,}0450$ & $[-0{,}092;0{,}000]$ & 1,000 \\
+RRF & $-0{,}0428$ & $[-0{,}111;0{,}021]$ & 1,000 \\ \bottomrule
+\end{tabularx}\end{table}
+
+Trên 100 truy vấn P4-FIX đã quan sát trước đó, NDCG@5 của B4/B2 là 0,9964/0,9881 và family-clustered Holm $p=1$. Kết quả gần trần này không thay thế P5. Ablation kỹ thuật P4-FIX: bỏ semantic specialty đổi thứ tự 10/100, bỏ rank boost đổi 19/100; sensitivity các $\lambda$ khác chỉ tính offline trên 75 query TUNING. Đó không phải kiểm định relevance của cấu hình khác trên P5 và không phải phép chọn $\lambda=3$ theo kết quả P5. Cấu hình 3 là cấu hình production đã khóa và giữ không đổi trong phép thử mới.
+
+\subsection{Độ trễ, ràng buộc và kiểm thử giao diện}
+Match localhost trên P5 có P50/P95 1.371,5/2.368,7 ms (20 request), semantic riêng 1.273,5/1.891,4 ms (20), Search V2 103/358,4 ms (10 scope). Các phép đo tuần tự, không cộng hai cột làm thời gian end-to-end và không đại diện production hay thời gian hiển thị trên trình duyệt. HARD violation của danh sách đánh giá bằng 0; P5 không có ca bị ngân sách HARD loại, nên tỷ lệ đó không kiểm tra sức lọc budget. Các ca frontend từ P0/P3-FIX có Analyze--Ground--Review--Match và kết quả rỗng nhưng được báo như kiểm thử chức năng riêng, không gộp vào chỉ số P5. Giao diện hiển thị lý do nhưng chưa có đánh giá riêng về độ hữu ích của lời giải thích.
+
+\section{Thảo luận và giới hạn}
+Phương pháp tách ràng buộc và xếp hạng hoạt động đúng trên snapshot đã khóa, nhưng mức cộng semantic có giới hạn không tạo ưu thế quan sát rõ so với B2 trên holdout mới. BM25/RRF là đối chứng mạnh hơn trên trung bình NDCG ở tập này. Một giải thích khả dĩ là hồ sơ ngắn chứa từ khóa chuyên đề rõ; dữ liệu hiện có chưa chứng minh cơ chế nguyên nhân đó. Cần báo cả kết quả bất lợi, không chỉnh trọng số sau khi nhìn P5.
+
+Tập P5 gồm truy vấn do Agent soạn, một nền tảng phát triển và 10 family, nên công suất kiểm định và khả năng khái quát hóa còn hạn chế. Tập mới có 30 nhãn 0 đủ HARD nhưng không có ca budget HARD loại hoặc kết quả rỗng. Workbook có một bộ nhãn với AI hỗ trợ bản nháp và reviewer được khai, chưa có log độc lập xác minh từng thao tác; vì vậy chất lượng nhãn vẫn có thể chịu thiên lệch. Hai bộ A/B của P4 được người dùng xác nhận chấm riêng nhưng cũng có AI hỗ trợ. Độ chính xác Analyze/Ground dựa trên gold quy tắc bản nháp, không phải bộ chuẩn người dùng thật. Chưa đo mức chấp nhận của gia sư, kết quả học tập, chất lượng explanation theo người học hoặc hiệu năng tải đồng thời.
+
+\section{Kết luận}
+EduConnect tách điều kiện bắt buộc khỏi mức phù hợp, xác thực lại ứng viên vector và giới hạn tác động semantic ở ba điểm. Tập P5 có nhãn đã nhận chứng minh HARD eligibility vẫn để lại những hồ sơ sai chuyên đề: 30 cặp đủ điều kiện mang nhãn 0. Tuy nhiên, trên 20 truy vấn mới, B4 không vượt B2 có ý nghĩa thống kê; BM25 và RRF đạt trung bình NDCG cao hơn nhưng khác biệt với B4 cũng chưa có ý nghĩa sau Holm. Kết luận khoa học của bài là \emph{thiết kế có thể tái lập và giới hạn hiệu quả quan sát được}, chưa phải ưu thế của hybrid trên mọi tình huống. Bước nghiên cứu tiếp theo cần truy vấn người dùng thật, nhãn được xác minh độc lập và đánh giá hai phía sau ghép nối.
+
+\section*{Thông tin tái lập}
+Giao thức, query, snapshot, workbook gốc và workbook người dùng gửi, ranking API thật, CSV nhãn, script evaluator/thống kê cùng SHA-256 được lưu dưới \texttt{docs/research/p5/final/}. Manifest P5 khóa 20 query, 108 cặp, JAR và 27 artifact; seed thống kê là 20261205/20261206 với 2.000 mẫu. Nguồn P4-FIX và 700 nhãn cuối giữ nguyên. Không cần gọi lại Gemini hoặc tái tạo Qdrant để tính chỉ số từ thứ hạng và nhãn đã lưu.
+
+\begingroup\small
+\begin{thebibliography}{15}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{achon} L. Achón, A. De Souza, A. Hume và L. Cernuzzi, ``A diversity-aware recommendation system for tutoring,'' \emph{AI Communications}, 37(4), 711--733, 2024. \href{https://doi.org/10.3233/AIC-230434}{doi:10.3233/AIC-230434}.
+\bibitem{sbert} N. Reimers và I. Gurevych, ``Sentence-BERT: Sentence embeddings using Siamese BERT-networks,'' \emph{Proc. EMNLP-IJCNLP}, 3982--3992, 2019. \href{https://doi.org/10.18653/v1/D19-1410}{doi:10.18653/v1/D19-1410}.
+\bibitem{rrf} G. V. Cormack, C. L. A. Clarke và S. Büttcher, ``Reciprocal rank fusion outperforms Condorcet and individual rank learning methods,'' \emph{Proc. ACM SIGIR}, 758--759, 2009. \href{https://doi.org/10.1145/1571941.1572114}{doi:10.1145/1571941.1572114}.
+\bibitem{ndcg} K. Järvelin và J. Kekäläinen, ``Cumulated gain-based evaluation of IR techniques,'' \emph{ACM Trans. Inf. Syst.}, 20(4), 422--446, 2002. \href{https://doi.org/10.1145/582415.582418}{doi:10.1145/582415.582418}.
+\bibitem{judge} L. Zheng và cộng sự, ``Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena,'' 2023. \href{https://arxiv.org/abs/2306.05685}{arXiv:2306.05685}.
+\bibitem{burke} R. Burke, ``Hybrid recommender systems: Survey and experiments,'' \emph{User Model. User-Adapt. Interact.}, 12, 331--370, 2002. \href{https://doi.org/10.1023/A:1021240730564}{doi:10.1023/A:1021240730564}.
+\bibitem{constraints} A. Felfernig và R. Burke, ``Constraint-based recommender systems,'' \emph{Proc. 10th Int. Conf. Electronic Commerce (ICEC)}, 2008. \href{https://doi.org/10.1145/1409540.1409544}{doi:10.1145/1409540.1409544}.
+\bibitem{bm25} S. E. Robertson và H. Zaragoza, ``The probabilistic relevance framework: BM25 and beyond,'' \emph{Found. Trends Inf. Retr.}, 3(4), 333--389, 2009. \href{https://doi.org/10.1561/1500000019}{doi:10.1561/1500000019}.
+\bibitem{reciprocal} I. Palomares, C. Porcel, L. Pizzato, I. Guy và E. Herrera-Viedma, ``Reciprocal recommender systems: Analysis of state-of-art literature, challenges and opportunities towards social recommendation,'' \emph{Information Fusion}, 72, 103--127, 2021. \href{https://doi.org/10.1016/j.inffus.2020.12.001}{doi:10.1016/j.inffus.2020.12.001}.
+\bibitem{edusurvey} F. Leite da Silva, B. K. Slodkowski, K. K. A. da Silva và S. C. Cazella, ``A systematic literature review on educational recommender systems for teaching and learning: Research trends, limitations and opportunities,'' \emph{Educ. Inf. Technol.}, 28, 3289--3328, 2023. \href{https://doi.org/10.1007/s10639-022-11341-9}{doi:10.1007/s10639-022-11341-9}.
+\bibitem{phobert} D. Q. Nguyen và A. T. Nguyen, ``PhoBERT: Pre-trained language models for Vietnamese,'' \emph{Findings of EMNLP}, 1037--1042, 2020. \href{https://doi.org/10.18653/v1/2020.findings-emnlp.92}{doi:10.18653/v1/2020.findings-emnlp.92}.
+\bibitem{cohen} J. Cohen, ``A coefficient of agreement for nominal scales,'' \emph{Educ. Psychol. Meas.}, 20(1), 37--46, 1960. \href{https://doi.org/10.1177/001316446002000104}{doi:10.1177/001316446002000104}.
+\bibitem{teachers} V. Siafis, M. Rangoussi và Y. Psaromiligkos, ``Recommender systems for teachers: A systematic literature review of recent (2011--2023) research,'' \emph{Education Sciences}, 14(7), 723, 2024. \href{https://doi.org/10.3390/educsci14070723}{doi:10.3390/educsci14070723}.
+\bibitem{qdrantdoc} Qdrant, ``Documentation: Collections, vectors and search.'' \url{https://qdrant.tech/documentation/}, truy cập 05/12/2026.
+\bibitem{geminidoc} Google, ``Gemini API: Embeddings.'' \url{https://ai.google.dev/gemini-api/docs/embeddings}, truy cập 05/12/2026.
+\end{thebibliography}\endgroup
+\end{document}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "p5-final-reproducibility-v1",
+  "createdAt": "2026-12-05T08:21:07.069Z",
+  "status": "TECHNICAL_BENCHMARK_COMPLETE_LABEL_GATE_PENDING",
+  "branch": "community-moderation-fix",
+  "head": "7fb2628f8cf2f4407d0ec0744263d045cd7ff2d5",
+  "runtimeSourceRevision": "7fb2628f8cf2f4407d0ec0744263d045cd7ff2d5:42ba8559da084016f9e445d63df8cd5839d36aa28b31b9542253c5bb9c8957e5",
+  "dirtyWorktree": true,
+  "mockedApis": false,
+  "queryCount": 20,
+  "familyCount": 10,
+  "candidatePairs": 108,
+  "uniqueTutorCount": 45,
+  "accountSearchV2TutorCount": 60,
+  "qdrant": {
+    "pointCount": 161,
+    "pointDocumentDigest": "00a1d2c3ca08af36cf70c252fca387fc9e11207aae4c2a374d2ad6902fbf6a6d"
+  },
+  "p4FinalLabels": {
+    "count": 700,
+    "agreement": 667,
+    "aiAssistedHumanApproved": 33,
+    "sha256": "1b656b29fd5afe7b557336e179e8f0e5dd5e9b30a3c9042b49486eab57c481ef"
+  },
+  "p5HumanLabelsApproved": 0,
+  "lambda": 3,
+  "methodVersion": "P4-FIX",
+  "artifactSha256": {
+    "docs/research/p5/final/P5_HOLDOUT_PROTOCOL.md": "82f5fa4b67026e9f9c13daca0ed0357af3d3485fb6504ab23c3bdd0934d8cb4e",
+    "docs/research/p5/final/P5_HOLDOUT_QUERIES.json": "50278960214219caaf8039991378ea6952bf0dcc87109fcf032e62195c7de84b",
+    "docs/research/p5/final/P5_CANDIDATE_SNAPSHOT.json": "9f66d3f2a50f22d3bb1c5dd4128be2336154ccd7b565774f71e1df875bdc104b",
+    "docs/research/p5/final/P5_HOLDOUT_LABEL_REVIEW.xlsx": "61cba36d9eba6da2e418529ea66778f25899934d6d3f179a6994e10387892d43",
+    "docs/research/p5/final/P5_RUNTIME_CAPTURE.json": "0dce5cba983e0e9aee65fd2d7a12c8ad0df084fdcd34a5b05dd303ef588c2932",
+    "docs/research/p5/final/P5_BENCHMARK_RESULTS.json": "10e02f4d247e8a06e3231df9bc4a389a8b4c1f1ca8c0787eb81d3f68033b8977",
+    "docs/research/p5/final/P5_STATISTICAL_TESTS.json": "1f22593aea1b3c5662c6abe67ac871401354b82719e6f4fa6f51a368c0875254",
+    "docs/research/p5/final/P5_LATENCY_RESULTS.json": "951a1bc01d69704b3e1a6684eed3a829ddd6bb46277413be94c1f0f527765d77",
+    "docs/research/p5/final/P5_ANNOTATION_PROVENANCE.md": "79c6174bdaa2a802b258da2b79f698f38ebbd1a3ca01f85eab0c8a79e89ce399",
+    "docs/research/p5/final/P5_REVIEWER_RESPONSE_MATRIX.md": "5c46214743767f8635220a5e802b5edeb642d59d0b85d71b74f2be24da0ca898",
+    "docs/research/p5/final/P5_FINAL_RESEARCH_EVALUATION.md": "f9b06dafca4699d1edb2a8c3e04edfbcc420a989437e25c82a5edd4ce9d3d410",
+    "docs/research/p5/final/P5_READINESS_FOR_PAPER.md": "3b1d9f63f622843251df5492b738febec19fe731bb5c915b022d9510d6759955",
+    "scripts/research/p5-final-build-queries.mjs": "0a50db31e5fb437d46f4ec0c10ed5e4952e950f81b09cae065fca77b0e457f5d",
+    "scripts/research/p5-final-snapshot.mjs": "062dbf4595e59b2c5605e0fa6aa53a64258fe3100a5a1733474e965a82c557c7",
+    "scripts/research/p5-final-label-workbook.mjs": "2d2811a4c2803d076cf31e15d6ad612b51189edc849a345b4d8ef46a69ad40a4",
+    "scripts/research/p5-final-runtime.mjs": "844bd68c5bd9a6a74944d7bc96d92a178d2f6aa7663e68e4ae3ebae8ac894497",
+    "scripts/research/p5-final-benchmark.mjs": "f59626c46e1bfd3b0bc76e6d50a13b49229930767450c38bfd2d45b16591caad",
+    "scripts/research/p5-final-evidence.mjs": "a8655ddfbb5a4e744348c032977a1b6f83859aad169c00857a455484010d5036"
+  },
+  "checks": {
+    "p4FinalHashPreserved": true,
+    "p5SnapshotHashPreserved": true,
+    "matchHttp200": 20,
+    "semanticHttp200": 20,
+    "manualSearchHttp200": 10,
+    "hardAndCandidateAssertionsPassed": true,
+    "b4OrderMatchesProduction": 20,
+    "cosineSameOrderAsB3": 20
+  }
+}

@@ -93,7 +93,7 @@ Tỷ lệ được tính theo base unit của USDC; Tutor và Platform được 
 
 ## 8. Trạng thái ngắn gọn
 
-Audit note (updated 2026-12-04): current compact migration lineages include Learning V1..V21; V19/V20 extend Community manual moderation and V21 adds the authoritative classroom `COMPLETED` database constraint. Account, Contract and Notification retain their owner-service lineages recorded in IMPLEMENTATION_STATUS. Learning V8/V9 own Community and Tutor Follow, V10 normalizes Tutor profile references, V11 adds opaque public share UUIDs, V12..V15 cover community AI moderation/catalog linking, and V16..V18 cover trial/absence/command-inbox safety. Do not restore retired Learning migration history or rewrite applied migrations. See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) and [the termination review](contract/TERMINATION_FINAL_REVIEW_2026_10_02.md).
+Audit note (updated 2026-12-04): current compact migration lineages include Learning V1..V21; V19/V20 extend Community manual moderation and V21 adds the authoritative classroom `COMPLETED` database constraint. Account, Contract and Notification retain their owner-service lineages recorded in IMPLEMENTATION_STATUS. Learning V8/V9 own Community and Tutor Follow, V10 normalizes Tutor profile references, V11 adds opaque public share UUIDs, V12..V15 cover community AI moderation/catalog linking, and V16..V18 cover trial/absence/command-inbox safety. Do not restore retired Learning migration history or rewrite applied migrations. See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) and [the termination review](contract/TERMINATION_REVIEWS_2026_10_02.md).
 
 - Đã có luồng chính Web cho Account, Tutor approval, catalog/class/enrollment, session/attendance/homework, contract/escrow/settlement/dispute và notification.
 - Sepolia đã có bằng chứng funding, payout 85/15, refund 100% và refund hoàn cọc thanh lý hợp đồng 4.80 USDC thực tế; chi tiết transaction nằm trong [BLOCKCHAIN.md](BLOCKCHAIN.md).
@@ -117,6 +117,8 @@ Audit note (updated 2026-12-04): current compact migration lineages include Lear
 - AI: [AI_MATCHING.md](AI_MATCHING.md)
 - Notification/realtime: [FEEDBACK_NOTIFICATION_SPEC.md](FEEDBACK_NOTIFICATION_SPEC.md)
 - VPS deployment/CI/CD plan: [DEPLOYMENT_CICD_PLAN.md](DEPLOYMENT_CICD_PLAN.md)
+- Hồ sơ NCKH AI Matching: [research/README.md](research/README.md)
+- Baseline kiến trúc/merge cũ (lưu trữ): [archive/EARLY_PROJECT_BASELINES_2026_09.md](archive/EARLY_PROJECT_BASELINES_2026_09.md)
 
 Các master plan/lịch sử triển khai dài trong thư mục con là tài liệu tham chiếu theo thời điểm. Khi khác với code hoặc tài liệu canonical ở trên, ưu tiên code hiện tại và `IMPLEMENTATION_STATUS.md`.
 

@@ -32,6 +32,15 @@ public class ChatKnowledgeDocumentLoader {
     }
 
     public List<KnowledgeDocument> loadDocuments() {
+        return loadDocuments(true);
+    }
+
+    /** Admin editor needs the original Markdown, including source comments and spacing. */
+    public List<KnowledgeDocument> loadEditableDocuments() {
+        return loadDocuments(false);
+    }
+
+    private List<KnowledgeDocument> loadDocuments(boolean cleanForIndex) {
         Path directory = resolveKnowledgeDirectory();
         if (!Files.isDirectory(directory)) {
             throw new ChatKnowledgeException("Chatbot knowledge directory not found: " + directory.toAbsolutePath());
@@ -41,7 +50,7 @@ public class ChatKnowledgeDocumentLoader {
                     .filter(Files::isRegularFile)
                     .filter(path -> path.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".md"))
                     .sorted(Comparator.comparing(path -> path.getFileName().toString()))
-                    .map(this::readDocument)
+                    .map(path -> readDocument(path, cleanForIndex))
                     .toList();
         } catch (IOException exception) {
             throw new ChatKnowledgeException("Failed to list chatbot knowledge files: " + exception.getMessage(), exception);
@@ -117,11 +126,11 @@ public class ChatKnowledgeDocumentLoader {
         return chunks;
     }
 
-    private KnowledgeDocument readDocument(Path path) {
+    private KnowledgeDocument readDocument(Path path, boolean cleanForIndex) {
         try {
             String raw = Files.readString(path, StandardCharsets.UTF_8);
-            String cleaned = cleanMarkdown(raw);
-            String title = extractTitle(cleaned, path.getFileName().toString());
+            String content = cleanForIndex ? cleanMarkdown(raw) : raw;
+            String title = extractTitle(content, path.getFileName().toString());
             String sourceName = path.getFileName().toString();
             String documentId = sourceName.replaceFirst("(?i)\\.md$", "");
             return new KnowledgeDocument(
@@ -130,7 +139,7 @@ public class ChatKnowledgeDocumentLoader {
                     categoryFromDocumentId(documentId),
                     sourceName,
                     sourceName,
-                    cleaned
+                    content
             );
         } catch (IOException exception) {
             throw new ChatKnowledgeException("Failed to read chatbot knowledge file " + path.getFileName() + ": "
@@ -155,7 +164,7 @@ public class ChatKnowledgeDocumentLoader {
                 .orElse(candidates.getFirst().normalize());
     }
 
-    private String cleanMarkdown(String raw) {
+    String cleanMarkdown(String raw) {
         String noSource = SOURCE_COMMENT.matcher(raw == null ? "" : raw).replaceAll("");
         String noComments = HTML_COMMENT.matcher(noSource).replaceAll("");
         return normalizeWhitespace(noComments);

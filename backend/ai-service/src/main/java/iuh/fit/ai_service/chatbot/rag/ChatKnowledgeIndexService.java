@@ -11,6 +11,7 @@ import iuh.fit.ai_service.service.embedding.EmbeddingVector;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -31,6 +32,7 @@ public class ChatKnowledgeIndexService {
     private final ChatKnowledgeVectorStore vectorStore;
     private final EmbeddingService embeddingService;
     private final ChatKnowledgeProperties properties;
+    private final AdminKnowledgeStore adminStore;
     private final ReentrantLock syncLock = new ReentrantLock();
 
     private volatile KnowledgeState state = KnowledgeState.DEGRADED;
@@ -40,16 +42,24 @@ public class ChatKnowledgeIndexService {
     private volatile int sourceDocumentCount;
     private volatile int sourceChunkCount;
 
+    @Autowired
     public ChatKnowledgeIndexService(
             ChatKnowledgeDocumentLoader loader,
             ChatKnowledgeVectorStore vectorStore,
             EmbeddingService embeddingService,
-            ChatKnowledgeProperties properties
+            ChatKnowledgeProperties properties,
+            AdminKnowledgeStore adminStore
     ) {
         this.loader = loader;
         this.vectorStore = vectorStore;
         this.embeddingService = embeddingService;
         this.properties = properties;
+        this.adminStore = adminStore;
+    }
+
+    public ChatKnowledgeIndexService(ChatKnowledgeDocumentLoader loader, ChatKnowledgeVectorStore vectorStore,
+                                     EmbeddingService embeddingService, ChatKnowledgeProperties properties) {
+        this(loader, vectorStore, embeddingService, properties, null);
     }
 
     /** Manual Admin refresh. The live collection is never dropped. */
@@ -59,6 +69,16 @@ public class ChatKnowledgeIndexService {
         }
         try {
             return synchronizeWithRetry(true);
+        } finally {
+            syncLock.unlock();
+        }
+    }
+
+    /** Apply published document changes without re-embedding unchanged chunks. */
+    public IndexResult synchronizePublished() {
+        if (!syncLock.tryLock()) throw new KnowledgeSyncInProgressException();
+        try {
+            return synchronizeWithRetry(false);
         } finally {
             syncLock.unlock();
         }
@@ -141,17 +161,25 @@ public class ChatKnowledgeIndexService {
     }
 
     private IndexResult synchronizeOnce(boolean forceRefresh) {
-        List<KnowledgeDocument> documents = loader.loadDocuments();
+        Map<String, KnowledgeDocument> merged = new LinkedHashMap<>();
+        for (KnowledgeDocument document : loader.loadDocuments()) merged.put(document.documentId(), document);
+        if (adminStore != null) {
+            for (AdminKnowledgeStore.Entry entry : adminStore.list()) {
+                if (!"DRAFT".equals(entry.status())) merged.remove(entry.slug());
+            }
+            for (KnowledgeDocument document : adminStore.published()) {
+                merged.put(document.documentId(), new KnowledgeDocument(document.documentId(), document.title(),
+                        document.category(), document.sourceName(), document.sourcePath(),
+                        loader.cleanMarkdown(document.content())));
+            }
+        }
+        List<KnowledgeDocument> documents = List.copyOf(merged.values());
         List<KnowledgeChunk> chunks = new ArrayList<>();
         for (KnowledgeDocument document : documents) {
             chunks.addAll(loader.chunk(document));
         }
         sourceDocumentCount = documents.size();
         sourceChunkCount = chunks.size();
-        if (chunks.isEmpty()) {
-            throw new ChatKnowledgeException("No valid Markdown knowledge chunks were found.");
-        }
-
         vectorStore.ensureCollection();
         Map<String, IndexedChunk> indexed = vectorStore.indexedChunks();
         Map<String, KnowledgeChunk> expected = new LinkedHashMap<>();

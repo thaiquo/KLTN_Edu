@@ -1,6 +1,7 @@
 package iuh.fit.ai_service.service;
 
 import iuh.fit.ai_service.client.LearningCatalogClient;
+import iuh.fit.ai_service.client.AccountLocationClient;
 import iuh.fit.ai_service.dto.ClassRequirementAnalysisDtos.ClassExtractedRequirement;
 import iuh.fit.ai_service.dto.ClassRequirementGroundingDtos.GroundClassRequirementRequest;
 import iuh.fit.ai_service.dto.RequirementGroundingDtos.ClarificationField;
@@ -10,6 +11,8 @@ import iuh.fit.ai_service.dto.RequirementGroundingDtos.LearningCategory;
 import iuh.fit.ai_service.dto.RequirementGroundingDtos.LearningLevel;
 import iuh.fit.ai_service.dto.RequirementGroundingDtos.LearningOption;
 import iuh.fit.ai_service.dto.RequirementGroundingDtos.LearningSubject;
+import iuh.fit.ai_service.dto.RequirementGroundingDtos.LocationProvince;
+import iuh.fit.ai_service.dto.RequirementGroundingDtos.LocationSnapshot;
 import iuh.fit.ai_service.dto.TutorMatchingDtos.TeachingMode;
 import org.junit.jupiter.api.Test;
 
@@ -19,7 +22,30 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class ClassRequirementGroundingServiceTest {
     private final StubCatalogClient catalogClient = new StubCatalogClient();
-    private final ClassRequirementGroundingService service = new ClassRequirementGroundingService(catalogClient);
+    private final AccountLocationClient locationClient = () -> new LocationSnapshot(List.of(
+            new LocationProvince("79", "Thành phố Hồ Chí Minh", List.of())));
+    private final ClassRequirementGroundingService service = new ClassRequirementGroundingService(
+            catalogClient, new CatalogGroundingService(catalogClient, locationClient));
+
+    @Test
+    void offlineLocationIsGroundedToProvinceCode() {
+        var input = new ClassExtractedRequirement("Toan", "Lop 12", TeachingMode.OFFLINE,
+                null, List.of(), null, List.of(), List.of(), "Thành phố Hồ Chí Minh");
+        var response = service.ground(request(input));
+
+        assertThat(response.coreSearchReady()).isTrue();
+        assertThat(response.requirement().provinceCode()).isEqualTo("79");
+    }
+
+    @Test
+    void unknownOfflineLocationRequiresClarification() {
+        var input = new ClassExtractedRequirement("Toan", "Lop 12", TeachingMode.OFFLINE,
+                null, List.of(), null, List.of(), List.of(), "Somewhere Unknown");
+        var response = service.ground(request(input));
+
+        assertThat(response.coreSearchReady()).isFalse();
+        assertThat(response.requirement().provinceCode()).isNull();
+    }
 
     @Test
     void exactSubjectAndLevelGroundRealCatalogIds() {

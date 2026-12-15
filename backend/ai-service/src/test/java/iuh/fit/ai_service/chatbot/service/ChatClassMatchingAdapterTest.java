@@ -19,6 +19,7 @@ import iuh.fit.ai_service.service.ClassMatchingService;
 import iuh.fit.ai_service.service.ClassNaturalLanguageRequirementAnalyzer;
 import iuh.fit.ai_service.service.ClassRequirementGroundingService;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -27,6 +28,8 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 class ChatClassMatchingAdapterTest {
@@ -65,7 +68,7 @@ class ChatClassMatchingAdapterTest {
                         null,
                         List.of(),
                         List.of(),
-                        null
+                        null, null, null
                 ),
                 List.of()
         ));
@@ -85,6 +88,30 @@ class ChatClassMatchingAdapterTest {
         assertThat(items).extracting(item -> item.get("classId")).containsExactly(21L, 22L);
         assertThat(items.getFirst()).containsEntry("title", "Lớp IELTS tối");
         assertThat(items.getFirst()).doesNotContainKeys("scoreBreakdown", "meetingLink", "joinKey", "tutorEmail");
+    }
+
+    @Test
+    void offlineLocationDoesNotTakeBroadSubjectShortcut() {
+        when(analyzer.analyze(any(AnalyzeClassRequirementRequest.class))).thenReturn(new AnalyzeClassRequirementResponse(
+                ExtractionStatus.EXTRACTED,
+                new ClassExtractedRequirement("Toán", "Lớp 12", TeachingMode.OFFLINE, null,
+                        List.of(), null, List.of(), List.of(), "TP Hồ Chí Minh"), List.of(), List.of()));
+        when(groundingService.ground(any(GroundClassRequirementRequest.class))).thenReturn(new GroundClassRequirementResponse(
+                GroundingStatus.GROUNDED, true,
+                new GroundedClassRequirement(new CatalogItem(5L, "MATH", "Toán", null),
+                        new CatalogItem(9L, "GRADE_12", "Lớp 12", null), TeachingMode.OFFLINE,
+                        null, List.of(), null, List.of(), List.of(), "TP Hồ Chí Minh", "79", null), List.of()));
+        when(matchingService.match(any())).thenReturn(new ClassMatchingResponse(null, 1, 1,
+                "STRUCTURED_V1", List.of(classMatch(21L, "Lớp Toán"))));
+
+        ChatMatchingResult result = adapter.match("Tìm lớp Toán lớp 12 trực tiếp ở TP Hồ Chí Minh", guest());
+
+        ArgumentCaptor<GroundClassRequirementRequest> captor =
+                ArgumentCaptor.forClass(GroundClassRequirementRequest.class);
+        verify(groundingService).ground(captor.capture());
+        assertThat(captor.getValue().requirement().locationHint()).isEqualTo("TP Hồ Chí Minh");
+        assertThat(result.message()).doesNotContain("chưa lọc chính xác theo khu vực");
+        verifyNoInteractions(catalogHintResolver);
     }
 
     private ClassMatchResult classMatch(Long classId, String title) {

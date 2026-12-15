@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "p4-fix-adjudication-final-manifest-v1",
+  "status": "PASS",
+  "confirmation": {
+    "reviewerName": "Nguyễn Tấn Thịnh",
+    "confirmationDate": "2026-12-05",
+    "confirmedStatement": "Tôi đã đọc, kiểm tra và đồng ý toàn bộ 33 nhãn AI đề xuất.",
+    "recordedAt": "2026-12-05T07:50:41.214Z",
+    "timestampMeaning": "One actual recording time shared by 33 approvals; not 33 inferred review times"
+  },
+  "labelProvenanceCounts": {
+    "AB_AGREEMENT_AI_ASSISTED_REVIEWED": 667,
+    "AI_ASSISTED_HUMAN_APPROVED": 33
+  },
+  "checks": {
+    "baselineP2P3P4Unchanged": true,
+    "aiSourceUnchanged": true,
+    "proposalsAndRuntimeRankingUnchanged": true,
+    "runtimeRankingReused": true,
+    "finalLabels700Unique": true,
+    "labelValuesValid": true,
+    "provenanceCountsCorrect": true,
+    "oneApprovalRecordingTime": true,
+    "evaluationAndStatisticsComplete": true
+  },
+  "baselineHashChanges": [],
+  "sourceHashChanges": [],
+  "immutableInputHashChanges": [],
+  "parentP4FixManifestSha256": "b7e58bd870f6c813b3669fea5a8479b5c5dfe099d756d96063dadcf9096a73bc",
+  "parentPendingWorkbookSha256": "017995df6d22347c9ffd8895531e70b8671a9f060baf86e09fe3345737b03799",
+  "approvedWorkbookSha256": "79c6a7efed211fcb8f79439badcf763cb455b38a7186c4cf8dc200637c037a43",
+  "jarSha256": "42ba8559da084016f9e445d63df8cd5839d36aa28b31b9542253c5bb9c8957e5",
+  "artifactSha256": {
+    "docs/research/p4/fix/P4_AI_ASSISTED_ADJUDICATION_REVIEW.xlsx": "79c6a7efed211fcb8f79439badcf763cb455b38a7186c4cf8dc200637c037a43",
+    "docs/research/p4/fix/P4_ADJUDICATION_APPROVED.csv": "1b656b29fd5afe7b557336e179e8f0e5dd5e9b30a3c9042b49486eab57c481ef",
+    "docs/research/p4/fix/P4_FINAL_RELEVANCE_LABELS.csv": "1b656b29fd5afe7b557336e179e8f0e5dd5e9b30a3c9042b49486eab57c481ef",
+    "docs/research/p4/fix/P4_FIX_FINAL_EVALUATION.json": "ef49dda6f537f365edcbde5d25a368f26523f66458bb5a4341ab227c0d8a6a63",
+    "docs/research/p4/fix/P4_FIX_FINAL_STATISTICS.json": "cffb60e01d8693b1fc3d0797639b678c5787a94719c0d52285713e97b2f63a6e",
+    "docs/research/p4/fix/P4_FIX_REPORT.md": "3fe516b2f62f31f026d31f1cae0d25c17fb994947c3287aa9fdd73a625e39977",
+    "docs/research/p4/fix/P4_FIX_READINESS_FOR_P5.md": "1a7260ccf5a5a4897f6d64784635bcf037f59343940cbb140c0c09f9ba39eb73",
+    "docs/research/p4/fix/P4_FIX_BEFORE_AFTER.md": "6a1f449248de63cfa8edfad226b0991bb4495c49dcbaf3ea6d70c8b807a13f21",
+    "scripts/research/p4-fix-approve-workbook.mjs": "48c5e15f857ee893330809219267cdb4de2e5cf99fe9205cc980aa082a628f42",
+    "scripts/research/p4-fix-finalize-adjudication.py": "8ae00320a021b0130b0878ede1dd07550b703ab89ec38954c270439e2d17339a",
+    "scripts/research/p4-fix-final-evaluation.mjs": "5c107be928b586142d96da4c30b600d986a3e753ff0c968c1c3da66168b27340",
+    "scripts/research/p4-fix-final-statistics.py": "6086674ffeae7d58226945574ee2b63a09a6b6664c4d49c4dd8748124573d968",
+    "scripts/research/p4-fix-final-manifest.py": "62d19745b011997e4352b87ad90a9903974c89c65e033ff55a67de5db050cad4"
+  },
+  "limitations": [
+    "A/B AI-assisted reviewed; complete independence unverified",
+    "Historical TEST was observed in P3/P4 and is not a blind holdout",
+    "B4 versus B2 family-clustered Holm test does not support superiority"
+  ]
+}

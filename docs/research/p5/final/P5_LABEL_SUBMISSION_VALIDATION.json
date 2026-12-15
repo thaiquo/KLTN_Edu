@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "p5-submitted-label-validation-v1",
+  "validatedAt": "2026-12-05T08:30:29.288317+00:00",
+  "status": "STRUCTURE_AND_PROVENANCE_FIELDS_PASS",
+  "sourceWorkbookSha256": "61cba36d9eba6da2e418529ea66778f25899934d6d3f179a6994e10387892d43",
+  "submittedWorkbookSha256": "36048ee2171c438b44e36fdf5cfcc9142793b4e4e506373244e27b736876baf1",
+  "candidateSnapshotSha256": "9f66d3f2a50f22d3bb1c5dd4128be2336154ccd7b565774f71e1df875bdc104b",
+  "querySha256": "50278960214219caaf8039991378ea6952bf0dcc87109fcf032e62195c7de84b",
+  "finalLabelsSha256": "d41e73a873e4907f232f8ff204b50f5d6de171bbe69549802923e7c650376eaf",
+  "pairCount": 108,
+  "labelCounts": {
+    "0": 30,
+    "1": 56,
+    "2": 22
+  },
+  "reviewerNameAsDeclared": "Huỳnh Ngọc Quốc Thái",
+  "reviewedAtAsDeclared": "2026-12-05T15:25:00+07:00",
+  "reviewedAtInterpretation": "one repeated time in all workbook rows; not 108 independently observed review events",
+  "aiToolUseAsDeclared": "Yes - assisted initial draft",
+  "userSubmission": "user stated labeling is complete and supplied this workbook in conversation",
+  "externalHumanReviewVerification": false,
+  "checks": {
+    "all108PairsUniqueAndComplete": true,
+    "frozenWorkbookInputsUnchanged": true,
+    "labels012AndNotesPresent": true,
+    "reviewerTimeAndAiDisclosurePresent": true,
+    "rawWorkbookPreservedByteForByte": true
+  }
+}

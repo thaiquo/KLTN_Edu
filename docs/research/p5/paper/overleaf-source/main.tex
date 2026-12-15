@@ -1,0 +1,356 @@
+% !TeX program = xelatex
+% Overleaf: Settings > Compiler > XeLaTeX.
+% Mẫu hai cột tham khảo, chưa thay thế template bắt buộc của nơi nộp.
+% Xác nhận thứ tự tác giả và email trước khi nộp.
+\documentclass[10pt,letterpaper,twocolumn]{article}
+\usepackage[left=16.51mm,right=16.51mm,top=17.78mm,bottom=17.78mm]{geometry}
+\usepackage{fontspec}
+\IfFontExistsTF{TeX Gyre Termes}{\setmainfont{TeX Gyre Termes}}{\setmainfont{DejaVu Serif}}
+\usepackage{amsmath,booktabs,tabularx,graphicx,array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{caption}
+\captionsetup{font=footnotesize,labelsep=period}
+\renewcommand{\figurename}{Hình}
+\setlength{\textfloatsep}{10pt plus 3pt minus 2pt}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\thetable}{\Roman{table}}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\setlength{\columnsep}{5.08mm}
+\setlength{\emergencystretch}{1.5em}
+
+\title{\fontsize{24}{27}\selectfont
+Phương pháp gợi ý gia sư kết hợp\\
+truy xuất ngữ nghĩa và xếp hạng\\
+đa tiêu chí có xét ràng buộc}
+\author{Nguyễn Tấn Thịnh \qquad Huỳnh Ngọc Quốc Thái}
+\date{%
+  \small Khoa Công nghệ Thông tin, Trường Đại học Công nghiệp Thành phố Hồ Chí Minh\\[3pt]
+  \footnotesize
+  \href{mailto:nguyentanthinh0611@gmail.com}{nguyentanthinh0611@gmail.com}
+  \enspace\textbar\enspace
+  \href{mailto:ngocquocthai.004@gmail.com}{ngocquocthai.004@gmail.com}
+  \enspace\textbar\enspace
+  \href{mailto:dangthithuha@iuh.edu.vn}{dangthithuha@iuh.edu.vn}%
+}
+\hypersetup{pdftitle={Phương pháp gợi ý gia sư kết hợp truy xuất ngữ nghĩa và xếp hạng đa tiêu chí có xét ràng buộc},pdfauthor={Nguyễn Tấn Thịnh; Huỳnh Ngọc Quốc Thái}}
+
+\begin{document}
+\maketitle
+
+\begingroup\small
+\noindent\textbf{Abstract—}
+A tutor who teaches the right subject and level may still be unavailable at the required times or lack expertise in the topic where the learner needs help. This paper presents a constraint-aware tutor recommendation method implemented on EduConnect. The system converts Vietnamese-language requests into structured criteria, removes candidates who fail mandatory conditions, and uses semantic retrieval alongside multiple scoring criteria to rank the remaining tutors. The experiment compares five methods on 60 synthetic queries and 300 query–tutor pairs drawn from development data. An author checked and approved all 300 reference labels used in the evaluation. On the 50 queries with at least one candidate labeled relevant, normalized discounted cumulative gain at rank five was 0.9876 for the hybrid method, compared with 0.9161 for conventional search and 0.9869 for scoring with keyword matching. Two runs produced identical rankings. The hybrid method scored higher than the keyword-based baseline on paraphrased queries but lower on queries using exact topic keywords. The small overall difference does not establish a general benefit from adding semantic retrieval.
+
+\medskip
+\noindent\textbf{Index Terms—} Tutor recommendation, mandatory constraints, semantic retrieval, multi-criteria ranking.
+
+\medskip
+\noindent\textbf{Tóm tắt—}
+Gia sư dạy đúng môn và cấp độ vẫn có thể không đáp ứng lịch học bắt buộc hoặc thiếu bằng chứng về chuyên môn ở chủ đề mà học viên cần hỗ trợ. Bài báo trình bày phương pháp gợi ý gia sư có xét ràng buộc, được triển khai trên nền tảng EduConnect. Hệ thống chuẩn hóa yêu cầu tiếng Việt thành các tiêu chí có cấu trúc, loại ứng viên không đáp ứng điều kiện bắt buộc, rồi kết hợp truy xuất ngữ nghĩa với chấm điểm đa tiêu chí để xếp hạng các ứng viên còn lại. Thực nghiệm so sánh năm phương pháp trên 60 truy vấn tổng hợp và 300 cặp truy vấn–gia sư từ dữ liệu phát triển. Toàn bộ 300 nhãn tham chiếu dùng trong thực nghiệm đã được tác giả kiểm tra và phê duyệt. Trên 50 truy vấn có ít nhất một ứng viên được gán nhãn phù hợp, chỉ số lợi ích tích lũy có chiết giảm chuẩn hóa tại năm vị trí đầu đạt 0,9876 đối với phương pháp kết hợp, so với 0,9161 của tìm kiếm thông thường và 0,9869 của chấm điểm kết hợp khớp từ khóa. Hai lượt chạy cho thứ hạng giống nhau. Phương pháp kết hợp đạt điểm cao hơn đối chứng khớp từ khóa ở nhóm truy vấn diễn đạt lại, nhưng thấp hơn ở nhóm dùng đúng từ khóa chuyên môn. Chênh lệch chung nhỏ nên chưa thể kết luận truy xuất ngữ nghĩa mang lại lợi ích trong mọi trường hợp.
+
+\medskip
+\noindent\textbf{Từ khóa—} Gợi ý gia sư, ràng buộc bắt buộc, truy xuất ngữ nghĩa, xếp hạng đa tiêu chí.
+\par\endgroup
+
+\section{Giới thiệu}
+Khi tìm gia sư, học viên không chỉ cần một người dạy đúng môn. Chẳng hạn, một học viên yếu hình học không gian và chỉ học được tối thứ Hai, thứ Tư, thứ Sáu đồng thời nêu một mục tiêu chuyên môn và một giới hạn về lịch. Gia sư có hồ sơ giải tích có thể dạy đúng chương trình Toán lớp 12 nhưng chưa có bằng chứng về chủ đề cần học. Ngược lại, gia sư chuyên hình học không gian cũng không phải lựa chọn khả thi nếu không đáp ứng lịch bắt buộc. Nếu xếp hai nhóm yêu cầu vào cùng phép cộng điểm, điểm chuyên môn cao có thể che lấp việc vi phạm lịch.
+
+Tìm kiếm theo trường dữ liệu có thể xác định hồ sơ đúng môn, cấp độ và hình thức dạy. Khớp từ khóa cũng hữu ích khi học viên và gia sư dùng cùng thuật ngữ. Tuy nhiên, nhu cầu luyện phản xạ hội thoại có thể tương ứng với hồ sơ ghi luyện nghe nói mà không trùng toàn bộ từ khóa. Truy xuất ngữ nghĩa có khả năng thu hẹp khoảng cách này, nhưng hồ sơ gần về nghĩa chưa chắc có đủ bằng chứng chuyên môn và độ tương đồng không thể thay thế việc đối chiếu lịch hoặc học phí.
+
+Nghiên cứu trình bày phương pháp tách hai quyết định. Trước hết, hệ thống xác định tập hồ sơ có thể đáp ứng các ràng buộc bắt buộc. Trong tập đó, hệ thống chấm điểm theo nhiều tiêu chí và kết hợp tín hiệu truy xuất ngữ nghĩa. Lịch và ngân sách có thể là điều kiện loại hoặc tiêu chí ưu tiên theo lựa chọn của học viên. EduConnect là nền tảng triển khai và kiểm thử. Quản lý lớp học và hợp đồng điện tử không thuộc phạm vi đánh giá.
+
+\subsection{Câu hỏi và đóng góp}
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item[\textbf{RQ1.}] Hệ thống có loại hồ sơ vi phạm điều kiện bắt buộc và trả rỗng đúng ở những ca được thiết kế không có ứng viên hay không?
+\item[\textbf{RQ2.}] Trên cùng tập ứng viên, tín hiệu ngữ nghĩa làm thay đổi chất lượng thứ hạng như thế nào khi chấm điểm đã có khớp từ khóa?
+\item[\textbf{RQ3.}] Khi giữ nguyên dữ liệu và cấu hình, hai lượt chạy có cho cùng thứ hạng không và thời gian phản hồi biến động ra sao?
+\end{enumerate}
+Đóng góp của bài là mô tả phương pháp tách điều kiện khả thi khỏi điểm phù hợp, thiết kế đánh giá có đối chứng thành phần và phân tích theo nhóm truy vấn để chỉ ra khi nào tín hiệu ngữ nghĩa hữu ích hoặc không hữu ích. Bài không đề xuất mô hình embedding mới và không xem điểm tương thích là xác suất ghép nối thành công.
+
+\section{Nghiên cứu liên quan}
+\subsection{Gợi ý gia sư và điều kiện khả thi}
+Achón và cộng sự \cite{achon} nghiên cứu gợi ý gia sư kết hợp thông tin học thuật với các khía cạnh phù hợp giữa người học và người dạy. Nghiên cứu này xét yêu cầu nhập tự do bằng tiếng Việt, đồng thời lấy các điều kiện dạy từ hồ sơ nghiệp vụ. Một trường như lịch có thể là bắt buộc hoặc chỉ là ưu tiên tùy truy vấn. Bài không đánh giá tính cách, độ đa dạng danh sách hay hiệu quả học tập sau ghép nối.
+
+\subsection{Khớp từ khóa và truy xuất ngữ nghĩa}
+Biểu diễn vector cho phép so sánh nội dung thay vì chỉ đếm từ chung. Sentence-BERT \cite{sbert} là một ví dụ về biểu diễn câu, không phải mô hình được triển khai trong bài. Reciprocal Rank Fusion \cite{rrf} tổng hợp thứ hạng bằng hàm nghịch đảo vị trí. EduConnect không dùng công thức đó mà lấy điểm nghiệp vụ làm cơ sở, rồi bổ sung mức cộng ngữ nghĩa có giới hạn. So sánh với tìm kiếm thường đo tác động của nhiều khác biệt cùng lúc. So sánh với cấu hình đã có khớp từ khóa mới cho biết phần chênh lệch quan sát được khi thêm ngữ nghĩa.
+
+\subsection{Đánh giá thứ hạng và nguồn nhãn}
+NDCG \cite{ndcg} phân biệt mức độ phù hợp và ưu tiên các kết quả đứng đầu. Điều này có ích khi nhiều gia sư đều đúng môn nhưng chỉ một số hồ sơ có bằng chứng trực tiếp về chủ đề học viên cần. Zheng và cộng sự \cite{judge} thảo luận khả năng và thiên lệch của mô hình ngôn ngữ trong đánh giá hội thoại. Kết quả của họ cho thấy cần nêu rõ giới hạn của nhãn tự động, chứ không xác nhận chất lượng nhãn gợi ý gia sư trong bài này.
+
+\section{Cơ sở lý thuyết và mô hình bài toán}
+Gọi $q$ là yêu cầu đã được học viên xác nhận. Yêu cầu gồm điều kiện cốt lõi như môn, cấp độ và hình thức dạy, những tham số có thể áp dụng ở chế độ bắt buộc hoặc ưu tiên, và mô tả mục tiêu học. Hồ sơ $t$ cung cấp dữ liệu để kiểm tra các tiêu chí tương ứng. Phạm vi dạy đã được duyệt và mô tả tự do về kinh nghiệm có vai trò khác nhau: một bên xác định gia sư có được phép dạy nội dung ở cấp độ đã nêu hay không, bên kia cung cấp bằng chứng để phân biệt các hồ sơ trong tập hợp lệ.
+
+\subsection{Tách điều kiện loại khỏi tiêu chí chấm điểm}
+Trong phương pháp này, chỉ những hồ sơ qua điều kiện bắt buộc mới được so sánh theo điểm. Khi lịch là ưu tiên, không khớp một khung giờ ảnh hưởng điểm thay vì tự động loại. Với học phí biểu diễn bằng các khoảng đóng $[l_q,u_q]$ và $[l_t,u_t]$, điều kiện giao nhau tương đương
+\begin{equation}
+\max(l_q,l_t) \leq \min(u_q,u_t).
+\end{equation}
+Hai khoảng chạm nhau ở đầu mút vẫn có giao, nhưng không có nghĩa hai bên đã thỏa thuận học phí. Với lịch bắt buộc, một ca rảnh chỉ giao một phần với khung yêu cầu không đủ để kết luận hồ sơ bao phủ toàn bộ khung đó.
+
+\subsection{Giới hạn của độ tương đồng}
+Với hai vector khác 0 $\mathbf{u}$ và $\mathbf{v}$, độ tương đồng cosine là
+\begin{equation}
+\mathrm{cos}(\mathbf{u},\mathbf{v})=
+\frac{\mathbf{u}\cdot\mathbf{v}}{\lVert\mathbf{u}\rVert\,\lVert\mathbf{v}\rVert}.
+\end{equation}
+Phép đo này hỗ trợ tìm hồ sơ có nội dung gần với mô tả của học viên. Nó không kiểm chứng phê duyệt, lịch hoặc giá. Một hồ sơ được truy xuất nhưng không xuất hiện trong danh sách cuối vì không đáp ứng các điều kiện này không phải là lỗi truy xuất. Đánh giá cần theo dõi riêng tính hợp lệ của danh sách và chất lượng thứ hạng trong danh sách đó.
+
+\section{Kiến trúc và phương pháp gợi ý}
+\subsection{Kiến trúc và luồng xử lý}
+Hình~\ref{fig:flow} biểu diễn mô-đun nghiên cứu trong kiến trúc dựa trên dịch vụ của EduConnect. Giao diện gửi yêu cầu qua API Gateway đến dịch vụ AI. Dịch vụ AI phân tích văn bản và lấy thông tin danh mục, hồ sơ từ các dịch vụ nghiệp vụ. Qdrant cung cấp tín hiệu truy xuất vector, không thay thế dữ liệu chính thức về điều kiện dạy. Việc tách phân tích yêu cầu khỏi xếp hạng cho phép học viên kiểm tra hoặc chỉnh điều kiện trước khi chạy tìm kiếm.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[
+  stage/.style={draw=black!55, fill=black!4, rounded corners=2pt,text width=.84\columnwidth,align=center,minimum height=6.7mm,font=\small},
+  node distance=3.2mm, >=Stealth]
+\node[stage] (a) {Yêu cầu tiếng Việt từ học viên};
+\node[stage,below=of a] (b) {Phân tích bằng Gemini và chuẩn hóa danh mục};
+\node[stage,below=of b] (c) {Lấy ứng viên và lọc điều kiện bắt buộc};
+\node[stage,below=of c] (d) {Chấm điểm tiêu chí và truy xuất Qdrant nếu có ngữ cảnh};
+\node[stage,below=of d] (e) {Đối chiếu ứng viên, cộng điểm ngữ nghĩa};
+\node[stage,below=of e] (f) {Danh sách xếp hạng, lý do hoặc thông báo rỗng};
+\draw[->] (a)--(b);
+\draw[->] (b)--(c);
+\draw[->] (c)--(d);
+\draw[->] (d)--(e);
+\draw[->] (e)--(f);
+\end{tikzpicture}
+\caption{Luồng từ yêu cầu học viên đến kết quả gợi ý.}
+\label{fig:flow}
+\end{figure}
+
+\subsection{Chuẩn hóa yêu cầu và lọc ứng viên}
+EduConnect dùng Gemini để trích xuất môn học, cấp độ, hình thức học, lịch, ngân sách và mục tiêu chuyên môn từ truy vấn tiếng Việt. Hệ thống đối chiếu các trường trích xuất với danh mục nghiệp vụ để chuẩn hóa và yêu cầu làm rõ khi thiếu thông tin cần thiết. Mô hình ngôn ngữ không trực tiếp sắp xếp danh sách gia sư.
+
+Gia sư phải có trạng thái hợp lệ, đúng môn, cấp độ và hình thức dạy. Lịch và ngân sách ở chế độ bắt buộc được kiểm tra trước khi xếp hạng. Lịch bắt buộc yêu cầu đáp ứng các khung giờ được nêu. Ngân sách bắt buộc được đối chiếu với khoảng học phí theo quy tắc giao nhau. Nếu đặt ở chế độ ưu tiên, lịch và ngân sách ảnh hưởng điểm thay vì loại ứng viên. Khi không còn ứng viên, hệ thống có thể gợi ý nới lỏng yêu cầu nhưng không tự thay đổi ràng buộc bắt buộc.
+
+Có thể biểu diễn tập ứng viên đủ điều kiện bằng $E(q)=\{t\in C(q): H(q,t)=1\}$, trong đó $C(q)$ là tập ứng viên được truy xuất từ dữ liệu nghiệp vụ. $H(q,t)$ bằng 1 khi đồng thời thỏa các điều kiện về trạng thái, môn, cấp độ, hình thức dạy và các ràng buộc được đánh dấu bắt buộc. Nếu lịch hoặc học phí bắt buộc nhưng hồ sơ thiếu dữ liệu để kiểm tra, ứng viên không được giữ lại. Điều kiện ngân sách theo khoảng chỉ cho biết có mức giá giao nhau, không bảo đảm gia sư sẽ chấp nhận một mức cụ thể trước khi hai bên thỏa thuận.
+
+\subsection{Chấm điểm và truy xuất ngữ nghĩa}
+Với truy vấn $q$ và gia sư $t$, điểm có cấu trúc được tính theo tập tiêu chí đang có hiệu lực $A(q)$:
+\begin{equation}
+S_{\mathrm{struct}}(q,t)=\sum_{i\in A(q)}w_i(q)s_i(q,t).
+\end{equation}
+Trong đó $s_i\in[0,1]$ là điểm thành phần, còn $w_i(q)$ là trọng số được chuẩn hóa để tổng bằng 100. Các tín hiệu bao gồm môn và cấp độ, lịch, ngân sách, khu vực, kinh nghiệm, độ tin cậy của đánh giá và bằng chứng về chuyên môn. Khớp từ khóa từ hồ sơ là một nguồn bằng chứng chuyên môn.
+
+Với truy vấn có ngữ cảnh chuyên môn, hệ thống sử dụng \texttt{gemini-embedding-2} với biểu diễn 768 chiều và truy xuất trong Qdrant theo độ tương đồng cosine. Các kết quả truy xuất được kiểm tra lại với dữ liệu nghiệp vụ để không đưa ứng viên vi phạm điều kiện bắt buộc trở lại. Vị trí $j$ trong danh sách $n>1$ kết quả được chuyển thành tín hiệu $r=1-(j-1)/(n-1)$. Nếu chỉ có một kết quả hợp lệ, tín hiệu bằng 1. Hệ thống dùng mức cộng điểm ngữ nghĩa giới hạn:
+\begin{equation}
+S_{\mathrm{hybrid}}=S_{\mathrm{struct}}+b,\qquad b=\lambda r,\quad \lambda=3.
+\end{equation}
+Nếu không có tín hiệu ngữ nghĩa hợp lệ, hệ thống có thể dùng điểm có cấu trúc. Điểm tương thích hiển thị được làm tròn và giới hạn từ 0 đến 100, không phải xác suất ghép nối thành công.
+
+Bảng~\ref{tab:weights} phân biệt trọng số cơ sở và trường hợp kích hoạt. Không cộng trực tiếp tất cả trọng số trong bảng vào điểm cuối vì truy vấn không nhất thiết dùng đầy đủ tiêu chí. Khối lượng dữ liệu ngữ nghĩa trong hai lượt benchmark là 107 điểm vector; số điểm không biểu thị số gia sư, do chỉ mục lưu thông tin năng lực theo phạm vi giảng dạy. Ứng viên không có kết quả truy xuất hợp lệ không được cộng điểm theo thứ hạng vector.
+
+\begin{table}[!ht]
+\centering\caption{Trọng số cơ sở dùng để chấm điểm}
+\label{tab:weights}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}lrX@{}}
+\toprule
+Tiêu chí & Hệ số & Điều kiện kích hoạt \\
+\midrule
+Môn và cấp độ & 22 & Sau khi qua lọc \\
+Lịch học & 20 & Có lịch yêu cầu \\
+Ngân sách & 18 & Có khoảng hoặc mức học phí \\
+Khu vực & 14 & Học trực tiếp và có dữ liệu vùng \\
+Kinh nghiệm & 16 & Yêu cầu có ưu tiên kinh nghiệm \\
+Đánh giá & 12 & Yêu cầu có ưu tiên đánh giá \\
+Chuyên môn & 34 & Có ngữ cảnh chuyên môn hoặc ưu tiên \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Vai trò của các nguồn dữ liệu}
+Hình~\ref{fig:sources} phân biệt ba nguồn mà dịch vụ gợi ý sử dụng. Mô hình ngôn ngữ diễn giải câu nhập, dữ liệu nghiệp vụ xác định điều kiện hợp lệ và chỉ mục vector cung cấp tín hiệu xếp hạng. Các nguồn này bổ sung cho nhau nhưng không hoán đổi được. Chẳng hạn, một mô tả nhắc từ khóa Toán không chứng minh hồ sơ có phạm vi dạy Toán lớp 12 đã được duyệt. Tương tự, câu phân tích của mô hình không phải bằng chứng về học phí của một gia sư cụ thể.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[
+box/.style={draw=black!50,rounded corners=2pt,fill=blue!4,align=center,font=\footnotesize,inner sep=3pt,minimum height=10mm},>=Stealth]
+\node[box,text width=.245\columnwidth] (llm) {Gemini\\Trích xuất yêu cầu};
+\node[box,text width=.245\columnwidth,right=2mm of llm] (records) {Hồ sơ, danh mục\\Điều kiện dạy};
+\node[box,text width=.245\columnwidth,right=2mm of records] (vector) {Qdrant\\Tín hiệu ngữ nghĩa};
+\node[box,text width=.84\columnwidth,below=8mm of records] (svc) {Dịch vụ gợi ý: chuẩn hóa, lọc và xếp hạng};
+\node[box,text width=.84\columnwidth,below=6mm of svc] (ui) {Ứng viên kèm lý do hoặc thông báo rỗng};
+\draw[->] (llm.south) -- ([xshift=-21mm]svc.north);
+\draw[->] (records) -- (svc);
+\draw[->] (vector.south) -- ([xshift=21mm]svc.north);
+\draw[->] (svc) -- (ui);
+\end{tikzpicture}
+\caption{Vai trò của từng nguồn thông tin trong mô-đun gợi ý.}
+\label{fig:sources}
+\end{figure}
+
+Giao diện xác nhận là điểm nối giữa bước hiểu ngôn ngữ và quyết định lọc. Nếu học viên thấy hệ thống hiểu sai lịch hoặc mục tiêu, họ có thể chỉnh trước khi chạy tìm kiếm. Khi trả kết quả, lời giải thích trên thẻ cho biết căn cứ như đúng cấp độ đã được duyệt, khung giờ trùng hoặc chuyên môn được nhắc trong hồ sơ. Hai hồ sơ có điểm gần nhau vẫn có thể phù hợp vì những lý do khác nhau. Hiện thực nghiệm chỉ kiểm tra kết quả và bằng chứng được hiển thị, chưa đo việc lời giải thích có làm người dùng tin tưởng hoặc chọn gia sư tốt hơn hay không.
+
+\section{Thiết kế thực nghiệm}
+\subsection{Dữ liệu và đối chứng}
+Tập thử gồm 60 truy vấn tổng hợp, 21 mã gia sư giả danh, 10 tổ hợp môn–cấp độ–hình thức và 300 cặp truy vấn–gia sư trên dữ liệu phát triển. Các truy vấn gồm yêu cầu cơ bản, chủ đề chuyên môn, cách diễn đạt lại, điều kiện ưu tiên, điều kiện bắt buộc và các tình huống dự kiến không có ứng viên.
+
+Nhãn 0, 1 và 2 lần lượt biểu thị không phù hợp, phù hợp một phần và phù hợp cao. 80 cặp vi phạm điều kiện bắt buộc được gán nhãn 0 theo quy tắc. Với các cặp đủ điều kiện, công cụ hỗ trợ đề xuất nhãn sơ bộ bằng cách đối chiếu mục tiêu chuyên môn với bằng chứng trong hồ sơ. Các cặp đủ điều kiện được gán nhãn 2 nếu có bằng chứng đáp ứng nhu cầu chuyên môn được nêu và không thiếu điều kiện ưu tiên về lịch, ngân sách. Cặp đủ điều kiện nhưng thiếu bằng chứng chuyên môn hoặc không đáp ứng một ưu tiên được gán nhãn 1. Nếu truy vấn chỉ nêu môn, cấp độ và hình thức học, hồ sơ đáp ứng các yêu cầu này được gán nhãn 2. Quy trình gán nhãn không sử dụng thứ hạng hoặc điểm tương thích của các phương pháp đối chứng. Kết quả gồm 122 cặp nhãn 1 và 98 cặp nhãn 2. Sau bước gán nhãn sơ bộ, một tác giả đã kiểm tra và phê duyệt toàn bộ 300 nhãn tham chiếu trước khi sử dụng trong thực nghiệm. Cùng một bộ nhãn được dùng cho cả năm phương pháp.
+
+\begin{table}[ht]
+\centering
+\caption{Các phương pháp đối chứng}
+\label{tab:baselines}
+\small
+\begin{tabularx}{\columnwidth}{@{}lX@{}}
+\toprule
+Mã & Phương pháp \\
+\midrule
+B0 & Tìm kiếm thông thường (Search V2) \\
+B1 & Chấm điểm có cấu trúc, không khớp từ khóa chuyên môn \\
+B2 & Chấm điểm có cấu trúc và khớp từ khóa chuyên môn \\
+B3 & Chỉ truy xuất ngữ nghĩa, có kiểm tra tính hợp lệ \\
+B4 & Phương pháp kết hợp (Hybrid) trên EduConnect \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Bảng~\ref{tab:baselines} đặt các cấu hình theo vai trò trong thiết kế thực nghiệm. B0 là đối chứng tìm kiếm thường, dùng để đánh giá khác biệt giữa phương pháp kết hợp và cách truy cập hồ sơ sẵn có. B1 và B2 giúp tách phần bằng chứng khớp từ khóa khỏi điểm có cấu trúc. Đối chiếu B2 với B4 đặt câu hỏi hẹp hơn: khi đã có từ khóa và tiêu chí nghiệp vụ, tín hiệu ngữ nghĩa có còn đem lại lợi ích không? B3 kiểm tra khả năng chỉ dùng truy xuất ngữ nghĩa mà không dựa vào điểm có cấu trúc để bổ sung kết quả. Vì B3 có thể thiếu danh sách ở truy vấn không có ngữ cảnh, điểm tổng hợp của B3 phản ánh cả độ bao phủ lẫn chất lượng xếp hạng.
+
+Năm phương pháp dùng cùng truy vấn, tập ứng viên gốc và điều kiện hợp lệ. B3 có thể trả ít kết quả hơn do phụ thuộc vào truy xuất ngữ nghĩa. Lượt chạy thứ nhất là kết quả chính. Lượt thứ hai dùng để đối chiếu tính nhất quán của thứ hạng.
+
+\begin{table}[!ht]
+\centering
+\caption{Các nhóm truy vấn trong tập đánh giá}
+\label{tab:strata}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}Xr@{}}
+\toprule
+Nhóm & Số truy vấn \\
+\midrule
+Yêu cầu cơ bản & 10 \\
+Chủ đề chuyên môn & 10 \\
+Cách diễn đạt lại & 10 \\
+Lịch và ngân sách ưu tiên & 10 \\
+Lịch và ngân sách bắt buộc & 10 \\
+Điều kiện bất khả thi được thiết kế trước & 10 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Mỗi tổ hợp môn, cấp độ và hình thức có một truy vấn ở mỗi nhóm trong Bảng~\ref{tab:strata}. Năm phạm vi môn–cấp độ gồm Tiếng Anh lớp 11, Toán lớp 12, Hệ quản trị cơ sở dữ liệu cho sinh viên năm hai, Java trung cấp và TOEIC 650+. Mỗi phạm vi có cả hình thức trực tuyến và trực tiếp. 21 mã gia sư giả danh là số gia sư khác nhau trong tập ứng viên, không phải số ứng viên của từng truy vấn. Tập cặp được xác minh không trùng và không có ứng viên trong các danh sách xếp hạng bị thiếu nhãn.
+
+\subsection{Quy trình tính lại và phạm vi đo}
+Hình~\ref{fig:eval-flow} tách dữ liệu dùng để chạy xếp hạng khỏi dữ liệu dùng để chấm. Hai bản ghi chạy chứa 60 truy vấn xếp hạng, thứ tự ứng viên giả danh theo mỗi phương pháp và thời gian runner đo được. Manifest có thêm 10 truy vấn chỉ để phân tích bằng probe riêng. Chúng không xuất hiện trong các danh sách xếp hạng và không được dùng để tính chỉ số trong bài. Trường chỉ số phù hợp trong JSON chạy chưa chứa kết quả chấm độc lập; bảng trong bài được tính lại bằng cách nối thứ hạng đã lưu với CSV nhãn tham chiếu theo cặp mã truy vấn và mã gia sư.
+
+Kiểm tra dữ liệu xác nhận 300 cặp không trùng và toàn bộ ứng viên đã được xếp hạng đều có nhãn. Hai lượt trùng tập ứng viên, thứ hạng của từng phương pháp và mã băm thứ hạng. Số mục vector trước và sau mỗi lượt vẫn là 107 với cùng mã băm. Các kiểm tra này giữ nguyên điều kiện để đối chiếu hai lượt; không chứng minh phương pháp sẽ hoạt động giống nhau nếu dùng bộ hồ sơ khác. Bộ nhãn được giữ cố định giữa các phương pháp và các lượt. Công cụ tính lại chỉ số cùng hai nguồn đầu vào được dùng để kiểm tra số liệu, không gọi lại mô hình sinh nhãn.
+\input{eval-flow}
+
+\subsection{Chỉ số}
+Nhãn $y\ge1$ được tính là phù hợp đối với Precision, Recall và MRR. Precision@5 chia số ứng viên phù hợp trong năm vị trí đầu cho 5, kể cả khi trả ít hơn năm kết quả. Recall@5 chia số này cho tổng số ứng viên phù hợp đã được gán nhãn của truy vấn. MRR@10 lấy trung bình nghịch đảo vị trí ứng viên phù hợp đầu tiên trong mười kết quả đầu. Nếu không có kết quả phù hợp trong mười vị trí, giá trị theo truy vấn bằng 0. NDCG sử dụng mức lợi ích $2^{y_j}-1$ tại vị trí $j$ \cite{ndcg}:
+\begin{align}
+\mathrm{DCG@}K &= \sum_{j=1}^{K}\frac{2^{y_j}-1}{\log_2(j+1)},\\
+\mathrm{NDCG@}K &= \frac{\mathrm{DCG@}K}{\mathrm{IDCG@}K}.
+\end{align}
+$\mathrm{IDCG@}K$ là DCG của thứ hạng lý tưởng trên toàn bộ nhãn của truy vấn. Với danh sách ngắn hơn $K$, các vị trí thiếu không đóng góp lợi ích. Trung bình Recall và NDCG loại 10 truy vấn không có ứng viên phù hợp do mẫu số bằng 0. Precision và MRR được tính trên 60 truy vấn. Truy vấn có ứng viên phù hợp vẫn được tính khi một phương pháp trả danh sách rỗng.
+
+\input{ui}
+\section{Kết quả và thảo luận}
+\begin{table}[!ht]
+\centering
+\caption{Kết quả theo bộ nhãn tham chiếu đã rà soát. Cỡ mẫu tính bằng số truy vấn.}
+\label{tab:kq}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Mã & P@5 & R@5 & NDCG@5 & NDCG@10 & MRR@10 \\
+\midrule
+B0 & 0,706667 & 0,973333 & 0,916106 & 0,917001 & 0,833333 \\
+B1 & 0,706667 & 0,973333 & 0,967612 & 0,968207 & 0,833333 \\
+B2 & 0,706667 & 0,973333 & 0,986947 & 0,987281 & 0,833333 \\
+B3 & 0,546667 & 0,780000 & 0,778459 & 0,778760 & 0,666667 \\
+B4 & 0,706667 & 0,973333 & \textbf{0,987565} & \textbf{0,987706} & 0,833333 \\
+\midrule
+Cỡ mẫu & 60 & 50 & 50 & 50 & 60 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Theo Bảng~\ref{tab:kq}, B4 cao hơn B0 0,071459 điểm NDCG@5 và 0,070705 điểm NDCG@10. Precision@5, Recall@5 và MRR@10 không đổi. Xu hướng này cho thấy sự khác biệt nằm ở cách sắp xếp ứng viên theo mức độ phù hợp của bộ nhãn, không phải ở việc tìm thêm ứng viên phù hợp trong năm vị trí đầu.
+
+So với B2, B4 chỉ chênh 0,000618 điểm NDCG@5. Trong 50 truy vấn được tính, B4 cao hơn ở 4, bằng ở 42 và thấp hơn ở 4. B4 thấp hơn ở bốn truy vấn Java trung cấp (P4-R038, P4-R039, P4-R044, P4-R045). Các truy vấn B4 cao hơn B2 thuộc nhóm Tiếng Anh và cơ sở dữ liệu (P4-R003, P4-R009, P4-R027, P4-R033). Đây là phân nhóm theo nội dung truy vấn, không phải kết luận rằng ngữ nghĩa luôn hiệu quả hoặc bất lợi đối với từng môn. Kết quả này không đủ để kết luận truy xuất ngữ nghĩa đem lại cải thiện rõ rệt so với khớp từ khóa chuyên môn.
+
+B4 cao hơn B3 trên cả năm chỉ số. B3 có thêm 10 truy vấn trả rỗng dù tồn tại ứng viên được gán nhãn phù hợp. Vì vậy chênh lệch này phản ánh cả độ bao phủ lẫn thứ tự xếp hạng, không thể quy toàn bộ cho bước sắp xếp.
+
+Hai lượt chạy có cùng mã băm tập ứng viên và cùng thứ hạng ở mọi truy vấn cho cả B0–B4. Thời gian phản hồi khác nhau. Kết quả của hai lượt chạy, bộ nhãn CSV, ảnh chụp tập ứng viên và phiên bản evaluator cần được lưu cùng nhau để đối chiếu. Việc chạy lại phép tính trên bộ nhãn đã lưu khác với việc yêu cầu LLM tạo lại nhãn. Việc hai thứ hạng trùng nhau là bằng chứng về tính nhất quán của thứ hạng trong thiết lập đã dùng, không phải bằng chứng rằng thứ hạng không đổi khi cập nhật hồ sơ hoặc chỉ mục.
+
+\subsection{Phân tích theo truy vấn}
+Hình~\ref{fig:paired} trình bày số truy vấn mà B4 đạt NDCG@5 cao hơn, bằng hoặc thấp hơn mỗi đối chứng. Hình này tách mức chênh lệch trung bình khỏi tần suất thay đổi ở cấp truy vấn. Chẳng hạn, B4 có NDCG@5 trung bình nhỉnh hơn B2, nhưng số truy vấn được lợi bằng số truy vấn giảm điểm. Do đó, thay đổi mức cộng điểm ngữ nghĩa chỉ để làm thứ hạng biến động nhiều hơn không có căn cứ từ thực nghiệm này.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=.117\columnwidth,y=5.8mm,font=\footnotesize]
+\definecolor{better}{HTML}{225477}
+\definecolor{equal}{HTML}{D5DBE0}
+\definecolor{worse}{HTML}{9C4937}
+\foreach \y/\base/\up/\eq/\down in {3/B0/20/28/2,2/B1/10/36/4,1/B2/4/42/4,0/B3/16/34/0}{
+ \node[anchor=east] at (-.11,\y) {\base};
+ \fill[better] (0,\y-.27) rectangle ({\up/10},\y+.27);
+ \fill[equal] ({\up/10},\y-.27) rectangle ({(\up+\eq)/10},\y+.27);
+ \fill[worse] ({(\up+\eq)/10},\y-.27) rectangle (5,\y+.27);
+ \node[white,font=\scriptsize] at ({\up/20},\y) {\up};
+ \node[font=\scriptsize] at ({(\up+\eq/2)/10},\y) {\eq};
+ \ifnum\down>0\relax
+   \node[anchor=west,font=\scriptsize,text=worse] at (5.08,\y) {\down};
+ \fi
+}
+\foreach \x in {0,...,5}{
+ \draw[black!50] (\x,-.45)--(\x,-.56);
+ \node[anchor=north,font=\scriptsize] at (\x,-.56) {\the\numexpr\x*10\relax};
+}
+\node at (2.5,-1.15) {Số truy vấn};
+\node[anchor=west,text=better] at (0,-1.8) {\rule{2mm}{2mm} Cao hơn};
+\node[anchor=west] at (1.85,-1.8) {\textcolor{equal}{\rule{2mm}{2mm}} Bằng};
+\node[anchor=west,text=worse] at (3.2,-1.8) {\rule{2mm}{2mm} Thấp hơn};
+\end{tikzpicture}
+\caption{So sánh NDCG@5 của B4 với từng đối chứng trên 50 truy vấn.}
+\label{fig:paired}
+\end{figure}
+
+Với ngưỡng nhãn từ 1 trở lên, tất cả 220 cặp không vi phạm ràng buộc trong bộ nhãn đều được xem là phù hợp. Điều này giúp giải thích vì sao Precision, Recall và MRR không phân biệt B0, B1, B2 và B4 trong tập thử: các chỉ số nhị phân không thưởng cho việc đưa nhãn 2 lên trên nhãn 1. NDCG đo được thay đổi đó. Tuy nhiên, giá trị nhị phân cao chưa chứng minh rằng hệ thống loại tốt các hồ sơ đúng điều kiện nhưng thực tế không phù hợp về chuyên môn.
+
+\input{extra}
+\section{Kết luận và hướng phát triển}
+\subsection{Kết luận}
+Nghiên cứu trình bày phương pháp gợi ý gia sư tách hai quyết định: xác định hồ sơ đáp ứng các điều kiện bắt buộc, sau đó xếp hạng những hồ sơ hợp lệ theo mức độ phù hợp với nhu cầu học. Việc tách hai bước cho phép sử dụng tín hiệu ngữ nghĩa mà không để điểm chuyên môn bù cho vi phạm lịch hoặc ngân sách bắt buộc. Trên bộ dữ liệu thử nghiệm, hệ thống không ghi nhận kết quả vi phạm các điều kiện này và trả danh sách rỗng ở cả 10 ca được thiết kế không có ứng viên (RQ1).
+
+So với tìm kiếm thông thường, phương pháp kết hợp cải thiện NDCG@5 từ 0,9161 lên 0,9876 theo bộ nhãn đã sử dụng. Tuy nhiên, khi so với chấm điểm đã có khớp từ khóa, mức cải thiện trung bình chỉ là 0,000618. Phân tích theo nhóm cho thấy cải thiện ở các truy vấn diễn đạt lại nhưng suy giảm ở nhóm dùng đúng từ khóa chuyên môn (RQ2). Do đó, kết quả ủng hộ việc khảo sát ngữ nghĩa theo dạng truy vấn, chưa đủ để kết luận tín hiệu này nên được tăng trọng số đồng loạt. Hai lượt chạy cho cùng thứ hạng ở cả năm cấu hình nhưng có thời gian phản hồi khác nhau (RQ3). Điều này xác nhận tính nhất quán của kết quả trong thiết lập thử nghiệm, không phải cam kết về độ trễ khi triển khai ở quy mô khác.
+
+\subsection{Hạn chế}
+\textit{Phạm vi dữ liệu.} Tập thử gồm 60 truy vấn tổng hợp và 21 gia sư giả danh từ dữ liệu phát triển. Các nhóm truy vấn được xây dựng để đối chiếu có kiểm soát, nhưng chưa phản ánh đầy đủ cách người dùng thật mô tả nhu cầu. Mỗi nhóm chỉ có 10 truy vấn nên mức chênh lệch quan sát được có thể nhạy với một số yêu cầu hoặc hồ sơ cụ thể.
+
+\textit{Độ tin cậy của bộ nhãn.} Tác giả kiểm tra và phê duyệt tất cả các nhãn sau bước gán nhãn sơ bộ có công cụ hỗ trợ. Bước rà soát này không phải một lượt chấm độc lập, nên chưa có số liệu đối chiếu mức độ đồng thuận giữa những người chấm. Hồ sơ mô tả rõ có thể nhận nhãn cao hơn dù năng lực dạy thực tế chưa được kiểm chứng. Ngoài ra, tất cả các cặp vượt qua bước lọc đều nhận nhãn 1 hoặc 2. Vì vậy, Precision và Recall trong tập thử chủ yếu phản ánh khả năng trả các hồ sơ hợp lệ đã được gán nhãn phù hợp, chưa cho thấy hệ thống phân biệt được hồ sơ đúng điều kiện nhưng không đáp ứng chủ đề cụ thể.
+
+\textit{Phạm vi đo lường.} Hai lượt chạy dùng cùng dữ liệu và cấu hình. Độ trễ ghi nhận không đại diện cho tải đồng thời trong môi trường triển khai. Ca kiểm thử giao diện cho thấy hệ thống hiển thị lý do gợi ý, nhưng nghiên cứu chưa đo mức độ hữu ích của các lý do đó với học viên, tỷ lệ chọn gia sư hay kết quả sau ghép nối.
+
+\subsection{Hướng phát triển}
+Trước hết, cần mở rộng tập đánh giá bằng truy vấn tự nhiên và bổ sung hồ sơ đúng môn, cấp độ nhưng thiếu năng lực ở chủ đề được yêu cầu. Hai người chấm có thể đánh giá độc lập mà không xem thứ hạng của hệ thống. Cần ghi nhận mức đồng thuận trước khi phân xử các trường hợp bất đồng và tính lại chỉ số trên bộ nhãn đã thống nhất. Cách làm này giúp kiểm tra liệu điểm cao hiện tại có còn giữ được khi bộ nhãn phân biệt rõ hơn giữa đủ điều kiện và phù hợp chuyên môn hay không.
+
+Tiếp theo, có thể đối chiếu mức cộng ngữ nghĩa cố định hiện tại với cấu hình điều chỉnh theo độ mạnh của tín hiệu từ khóa. Cấu hình điều chỉnh nên được kiểm tra trên tập truy vấn giữ riêng, báo cáo cả mức thay đổi NDCG@5 theo nhóm lẫn số kết quả vi phạm ràng buộc. Mục đích là kiểm tra liệu có thể giữ lợi ích trên truy vấn diễn đạt lại mà không làm giảm chất lượng ở những truy vấn đã nêu chính xác chủ đề hay không. Đây là giả thuyết cần kiểm chứng, chưa phải chức năng đã triển khai.
+
+Cuối cùng, đánh giá với người dùng thật nên tách hai mục tiêu: đo chất lượng gợi ý qua hành vi chọn gia sư hoặc phản hồi về lý do gợi ý, và đo hiệu năng khi chạy nhiều truy vấn đồng thời. Hai nhóm phép đo này bổ sung cho kết quả xếp hạng ngoại tuyến, không thể thay thế nhau.
+
+\section*{Thông tin tái lập}
+Thứ hạng từ \texttt{p5-run-1.json} và \texttt{p5-run-2.json} được đối chiếu theo từng truy vấn và phương pháp, rồi ghép với bộ nhãn CSV đã lưu theo cặp mã truy vấn và mã gia sư. Thứ tự lý tưởng dùng toàn bộ nhãn của từng truy vấn, không chỉ những hồ sơ được một phương pháp trả về. Hai lượt có cùng mã nhận diện tập ứng viên (\texttt{ea5060eae20f}) và mã băm thứ hạng (\texttt{234f71318e97}). Có thể tính lại chỉ số từ các tệp này mà không cần sinh nhãn mới.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\bibitem{achon} L. Achón, A. De Souza, A. Hume và L. Cernuzzi, “A diversity-aware recommendation system for tutoring,” \emph{AI Communications}, 37(4), 711--733, 2024. \href{https://doi.org/10.3233/AIC-230434}{doi:10.3233/AIC-230434}.
+\bibitem{sbert} N. Reimers và I. Gurevych, “Sentence-BERT: Sentence embeddings using Siamese BERT-networks,” \emph{Proc. EMNLP-IJCNLP}, 3982--3992, 2019. \href{https://doi.org/10.18653/v1/D19-1410}{doi:10.18653/v1/D19-1410}.
+\bibitem{rrf} G. V. Cormack, C. L. A. Clarke và S. Büttcher, “Reciprocal rank fusion outperforms Condorcet and individual rank learning methods,” \emph{Proc. ACM SIGIR}, pp. 758--759, 2009. \href{https://doi.org/10.1145/1571941.1572114}{doi:10.1145/1571941.1572114}.
+\bibitem{ndcg} K. Järvelin và J. Kekäläinen, “Cumulated gain-based evaluation of IR techniques,” \emph{ACM Transactions on Information Systems}, 20(4), 422--446, 2002. \href{https://doi.org/10.1145/582415.582418}{doi:10.1145/582415.582418}.
+\bibitem{judge} L. Zheng và cộng sự, “Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena,” 2023. \href{https://arxiv.org/abs/2306.05685}{arXiv:2306.05685}.
+\end{thebibliography}
+\endgroup
+\end{document}

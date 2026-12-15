@@ -1,0 +1,704 @@
+{
+  "schemaVersion": "p3-fix-runtime-v1",
+  "startedAt": "2026-12-05T06:06:47.030Z",
+  "baselineFile": "docs/research/p3/P3_EXTRACTION_RESULTS.json",
+  "baselineSourceSha256": "1903d08d7293c1d8e1a879c1cfb671806def6ab18d3016aaa45e2d8ef60fc5c1",
+  "sourceRevision": "a1dd25b3c9afea3dcf3aaaaf760902ee7ebf35eb4f84c1044b6c5fb6d516fef8",
+  "configuredModel": "gemini-3.5-flash-lite",
+  "queryCount": 100,
+  "selectionOrder": "TUNING then TEST, one pass each",
+  "attempts": [
+    {
+      "queryId": "P2-Q02-1",
+      "split": "TUNING",
+      "messageSha256": "2031fd994e4539ff32d921ef016d38658964f2277b154e20d10e891585e98bc4",
+      "analyze": {
+        "http": 200,
+        "durationMs": 10929,
+        "status": "NEEDS_CLARIFICATION",
+        "requirement": {
+          "subjectHint": "Toán",
+          "levelHint": "lớp 12",
+          "teachingMode": null,
+          "budget": {
+            "min": null,
+            "max": 260000,
+            "target": 260000,
+            "currency": "VND",
+            "unit": "SESSION",
+            "approximate": false
+          },
+          "preferredSchedules": [
+            {
+              "dayOfWeek": 2,
+              "startTime": "19:00",
+              "endTime": "21:00",
+              "timeOfDayHint": null
+            }
+          ],
+          "learningGoal": null,
+          "weakTopics": [
+            "hàm số",
+            "cực trị",
+            "mũ logarit"
+          ],
+          "tutorPreferences": [],
+          "locationHint": null,
+          "scheduleConstraintMode": "HARD",
+          "budgetConstraintMode": "HARD"
+        }
+      },
+      "ground": {
+        "http": 200,
+        "durationMs": 422,
+        "status": "NEEDS_CLARIFICATION",
+        "coreMatchingReady": false,
+        "requirement": {
+          "subject": {
+            "id": 5,
+            "code": "MATHEMATICS",
+            "name": "Toán",
+            "context": {
+              "programType": {
+                "id": 1,
+                "code": "ACADEMIC",
+                "name": "Học thuật / Theo cấp học"
+              },
+              "educationLevel": {
+                "id": 3,
+                "code": "HIGH_SCHOOL",
+                "name": "THPT"
+              },
+              "category": {
+                "id": 6,
+                "code": "HIGH_SCHOOL_NATURAL",
+                "name": "Khoa học tự nhiên"
+              }
+            }
+          },
+          "level": {
+            "id": 9,
+            "code": "GRADE_12",
+            "name": "Lớp 12",
+            "context": {
+              "programType": {
+                "id": 1,
+                "code": "ACADEMIC",
+                "name": "Học thuật / Theo cấp học"
+              },
+              "educationLevel": {
+                "id": 3,
+                "code": "HIGH_SCHOOL",
+                "name": "THPT"
+              },
+              "category": {
+                "id": 6,
+                "code": "HIGH_SCHOOL_NATURAL",
+                "name": "Khoa học tự nhiên"
+              }
+            }
+          },
+          "teachingMode": null,
+          "budget": {
+            "min": null,
+            "max": 260000,
+            "target": 260000,
+            "currency": "VND",
+            "unit": "SESSION",
+            "approximate": false
+          },
+          "preferredSchedules": [
+            {
+              "dayOfWeek": 2,
+              "startTime": "19:00",
+              "endTime": "21:00",
+              "timeOfDayHint": null
+            }
+          ],
+          "learningGoal": null,
+          "weakTopics": [
+            "hàm số",
+            "cực trị",
+            "mũ logarit"
+          ],
+          "tutorPreferences": [],
+          "locationHint": null,
+          "location": null,
+          "scheduleConstraintMode": "HARD",
+          "budgetConstraintMode": "HARD"
+        },
+        "clarifications": [
+          {
+            "field": "TEACHING_MODE",
+            "reason": "MISSING",
+            "blocking": true,
+            "question": "Bạn muốn học trực tuyến hay trực tiếp?",
+            "options": [
+              {
+                "value": "ONLINE",
+                "id": null,
+                "code": "ONLINE",
+                "name": "Trực tuyến",
+                "context": null
+              },
+              {
+                "value": "OFFLINE",
+                "id": null,
+                "code": "OFFLINE",
+                "name": "Trực tiếp",
+                "context": null
+              }
+            ],
+            "freeTextAllowed": false
+          }
+        ]
+      }
+    },
+    {
+      "queryId": "P2-Q02-2",
+      "split": "TUNING",
+      "messageSha256": "d86ceb3a6d5be1d4aa154573355f4230afbda84835b9769ae1c9ab63b45d0d7e",
+      "analyze": {
+        "http": 200,
+        "durationMs": 7260,
+        "status": "NEEDS_CLARIFICATION",
+        "requirement": {
+          "subjectHint": "Toán",
+          "levelHint": "lớp 12",
+          "teachingMode": null,
+          "budget": {
+            "min": null,
+            "max": null,
+            "target": 260000,
+            "currency": "VND",
+            "unit": "SESSION",
+            "approximate": true
+          },
+          "preferredSchedules": [
+            {
+              "dayOfWeek": 2,
+              "startTime": "19:00",
+              "endTime": "21:00",
+              "timeOfDayHint": null
+            }
+          ],
+          "learningGoal": null,
+          "weakTopics": [
+            "hàm số",
+            "cực trị",
+            "mũ logarit"
+          ],
+          "tutorPreferences": [
+            "ưu tiên học thứ 2 19:00-21:00"
+          ],
+          "locationHint": null,
+          "scheduleConstraintMode": "SOFT",
+          "budgetConstraintMode": "SOFT"
+        }
+      },
+      "ground": {
+        "http": 200,
+        "durationMs": 75,
+        "status": "NEEDS_CLARIFICATION",
+        "coreMatchingReady": false,
+        "requirement": {
+          "subject": {
+            "id": 5,
+            "code": "MATHEMATICS",
+            "name": "Toán",
+            "context": {
+              "programType": {
+                "id": 1,
+                "code": "ACADEMIC",
+                "name": "Học thuật / Theo cấp học"
+              },
+              "educationLevel": {
+                "id": 3,
+                "code": "HIGH_SCHOOL",
+                "name": "THPT"
+              },
+              "category": {
+                "id": 6,
+                "code": "HIGH_SCHOOL_NATURAL",
+                "name": "Khoa học tự nhiên"
+              }
+            }
+          },
+          "level": {
+            "id": 9,
+            "code": "GRADE_12",
+            "name": "Lớp 12",
+            "context": {
+              "programType": {
+                "id": 1,
+                "code": "ACADEMIC",
+                "name": "Học thuật / Theo cấp học"
+              },
+              "educationLevel": {
+                "id": 3,
+                "code": "HIGH_SCHOOL",
+                "name": "THPT"
+              },
+              "category": {
+                "id": 6,
+                "code": "HIGH_SCHOOL_NATURAL",
+                "name": "Khoa học tự nhiên"
+              }
+            }
+          },
+          "teachingMode": null,
+          "budget": {
+            "min": null,
+            "max": null,
+            "target": 260000,
+            "currency": "VND",
+            "unit": "SESSION",
+            "approximate": true
+          },
+          "preferredSchedules": [
+            {
+              "dayOfWeek": 2,
+              "startTime": "19:00",
+              "endTime": "21:00",
+              "timeOfDayHint": null
+            }
+          ],
+          "learningGoal": null,
+          "weakTopics": [
+            "hàm số",
+            "cực trị",
+            "mũ logarit"
+          ],
+          "tutorPreferences": [
+            "ưu tiên học thứ 2 19:00-21:00"
+          ],
+          "locationHint": null,
+          "location": null,
+          "scheduleConstraintMode": "SOFT",
+          "budgetConstraintMode": "SOFT"
+        },
+        "clarifications": [
+          {
+            "field": "TEACHING_MODE",
+            "reason": "MISSING",
+            "blocking": true,
+            "question": "Bạn muốn học trực tuyến hay trực tiếp?",
+            "options": [
+              {
+                "value": "ONLINE",
+                "id": null,
+                "code": "ONLINE",
+                "name": "Trực tuyến",
+                "context": null
+              },
+              {
+                "value": "OFFLINE",
+                "id": null,
+                "code": "OFFLINE",
+                "name": "Trực tiếp",
+                "context": null
+              }
+            ],
+            "freeTextAllowed": false
+          }
+        ]
+      }
+    },
+    {
+      "queryId": "P2-Q02-3",
+      "split": "TUNING",
+      "messageSha256": "972d03ed3a2de2920c2580c7c58202d80275461d0f2315864bcc6769ab8696a9",
+      "analyze": {
+        "http": 200,
+        "durationMs": 6466,
+        "status": "NEEDS_CLARIFICATION",
+        "requirement": {
+          "subjectHint": "Toán",
+          "levelHint": "lớp 12",
+          "teachingMode": null,
+          "budget": {
+            "min": null,
+            "max": null,
+            "target": 220000,
+            "currency": "VND",
+            "unit": "SESSION",
+            "approximate": true
+          },
+          "preferredSchedules": [
+            {
+              "dayOfWeek": 3,
+              "startTime": "19:00",
+              "endTime": "21:00",
+              "timeOfDayHint": null
+            }
+          ],
+          "learningGoal": null,
+          "weakTopics": [
+            "hàm số",
+            "cực trị",
+            "mũ logarit"
+          ],
+          "tutorPreferences": [],
+          "locationHint": null,
+          "scheduleConstraintMode": "HARD",
+          "budgetConstraintMode": "SOFT"
+        }
+      },
+      "ground": {
+        "http": 200,
+        "durationMs": 186,
+        "status": "NEEDS_CLARIFICATION",
+        "coreMatchingReady": false,
+        "requirement": {
+          "subject": {
+            "id": 5,
+            "code": "MATHEMATICS",
+            "name": "Toán",
+            "context": {
+              "programType": {
+                "id": 1,
+                "code": "ACADEMIC",
+                "name": "Học thuật / Theo cấp học"
+              },
+              "educationLevel": {
+                "id": 3,
+                "code": "HIGH_SCHOOL",
+                "name": "THPT"
+              },
+              "category": {
+                "id": 6,
+                "code": "HIGH_SCHOOL_NATURAL",
+                "name": "Khoa học tự nhiên"
+              }
+            }
+          },
+          "level": {
+            "id": 9,
+            "code": "GRADE_12",
+            "name": "Lớp 12",
+            "context": {
+              "programType": {
+                "id": 1,
+                "code": "ACADEMIC",
+                "name": "Học thuật / Theo cấp học"
+              },
+              "educationLevel": {
+                "id": 3,
+                "code": "HIGH_SCHOOL",
+                "name": "THPT"
+              },
+              "category": {
+                "id": 6,
+                "code": "HIGH_SCHOOL_NATURAL",
+                "name": "Khoa học tự nhiên"
+              }
+            }
+          },
+          "teachingMode": null,
+          "budget": {
+            "min": null,
+            "max": null,
+            "target": 220000,
+            "currency": "VND",
+            "unit": "SESSION",
+            "approximate": true
+          },
+          "preferredSchedules": [
+            {
+              "dayOfWeek": 3,
+              "startTime": "19:00",
+              "endTime": "21:00",
+              "timeOfDayHint": null
+            }
+          ],
+          "learningGoal": null,
+          "weakTopics": [
+            "hàm số",
+            "cực trị",
+            "mũ logarit"
+          ],
+          "tutorPreferences": [],
+          "locationHint": null,
+          "location": null,
+          "scheduleConstraintMode": "HARD",
+          "budgetConstraintMode": "SOFT"
+        },
+        "clarifications": [
+          {
+            "field": "TEACHING_MODE",
+            "reason": "MISSING",
+            "blocking": true,
+            "question": "Bạn muốn học trực tuyến hay trực tiếp?",
+            "options": [
+              {
+                "value": "ONLINE",
+                "id": null,
+                "code": "ONLINE",
+                "name": "Trực tuyến",
+                "context": null
+              },
+              {
+                "value": "OFFLINE",
+                "id": null,
+                "code": "OFFLINE",
+                "name": "Trực tiếp",
+                "context": null
+              }
+            ],
+            "freeTextAllowed": false
+          }
+        ]
+      }
+    },
+    {
+      "queryId": "P2-Q02-4",
+      "split": "TUNING",
+      "messageSha256": "28d6c3488b088ffc326532595e4ae4915c78e961b885625b829ae981a4284cb4",
+      "analyze": {
+        "http": 200,
+        "durationMs": 5711,
+        "status": "NEEDS_CLARIFICATION",
+        "requirement": {
+          "subjectHint": "Toán",
+          "levelHint": "lớp 12",
+          "teachingMode": null,
+          "budget": {
+            "min": null,
+            "max": 350000,
+            "target": 350000,
+            "currency": "VND",
+            "unit": "SESSION",
+            "approximate": false
+          },
+          "preferredSchedules": [
+            {
+              "dayOfWeek": 7,
+              "startTime": "09:00",
+              "endTime": "11:00",
+              "timeOfDayHint": null
+            }
+          ],
+          "learningGoal": "chuyên sâu",
+          "weakTopics": [
+            "hàm số",
+            "cực trị",
+            "mũ logarit"
+          ],
+          "tutorPreferences": [],
+          "locationHint": null,
+          "scheduleConstraintMode": "SOFT",
+          "budgetConstraintMode": "HARD"
+        }
+      },
+      "ground": {
+        "http": 200,
+        "durationMs": 64,
+        "status": "NEEDS_CLARIFICATION",
+        "coreMatchingReady": false,
+        "requirement": {
+          "subject": {
+            "id": 5,
+            "code": "MATHEMATICS",
+            "name": "Toán",
+            "context": {
+              "programType": {
+                "id": 1,
+                "code": "ACADEMIC",
+                "name": "Học thuật / Theo cấp học"
+              },
+              "educationLevel": {
+                "id": 3,
+                "code": "HIGH_SCHOOL",
+                "name": "THPT"
+              },
+              "category": {
+                "id": 6,
+                "code": "HIGH_SCHOOL_NATURAL",
+                "name": "Khoa học tự nhiên"
+              }
+            }
+          },
+          "level": {
+            "id": 9,
+            "code": "GRADE_12",
+            "name": "Lớp 12",
+            "context": {
+              "programType": {
+                "id": 1,
+                "code": "ACADEMIC",
+                "name": "Học thuật / Theo cấp học"
+              },
+              "educationLevel": {
+                "id": 3,
+                "code": "HIGH_SCHOOL",
+                "name": "THPT"
+              },
+              "category": {
+                "id": 6,
+                "code": "HIGH_SCHOOL_NATURAL",
+                "name": "Khoa học tự nhiên"
+              }
+            }
+          },
+          "teachingMode": null,
+          "budget": {
+            "min": null,
+            "max": 350000,
+            "target": 350000,
+            "currency": "VND",
+            "unit": "SESSION",
+            "approximate": false
+          },
+          "preferredSchedules": [
+            {
+              "dayOfWeek": 7,
+              "startTime": "09:00",
+              "endTime": "11:00",
+              "timeOfDayHint": null
+            }
+          ],
+          "learningGoal": "chuyên sâu",
+          "weakTopics": [
+            "hàm số",
+            "cực trị",
+            "mũ logarit"
+          ],
+          "tutorPreferences": [],
+          "locationHint": null,
+          "location": null,
+          "scheduleConstraintMode": "SOFT",
+          "budgetConstraintMode": "HARD"
+        },
+        "clarifications": [
+          {
+            "field": "TEACHING_MODE",
+            "reason": "MISSING",
+            "blocking": true,
+            "question": "Bạn muốn học trực tuyến hay trực tiếp?",
+            "options": [
+              {
+                "value": "ONLINE",
+                "id": null,
+                "code": "ONLINE",
+                "name": "Trực tuyến",
+                "context": null
+              },
+              {
+                "value": "OFFLINE",
+                "id": null,
+                "code": "OFFLINE",
+                "name": "Trực tiếp",
+                "context": null
+              }
+            ],
+            "freeTextAllowed": false
+          }
+        ]
+      }
+    }
+  ],
+  "unattempted": [
+    "P2-Q02-5",
+    "P2-Q03-1",
+    "P2-Q03-2",
+    "P2-Q03-3",
+    "P2-Q03-4",
+    "P2-Q03-5",
+    "P2-Q04-1",
+    "P2-Q04-2",
+    "P2-Q04-3",
+    "P2-Q04-4",
+    "P2-Q04-5",
+    "P2-Q06-1",
+    "P2-Q06-2",
+    "P2-Q06-3",
+    "P2-Q06-4",
+    "P2-Q06-5",
+    "P2-Q07-1",
+    "P2-Q07-2",
+    "P2-Q07-3",
+    "P2-Q07-4",
+    "P2-Q07-5",
+    "P2-Q08-1",
+    "P2-Q08-2",
+    "P2-Q08-3",
+    "P2-Q08-4",
+    "P2-Q08-5",
+    "P2-Q10-1",
+    "P2-Q10-2",
+    "P2-Q10-3",
+    "P2-Q10-4",
+    "P2-Q10-5",
+    "P2-Q11-1",
+    "P2-Q11-2",
+    "P2-Q11-3",
+    "P2-Q11-4",
+    "P2-Q11-5",
+    "P2-Q12-1",
+    "P2-Q12-2",
+    "P2-Q12-3",
+    "P2-Q12-4",
+    "P2-Q12-5",
+    "P2-Q14-1",
+    "P2-Q14-2",
+    "P2-Q14-3",
+    "P2-Q14-4",
+    "P2-Q14-5",
+    "P2-Q15-1",
+    "P2-Q15-2",
+    "P2-Q15-3",
+    "P2-Q15-4",
+    "P2-Q15-5",
+    "P2-Q16-1",
+    "P2-Q16-2",
+    "P2-Q16-3",
+    "P2-Q16-4",
+    "P2-Q16-5",
+    "P2-Q18-1",
+    "P2-Q18-2",
+    "P2-Q18-3",
+    "P2-Q18-4",
+    "P2-Q18-5",
+    "P2-Q19-1",
+    "P2-Q19-2",
+    "P2-Q19-3",
+    "P2-Q19-4",
+    "P2-Q19-5",
+    "P2-Q20-1",
+    "P2-Q20-2",
+    "P2-Q20-3",
+    "P2-Q20-4",
+    "P2-Q20-5",
+    "P2-Q01-1",
+    "P2-Q01-2",
+    "P2-Q01-3",
+    "P2-Q01-4",
+    "P2-Q01-5",
+    "P2-Q05-1",
+    "P2-Q05-2",
+    "P2-Q05-3",
+    "P2-Q05-4",
+    "P2-Q05-5",
+    "P2-Q09-1",
+    "P2-Q09-2",
+    "P2-Q09-3",
+    "P2-Q09-4",
+    "P2-Q09-5",
+    "P2-Q13-1",
+    "P2-Q13-2",
+    "P2-Q13-3",
+    "P2-Q13-4",
+    "P2-Q13-5",
+    "P2-Q17-1",
+    "P2-Q17-2",
+    "P2-Q17-3",
+    "P2-Q17-4",
+    "P2-Q17-5"
+  ],
+  "rawCaptureFile": "backend/ai-service/target/p3-fix-raw.jsonl",
+  "mockedApis": false,
+  "auth": {
+    "status": 200,
+    "role": "STUDENT"
+  }
+}

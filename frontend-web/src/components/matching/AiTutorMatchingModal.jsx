@@ -365,8 +365,8 @@ function TutorAiRequirementReview({ requirement, readyForMatching, error, matchi
         />
         <ConstraintModeControl
           label="Ràng buộc ngân sách"
-          value={requirement?.budgetConstraintMode || 'SOFT'}
-          disabled={!requirement?.budget}
+          value={requirement?.budget?.min == null && requirement?.budget?.max == null ? 'SOFT' : requirement?.budgetConstraintMode || 'SOFT'}
+          disabled={requirement?.budget?.min == null && requirement?.budget?.max == null}
           onChange={(mode) => setConstraintMode('budgetConstraintMode', mode)}
         />
       </div>
@@ -637,10 +637,10 @@ function modeLabel(mode) {
 
 function budgetLabel(budget) {
   if (!budget) return 'Chưa nêu ngân sách';
-  if (budget.min && budget.max && Number(budget.min) !== Number(budget.max)) return `${formatMoney(budget.min)} - ${formatMoney(budget.max)} / buổi`;
-  if (budget.target) return `${budget.approximate ? 'Khoảng ' : ''}${formatMoney(budget.target)} / buổi`;
-  if (budget.min) return `Từ ${formatMoney(budget.min)} / buổi`;
-  if (budget.max) return `Đến ${formatMoney(budget.max)} / buổi`;
+  if (budget.min != null && budget.max != null) return `${formatMoney(budget.min)} - ${formatMoney(budget.max)} / buổi`;
+  if (budget.min != null) return `Từ ${formatMoney(budget.min)} / buổi`;
+  if (budget.max != null) return `Tối đa ${formatMoney(budget.max)} / buổi`;
+  if (budget.target != null) return `Mong muốn khoảng ${formatMoney(budget.target)} / buổi`;
   return 'Chưa nêu ngân sách';
 }
 

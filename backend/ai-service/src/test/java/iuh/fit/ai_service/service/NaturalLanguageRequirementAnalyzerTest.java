@@ -54,10 +54,54 @@ class NaturalLanguageRequirementAnalyzerTest {
 
     @Test
     void missingTeachingModeNeedsClarification() {
-        var response = analyzer(completeExtraction().withTeachingMode(null)).analyze(request());
+        var response = analyzer(completeExtraction().withTeachingMode(null)).analyze(
+                new AnalyzeRequirementRequest("Em học lớp 12, mất gốc Toán và cần gia sư."));
 
         assertThat(response.status()).isEqualTo(ExtractionStatus.NEEDS_CLARIFICATION);
         assertThat(response.missingRequiredFields()).containsExactly("teachingMode");
+    }
+
+    @Test
+    void inferredTeachingModeIsDiscardedWhenStudentDidNotStateIt() {
+        var response = analyzer(completeExtraction().withTeachingMode(TeachingMode.OFFLINE))
+                .analyze(new AnalyzeRequirementRequest("Tìm gia sư Toán lớp 12 để học hình học không gian thứ 2 19:00-21:00."));
+
+        assertThat(response.requirement().teachingMode()).isNull();
+        assertThat(response.missingRequiredFields()).contains("teachingMode");
+    }
+
+    @Test
+    void explicitTeachingModeAndVietnameseSynonymsTakePrecedenceOverExtraction() {
+        for (String message : List.of("Tìm gia sư Toán lớp 12 học online.",
+                "Tìm gia sư Toán lớp 12 học qua mạng.")) {
+            assertThat(analyzer(completeExtraction().withTeachingMode(TeachingMode.OFFLINE))
+                    .analyze(new AnalyzeRequirementRequest(message)).requirement().teachingMode())
+                    .as(message).isEqualTo(TeachingMode.ONLINE);
+        }
+        for (String message : List.of("Tìm gia sư Toán lớp 12 học offline.",
+                "Tìm gia sư Toán lớp 12 học trực tiếp.",
+                "Tìm gia sư Toán lớp 12 học tại nhà.")) {
+            assertThat(analyzer(completeExtraction().withTeachingMode(TeachingMode.ONLINE))
+                    .analyze(new AnalyzeRequirementRequest(message)).requirement().teachingMode())
+                    .as(message).isEqualTo(TeachingMode.OFFLINE);
+        }
+    }
+
+    @Test
+    void explicitScheduleConstraintOverridesWrongExtractionWithoutPromotingPreferences() {
+        for (String message : List.of("Tôi chỉ học được thứ 2 19:00-21:00.",
+                "Tôi chỉ rảnh thứ 2 19:00-21:00.", "Tôi bắt buộc học thứ 2.",
+                "Tôi không thể học ngày khác ngoài thứ 2.")) {
+            assertThat(analyzer(completeExtraction().withScheduleMode(ConstraintMode.SOFT))
+                    .analyze(new AnalyzeRequirementRequest(message)).requirement().scheduleConstraintMode())
+                    .as(message).isEqualTo(ConstraintMode.HARD);
+        }
+        for (String message : List.of("Tôi ưu tiên học thứ 2.", "Tôi mong muốn học thứ 2.",
+                "Nếu được, tôi học thứ 2.", "Tôi linh hoạt lịch học.")) {
+            assertThat(analyzer(completeExtraction().withScheduleMode(ConstraintMode.HARD))
+                    .analyze(new AnalyzeRequirementRequest(message)).requirement().scheduleConstraintMode())
+                    .as(message).isEqualTo(ConstraintMode.SOFT);
+        }
     }
 
     @Test
@@ -67,7 +111,8 @@ class NaturalLanguageRequirementAnalyzerTest {
                 .withLevel(null)
                 .withTeachingMode(null);
 
-        var response = analyzer(extraction).analyze(request());
+        var response = analyzer(extraction).analyze(
+                new AnalyzeRequirementRequest("Em học lớp 12, mất gốc Toán và cần gia sư."));
 
         assertThat(response.status()).isEqualTo(ExtractionStatus.NEEDS_CLARIFICATION);
         assertThat(response.missingRequiredFields()).containsExactly("subject", "level", "teachingMode");
@@ -102,6 +147,39 @@ class NaturalLanguageRequirementAnalyzerTest {
 
         assertThat(response.requirement().budget().min()).isNull();
         assertThat(response.requirement().budget().max()).isEqualByComparingTo("300000");
+    }
+
+    @Test
+    void explicitMaximumRecoversBoundWhenGeminiReturnsOnlyTarget() {
+        var response = analyzer(completeExtraction().withBudget(new Budget(
+                null, null, BigDecimal.valueOf(260_000), "VND", "SESSION", false
+        ))).analyze(new AnalyzeRequirementRequest(
+                "Tìm gia sư Toán lớp 12 online, ngân sách tối đa 260000 đồng mỗi buổi."));
+
+        assertThat(response.requirement().budget().min()).isNull();
+        assertThat(response.requirement().budget().max()).isEqualByComparingTo("260000");
+        assertThat(response.requirement().budget().target()).isEqualByComparingTo("260000");
+    }
+
+    @Test
+    void explicitMaximumRecoversBoundWhenGeminiOmitsBudget() {
+        var response = analyzer(completeExtraction().withBudget(null)).analyze(new AnalyzeRequirementRequest(
+                "Tìm gia sư Toán lớp 12 online, ngân sách tối đa 260000 đồng mỗi buổi."));
+
+        assertThat(response.requirement().budget().min()).isNull();
+        assertThat(response.requirement().budget().max()).isEqualByComparingTo("260000");
+        assertThat(response.requirement().budget().target()).isNull();
+    }
+
+    @Test
+    void explicitMinimumDoesNotInventMaximum() {
+        var response = analyzer(completeExtraction().withBudget(new Budget(
+                null, null, BigDecimal.valueOf(200_000), "VND", "SESSION", false
+        ))).analyze(new AnalyzeRequirementRequest(
+                "Tìm gia sư Toán lớp 12 online, ngân sách ít nhất 200000 đồng mỗi buổi."));
+
+        assertThat(response.requirement().budget().min()).isEqualByComparingTo("200000");
+        assertThat(response.requirement().budget().max()).isNull();
     }
 
     @Test
@@ -374,6 +452,7 @@ class NaturalLanguageRequirementAnalyzerTest {
         private List<String> weakTopics = List.of();
         private List<String> tutorPreferences = List.of();
         private List<String> ambiguousFields = List.of();
+        private ConstraintMode scheduleMode;
 
         private TestExtraction(boolean relevant) {
             this.relevant = relevant;
@@ -424,6 +503,11 @@ class NaturalLanguageRequirementAnalyzerTest {
             return this;
         }
 
+        TestExtraction withScheduleMode(ConstraintMode scheduleMode) {
+            this.scheduleMode = scheduleMode;
+            return this;
+        }
+
         GeminiRequirementExtraction toDto() {
             return new GeminiRequirementExtraction(
                     relevant,
@@ -436,7 +520,9 @@ class NaturalLanguageRequirementAnalyzerTest {
                     weakTopics,
                     tutorPreferences,
                     null,
-                    ambiguousFields
+                    ambiguousFields,
+                    scheduleMode,
+                    null
             );
         }
     }

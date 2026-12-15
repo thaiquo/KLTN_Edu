@@ -6,6 +6,7 @@ import {
   UploadCloud, BookOpen, Loader2, Share2
 } from "lucide-react";
 import { classApi } from "../../api/classes";
+import { referenceApi } from "../../api/reference";
 import { contractsApi } from "../../api/contractsApi";
 import { terminationsApi, TerminationView } from "../../api/terminationsApi";
 import { TerminationRequestModal, TerminationAgreementTarget } from "../../components/contract/TerminationRequestModal";
@@ -53,6 +54,8 @@ interface ClassRoomItem {
   learningMode: "ONLINE" | "OFFLINE";
   meetingLink?: string;
   address?: string;
+  provinceCode?: string;
+  communeCode?: string;
   maxStudents: number;
 
   acceptedCount?: number;
@@ -112,6 +115,17 @@ export function TutorClassManagement({ onNavigate }: TutorClassManagementProps) 
   const [editDescription, setEditDescription] = useState("");
   const [editMeetingLink, setEditMeetingLink] = useState("");
   const [editAddress, setEditAddress] = useState("");
+  const [editProvinceCode, setEditProvinceCode] = useState("");
+  const [editCommuneCode, setEditCommuneCode] = useState("");
+  const [provinces, setProvinces] = useState<Array<{code: string; name: string}>>([]);
+  const [communes, setCommunes] = useState<Array<{code: string; name: string}>>([]);
+  useEffect(() => {
+    referenceApi.provinces().then((items: any) => setProvinces(Array.isArray(items) ? items : [])).catch(() => setProvinces([]));
+  }, []);
+  useEffect(() => {
+    if (!editProvinceCode) { setCommunes([]); return; }
+    referenceApi.communes(editProvinceCode).then((items: any) => setCommunes(Array.isArray(items) ? items : [])).catch(() => setCommunes([]));
+  }, [editProvinceCode]);
   const [editSyllabusMode, setEditSyllabusMode] = useState<"FORM" | "FILE" | "BOTH">("FORM");
   const [editSyllabusFileUrl, setEditSyllabusFileUrl] = useState("");
   const [editChapters, setEditChapters] = useState<ChapterItem[]>([]);
@@ -319,6 +333,8 @@ export function TutorClassManagement({ onNavigate }: TutorClassManagementProps) 
     setEditDescription(cls.description || "");
     setEditMeetingLink(cls.meetingLink || "");
     setEditAddress(cls.address || "");
+    setEditProvinceCode(cls.provinceCode || "");
+    setEditCommuneCode(cls.communeCode || "");
     setEditSyllabusMode(cls.syllabusMode || "FORM");
     setEditSyllabusFileUrl(cls.syllabusFileUrl || "");
     setEditChapters(cls.chapters && cls.chapters.length > 0 ? cls.chapters.map(ch => ({ ...ch })) : [
@@ -394,6 +410,10 @@ export function TutorClassManagement({ onNavigate }: TutorClassManagementProps) 
       feedback.warning("Mô tả chi tiết không được để trống.");
       return;
     }
+    if (detailModalClass.learningMode === "OFFLINE" && !editProvinceCode) {
+      feedback.warning("Chọn tỉnh/thành để lớp có thể được tìm đúng khu vực.");
+      return;
+    }
 
     setDetailsSubmitting(true);
     try {
@@ -401,6 +421,8 @@ export function TutorClassManagement({ onNavigate }: TutorClassManagementProps) 
         description: editDescription.trim(),
         meetingLink: editMeetingLink.trim(),
         address: editAddress.trim(),
+        provinceCode: detailModalClass.learningMode === "OFFLINE" ? editProvinceCode : null,
+        communeCode: detailModalClass.learningMode === "OFFLINE" ? (editCommuneCode || null) : null,
         syllabusMode: editSyllabusMode,
         syllabusFileUrl: editSyllabusFileUrl.trim(),
         chapters: editChapters.map((ch, i) => ({
@@ -418,6 +440,8 @@ export function TutorClassManagement({ onNavigate }: TutorClassManagementProps) 
         description: editDescription.trim(),
         meetingLink: editMeetingLink.trim(),
         address: editAddress.trim(),
+        provinceCode: detailModalClass.learningMode === "OFFLINE" ? editProvinceCode : undefined,
+        communeCode: detailModalClass.learningMode === "OFFLINE" ? editCommuneCode : undefined,
         syllabusMode: editSyllabusMode,
         syllabusFileUrl: editSyllabusFileUrl.trim(),
         chapters: editChapters.map((ch, i) => ({
@@ -1435,13 +1459,25 @@ export function TutorClassManagement({ onNavigate }: TutorClassManagementProps) 
                         className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:border-brand-primary"
                       />
                     ) : (
-                      <input
+                      <div className="space-y-2">
+                        <div className="grid gap-2 sm:grid-cols-2">
+                          <select value={editProvinceCode} onChange={(event) => { setEditProvinceCode(event.target.value); setEditCommuneCode(""); }} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs">
+                            <option value="">Chọn tỉnh/thành</option>
+                            {provinces.map((item) => <option key={item.code} value={item.code}>{item.name}</option>)}
+                          </select>
+                          <select value={editCommuneCode} onChange={(event) => setEditCommuneCode(event.target.value)} disabled={!editProvinceCode} className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs disabled:opacity-50">
+                            <option value="">Tất cả phường/xã</option>
+                            {communes.map((item) => <option key={item.code} value={item.code}>{item.name}</option>)}
+                          </select>
+                        </div>
+                        <input
                         type="text"
                         value={editAddress}
                         onChange={(e) => setEditAddress(e.target.value)}
                         placeholder="Nhập địa điểm lớp..."
                         className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:bg-white focus:outline-none focus:border-brand-primary"
                       />
+                      </div>
                     )}
                   </div>
 

@@ -33,6 +33,24 @@ class HybridClassMatchingServiceTest {
     private static final Long LEVEL_ID = 9L;
 
     @Test
+    void offlineClassesAreFilteredByGroundedProvinceAndCommune() {
+        var requirement = new GroundedClassRequirement(
+                new CatalogItem(SUBJECT_ID, "MATH", "Toan", null),
+                new CatalogItem(LEVEL_ID, "GRADE_12", "Lop 12", null),
+                TeachingMode.OFFLINE, null, List.of(), null, List.of(), List.of(),
+                "Phuong 1, TP HCM", "79", "26734");
+        var candidates = List.of(
+                publicClass(7101L, BigDecimal.valueOf(230_000), 4.8, 12L, 10L, TeachingMode.OFFLINE, "79", "26734"),
+                publicClass(7102L, BigDecimal.valueOf(230_000), 4.8, 12L, 10L, TeachingMode.OFFLINE, "79", "26735"),
+                publicClass(7103L, BigDecimal.valueOf(230_000), 4.8, 12L, 10L, TeachingMode.OFFLINE, "01", "26734"),
+                publicClass(7104L, BigDecimal.valueOf(230_000), 4.8, 12L, 10L, TeachingMode.OFFLINE, null, null));
+
+        ClassMatchingResponse response = service(candidates, null, false).match(new ClassMatchingRequest(requirement, 10));
+
+        assertThat(response.results()).extracting("classId").containsExactly(7101L);
+    }
+
+    @Test
     void semanticFailureFallsBackToStructuredV1() {
         FakeClassSemanticSearchService semantic = new FakeClassSemanticSearchService(new IllegalStateException("qdrant unavailable"));
 
@@ -177,7 +195,7 @@ class HybridClassMatchingServiceTest {
                 "On thi tot nghiep va can nam chac ham so",
                 weakTopics,
                 List.of("Lop nho"),
-                null
+                null, null, null
         ), 10);
     }
 
@@ -191,6 +209,11 @@ class HybridClassMatchingServiceTest {
     }
 
     private PublicClassSource publicClass(Long id, BigDecimal price, Double rating, Long reviewCount, Long slots) {
+        return publicClass(id, price, rating, reviewCount, slots, TeachingMode.ONLINE, null, null);
+    }
+
+    private PublicClassSource publicClass(Long id, BigDecimal price, Double rating, Long reviewCount, Long slots,
+                                          TeachingMode mode, String provinceCode, String communeCode) {
         return new PublicClassSource(
                 id,
                 16L,
@@ -201,7 +224,7 @@ class HybridClassMatchingServiceTest {
                 "Tutor " + id,
                 "Lop " + id,
                 "On thi Toan 12",
-                TeachingMode.ONLINE,
+                mode,
                 null,
                 12,
                 12L - slots,
@@ -222,7 +245,8 @@ class HybridClassMatchingServiceTest {
                 List.of(),
                 List.of("Ham so"),
                 LocalDateTime.now(),
-                LocalDateTime.now()
+                LocalDateTime.now(),
+                provinceCode, communeCode
         );
     }
 

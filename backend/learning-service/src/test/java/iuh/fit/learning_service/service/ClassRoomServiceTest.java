@@ -791,7 +791,7 @@ class ClassRoomServiceTest {
                 List.of(new ClassRoomDtos.ScheduleRequest(5, startTime, endTime)),
                 SyllabusMode.FILE,
                 "https://files.example/syllabus.pdf",
-                List.of()
+                List.of(), null, null
         );
     }
 
@@ -857,7 +857,7 @@ class ClassRoomServiceTest {
                 BigDecimal.valueOf(150_000), 1, 90, 4, DurationUnit.WEEK,
                 targetSessionTime.toLocalDate(),
                 List.of(new ClassRoomDtos.ScheduleRequest(dayOfWeek, startTime, endTime)),
-                SyllabusMode.FILE, "https://files.example/syllabus.pdf", List.of()
+                SyllabusMode.FILE, "https://files.example/syllabus.pdf", List.of(), null, null
         );
 
         iuh.fit.learning_service.exception.BadRequestException ex = org.junit.jupiter.api.Assertions.assertThrows(

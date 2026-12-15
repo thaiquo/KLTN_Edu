@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "p5-local-latency-v1",
+  "measuredAt": "2026-12-05T08:14:25.335Z",
+  "environment": "localhost development; sequential requests; excludes browser and client rendering",
+  "methods": {
+    "match": {
+      "n": 20,
+      "p50Ms": 1371.5,
+      "p95Ms": 2368.7,
+      "minMs": 944,
+      "maxMs": 2496
+    },
+    "semantic": {
+      "n": 20,
+      "p50Ms": 1273.5,
+      "p95Ms": 1891.4,
+      "minMs": 999,
+      "maxMs": 1899
+    },
+    "accountSearchV2": {
+      "n": 10,
+      "p50Ms": 103,
+      "p95Ms": 358.4,
+      "minMs": 82,
+      "maxMs": 461
+    }
+  },
+  "rawPerQuery": [
+    {
+      "queryId": "P5H-Q01-1",
+      "matchMs": 2496,
+      "semanticMs": 1760
+    },
+    {
+      "queryId": "P5H-Q01-2",
+      "matchMs": 2018,
+      "semanticMs": 1012
+    },
+    {
+      "queryId": "P5H-Q02-1",
+      "matchMs": 1410,
+      "semanticMs": 1560
+    },
+    {
+      "queryId": "P5H-Q02-2",
+      "matchMs": 1333,
+      "semanticMs": 1230
+    },
+    {
+      "queryId": "P5H-Q03-1",
+      "matchMs": 1203,
+      "semanticMs": 1371
+    },
+    {
+      "queryId": "P5H-Q03-2",
+      "matchMs": 1269,
+      "semanticMs": 1251
+    },
+    {
+      "queryId": "P5H-Q04-1",
+      "matchMs": 1055,
+      "semanticMs": 1406
+    },
+    {
+      "queryId": "P5H-Q04-2",
+      "matchMs": 2362,
+      "semanticMs": 1691
+    },
+    {
+      "queryId": "P5H-Q05-1",
+      "matchMs": 1298,
+      "semanticMs": 1891
+    },
+    {
+      "queryId": "P5H-Q05-2",
+      "matchMs": 1259,
+      "semanticMs": 1470
+    },
+    {
+      "queryId": "P5H-Q06-1",
+      "matchMs": 1563,
+      "semanticMs": 1471
+    },
+    {
+      "queryId": "P5H-Q06-2",
+      "matchMs": 1253,
+      "semanticMs": 1130
+    },
+    {
+      "queryId": "P5H-Q07-1",
+      "matchMs": 1770,
+      "semanticMs": 999
+    },
+    {
+      "queryId": "P5H-Q07-2",
+      "matchMs": 1843,
+      "semanticMs": 1899
+    },
+    {
+      "queryId": "P5H-Q08-1",
+      "matchMs": 1830,
+      "semanticMs": 1107
+    },
+    {
+      "queryId": "P5H-Q08-2",
+      "matchMs": 1023,
+      "semanticMs": 1005
+    },
+    {
+      "queryId": "P5H-Q09-1",
+      "matchMs": 1075,
+      "semanticMs": 1069
+    },
+    {
+      "queryId": "P5H-Q09-2",
+      "matchMs": 944,
+      "semanticMs": 1093
+    },
+    {
+      "queryId": "P5H-Q10-1",
+      "matchMs": 1566,
+      "semanticMs": 1296
+    },
+    {
+      "queryId": "P5H-Q10-2",
+      "matchMs": 1787,
+      "semanticMs": 1052
+    }
+  ]
+}

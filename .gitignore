@@ -31,3 +31,5 @@ Plan/*.docx
 Plan/*.ps1
 Plan/extracted_plan.txt
 frontend-web/dist/
+/frontend-web/test-results/p0-ai-matching/
+/frontend-web/test-results/p2-kltn/

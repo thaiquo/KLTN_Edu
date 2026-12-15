@@ -1,7 +1,5 @@
 package iuh.fit.ai_service.service.semantic;
 
-import iuh.fit.ai_service.service.semantic.TutorSemanticIndexDtos.HealthResponse;
-import iuh.fit.ai_service.service.semantic.TutorSemanticIndexDtos.ReadinessStatus;
 import iuh.fit.ai_service.service.semantic.TutorSemanticIndexDtos.SyncResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,10 +27,6 @@ public class TutorSemanticIndexRecoveryScheduler {
     )
     public void recoverIfNeeded() {
         try {
-            HealthResponse health = indexService.health();
-            if (health.status() == ReadinessStatus.READY && health.lastSuccessfulSyncAt() != null) {
-                return;
-            }
             SyncResult result = indexService.sync(null);
             log.info("Tutor semantic index recovery completed: indexed={}, skipped={}, failed={}",
                     result.indexed(), result.skipped(), result.failed());

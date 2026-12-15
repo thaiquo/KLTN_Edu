@@ -33,10 +33,13 @@ class ChatKnowledgeDocumentLoaderTest {
         ChatKnowledgeDocumentLoader loader = new ChatKnowledgeDocumentLoader(properties());
 
         var documents = loader.loadDocuments();
+        var editable = loader.loadEditableDocuments();
         List<KnowledgeChunk> chunks = loader.loadChunks();
 
         assertThat(documents).hasSize(1);
         assertThat(documents.getFirst().title()).isEqualTo("Tổng quan EduConnect");
+        assertThat(documents.getFirst().content()).doesNotContain("Source references");
+        assertThat(editable.getFirst().content()).contains("Source references:");
         assertThat(chunks).hasSize(1);
         assertThat(chunks.getFirst().content()).contains("EduConnect là nền tảng kết nối");
         assertThat(chunks.getFirst().content()).doesNotContain("Source references");

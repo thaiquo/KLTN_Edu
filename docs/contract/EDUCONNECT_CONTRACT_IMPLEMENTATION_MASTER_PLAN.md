@@ -174,7 +174,7 @@ Nếu cần thay một file trong danh sách trên, phải tách thành issue/ph
 > Tài liệu điều phối triển khai từ mẫu Word đến hợp đồng PDF, ký EIP-712, lưu trữ và hiển thị trên React.
 >
 > Tài liệu nguồn nghiệp vụ: thong_tin(1).md  
-> Mẫu Word: EDUCONNECT_HOP_DONG_TEMPLATE_V1.docx  
+> Mẫu Word runtime: `backend/contract-service/src/main/resources/contract-templates/EDUCONNECT_HOP_DONG_TEMPLATE_V1.docx`
 > Tiêu đề: HỢP ĐỒNG DỊCH VỤ KẾT NỐI GIA SƯ VÀ HỌC VIÊN
 
 ---

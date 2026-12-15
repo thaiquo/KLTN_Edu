@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "p3-gold-review-pending-v1",
+  "status": "BLOCKED_PENDING_100_REVIEW_DECISIONS",
+  "generalUserFeedback": "CONFIRMED_GENERAL_REVIEW_WITH_REQUESTED_CLARIFICATIONS",
+  "reviewedPerRow": 0,
+  "pendingPerRow": 100,
+  "rowsWithoutFlaggedIssue": 75,
+  "flaggedForReview": 25,
+  "goldFinalCreated": false,
+  "officialHumanValidatedMetricsCreated": false,
+  "inputSha256": {
+    "docs/research/reviewer-response-final/P3_GOLD_HUMAN_REVIEW.xlsx": "23767ed13797471ba8b1d65f67045ea8768ef7eba9a614069040254def34e1cb",
+    "docs/research/p3/P3_GOLD_REFERENCE.json": "5099f1e233526cf40d47379f50b66ccaed825e5e92f086fb7eccb03dcc0a25e8",
+    "docs/research/p2/P2_QUERIES.json": "1903d08d7293c1d8e1a879c1cfb671806def6ab18d3016aaa45e2d8ef60fc5c1",
+    "docs/research/p3/fix/P3_FIX_RUNTIME_RESULTS.json": "37804777d2ea20ae2d92d5d44958a87e043e422d336c4ca78bca84fd25f05df1",
+    "docs/research/p3/fix/P3_FIX_FIELD_METRICS.json": "32bc840961a4f0aa730e7e170dfb1d3151346def7de6f0595f30f9cb82cc76ef",
+    "docs/research/p3/fix/P3_FIX_RAW_GEMINI.json": "4543286ed2f0cf1fe4f70f89f1013c556cb747ec8f0410e4096c54a5ea33fa54",
+    "backend/learning-service/src/main/resources/db/migration/V4__teaching_catalog_reference_data.sql": "1bbf9bd04aa924359049b3d0c85028aba8f9b551290d0eab02fbed8128e0ac0a"
+  },
+  "outputSha256": {
+    "KLTN_SECTION_4_5_DRAFT.md": "6cff876e5c0c406d896c8c7cf73b76aab766edf305f722bceb4544a669851204",
+    "P3_EXPLORATORY_METRIC_TABLE.csv": "77edb848c90031e0614b86f649dab014fdc17de2445dea55e93aca9adf151194",
+    "P3_GOLD_CHANGELOG.md": "4014b9bd37dbc5d402086809bd20983896a9c7ef57c208fdfbe86e1139c45648",
+    "P3_GOLD_REVIEW_AUDIT.json": "c1c3b2354717cc36eb3480a862d3d466751726b639cf54dd64183a23820e4c5a",
+    "P3_GOLD_REVIEW_CASES.csv": "e8511d8adde730970a2a8620dd78c54d5f9857fd6a84db66bbfda7f3f4a9a5db",
+    "P3_GOLD_REVIEW_PENDING.xlsx": "2d52c850fe4ff3d9792f9333b848ae8ef91a1d8a28a7afe2e09c7d7a2d626c51",
+    "P3_GOLD_REVIEW_REPORT.md": "e192ca2cfdac88d6999cfae2029b4a817c2b722b1b1654f87e5d9dd5fb96f14a"
+  },
+  "scriptSha256": {
+    "scripts\\research\\p3-gold-review-audit.py": "77f20f18ad03c7fdd5405abe5806efe962e7fb695ccccb5c82f5ee8140029c04",
+    "scripts\\research\\p3-gold-review-workbook.mjs": "d1f29cd164874b9652ccd03a92dbd045060e221bf6bf5dfe2d74f7145d5ab41b"
+  },
+  "runtimeSourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91"
+}

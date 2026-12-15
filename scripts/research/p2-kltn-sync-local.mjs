@@ -1,0 +1,23 @@
+// Staff-only local semantic sync. Credentials supplied by environment, never emitted.
+import { writeFileSync } from 'node:fs';
+if(!process.env.P2_DEV_PASSWORD)throw Error('P2_DEV_PASSWORD required');
+const auth='http://localhost:8081';
+const csrf=await fetch(`${auth}/api/auth/csrf`);
+const xsrf=csrf.headers.get('set-cookie')?.match(/XSRF-TOKEN=([^;]+)/)?.[1];
+if(!xsrf)throw Error(`CSRF ${csrf.status}`);
+const login=await fetch(`${auth}/api/auth/login`,{method:'POST',headers:{'content-type':'application/json',cookie:`XSRF-TOKEN=${xsrf}`,'x-xsrf-token':decodeURIComponent(xsrf)},body:JSON.stringify({email:'tanthinh@gmail.com',password:process.env.P2_DEV_PASSWORD})});
+const role=(await login.json()).activeRole;
+const token=login.headers.get('set-cookie')?.match(/access_token=([^;]+)/)?.[1];
+if(login.status!==200||role!=='STAFF'||!token)throw Error(`Staff login ${login.status}/${role}`);
+const endpoint='http://localhost:8085/api/ai/semantic';
+const headers={authorization:`Bearer ${token}`,'content-type':'application/json'};
+const before=await fetch(`${endpoint}/health`,{headers}).then(r=>r.json());
+if(before.pointCount!==161)throw Error(`Expected 161 pre-sync, got ${before.pointCount}`);
+const start=Date.now();
+const response=await fetch(`${endpoint}/index/sync`,{method:'POST',headers,body:'{}'});
+const result=await response.json();
+const after=await fetch(`${endpoint}/health`,{headers}).then(r=>r.json());
+const evidence={at:new Date().toISOString(),beforePoints:before.pointCount,http:response.status,durationMs:Date.now()-start,result,afterPoints:after.pointCount};
+writeFileSync('.runtime/p2-kltn-backup/sync-evidence.json',JSON.stringify(evidence,null,2));
+console.log(JSON.stringify(evidence));
+if(response.status!==200||result.failed!==0||result.staleRemoved!==0||after.pointCount!==161)process.exitCode=1;

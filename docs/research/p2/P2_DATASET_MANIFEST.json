@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "p2-v1",
+  "createdAt": "2026-12-05T04:33:39.542Z",
+  "source": "Local Search V2 pages 0-1, PostgreSQL kltn_db and Qdrant scroll",
+  "sourceCommit": "7fb2628f8cf2f4407d0ec0744263d045cd7ff2d5",
+  "sourceFileSha256": {
+    "scripts/research/p2-tutor-spec.mjs": "7d54344b0d198783b33a8607f4c9e6a28d950c71ff31bd3502426fc2f95ce9ab",
+    "scripts/research/p2-generate-seed.mjs": "a33d6c69cacd07ebcf9fa2736445591713fc4f98146474702890f8187f1b3687",
+    "scripts/research/p2-build-dataset.mjs": "bfa4654fa85703fe0f9ea5538a0445bcca691a3a4b3e343999c12e770ed57293",
+    "backend/account-service/src/main/resources/db/dev-data/research/p2_synthetic_tutors_account.sql": "3722d073f926a6a4d25703833d208bdd52295fd21b2a056803e9334dec85236c",
+    "backend/learning-service/src/main/resources/db/dev-data/research/p2_synthetic_tutors_learning.sql": "c40361c0f304cc52141bf5c424f350ecb0556b3b987c321d42d6365cb46ada71"
+  },
+  "queryCount": 100,
+  "intentFamilyCount": 20,
+  "pairCount": 700,
+  "tutorUniverseCount": 60,
+  "tutorsInPairs": 53,
+  "candidateSnapshotSha256": "82bc964a44cc7291ada0122396aa1fd758aa97a7ba13f0a0e429230682d985c4",
+  "splitCounts": {
+    "tuningQueries": 75,
+    "testQueries": 25
+  },
+  "files": {
+    "P2_QUERIES.json": "1903d08d7293c1d8e1a879c1cfb671806def6ab18d3016aaa45e2d8ef60fc5c1",
+    "P2_CANDIDATE_SNAPSHOT.json": "8564f4df5b32e087bcaaadfb0228cfd0156f4b38558c29ca7af429aef3dcb23d",
+    "P2_ANNOTATION_A.csv": "2c20c37961c39bd246762725d7976b086ab0ddedcadadab472bb37f203dcb0e8",
+    "P2_ANNOTATION_B.csv": "2c20c37961c39bd246762725d7976b086ab0ddedcadadab472bb37f203dcb0e8",
+    "P2_ADJUDICATION.csv": "818c285d332fa3f8473936d0b37806d240913d8d4ff7f41c7c18623c7a41ae5d",
+    "P2_SPLIT_MANIFEST.json": "496ecdc232280c93c5a3784ad8e18f5b51523c3c215c57eaa989767e4261c284",
+    "P2_QDRANT_INVENTORY.json": "b32e1970a449564bd83aa62b88216840ba06576c87e0a12628befae5e8e01388"
+  },
+  "humanLabels": "PENDING"
+}
