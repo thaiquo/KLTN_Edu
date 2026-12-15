@@ -1,6 +1,5 @@
-param(
+﻿param(
     [string[]] $TemplatePaths = @(
-        "docs/contract/EDUCONNECT_HOP_DONG_TEMPLATE_V1.docx",
         "backend/contract-service/src/main/resources/contract-templates/EDUCONNECT_HOP_DONG_TEMPLATE_V1.docx"
     )
 )

@@ -23,6 +23,7 @@ public class DevelopmentDataLoader implements ApplicationRunner {
     public void run(ApplicationArguments args) {
         ResourceDatabasePopulator populator = new ResourceDatabasePopulator();
         populator.addScript(new ClassPathResource("db/dev-data/development_learning.sql"));
+        populator.addScript(new ClassPathResource("db/dev-data/development_p2_tutors.sql"));
         populator.execute(dataSource);
     }
 }

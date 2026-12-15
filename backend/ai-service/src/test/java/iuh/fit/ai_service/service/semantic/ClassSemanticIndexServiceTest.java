@@ -50,6 +50,18 @@ class ClassSemanticIndexServiceTest {
     }
 
     @Test
+    void limitedSyncDoesNotDeletePointsOutsideTheLimitedSource() {
+        FakeClassVectorStore store = new FakeClassVectorStore();
+        store.payloads.put("other-class", payload(9999L, "other-hash"));
+
+        ClassSyncResult result = service(store, List.of(publicClass("On thi Toan 12"))).sync(1);
+
+        assertThat(result.staleRemoved()).isZero();
+        assertThat(store.deleted).isEmpty();
+        assertThat(store.payloads).containsKey("other-class");
+    }
+
+    @Test
     void changedDocumentUpdatesExistingPoint() {
         FakeClassVectorStore store = new FakeClassVectorStore();
         service(store, List.of(publicClass("On thi Toan 12"))).sync(null);
@@ -143,7 +155,8 @@ class ClassSemanticIndexServiceTest {
                 List.of(new ChapterBrief(1L, "Ham so", "Khao sat ham so", 4, 1)),
                 List.of("Ham so"),
                 LocalDateTime.now(),
-                LocalDateTime.now()
+                LocalDateTime.now(),
+                null, null
         );
     }
 

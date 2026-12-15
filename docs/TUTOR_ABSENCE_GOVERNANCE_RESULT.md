@@ -37,44 +37,44 @@
 ## 2. CHI TIẾT CÁC FILE ĐÃ TẠO VÀ CHỈNH SỬA
 
 ### A. Database Migrations (Additive - Chỉ thêm mới, không xóa sửa cột cũ)
-1. [`backend/contract-service/src/main/resources/db/migration/V22__tutor_absence_governance.sql`](file:///d:/KL/khoaluan/KLTN_Edu/backend/contract-service/src/main/resources/db/migration/V22__tutor_absence_governance.sql)
+1. [`backend/contract-service/src/main/resources/db/migration/V22__tutor_absence_governance.sql`](../backend/contract-service/src/main/resources/db/migration/V22__tutor_absence_governance.sql)
    - Mở rộng bảng `termination_case` thêm các trường quản trị: `absence_governance_version`, `trigger_session_sequence`, `next_session_sequence`, `next_session_start_at`, `hold_effective_at`, `hold_command_id`, `decision_deadline`, `auto_decision_reason`.
    - Tạo bảng `tutor_absence_probation` theo dõi lớp trong thời gian thử thách (ACTIVE, PASSED, FAILED, CANCELLED).
    - Tạo bảng `class_tutor_attendance_signal` lưu chiếu tín hiệu điểm danh cấp lớp.
-2. [`backend/learning-service/src/main/resources/db/migration/V17__absence_governance_safety.sql`](file:///d:/KL/khoaluan/KLTN_Edu/backend/learning-service/src/main/resources/db/migration/V17__absence_governance_safety.sql)
+2. [`backend/learning-service/src/main/resources/db/migration/V17__absence_governance_safety.sql`](../backend/learning-service/src/main/resources/db/migration/V17__absence_governance_safety.sql)
    - Thêm cột `attendance_finalized_at` vào bảng `class_sessions`.
    - Tạo bảng `learning_termination_command_inbox` đảm bảo xử lý lệnh HOLD/RELEASE idempotent liên dịch vụ.
 
 ### B. Backend Learning-Service
-1. [`ClassSession.java`](file:///d:/KL/khoaluan/KLTN_Edu/backend/learning-service/src/main/java/iuh/fit/learning_service/entity/ClassSession.java): Mapping trường `attendanceFinalizedAt`.
-2. [`LearningTerminationCommandInbox.java`](file:///d:/KL/khoaluan/KLTN_Edu/backend/learning-service/src/main/java/iuh/fit/learning_service/entity/LearningTerminationCommandInbox.java) & [`LearningTerminationCommandInboxRepository.java`](file:///d:/KL/khoaluan/KLTN_Edu/backend/learning-service/src/main/java/iuh/fit/learning_service/repository/LearningTerminationCommandInboxRepository.java): Lưu trữ và khóa idempotency cho các lệnh đóng băng/giải phóng lớp.
-3. [`SessionSettlementDeliveryService.java`](file:///d:/KL/khoaluan/KLTN_Edu/backend/learning-service/src/main/java/iuh/fit/learning_service/service/SessionSettlementDeliveryService.java): Tính toán outcome gia sư cấp cả lớp (`TUTOR_PRESENT`, `TUTOR_ABSENT`, `INCONSISTENT`, `UNAVAILABLE`) và snapshot thông tin buổi kế tiếp `N+1`.
-4. [`ContractServiceDispatcher.java`](file:///d:/KL/khoaluan/KLTN_Edu/backend/learning-service/src/main/java/iuh/fit/learning_service/service/ContractServiceDispatcher.java): Chuyển tín hiệu điểm danh cấp lớp và payload đầy đủ sang Contract.
-5. [`LearningTerminationService.java`](file:///d:/KL/khoaluan/KLTN_Edu/backend/learning-service/src/main/java/iuh/fit/learning_service/service/LearningTerminationService.java): Kiểm tra inbox idempotent, hỗ trợ `AUTO_TUTOR_ABSENCE` và `AUTO_TUTOR_ABSENCE_RELAPSE`, chặn release quá hạn `releaseNotAfter`.
+1. [`ClassSession.java`](../backend/learning-service/src/main/java/iuh/fit/learning_service/entity/ClassSession.java): Mapping trường `attendanceFinalizedAt`.
+2. [`LearningTerminationCommandInbox.java`](../backend/learning-service/src/main/java/iuh/fit/learning_service/entity/LearningTerminationCommandInbox.java) & [`LearningTerminationCommandInboxRepository.java`](../backend/learning-service/src/main/java/iuh/fit/learning_service/repository/LearningTerminationCommandInboxRepository.java): Lưu trữ và khóa idempotency cho các lệnh đóng băng/giải phóng lớp.
+3. [`SessionSettlementDeliveryService.java`](../backend/learning-service/src/main/java/iuh/fit/learning_service/service/SessionSettlementDeliveryService.java): Tính toán outcome gia sư cấp cả lớp (`TUTOR_PRESENT`, `TUTOR_ABSENT`, `INCONSISTENT`, `UNAVAILABLE`) và snapshot thông tin buổi kế tiếp `N+1`.
+4. [`ContractServiceDispatcher.java`](../backend/learning-service/src/main/java/iuh/fit/learning_service/service/ContractServiceDispatcher.java): Chuyển tín hiệu điểm danh cấp lớp và payload đầy đủ sang Contract.
+5. [`LearningTerminationService.java`](../backend/learning-service/src/main/java/iuh/fit/learning_service/service/LearningTerminationService.java): Kiểm tra inbox idempotent, hỗ trợ `AUTO_TUTOR_ABSENCE` và `AUTO_TUTOR_ABSENCE_RELAPSE`, chặn release quá hạn `releaseNotAfter`.
    - RELEASE legacy trả cả `nextSessionSequence` và `nextSessionStart` của buổi thực tế kế tiếp sau cutoff để Contract tạo probation mà không đoán lịch.
 
 ### C. Backend Contract-Service
-1. [`TutorAbsenceGovernanceProperties.java`](file:///d:/KL/khoaluan/KLTN_Edu/backend/contract-service/src/main/java/iuh/fit/contract_service/config/TutorAbsenceGovernanceProperties.java): Quản lý mode `OFF`, `SHADOW`, `ENFORCE` và canary allowlist theo `classroomId`.
-2. [`ClassTutorAttendanceSignal.java`](file:///d:/KL/khoaluan/KLTN_Edu/backend/contract-service/src/main/java/iuh/fit/contract_service/entity/ClassTutorAttendanceSignal.java) & [`ClassTutorAttendanceSignalRepository.java`](file:///d:/KL/khoaluan/KLTN_Edu/backend/contract-service/src/main/java/iuh/fit/contract_service/repository/ClassTutorAttendanceSignalRepository.java): Entity và repository lưu tín hiệu cấp lớp.
-3. [`TutorAbsenceProbation.java`](file:///d:/KL/khoaluan/KLTN_Edu/backend/contract-service/src/main/java/iuh/fit/contract_service/entity/TutorAbsenceProbation.java) & [`TutorAbsenceProbationRepository.java`](file:///d:/KL/khoaluan/KLTN_Edu/backend/contract-service/src/main/java/iuh/fit/contract_service/repository/TutorAbsenceProbationRepository.java): Quản lý trạng thái thử thách.
-4. [`TutorAbsenceDeadlinePolicy.java`](file:///d:/KL/khoaluan/KLTN_Edu/backend/contract-service/src/main/java/iuh/fit/contract_service/service/TutorAbsenceDeadlinePolicy.java): Tính toán chuẩn 2 deadline độc lập:
+1. [`TutorAbsenceGovernanceProperties.java`](../backend/contract-service/src/main/java/iuh/fit/contract_service/config/TutorAbsenceGovernanceProperties.java): Quản lý mode `OFF`, `SHADOW`, `ENFORCE` và canary allowlist theo `classroomId`.
+2. [`ClassTutorAttendanceSignal.java`](../backend/contract-service/src/main/java/iuh/fit/contract_service/entity/ClassTutorAttendanceSignal.java) & [`ClassTutorAttendanceSignalRepository.java`](../backend/contract-service/src/main/java/iuh/fit/contract_service/repository/ClassTutorAttendanceSignalRepository.java): Entity và repository lưu tín hiệu cấp lớp.
+3. [`TutorAbsenceProbation.java`](../backend/contract-service/src/main/java/iuh/fit/contract_service/entity/TutorAbsenceProbation.java) & [`TutorAbsenceProbationRepository.java`](../backend/contract-service/src/main/java/iuh/fit/contract_service/repository/TutorAbsenceProbationRepository.java): Quản lý trạng thái thử thách.
+4. [`TutorAbsenceDeadlinePolicy.java`](../backend/contract-service/src/main/java/iuh/fit/contract_service/service/TutorAbsenceDeadlinePolicy.java): Tính toán chuẩn 2 deadline độc lập:
    - `evidenceDeadline = min(T0 + 24h, S - 12h)`
    - `decisionDeadline = S`
    - Bắt lỗi khi `S - 12h <= T0` -> `INSUFFICIENT_REVIEW_WINDOW`.
-5. [`TutorAttendanceSignalService.java`](file:///d:/KL/khoaluan/KLTN_Edu/backend/contract-service/src/main/java/iuh/fit/contract_service/service/TutorAttendanceSignalService.java): Ingestion tín hiệu idempotent và phát hiện mâu thuẫn payload.
-6. [`TerminationSignals.java`](file:///d:/KL/khoaluan/KLTN_Edu/backend/contract-service/src/main/java/iuh/fit/contract_service/service/TerminationSignals.java): Thuật toán dò 3 buổi vắng liên tiếp cấp lớp và phát hiện tái phạm (relapse) ở buổi probation $N+1$.
-7. [`TerminationService.java`](file:///d:/KL/khoaluan/KLTN_Edu/backend/contract-service/src/main/java/iuh/fit/contract_service/service/TerminationService.java):
+5. [`TutorAttendanceSignalService.java`](../backend/contract-service/src/main/java/iuh/fit/contract_service/service/TutorAttendanceSignalService.java): Ingestion tín hiệu idempotent và phát hiện mâu thuẫn payload.
+6. [`TerminationSignals.java`](../backend/contract-service/src/main/java/iuh/fit/contract_service/service/TerminationSignals.java): Thuật toán dò 3 buổi vắng liên tiếp cấp lớp và phát hiện tái phạm (relapse) ở buổi probation $N+1$.
+7. [`TerminationService.java`](../backend/contract-service/src/main/java/iuh/fit/contract_service/service/TerminationService.java):
    - Chặn nộp giải trình nếu `now >= responseDeadline`.
    - Chặn Admin `REJECT` nếu `now >= decisionDeadline`.
    - Xử lý hết hạn bằng bi-directional row lock: `NO_TUTOR_RESPONSE`, `NO_ADMIN_DECISION`, `RELEASE_TIMEOUT`, `HOLD_SYNC_TIMEOUT`.
    - Tự động sinh `TutorAbsenceProbation` khi Admin `REJECT` (cho tiếp tục).
    - Với case legacy, chỉ sinh probation từ snapshot RELEASE đầy đủ; snapshot một phần giữ case ở `RELEASE_PENDING`, còn không có buổi tương lai thì khôi phục lớp mà không tạo probation giả.
-8. [`TerminationScheduler.java`](file:///d:/KL/khoaluan/KLTN_Edu/backend/contract-service/src/main/java/iuh/fit/contract_service/service/TerminationScheduler.java): Quét định kỳ các case hết hạn response, hết hạn decision, quá hạn release hoặc quá hạn hold sync.
-9. [`ContractManagementController.java`](file:///d:/KL/khoaluan/KLTN_Edu/backend/contract-service/src/main/java/iuh/fit/contract_service/api/ContractManagementController.java): Tiếp nhận request tự động từ Learning.
+8. [`TerminationScheduler.java`](../backend/contract-service/src/main/java/iuh/fit/contract_service/service/TerminationScheduler.java): Quét định kỳ các case hết hạn response, hết hạn decision, quá hạn release hoặc quá hạn hold sync.
+9. [`ContractManagementController.java`](../backend/contract-service/src/main/java/iuh/fit/contract_service/api/ContractManagementController.java): Tiếp nhận request tự động từ Learning.
 
 ### D. Frontend-Web
-1. [`terminationsApi.ts`](file:///d:/KL/khoaluan/KLTN_Edu/frontend-web/src/api/terminationsApi.ts): Định nghĩa kiểu dữ liệu `TutorAbsenceProbation`, mở rộng các trường SLA deadline, trigger sequence, probation info.
-2. [`TerminationPanel.tsx`](file:///d:/KL/khoaluan/KLTN_Edu/frontend-web/src/components/contract/TerminationPanel.tsx):
+1. [`terminationsApi.ts`](../frontend-web/src/api/terminationsApi.ts): Định nghĩa kiểu dữ liệu `TutorAbsenceProbation`, mở rộng các trường SLA deadline, trigger sequence, probation info.
+2. [`TerminationPanel.tsx`](../frontend-web/src/components/contract/TerminationPanel.tsx):
    - Phân biệt rõ 2 mốc thời gian: Hạn gia sư giải trình và Hạn Admin ra quyết định.
    - Thêm banner cảnh báo khi lớp đang trong diện thử thách (Probation).
    - Vô hiệu hóa nút gửi của gia sư khi quá hạn giải trình; vô hiệu hóa nút cho phép tiếp tục của Admin khi quá hạn quyết định.

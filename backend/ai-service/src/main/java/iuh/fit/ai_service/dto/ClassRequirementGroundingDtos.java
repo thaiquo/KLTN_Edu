@@ -39,7 +39,9 @@ public final class ClassRequirementGroundingDtos {
             String learningGoal,
             List<String> weakTopics,
             List<String> classPreferences,
-            String locationHint
+            String locationHint,
+            String provinceCode,
+            String communeCode
     ) {
     }
 }

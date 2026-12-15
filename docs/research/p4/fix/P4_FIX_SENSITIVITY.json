@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "p4-fix-sensitivity-v1",
+  "status": "LABEL_FREE_TUNING_ONLY",
+  "configurations": {
+    "specialty0.5_lambda0": {
+      "queryCount": 75,
+      "top1ChangedVsRuntime": 2,
+      "rankOrderChangedVsRuntime": 18,
+      "meanPairwiseDiscordance": 0.04012698412698413
+    },
+    "specialty0.5_lambda1.5": {
+      "queryCount": 75,
+      "top1ChangedVsRuntime": 1,
+      "rankOrderChangedVsRuntime": 13,
+      "meanPairwiseDiscordance": 0.02152380952380952
+    },
+    "specialty0.5_lambda3": {
+      "queryCount": 75,
+      "top1ChangedVsRuntime": 1,
+      "rankOrderChangedVsRuntime": 10,
+      "meanPairwiseDiscordance": 0.023428571428571424
+    },
+    "specialty0.5_lambda4.5": {
+      "queryCount": 75,
+      "top1ChangedVsRuntime": 1,
+      "rankOrderChangedVsRuntime": 10,
+      "meanPairwiseDiscordance": 0.02253968253968254
+    },
+    "specialty0.5_lambda6": {
+      "queryCount": 75,
+      "top1ChangedVsRuntime": 3,
+      "rankOrderChangedVsRuntime": 12,
+      "meanPairwiseDiscordance": 0.051111111111111114
+    },
+    "specialty1_lambda0": {
+      "queryCount": 75,
+      "top1ChangedVsRuntime": 1,
+      "rankOrderChangedVsRuntime": 16,
+      "meanPairwiseDiscordance": 0.027999999999999994
+    },
+    "specialty1_lambda1.5": {
+      "queryCount": 75,
+      "top1ChangedVsRuntime": 0,
+      "rankOrderChangedVsRuntime": 7,
+      "meanPairwiseDiscordance": 0.01003174603174603
+    },
+    "specialty1_lambda3": {
+      "queryCount": 75,
+      "top1ChangedVsRuntime": 0,
+      "rankOrderChangedVsRuntime": 0,
+      "meanPairwiseDiscordance": 0
+    },
+    "specialty1_lambda4.5": {
+      "queryCount": 75,
+      "top1ChangedVsRuntime": 1,
+      "rankOrderChangedVsRuntime": 6,
+      "meanPairwiseDiscordance": 0.024825396825396827
+    },
+    "specialty1_lambda6": {
+      "queryCount": 75,
+      "top1ChangedVsRuntime": 2,
+      "rankOrderChangedVsRuntime": 10,
+      "meanPairwiseDiscordance": 0.042349206349206345
+    },
+    "specialty1.5_lambda0": {
+      "queryCount": 75,
+      "top1ChangedVsRuntime": 3,
+      "rankOrderChangedVsRuntime": 16,
+      "meanPairwiseDiscordance": 0.03003174603174603
+    },
+    "specialty1.5_lambda1.5": {
+      "queryCount": 75,
+      "top1ChangedVsRuntime": 2,
+      "rankOrderChangedVsRuntime": 12,
+      "meanPairwiseDiscordance": 0.016
+    },
+    "specialty1.5_lambda3": {
+      "queryCount": 75,
+      "top1ChangedVsRuntime": 3,
+      "rankOrderChangedVsRuntime": 11,
+      "meanPairwiseDiscordance": 0.030349206349206348
+    },
+    "specialty1.5_lambda4.5": {
+      "queryCount": 75,
+      "top1ChangedVsRuntime": 3,
+      "rankOrderChangedVsRuntime": 11,
+      "meanPairwiseDiscordance": 0.030793650793650797
+    },
+    "specialty1.5_lambda6": {
+      "queryCount": 75,
+      "top1ChangedVsRuntime": 3,
+      "rankOrderChangedVsRuntime": 14,
+      "meanPairwiseDiscordance": 0.04031746031746032
+    }
+  }
+}

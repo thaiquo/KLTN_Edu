@@ -40,6 +40,8 @@ AI Matching là gợi ý hỗ trợ lựa chọn. Nó không đảm bảo kết 
 
 Hệ thống vẫn phải giữ các điều kiện bắt buộc như Tutor đã được duyệt, lớp còn công khai/hợp lệ, môn và cấp độ phù hợp, lịch và ngân sách phù hợp theo dữ liệu hiện có.
 
+Với tìm kiếm trực tiếp có nêu khu vực, hệ thống chuẩn hóa địa điểm rồi lọc theo mã tỉnh/thành và có thể thêm phường/xã. Các lớp cũ chỉ có địa chỉ dạng văn bản có thể chưa xuất hiện trong kết quả lọc khu vực cho đến khi gia sư cập nhật mã vị trí của lớp. Hãy kiểm tra địa chỉ cụ thể trên thẻ lớp trước khi gửi yêu cầu tham gia.
+
 ## AI Matching khác tìm kiếm thủ công thế nào?
 
 Tìm kiếm thủ công dựa trên bộ lọc do người dùng chọn trực tiếp.
@@ -50,7 +52,7 @@ Hai luồng này độc lập. Dùng AI Matching không có nghĩa là bộ lọ
 
 ## Guest có dùng AI Matching không?
 
-Phạm vi sử dụng AI Matching của Guest phụ thuộc vào chức năng công khai được hệ thống mở tại thời điểm sử dụng. Guest có thể xem và sử dụng các chức năng AI Matching công khai nếu giao diện hiện tại cho phép.
+Guest có thể hỏi trợ lý EduConnect để nhận gợi ý gia sư hoặc lớp học công khai bằng AI Matching. Nếu thiếu môn học, trình độ hoặc hình thức học, trợ lý có thể hỏi bổ sung. Kết quả được lấy từ dịch vụ matching và dữ liệu hiện tại, không phải câu trả lời tự bịa của mô hình ngôn ngữ. Để gửi yêu cầu học, tham gia lớp hoặc xem dữ liệu cá nhân, người dùng phải đăng nhập bằng vai trò phù hợp.
 
 Các thao tác gắn với tài khoản, dữ liệu cá nhân hoặc quan hệ học tập yêu cầu đăng nhập và quyền phù hợp.
 
@@ -70,4 +72,7 @@ AI Matching không:
 - docs/BUSINESS_RULES.md
 - docs/IMPLEMENTATION_STATUS.md
 - docs/API.md
+- backend/ai-service/src/main/java/iuh/fit/ai_service/chatbot/service/ChatTutorMatchingAdapter.java
+- backend/ai-service/src/main/java/iuh/fit/ai_service/chatbot/service/ChatClassMatchingAdapter.java
+- backend/ai-service/src/main/java/iuh/fit/ai_service/chatbot/service/RoleToolAuthorizer.java
 -->

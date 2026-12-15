@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "p4-fix-runtime-assertions-v1",
+  "status": "PASS",
+  "sourceRevision": "42ba8559da084016f9e445d63df8cd5839d36aa28b31b9542253c5bb9c8957e5",
+  "uniqueQueries": 100,
+  "checkedEligibleResults": 300,
+  "positive": {
+    "tutorAlias": "P2-01",
+    "rawScore": 95.9576,
+    "previousRawScore": 94.9576,
+    "rankBoost": 2,
+    "specialtyContribution": 35.04,
+    "semanticUsed": true
+  },
+  "negative": {
+    "tutorAlias": "P2-02",
+    "rawScore": 85.2274,
+    "rankBoost": 0,
+    "semanticUsed": false,
+    "matchingReasons": [
+      "Đã được duyệt dạy Toán - Lớp 12.",
+      "Lịch rảnh trùng Thứ 2 với lịch bạn mong muốn.",
+      "Có hỗ trợ học online theo đúng hình thức bạn chọn.",
+      "Mức nhận dạy nằm trong khoảng ngân sách bạn đã nêu."
+    ],
+    "mismatchReasons": [
+      "Hồ sơ nêu hạn chế hoặc chưa đủ bằng chứng về “hình học không gian và khoảng cách đến mặt phẳng”.",
+      "Hồ sơ chưa nêu rõ “hình học không gian và khoảng cách đến mặt phẳng”."
+    ]
+  },
+  "failures": []
+}

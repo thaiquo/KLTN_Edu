@@ -10,6 +10,7 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import java.net.URI;
+import java.util.ArrayList;
 import java.util.List;
 
 @Component
@@ -35,10 +36,34 @@ public class LearningPublicClassClient {
             boolean availableOnly,
             Integer max
     ) {
+        List<PublicClassSource> all = new ArrayList<>();
+        Long afterId = null;
+        while (true) {
+            int batchSize = max == null || max <= 0 ? DEFAULT_MAX : Math.min(DEFAULT_MAX, max - all.size());
+            if (batchSize <= 0) break;
+            List<PublicClassSource> batch = fetchSemanticSourcePage(ids, subjectId, levelId,
+                    teachingMode, availableOnly, batchSize, afterId);
+            if (batch.isEmpty()) break;
+            Long lastId = batch.getLast().id();
+            if (lastId == null || (afterId != null && lastId <= afterId)) {
+                throw new IllegalStateException("Class semantic source did not advance its cursor");
+            }
+            all.addAll(batch);
+            afterId = lastId;
+            if (batch.size() < batchSize) break;
+        }
+        return List.copyOf(all);
+    }
+
+    private List<PublicClassSource> fetchSemanticSourcePage(
+            List<Long> ids, Long subjectId, Long levelId, TeachingMode teachingMode,
+            boolean availableOnly, int batchSize, Long afterId
+    ) {
         UriComponentsBuilder builder = UriComponentsBuilder.fromHttpUrl(learningServiceUrl)
                 .path("/api/public/classes/semantic-source")
                 .queryParam("availableOnly", availableOnly)
-                .queryParam("max", max == null || max <= 0 ? DEFAULT_MAX : max);
+                .queryParam("max", batchSize);
+        if (afterId != null) builder.queryParam("afterId", afterId);
         if (ids != null && !ids.isEmpty()) {
             builder.queryParam("ids", ids.toArray());
         }

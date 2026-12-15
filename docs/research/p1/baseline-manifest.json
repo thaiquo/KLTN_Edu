@@ -1,0 +1,306 @@
+{
+  "schemaVersion": "p1-baseline-manifest-v1",
+  "frozenAt": "2026-12-05T03:56:48.335Z",
+  "git": {
+    "branch": "community-moderation-fix",
+    "head": "7fb2628f8cf2f4407d0ec0744263d045cd7ff2d5",
+    "featureQuocthaiLocal": "f0b9484b919f9eac7465d47555ac82f87ce43e95",
+    "featureQuocthaiOrigin": "d1450c77efa412493766ae6d9189ff2f30041dd6",
+    "worktreeStatusExcludingP1Outputs": [
+      "M .gitignore",
+      " M backend/ai-service/src/main/java/iuh/fit/ai_service/chatbot/service/ChatTutorMatchingAdapter.java",
+      " M backend/ai-service/src/main/java/iuh/fit/ai_service/service/NaturalLanguageRequirementAnalyzer.java",
+      " M backend/ai-service/src/main/java/iuh/fit/ai_service/service/TutorMatchingService.java",
+      " M backend/ai-service/src/test/java/iuh/fit/ai_service/chatbot/service/ChatTutorMatchingAdapterTest.java",
+      " M backend/ai-service/src/test/java/iuh/fit/ai_service/service/NaturalLanguageRequirementAnalyzerTest.java",
+      " M backend/ai-service/src/test/java/iuh/fit/ai_service/service/TutorMatchingServiceTest.java",
+      " M docs/AI_MATCHING.md",
+      " M frontend-web/src/components/matching/AiTutorMatchingModal.jsx",
+      " M frontend-web/src/components/matching/aiTutorMatchingPayload.js",
+      " M frontend-web/tests/aiTutorMatchingPayload.test.js",
+      "?? docs/research/P0_AI_MATCHING_REVIEW_AUDIT.md",
+      "?? frontend-web/e2e/p0-ai-matching.spec.js",
+      "?? frontend-web/playwright.p0.config.js",
+      "?? scripts/research/p1-freeze.mjs"
+    ],
+    "note": "HEAD is not the complete worktree version; source SHA-256 values below identify local content."
+  },
+  "historical": {
+    "datasetVersion": "p4-tutor-matching-v1",
+    "snapshotVersion": "p5-db-evidence-2026-11-13",
+    "datasetHash": "110bc7c367acb0ba6a6516b1b442b457fd887117f26a4339570cdc973c09972e",
+    "candidateSnapshotHash": "ea5060eae20f86ed64cc37d732fcb6325a6999c0947dd85649b2cfb14586654e",
+    "rankingDigestRun1": "234f71318e976e5ba6cae15279f6995bd79d8d34a7697e1a3cda4b13974d8ded",
+    "rankingDigestRun2": "234f71318e976e5ba6cae15279f6995bd79d8d34a7697e1a3cda4b13974d8ded",
+    "qdrantHashP5": "b62650c0c3449476b223f8d61384631ce3f2432c0835631dce33b000608da9c7",
+    "qdrantPointCountP5": 107,
+    "counts": {
+      "allQueries": 70,
+      "rankingQueries": 60,
+      "analysisOnly": 10,
+      "packageQueries": 60,
+      "pseudonymousTutors": 21,
+      "queryTutorPairs": 300,
+      "hardViolationPairs": 80,
+      "automatedLabelRows": 300,
+      "automatedLabelDistribution": {
+        "0": 80,
+        "1": 122,
+        "2": 98
+      },
+      "rankingCasesRun1": 60,
+      "rankingCasesRun2": 60
+    },
+    "declaredFileSha256Comparison": {
+      "annotationPackage": {
+        "declared": "6bd520059336a43a53337dcdc9b76abab44f7208019adfbd97d892e05994f6a2",
+        "actualFileSha256": "697f4528275e3970daa5bc6a908d2a44584bdd9b70e2a6b909a16efc3035122d",
+        "matchesFile": false
+      },
+      "annotatorA": {
+        "declared": "8aaec32cae5584bda600dcedf63faa02ff634807763a91c49dce6892c87fc1a3",
+        "actualFileSha256": "ec3aebc1a8e13deeb81ec706f9c1a2c93d30ccb34787b7f5c45beb56354b91fe",
+        "matchesFile": false
+      },
+      "annotatorB": {
+        "declared": "200f2290ae9c8a230e831d23f2efe437a7d72957a0c4f566f03478c3ae871d3b",
+        "actualFileSha256": "7f9e066e64c7544020a324498e8b796a14e3e81bbd28346a44909e3c4500b6b5",
+        "matchesFile": false
+      },
+      "adjudication": {
+        "declared": "a17a743e55e4cc9b46c932ceb30a2fd7f771d8e7621b16dedf08bff9107cd500",
+        "actualFileSha256": "e087dbf885c39edf894e39a507e42efb8fabb26e5b0cc4c38d2540e63e28c8e6",
+        "matchesFile": false
+      }
+    },
+    "artifacts": [
+      {
+        "path": "backend/ai-service/scripts/p4/annotation-guide-p5-v1.json",
+        "bytes": 1949,
+        "sha256": "9f9c8cab0a9e63497c8bfc1520870396d6973e35245979b4a579fabdda12cb66"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/annotation-guide-p5-v2.json",
+        "bytes": 2123,
+        "sha256": "f84fa00c8c53bf959c188e29711bddf94d371897432ff4d62760b20a543849c6"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/annotation-guide-v1.json",
+        "bytes": 1331,
+        "sha256": "4801f7e25821f40456dffd18cd038dc29ef9a6b420c480f7808b2c83461445e5"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/annotation-labels-a-v1.csv",
+        "bytes": 28074,
+        "sha256": "0c5617d4c2425c99c895b3acbfc9d8b1b0b50bc2d7803cfe03dd8b2ddc34f14a"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/annotation-labels-a-v2.csv",
+        "bytes": 188605,
+        "sha256": "ec3aebc1a8e13deeb81ec706f9c1a2c93d30ccb34787b7f5c45beb56354b91fe"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/annotation-labels-adjudicated-v1.csv",
+        "bytes": 28074,
+        "sha256": "50a57379dcd302ab003e28d88909b46d2cec033228c7030025cd66d45b8585cd"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/annotation-labels-adjudicated-v2.csv",
+        "bytes": 188605,
+        "sha256": "e087dbf885c39edf894e39a507e42efb8fabb26e5b0cc4c38d2540e63e28c8e6"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/annotation-labels-b-v1.csv",
+        "bytes": 28074,
+        "sha256": "e244a7a7ebf23432fe701267578666388e8352df9583189193f5100b1009a8a2"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/annotation-labels-b-v2.csv",
+        "bytes": 188605,
+        "sha256": "7f9e066e64c7544020a324498e8b796a14e3e81bbd28346a44909e3c4500b6b5"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/annotation-labels-llm-judge-v2.csv",
+        "bytes": 259799,
+        "sha256": "97dbba8377f772ee270b4a09c6c467700da70a88f2aa14ef2ce2edcad06764ff"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/annotation-package-v1.json",
+        "bytes": 112745,
+        "sha256": "c00791acbd91cbfe4d887d97b62bf92aa6d60180e35c47ec5663ff78ecc989c4"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/annotation-package-v2.json",
+        "bytes": 485661,
+        "sha256": "697f4528275e3970daa5bc6a908d2a44584bdd9b70e2a6b909a16efc3035122d"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/candidate-snapshot.mjs",
+        "bytes": 1819,
+        "sha256": "bd0d647b0ccb1707efdf47d38956e70ff84e2fe27e505cbc2ab0bea5bd2c4213"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/candidate-snapshot.test.mjs",
+        "bytes": 2250,
+        "sha256": "1a73103720e4e629c9b935ac1b405d32e59b3681c60f4336d4917d71ebe8acd3"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/dataset-schema-v1.json",
+        "bytes": 3276,
+        "sha256": "e504416c55b432d6c9ffc72a366b9cc044c403897e24be55a8f1101e7c191bfe"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/dataset-v1.mjs",
+        "bytes": 6305,
+        "sha256": "81a268000a5d302e6eacdba85a7befcf5690538338f2fcf59d9c00399983f8e1"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/p4-analysis-probes.mjs",
+        "bytes": 2491,
+        "sha256": "480071504f2dc776c5bea7a46597c2d55709f110726d795c9e922b03a9603b16"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/p4-evaluation.mjs",
+        "bytes": 17155,
+        "sha256": "63d422416a302cff9cfe5ff55690d00684cd6edbb1a80dae190f9ca3917705db"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/p4-evaluator.mjs",
+        "bytes": 12039,
+        "sha256": "d9937fa9aa0604077a4ac52a61799a2641c5c089abc60415ef057d0ea408e473"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/p4-evaluator.test.mjs",
+        "bytes": 9911,
+        "sha256": "1bef7b85620dff1332a416555b35f4b99c643e8e7cf7e0951bb1be8aa9811801"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/p4-metrics.mjs",
+        "bytes": 3815,
+        "sha256": "0acabbd6cdedf69d20b2e37188661606a53b39ed686323a1690a63655be825ae"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/p4-metrics.test.mjs",
+        "bytes": 1334,
+        "sha256": "3ba0f4a984522285a05ac9c5602c8a8fd53439596c19daafa80a089793b0662e"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/p5-annotation-package.mjs",
+        "bytes": 15653,
+        "sha256": "c805f05cd7e5fb06923bf5ea4e4468f9d8183f9e3bf557bd95e74054e5fa051d"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/p5-annotation-validate.mjs",
+        "bytes": 4328,
+        "sha256": "f1e1e06c45aa8f3c4b974146ea53bdc8508cdd25208abce1dfd2a31c97e0a724"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/p5-runtime-candidate-verify.mjs",
+        "bytes": 1893,
+        "sha256": "ce50092a8e332ea787b309448331d2c078069272c883c105cecc7c132e336b74"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/reproducibility-manifest-p5-v2.json",
+        "bytes": 2162,
+        "sha256": "7ecc2b2df80266bf436029d5ccb54696237f14802d2f351f4fadad86b90de022"
+      },
+      {
+        "path": "backend/ai-service/scripts/p4/reproducibility-manifest-v1.json",
+        "bytes": 1988,
+        "sha256": "6019619ee08f7f107165d854d3d2f69608ae6c45c0c4fb4ee689164f81c42d2b"
+      },
+      {
+        "path": "p5-run-1.json",
+        "bytes": 75458,
+        "sha256": "32e86ca83c67d1b29b747cf439cbc186e44b93704096ade6c51843adcebace3d"
+      },
+      {
+        "path": "p5-run-2.json",
+        "bytes": 75525,
+        "sha256": "bbf2915b7aa088abcb9e8a9a167cfe5553756fb8336ea0fc55d195321e573548"
+      }
+    ]
+  },
+  "current": {
+    "qdrantInventoryPath": "docs/research/p1/qdrant-current-inventory.json",
+    "qdrantInventorySha256": "a119e0d474970444bad64145ef4aab5f7e4948c37bf445e02ffc3556b0c8b680",
+    "qdrantCanonicalPointDocumentHashSha256": "7a42dfaee85d42b7fccd1ed389dd758eb139155d57c0852882443dcdfe101c05"
+  },
+  "sourceContent": [
+    {
+      "path": "backend/ai-service/src/main/resources/application.properties",
+      "bytes": 2754,
+      "sha256": "185053da3a41c3b6d19cd701469866e88aee5ae127e3e74429ccb88a35d6ad08"
+    },
+    {
+      "path": "backend/ai-service/src/main/java/iuh/fit/ai_service/service/NaturalLanguageRequirementAnalyzer.java",
+      "bytes": 15118,
+      "sha256": "94443d48bee0119d854c199ef7847fc743e251c040a0b1c70e0c78395b048932"
+    },
+    {
+      "path": "backend/ai-service/src/main/java/iuh/fit/ai_service/service/CatalogGroundingService.java",
+      "bytes": 29068,
+      "sha256": "ff15de950a898427008029b5ca54ad549c400292026bfa5cbd9cc9cc853fdf60"
+    },
+    {
+      "path": "backend/ai-service/src/main/java/iuh/fit/ai_service/service/TutorMatchingService.java",
+      "bytes": 71295,
+      "sha256": "06c1ca660f9a574558c79b530a9beb57320f9846760815b06a9077b457fbf01b"
+    },
+    {
+      "path": "backend/ai-service/src/main/java/iuh/fit/ai_service/chatbot/service/ChatTutorMatchingAdapter.java",
+      "bytes": 23879,
+      "sha256": "b4e045e8f80d5a7dc7e9de64c65aa38c190e3b025912b50d24f622ea74daeffb"
+    },
+    {
+      "path": "backend/ai-service/src/main/java/iuh/fit/ai_service/dto/TutorMatchingDtos.java",
+      "bytes": 12523,
+      "sha256": "851a843006bf8b24d130bac5c78ce758674440a307e024686957daaf1429ede2"
+    },
+    {
+      "path": "frontend-web/src/components/matching/AiTutorMatchingModal.jsx",
+      "bytes": 32019,
+      "sha256": "974be94411a04c04238a43b7d3fe2b592326df26dfb01450ce15721e120b02ca"
+    },
+    {
+      "path": "frontend-web/src/components/matching/aiTutorMatchingPayload.js",
+      "bytes": 1373,
+      "sha256": "0fa5ae6fbe4b438406257b8a9d99049dc09e6de11dc04351cb2169755112898d"
+    },
+    {
+      "path": "frontend-web/e2e/p0-ai-matching.spec.js",
+      "bytes": 12700,
+      "sha256": "d589227f779fa81371d7e708aaafe6f052449ad0c4b693c681e77834e9997a14"
+    },
+    {
+      "path": "frontend-web/playwright.p0.config.js",
+      "bytes": 446,
+      "sha256": "e44decbe80b66e56718d3f8ab3f3c044d919e30c5c1b2e6a293ffadf6810da9b"
+    },
+    {
+      "path": "backend/ai-service/scripts/p4/dataset-v1.mjs",
+      "bytes": 6305,
+      "sha256": "81a268000a5d302e6eacdba85a7befcf5690538338f2fcf59d9c00399983f8e1"
+    },
+    {
+      "path": "backend/ai-service/scripts/p4/p4-evaluation.mjs",
+      "bytes": 17155,
+      "sha256": "63d422416a302cff9cfe5ff55690d00684cd6edbb1a80dae190f9ca3917705db"
+    },
+    {
+      "path": "backend/ai-service/scripts/p4/p4-evaluator.mjs",
+      "bytes": 12039,
+      "sha256": "d9937fa9aa0604077a4ac52a61799a2641c5c089abc60415ef057d0ea408e473"
+    },
+    {
+      "path": "backend/ai-service/scripts/p4/p4-metrics.mjs",
+      "bytes": 3815,
+      "sha256": "0acabbd6cdedf69d20b2e37188661606a53b39ed686323a1690a63655be825ae"
+    },
+    {
+      "path": "scripts/research/p1-freeze.mjs",
+      "bytes": 14798,
+      "sha256": "8aa19f5c88fe5ce6c8b6ba6ec2cae69fac3b8a34da27e97dd78d3fac5dc06943"
+    }
+  ]
+}

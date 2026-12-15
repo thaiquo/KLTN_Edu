@@ -103,6 +103,11 @@ public class ClassMatchingService {
                 || requirement.level() == null || requirement.level().id() == null || requirement.teachingMode() == null) {
             throw new IllegalArgumentException("Class matching requires grounded subjectId, levelId, and teachingMode.");
         }
+        if (requirement.teachingMode() == TeachingMode.OFFLINE
+                && requirement.locationHint() != null && !requirement.locationHint().isBlank()
+                && (requirement.provinceCode() == null || requirement.provinceCode().isBlank())) {
+            throw new IllegalArgumentException("Offline class location must be grounded before matching.");
+        }
     }
 
     private java.util.Optional<ScoredClassMatch> scoreCandidate(GroundedClassRequirement requirement, PublicClassSource source) {
@@ -152,6 +157,10 @@ public class ClassMatchingService {
                 && Objects.equals(source.registration().subjectId(), requirement.subject().id())
                 && Objects.equals(source.level().id(), requirement.level().id())
                 && source.learningMode() == requirement.teachingMode()
+                && (requirement.provinceCode() == null
+                    || requirement.provinceCode().equalsIgnoreCase(source.provinceCode()))
+                && (requirement.communeCode() == null
+                    || requirement.communeCode().equalsIgnoreCase(source.communeCode()))
                 && source.availableSlots() != null
                 && source.availableSlots() > 0
                 && scheduleCompatible(requirement.availableSchedules(), source.schedules());

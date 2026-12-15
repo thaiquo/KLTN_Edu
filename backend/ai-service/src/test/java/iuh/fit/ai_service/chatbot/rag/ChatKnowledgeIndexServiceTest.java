@@ -97,6 +97,36 @@ class ChatKnowledgeIndexServiceTest {
         assertThat(vectorStore.deletedPoints).isZero();
     }
 
+    @Test
+    void adminPublishedOverrideReplacesBundledChunksAndHideRemovesThem() {
+        KnowledgeDocument bundled = document("overview");
+        KnowledgeChunk oldChunk = chunk("overview", 0, "old");
+        stub(bundled, List.of(oldChunk));
+        AdminKnowledgeStore admin = mock(AdminKnowledgeStore.class);
+        var managed = new ChatKnowledgeIndexService(loader, vectorStore, embeddingService, properties, admin);
+        when(admin.list()).thenReturn(List.of());
+        managed.synchronizePublished();
+
+        KnowledgeDocument published = new KnowledgeDocument("overview", "Updated", "overview", "overview.md", "overview.md", "updated");
+        when(loader.cleanMarkdown("updated")).thenReturn("updated");
+        KnowledgeChunk newChunk = chunk("overview", 0, "new");
+        when(loader.chunk(published)).thenReturn(List.of(newChunk));
+        when(embeddingService.embed(newChunk.content())).thenReturn(new EmbeddingVector(List.of(0.1f, 0.2f, 0.3f)));
+        var entry = new AdminKnowledgeStore.Entry(java.util.UUID.randomUUID(), "overview", "Updated", "PUBLISHED", 1, 1,
+                "updated", java.time.OffsetDateTime.now());
+        when(admin.list()).thenReturn(List.of(entry));
+        when(admin.published()).thenReturn(List.of(published));
+        managed.synchronizePublished();
+        assertThat(vectorStore.points).hasSize(1);
+        assertThat(vectorStore.points.values().iterator().next().chunk.contentHash()).isEqualTo("new");
+
+        when(admin.list()).thenReturn(List.of(new AdminKnowledgeStore.Entry(entry.id(), "overview", "Updated", "HIDDEN", 1, 1,
+                "updated", java.time.OffsetDateTime.now())));
+        when(admin.published()).thenReturn(List.of());
+        managed.synchronizePublished();
+        assertThat(vectorStore.points).isEmpty();
+    }
+
     private void stub(KnowledgeDocument document, List<KnowledgeChunk> chunks) {
         when(loader.loadDocuments()).thenReturn(List.of(document));
         when(loader.chunk(document)).thenReturn(chunks);

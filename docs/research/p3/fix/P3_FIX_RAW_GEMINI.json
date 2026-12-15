@@ -1,0 +1,4519 @@
+{
+  "schemaVersion": "p3-fix-raw-v1",
+  "rows": [
+    {
+      "queryId": "P2-Q02-1",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:10:43.470204300Z",
+      "messageSha256": "2031fd994e4539ff32d921ef016d38658964f2277b154e20d10e891585e98bc4",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "3qoTa_2HFKmzg8UPxpTgwAw",
+      "latencyMs": 8529,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": "VND",
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "hàm số",
+          "cực trị",
+          "mũ logarit"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q02-2",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:10:56.042106900Z",
+      "messageSha256": "d86ceb3a6d5be1d4aa154573355f4230afbda84835b9769ae1c9ab63b45d0d7e",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "6qoTa4PQAbzs694PpdL8-A4",
+      "latencyMs": 7162,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "hàm số",
+          "cực trị",
+          "mũ logarit"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q02-3",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:11:07.968990700Z",
+      "messageSha256": "972d03ed3a2de2920c2580c7c58202d80275461d0f2315864bcc6769ab8696a9",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "9qoTa7OpBPz4694PprqLgQE",
+      "latencyMs": 6832,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "hàm số",
+          "cực trị",
+          "mũ logarit"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q02-4",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:11:20.529219200Z",
+      "messageSha256": "28d6c3488b088ffc326532595e4ae4915c78e961b885625b829ae981a4284cb4",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "AasTa8y_POXX3LUPqMLY4Qg",
+      "latencyMs": 7464,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 350000,
+          "target": 350000,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "chuyên sâu",
+        "weakTopics": [
+          "hàm số",
+          "cực trị",
+          "mũ logarit"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q02-5",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:11:33.274060700Z",
+      "messageSha256": "9ce5018b72d6051e3c03cfd4944ac844341b87aed084de71696e79facdb99324",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "DqsTa5XoI96kg8UPq4XGiQc",
+      "latencyMs": 7659,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "Lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 1,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "hàm số",
+          "cực trị",
+          "mũ logarit"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q03-1",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:11:44.989976Z",
+      "messageSha256": "8038115ceec6e6cc4b05ed7c21a9b171659597ba8fc163f71a9d0bc6c28dc131",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "G6sTa4bJFuK5g8UPjPT0gAc",
+      "latencyMs": 6627,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 10",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 260000,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "phương trình bậc hai",
+          "bất đẳng thức cơ bản"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q03-2",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:11:58.624066100Z",
+      "messageSha256": "56795efab6a0b5ca0f078ddfcd7047410a4d008e3f39dbc9dea0ef6268a988be",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "J6sTa-HaINKRz7sP0IvUsAw",
+      "latencyMs": 8084,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 10",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "phương trình bậc hai",
+          "bất đẳng thức cơ bản"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "SOFT",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q03-3",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:12:11.934424200Z",
+      "messageSha256": "aea86895a85c16d3ec1487d01f123712480bbf4ab891712bc9e6dfc8950395b0",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "NasTa6meNNax694PzfmSgQY",
+      "latencyMs": 7213,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 10",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "phương trình bậc hai",
+          "bất đẳng thức cơ bản"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q03-4",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:12:24.135689500Z",
+      "messageSha256": "513e964634626886560835613454c0177a619bef1c63365c846fc6a06bee521f",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "QqsTa6WsA-7uz7sPxOGY0Ac",
+      "latencyMs": 7059,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 10",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 350000,
+          "target": 350000,
+          "currency": "VND",
+          "unit": "SESSION",
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "chuyên sâu",
+        "weakTopics": [
+          "phương trình bậc hai",
+          "bất đẳng thức cơ bản"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q03-5",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:12:35.471324600Z",
+      "messageSha256": "1a2a79cac6eb761c63b0795f8886adba10879214fb79f74ef22fb9b2fa8cff25",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "TqsTa53SDIzz3LUP48GRmQ8",
+      "latencyMs": 6226,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 10",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 1,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "phương trình bậc hai",
+          "bất đẳng thức cơ bản"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q04-1",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:12:46.970332600Z",
+      "messageSha256": "796ab2cf339aedc01bb1d68379e3592365f2e0f2ad412d02da7b7dca86aea5c8",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "WasTa9yBIMi4z7sPp4iv0Qs",
+      "latencyMs": 6412,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": "VND",
+          "unit": "SESSION",
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "luyện đề thi tốt nghiệp",
+        "weakTopics": [
+          "hình học"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q04-2",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:12:58.541631600Z",
+      "messageSha256": "56d37e5c58de0f40425596f5c318a4cb1daac0eb178b5cd268388558c26cd5e8",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "ZasTa6j4AqO5694Pm-2qgQ4",
+      "latencyMs": 6493,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "luyện đề thi tốt nghiệp",
+        "weakTopics": [
+          "hình học"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "SOFT",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q04-3",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:13:09.585257300Z",
+      "messageSha256": "4207309bfc87cf70c357b89bc2448d0d082d405cddd0edca15ee669538005f78",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "cKsTa53IK7Dr4t4Pg7rW6QE",
+      "latencyMs": 5961,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "luyện đề thi tốt nghiệp",
+        "weakTopics": [
+          "hình học"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q04-4",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:13:23.291752100Z",
+      "messageSha256": "82024b520f34b7c1c4291a349d778c77681c1a0c36199ec0a53dd405555605a7",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "e6sTa5C8MKjm4t4PyuKN4Ak",
+      "latencyMs": 8444,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 350000,
+          "currency": "VND",
+          "unit": "SESSION",
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "luyện đề thi tốt nghiệp",
+        "weakTopics": [
+          "hình học"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q04-5",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:13:35.329226100Z",
+      "messageSha256": "48827395d1202938118ec5832e5a5bc0b9eeae6936e460957835ca6b6d7a82b9",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "iasTa7ybFPWB4t4P3qie4AE",
+      "latencyMs": 6969,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 1,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "luyện đề thi tốt nghiệp",
+        "weakTopics": [
+          "hình học"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q06-1",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:13:47.911304600Z",
+      "messageSha256": "50eae02fc71d0bba5db5e9f73a8443ba9ea7fb228f77b5b1f4e46912acca72f8",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "lasTa9WVH53G694P-vK1-Qg",
+      "latencyMs": 7511,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Ngữ văn",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 260000,
+          "target": 260000,
+          "currency": "VND",
+          "unit": "SESSION",
+          "approximate": null
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "viết đoạn nghị luận xã hội có phản biện"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q06-2",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:14:00.596567100Z",
+      "messageSha256": "c447489ea1c5e73e98883eca0e412adc8df14b2723579aff75192e258122a1b4",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "oasTa77tOr6x0r4PjcWfkAw",
+      "latencyMs": 7620,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Ngữ văn",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "viết đoạn nghị luận xã hội có phản biện"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q06-3",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:14:13.036818300Z",
+      "messageSha256": "90a5a735c9a0a78bd0bcb36ce1a105d6cfb1d078b03fac8c038f575a639aa4ed",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "rqsTa42AJsjlg8UPwpLa8QE",
+      "latencyMs": 7346,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Ngữ văn",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": "VND",
+          "unit": "SESSION",
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "viết đoạn nghị luận xã hội có phản biện"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q06-4",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:14:25.103724400Z",
+      "messageSha256": "2c0cc7098b5c205df2ced00326fd81ac312c4af790dc7e1a87380368427112ad",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "u6sTa-i2DvjPz7sPh9KE0Qk",
+      "latencyMs": 6991,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Ngữ văn",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 350000,
+          "currency": "VND",
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "chuyên sâu",
+        "weakTopics": [
+          "viết đoạn nghị luận xã hội có phản biện"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q06-5",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:14:37.967759200Z",
+      "messageSha256": "57c60847e67cd7582e9301f5af8376a84c1193dcd5798f8010841981f8ad12db",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "x6sTa5mHGLrUqfkPjOqj-AY",
+      "latencyMs": 7578,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Ngữ văn",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "viết đoạn nghị luận xã hội có phản biện"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q07-1",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:14:51.648724300Z",
+      "messageSha256": "eba427b99965c1fc10e48899e5d46bf974f0f33ddb9eb6094c235dd3bc17db67",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "1KsTa8azEeKM694P9amv2Q0",
+      "latencyMs": 8505,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Tiếng Anh",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "đọc hiểu văn bản dài",
+          "suy luận ngữ cảnh"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q07-2",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:15:03.675952700Z",
+      "messageSha256": "c5db359c033596055c5b2c7bf2c8042b61afb4b7e270157f2114c79ac6e19a76",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "4asTa9-nO-uIz7sP6u2Q8Q4",
+      "latencyMs": 6732,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Tiếng Anh",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "đọc hiểu văn bản dài",
+          "suy luận ngữ cảnh"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "SOFT",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q07-3",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:15:15.252943500Z",
+      "messageSha256": "c00bb74ccbbb378f20457a2ad794c24b213b7e12a9774bf80fe59525ad8568a0",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "7asTa6jBOtm4694Pj_n1mAY",
+      "latencyMs": 6219,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Tiếng Anh",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "đọc hiểu văn bản dài",
+          "suy luận ngữ cảnh"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q07-4",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:15:43.522292100Z",
+      "messageSha256": "e2df58eb1f8c46a766442ff726bcbfa3b8f9c4465a3980bfdcb33b540827acae",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "CawTa8S-PIKwg8UPsYPWiAc",
+      "latencyMs": 23188,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Tiếng Anh",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 350000,
+          "currency": null,
+          "unit": "VND_PER_SESSION",
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "học chuyên sâu",
+        "weakTopics": [
+          "đọc hiểu văn bản dài",
+          "suy luận ngữ cảnh"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q07-5",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:15:55.471506900Z",
+      "messageSha256": "d3bed8b7e481ee4ea7a77bff154147b2a98fbc6af9cb8c27ede3c5ba8749996e",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "FawTa8uXJqOaz7sPtva04QY",
+      "latencyMs": 6765,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Tiếng Anh",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 1,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "đọc hiểu văn bản dài và suy luận ngữ cảnh"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q08-1",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:16:07.349271600Z",
+      "messageSha256": "9fce984d9dccf05ad640f15a2010904e86f351f3854ea26c367f896ea14fbcce",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "IawTa97fIenxz7sPrsuIgAo",
+      "latencyMs": 6798,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Tiếng Anh",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 260000,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "sửa bản nháp viết tiếng Anh",
+          "lập luận đoạn văn"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q08-2",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:16:19.887432300Z",
+      "messageSha256": "3a45660aefd3c94260ada78c7a2498d85c5b0da3b3505b84ba080c45e042368a",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "LawTa5zvF-ixmNMPvvOFoAE",
+      "latencyMs": 7439,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Tiếng Anh",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "sửa bản nháp viết tiếng Anh",
+          "lập luận đoạn văn"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "SOFT",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q08-3",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:16:31.903422400Z",
+      "messageSha256": "2615323516380bdf9a12e781328ea4cfe88f1c254fc5a8e1657d3691fbf9fde9",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "OqwTa5S7HNei694P8a6D-Ak",
+      "latencyMs": 6587,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Tiếng Anh",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "sửa bản nháp viết tiếng Anh",
+          "lập luận đoạn văn"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q08-4",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:16:48.816092800Z",
+      "messageSha256": "2528d81c4d166621ca458c28c53740d882e47435ee15cb63b7d7c5f0329ca020",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "SqwTa87zLZ70g8UPxbTegAk",
+      "latencyMs": 7050,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Tiếng Anh",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 350000,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "học sửa bản nháp viết tiếng Anh và lập luận đoạn văn",
+        "weakTopics": [
+          "viết tiếng Anh",
+          "lập luận đoạn văn"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q08-5",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:17:01.357666600Z",
+      "messageSha256": "a318350f5466e824d205563c7cbea6ccfee153d826a35b78326eb9a5ac3702d8",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "V6wTa4SzGqufz7sPo-qjmAM",
+      "latencyMs": 7122,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Tiếng Anh",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": null
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "sửa bản nháp viết tiếng Anh",
+          "lập luận đoạn văn"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q10-1",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:17:13.638757900Z",
+      "messageSha256": "93c2f93f9b5576a1a9831ebf5cdce7293adf9cf0b45e34ab0e60dadce5292454",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "Y6wTa4qaI5Sk694PhuLz6QU",
+      "latencyMs": 7003,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Vật lý",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 260000,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "điện xoay chiều",
+          "mạch RLC qua thí nghiệm"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q10-2",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:17:31.887515Z",
+      "messageSha256": "814dcdf22a9c186c01f7aeb6cb5dcb46200274a9bfd6d474c1ae698ce53abcf9",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "dawTa47cNpr-4-EPxJC9-Ak",
+      "latencyMs": 13133,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Vật lý",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "điện xoay chiều",
+          "mạch RLC qua thí nghiệm"
+        ],
+        "tutorPreferences": [
+          "ưu tiên học thứ 2 19:00-21:00"
+        ],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "SOFT",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q10-3",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:17:44.770971600Z",
+      "messageSha256": "89c1d4d8603631b8968605894dc6ed38d7c0b6362d8aa4458032e20ef437dd88",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "gqwTa6z7FO3Oz7sP9vSaoAg",
+      "latencyMs": 7484,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Vật lý",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "điện xoay chiều",
+          "mạch RLC qua thí nghiệm"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q10-4",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:17:58.215390Z",
+      "messageSha256": "257f134ba7813d5a40fb930998efd0de3278c7db1ddbe79da95af160016bd32c",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "j6wTa4f0BqXj4t4PnaLjsAk",
+      "latencyMs": 8160,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Vật lý",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 350000,
+          "target": 350000,
+          "currency": null,
+          "unit": "VND",
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "học chuyên sâu",
+        "weakTopics": [
+          "điện xoay chiều",
+          "mạch RLC qua thí nghiệm"
+        ],
+        "tutorPreferences": [
+          "ưu tiên học thứ 7 09:00-11:00"
+        ],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q10-5",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:18:10.947406100Z",
+      "messageSha256": "3840c2aaf9d714ed17c99811317eade0e153dbed2a656ebebbdd97e281922f85",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "nKwTa-m2Fq2K694P2Jmh6AU",
+      "latencyMs": 7539,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Vật lý",
+        "levelHint": "Lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 1,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "học qua thí nghiệm",
+        "weakTopics": [
+          "điện xoay chiều",
+          "mạch RLC"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q11-1",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:18:25.324607900Z",
+      "messageSha256": "336d71ef47daa6ec8b362cd71fae37e29bc4ee2b279274e992eda57e1988d694",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "qqwTa6KtPPjx4t4P9-atkQ8",
+      "latencyMs": 7304,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Vật lý",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 260000,
+          "target": 260000,
+          "currency": null,
+          "unit": "VND_PER_SESSION",
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "dao động con lắc",
+          "bảo toàn năng lượng"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q11-2",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:18:38.704808800Z",
+      "messageSha256": "1e1531a7b0bd6e4f52bf98e165d0f10a996c1bb95286b1b53c2241e6b4a1ddff",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "t6wTa-_iH6an0r4PlqHigQk",
+      "latencyMs": 8151,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Vật lý",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "dao động con lắc",
+          "bảo toàn năng lượng"
+        ],
+        "tutorPreferences": [
+          "ưu tiên học thứ 2 19:00-21:00"
+        ],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "SOFT",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q11-3",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:24:54.732405Z",
+      "messageSha256": "12797f912b7a4975fd3e952072004c3fb7d512a2d0f69265dd01bf7f9f3c8ff1",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "Ma4Ta4fnEJSKz7sP3463yQ8",
+      "latencyMs": 6665,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Vật lý",
+        "levelHint": "Lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "dao động con lắc",
+          "bảo toàn năng lượng"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q11-4",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:25:08.225328900Z",
+      "messageSha256": "8f5b4dbd7437de3d2a654e2d1719ae83f9bc9d01f901a44ab6eb8e5b9fabc88b",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "Pq4Ta6iVB663g8UP4bGUiAc",
+      "latencyMs": 8090,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Vật lý",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 350000,
+          "target": 350000,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "dao động con lắc",
+          "bảo toàn năng lượng"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q11-5",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:25:28.129016800Z",
+      "messageSha256": "e7770c95f17e99face119c4f6206da73a447d635fb3b06141600ad8f9902a7f3",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "Uq4Ta9GLGeiI3LUPqNjK2QU",
+      "latencyMs": 14519,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Vật lý",
+        "levelHint": "Lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": null
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "dao động con lắc",
+          "bảo toàn năng lượng"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q12-1",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:25:40.652025600Z",
+      "messageSha256": "d3f119bb8617669e3d9e55c0ea42fc198c5a44b9f0f65f1dd57da74c433f63d2",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "Xq4Ta63BH_Oqg8UP4bCyCA",
+      "latencyMs": 7228,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Hóa học",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": "VND_PER_SESSION",
+          "approximate": null
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "sơ đồ phản ứng hữu cơ",
+          "chuỗi chuyển hóa"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q12-2",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:25:52.437285300Z",
+      "messageSha256": "678fcb1805eb85101ec5854c39ec87dc1afae46eb1a1b707b1d366ad22eaf9e0",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "aq4Ta87RMfGvg8UP3I_44Ac",
+      "latencyMs": 6596,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Hóa học",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": "VND",
+          "unit": "SESSION",
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "sơ đồ phản ứng hữu cơ",
+          "chuỗi chuyển hóa"
+        ],
+        "tutorPreferences": [
+          "ưu tiên học thứ 2 19:00-21:00"
+        ],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q12-3",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:26:04.243397100Z",
+      "messageSha256": "fc3f1a0e92a141f4d652a612b932d38190c35037c463887eb97f7ff60c1be5bc",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "dq4Ta7LYIsncg8UP6bSNmAg",
+      "latencyMs": 6625,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Hóa học",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "sơ đồ phản ứng hữu cơ",
+          "chuỗi chuyển hóa"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q12-4",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:26:15.241470300Z",
+      "messageSha256": "31bd3e3ffd43393d4e1ba31356eafc4dd2bb00fcd3990d4aaa1e8aa9f4d0a38f",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "gq4Ta42HEpKPz7sP9oGaiA8",
+      "latencyMs": 5876,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Hóa học",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 350000,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "chuyên sâu",
+        "weakTopics": [
+          "sơ đồ phản ứng hữu cơ",
+          "chuỗi chuyển hóa"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q12-5",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:26:26.403891Z",
+      "messageSha256": "72e4570b1ce8684ffae64fbd06c80c1f2a6009d13127a4dd56a8b0521fcd51a1",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "ja4Ta43iEdTEg8UPq8-82A0",
+      "latencyMs": 6058,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Hóa học",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "sơ đồ phản ứng hữu cơ",
+          "chuỗi chuyển hóa"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q14-1",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:26:38.690412800Z",
+      "messageSha256": "9ebf7cab4d6515e1dd5c67302bdd77f30a52a1ddfeff5ab6bd2d4f3cd43494ac",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "mK4Ta_W2LYL7694Py5PuoAY",
+      "latencyMs": 7074,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "TOEIC",
+        "levelHint": null,
+        "teachingMode": "ONLINE",
+        "budget": {
+          "min": null,
+          "max": 260000,
+          "target": 260000,
+          "currency": null,
+          "unit": "SESSION",
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "Mục tiêu 650",
+        "weakTopics": [
+          "nghe Part 2 đến Part 4",
+          "nhận diện paraphrase"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q14-2",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:26:50.722831800Z",
+      "messageSha256": "4b3d82e90531fcabec7776ea28c24d536d1c4c3da78d453fc029e10956e2372b",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "pK4Ta7aiMKP94-EP8-f72AY",
+      "latencyMs": 6912,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "TOEIC",
+        "levelHint": null,
+        "teachingMode": "ONLINE",
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "đạt 650",
+        "weakTopics": [
+          "nghe Part 2 đến Part 4",
+          "nhận diện paraphrase"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q14-3",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:27:02.556609400Z",
+      "messageSha256": "fdecb579d12ac87048d86a7b3229a3265825489c10a684f77e79f6364c4d7692",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "sK4Ta4TMK8-5694PquTYiAg",
+      "latencyMs": 6765,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "TOEIC",
+        "levelHint": null,
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "mục tiêu 650",
+        "weakTopics": [
+          "nghe Part 2 đến Part 4",
+          "nhận diện paraphrase"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q14-4",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:27:14.972794700Z",
+      "messageSha256": "b9b87188776b87ad3662980b85f0d21a7cf37c4bdab7311d3d0698c442564540",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "vK4Ta4KfIbyR694Pnp_NKA",
+      "latencyMs": 7360,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "TOEIC",
+        "levelHint": null,
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 350000,
+          "target": 350000,
+          "currency": "VND",
+          "unit": "SESSION",
+          "approximate": null
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "Đạt mục tiêu 650",
+        "weakTopics": [
+          "nghe Part 2 đến Part 4",
+          "nhận diện paraphrase"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q14-5",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:27:25.826777Z",
+      "messageSha256": "102f00ca92ec28b3d027a1431c932788597ef145a32140fa5331602f63acf770",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "yK4Ta5mdO6yy694Pt6P_kAw",
+      "latencyMs": 5796,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "TOEIC",
+        "levelHint": null,
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "mục tiêu 650",
+        "weakTopics": [
+          "nghe Part 2 đến Part 4",
+          "nhận diện paraphrase"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q15-1",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:27:37.399412500Z",
+      "messageSha256": "620b7c2f3f248561bd4572d0906920748171ab6bbcc1bb2b7c50d71053e69e28",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "064Ta4mlMpr-4-EPxJC9-Ak",
+      "latencyMs": 6503,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "TOEIC",
+        "levelHint": null,
+        "teachingMode": "OFFLINE",
+        "budget": {
+          "min": null,
+          "max": 260000,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "mục tiêu 750",
+        "weakTopics": [
+          "đọc email",
+          "thông báo Part 7"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q15-2",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:27:49.216980200Z",
+      "messageSha256": "c1a84a2ec9fd862f1bef8ab80ae60c8ee8c8550ff745f539050a45e90cdef3f7",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "364Ta-_QHJHj694Pj8G5yA0",
+      "latencyMs": 6691,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "TOEIC",
+        "levelHint": null,
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": "VND",
+          "unit": "SESSION",
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "đạt 750",
+        "weakTopics": [
+          "đọc email và thông báo Part 7"
+        ],
+        "tutorPreferences": [
+          "ưu tiên học thứ 2 19:00-21:00"
+        ],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "SOFT",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q15-3",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:27:59.761219Z",
+      "messageSha256": "998e43a7072ea067eef327e1e15081fe45425de84ebec5ae5b320a874215d9db",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "664Ta-zKE8TM694P2Yj3qA8",
+      "latencyMs": 5414,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "TOEIC",
+        "levelHint": null,
+        "teachingMode": "ONLINE",
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "đạt 750",
+        "weakTopics": [
+          "đọc email và thông báo Part 7"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q15-4",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:28:10.559149700Z",
+      "messageSha256": "44d06c186bac4d0946e2261f6b6147f16cf8c369b348a6212d1e731e7f00a44f",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "9a4Ta8fALJ-uz7sP_-yHkAg",
+      "latencyMs": 5739,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "TOEIC",
+        "levelHint": null,
+        "teachingMode": "ONLINE",
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 350000,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "Đạt mục tiêu TOEIC 750",
+        "weakTopics": [
+          "đọc email và thông báo Part 7"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q15-5",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:28:22.115380600Z",
+      "messageSha256": "6b4555a66b31208bb02477ae68ef398d10d2cdbf0d91f0b9f2de5786fe74fbdd",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "AK8Ta6-yJe-vmNMPwb6qgQ8",
+      "latencyMs": 6471,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "TOEIC",
+        "levelHint": null,
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "đạt 750",
+        "weakTopics": [
+          "đọc email",
+          "thông báo Part 7"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q16-1",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:28:33.150958100Z",
+      "messageSha256": "4158bb729c965e10fdb33d3f4bec77e5aa8c0ec50464893a4469a51278fa4967",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "DK8Ta7naBvGvg8UP3I_44Ac",
+      "latencyMs": 5970,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Java",
+        "levelHint": "Người mới",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 260000,
+          "target": 260000,
+          "currency": "VND",
+          "unit": "SESSION",
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "Học qua mini project",
+        "weakTopics": [
+          "OOP",
+          "kế thừa",
+          "interface"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q16-2",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:28:44.948820800Z",
+      "messageSha256": "801605b622502e47b5c319e9ddc582a75595a4dfd6eecea606c10974be4d3b2d",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "F68Ta6WbDYr1g8UP_MGYqQ0",
+      "latencyMs": 6655,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Java",
+        "levelHint": "người mới",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "học qua mini project",
+        "weakTopics": [
+          "OOP",
+          "kế thừa",
+          "interface"
+        ],
+        "tutorPreferences": [
+          "ưu tiên học thứ 2 19:00-21:00"
+        ],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "SOFT",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q16-3",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:28:56.983444300Z",
+      "messageSha256": "d7dec70b142192a1ba3a711b77a85fe738ffc0ab2fc81cb51648b3fb36d1d28f",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "I68Ta5fLDc-5694PquTYiAg",
+      "latencyMs": 6957,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Java",
+        "levelHint": "cho người mới",
+        "teachingMode": "ONLINE",
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "học OOP, kế thừa và interface qua mini project",
+        "weakTopics": [
+          "OOP",
+          "kế thừa",
+          "interface"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q16-4",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:29:07.347679Z",
+      "messageSha256": "1a3bb24fd121f5cfadff51b3482d837fbdbef6c2d8bfa1d55c9a5eaba04400ad",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "L68Ta6XlBLfGz7sPoaODiQg",
+      "latencyMs": 5280,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Java",
+        "levelHint": "người mới",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 350000,
+          "target": null,
+          "currency": null,
+          "unit": "VND_PER_SESSION",
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "học qua mini project",
+        "weakTopics": [
+          "OOP",
+          "kế thừa",
+          "interface"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "SOFT",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q16-5",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:29:20.369808100Z",
+      "messageSha256": "4eb875fe29c55b2a131aed70b03be75d065da5c2ef9835ab373009f3fdedf671",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "Oa8Ta6vAH7zs694PpdL8-A4",
+      "latencyMs": 7834,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Java",
+        "levelHint": "người mới",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 1,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "học qua mini project",
+        "weakTopics": [
+          "OOP",
+          "kế thừa",
+          "interface"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q18-1",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:29:31.510682300Z",
+      "messageSha256": "b534139238f60548ac94296ad75167a497205f4b4394c6a9b4498ff46ad76b3c",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "Rq8Ta6u3H6O1g8UPwdmrkQ0",
+      "latencyMs": 6078,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Python",
+        "levelHint": "trung cấp",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 260000,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "pandas làm sạch dữ liệu và biểu đồ"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q18-2",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:29:43.873390800Z",
+      "messageSha256": "c9876697658febd080f52dad2d522b520307e04120a3e3d7713f94c8e7957b1a",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "Ua8Ta6OEIKmzg8UPxpTgwAw",
+      "latencyMs": 7290,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Python",
+        "levelHint": "trung cấp",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "pandas làm sạch dữ liệu",
+          "biểu đồ"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "SOFT",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q18-3",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:29:54.909409200Z",
+      "messageSha256": "d8f75a7d67f41f1629dbc2370a9e2492f78e490dccfffa10024bbec83e53dc5c",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "Xa8Ta9PDNf-N4t4P1MOVwAY",
+      "latencyMs": 5976,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Python",
+        "levelHint": "trung cấp",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "pandas làm sạch dữ liệu và biểu đồ"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q18-4",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:30:06.006165300Z",
+      "messageSha256": "0bac4a78075dda2693d929400c5bf5e4c64e4ae005b08f99be4a1337d8c5de14",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "aK8Ta7nkNqTr3LUP5Orw0QY",
+      "latencyMs": 6045,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Python",
+        "levelHint": "trung cấp",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 350000,
+          "target": 350000,
+          "currency": null,
+          "unit": "VND",
+          "approximate": null
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "hỗ trợ chuyên sâu về Python trung cấp",
+        "weakTopics": [
+          "pandas làm sạch dữ liệu và biểu đồ"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q18-5",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:30:17.435132300Z",
+      "messageSha256": "d5473435dcd4673a22205fa51929508bff3a6475a3dbf198c7c1cf63ed848289",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "dK8Ta5CzB8buz7sP6L-yqQI",
+      "latencyMs": 6326,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Python",
+        "levelHint": "trung cấp",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "pandas làm sạch dữ liệu và biểu đồ"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q19-1",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:30:28.418060100Z",
+      "messageSha256": "a3dd711e1307a6e268f4b6e1e4713e535d8027ef2b4af6b7ff0f212646d5fae2",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "f68Ta7-QHaqp3LUP2bzw0Ag",
+      "latencyMs": 5881,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Spring Boot",
+        "levelHint": null,
+        "teachingMode": "ONLINE",
+        "budget": {
+          "min": null,
+          "max": 260000,
+          "target": 260000,
+          "currency": "VND",
+          "unit": "SESSION",
+          "approximate": null
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "làm dự án",
+        "weakTopics": [
+          "JWT cookie",
+          "CSRF",
+          "RBAC"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q19-2",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:30:38.866903400Z",
+      "messageSha256": "67a6fdae609e3c02ea5132bce9145752610f85f6fb5eac8e0f0e8cde8f31e538",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "iq8Ta-TiIv-N4t4P1MOVwAY",
+      "latencyMs": 5211,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Spring Boot",
+        "levelHint": null,
+        "teachingMode": "ONLINE",
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "làm dự án để học",
+        "weakTopics": [
+          "JWT cookie",
+          "CSRF",
+          "RBAC"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q19-3",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:30:50.619410Z",
+      "messageSha256": "f4cfcaa8decba0dbcc4ca729ced4c29b8ba4225fd028e4dd54efa9bf3ae62349",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "la8Ta7rmBIqkqfkPiIKU6Qo",
+      "latencyMs": 6640,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Spring Boot",
+        "levelHint": null,
+        "teachingMode": "ONLINE",
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": null,
+          "unit": "SESSION",
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "làm dự án để học JWT cookie, CSRF và RBAC cho Spring Boot API",
+        "weakTopics": [
+          "JWT cookie",
+          "CSRF",
+          "RBAC"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q19-4",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:31:01.606774100Z",
+      "messageSha256": "df0e3742dc6379df7b87d655490ce22e42176b3d29bab16e876bafc0929e026b",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "oK8Ta4jbKL3Xz7sP1Ne7gAI",
+      "latencyMs": 5886,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Spring Boot",
+        "levelHint": null,
+        "teachingMode": "ONLINE",
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 350000,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "Làm dự án chuyên sâu để học JWT cookie, CSRF và RBAC cho Spring Boot API",
+        "weakTopics": [
+          "JWT cookie",
+          "CSRF",
+          "RBAC"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q19-5",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:31:14.076408700Z",
+      "messageSha256": "0819881e21f9740908a2aa27c10636042914566bb08c9a804e742803c1802f75",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "q68Ta-KaKqOaz7sPtva04QY",
+      "latencyMs": 7396,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Spring Boot",
+        "levelHint": null,
+        "teachingMode": "ONLINE",
+        "budget": {
+          "min": null,
+          "max": 1,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "làm dự án để học JWT cookie, CSRF và RBAC cho Spring Boot API",
+        "weakTopics": [
+          "JWT cookie",
+          "CSRF",
+          "RBAC cho Spring Boot API"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q20-1",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:31:31.501419200Z",
+      "messageSha256": "bb7a3c73b46ef974ffb9f2fe09c56dbb07be61e93b9f0d7d056832af8dc4bf9b",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "va8Ta5LjOsT23LUPjcaNqQI",
+      "latencyMs": 12350,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Cơ sở dữ liệu",
+        "levelHint": "năm 3",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": "VND_PER_SESSION",
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "chuẩn hóa 3NF",
+          "khóa ngoại",
+          "execution plan SQL"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q20-2",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:31:42.004825800Z",
+      "messageSha256": "70c637a1f4fb095372ef3a84f0fbc8d670af183c42091d31f86b25798ef00353",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "ya8Ta9nPJa23g8UPuI-g8Ag",
+      "latencyMs": 5369,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Cơ sở dữ liệu",
+        "levelHint": "năm 3",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "chuẩn hóa 3NF",
+          "khóa ngoại",
+          "execution plan SQL"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q20-3",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:31:53.663165Z",
+      "messageSha256": "6ff65c0c30734e12534cb52e78989bcb561de176050850375cb75823da28e04c",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "1K8Ta9eyLK23g8UPuI-g8Ag",
+      "latencyMs": 5861,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Cơ sở dữ liệu",
+        "levelHint": "năm 3",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": "VND",
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "chuẩn hóa 3NF",
+          "khóa ngoại",
+          "execution plan SQL"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q20-4",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:32:05.021693Z",
+      "messageSha256": "5e98d61a9a2785c630e8efc8bd7425596fa1d95c44d07ffb5645cbb96d33df02",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "368Ta5CwK5Sk694PhuLz6QU",
+      "latencyMs": 6244,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Cơ sở dữ liệu",
+        "levelHint": "năm 3",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 350000,
+          "target": 350000,
+          "currency": "VND",
+          "unit": "SESSION",
+          "approximate": null
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "học chuẩn hóa 3NF, khóa ngoại và execution plan SQL",
+        "weakTopics": [
+          "chuẩn hóa 3NF",
+          "khóa ngoại",
+          "execution plan SQL"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q20-5",
+      "split": "TUNING",
+      "capturedAt": "2026-12-05T06:32:17.148819Z",
+      "messageSha256": "8a3013eac7b24080278494c59086b8490da8706a36ef36fa9e8f5d4ab5f75212",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "668Ta8n1E6P94-EP8-f72AY",
+      "latencyMs": 6899,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Cơ sở dữ liệu",
+        "levelHint": "năm 3",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 1,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "chuẩn hóa 3NF",
+          "khóa ngoại",
+          "execution plan SQL"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q01-1",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:32:37.425808900Z",
+      "messageSha256": "1c30caf6308471d427cb4694ec27b7071b6b44cf556bfadf0d24ef8dc2295d5f",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "_q8Ta5bQK57Cg8UP3N3LiQg",
+      "latencyMs": 15148,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "hình học không gian",
+          "khoảng cách đến mặt phẳng"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q01-2",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:32:47.939117300Z",
+      "messageSha256": "48528d8769cd756065073be421ae96a2935d0ad4a8b59e2db99cbc3742fd90fe",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "C7ATa9q7K_ilg8UP8suX6Q8",
+      "latencyMs": 5355,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "hình học không gian",
+          "khoảng cách đến mặt phẳng"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "SOFT",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q01-3",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:32:58.254694700Z",
+      "messageSha256": "f8e30c601fb5608cb853c94d58cebd17c997d428bba6b39c3a7868b53ac19893",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "FrATa9eWBdXC694P9I_7oAE",
+      "latencyMs": 5096,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": "VND",
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "hình học không gian",
+          "khoảng cách đến mặt phẳng"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q01-4",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:33:08.305363900Z",
+      "messageSha256": "c17b7b10335825e8c96433912ea6107638a1f8fc8f8d6cc9872390864c764245",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "ILATa4PREvXyz7sPy7iw6Ak",
+      "latencyMs": 4972,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 350000,
+          "currency": "VND",
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "hình học không gian",
+          "khoảng cách đến mặt phẳng"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q01-5",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:33:20.653892300Z",
+      "messageSha256": "8a3816cdf48d7191ea29eadc412fd4c36ea5f10c59cb2b1f78dce2ce8db24fee",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "KrATa4OmGtTEg8UPq8-82A0",
+      "latencyMs": 7274,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Toán",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 1,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "hình học không gian",
+          "khoảng cách đến mặt phẳng"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q05-1",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:33:32.049320300Z",
+      "messageSha256": "9a941f1a5deabb6078b99e319e806f742ba29684157d07027a6d9b2fa187d272",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "NrATa5T_K5bRg8UP2bi0-AY",
+      "latencyMs": 6324,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Ngữ văn",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 260000,
+          "target": 260000,
+          "currency": "VND",
+          "unit": "SESSION",
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "phân tích hình tượng nhân vật trong truyện hiện đại"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q05-2",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:33:43.469918400Z",
+      "messageSha256": "b2ad896ab78cbd1cfd3ba6e8de9175be6fe73a4418a5770228300a826c6fcae6",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "QrATa6aRCI_eg8UPkbCCiQ0",
+      "latencyMs": 6324,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Ngữ văn",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "phân tích hình tượng nhân vật trong truyện hiện đại"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "SOFT",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q05-3",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:33:53.366779800Z",
+      "messageSha256": "cee8e7948b082cb27ba9aaf1be4172f7f05e448f8110894ef56590ead5e1b75a",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "TbATa5GmIeijqfkPvbjtuAY",
+      "latencyMs": 4824,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Ngữ văn",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "phân tích hình tượng nhân vật trong truyện hiện đại"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q05-4",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:34:05.251183900Z",
+      "messageSha256": "000bec42a03762864027d95e7f277edd38c7caba910893d0b95b9e97d6afa7b5",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "V7ATa6HKJb7Qg8UP0fCVkQ0",
+      "latencyMs": 6736,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Ngữ văn",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 350000,
+          "target": 350000,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "chuyên sâu về Ngữ văn lớp 12",
+        "weakTopics": [
+          "phân tích hình tượng nhân vật trong truyện hiện đại"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q05-5",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:34:16.892452900Z",
+      "messageSha256": "fb40f9200b88dbca1489a9499aebfcea87cad4f04180ef8a6856efb8c2a0360e",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "Y7ATa6mBLsfW3LUPg9i66AE",
+      "latencyMs": 6465,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Ngữ văn",
+        "levelHint": "lớp 12",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "phân tích hình tượng nhân vật trong truyện hiện đại"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q09-1",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:34:28.957890900Z",
+      "messageSha256": "069f1b61ecd273395f5c682915475f0323dabfd6c317e58845254afd79fce68c",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "b7ATa77iD_3cg8UP2q-DgAc",
+      "latencyMs": 7015,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Tiếng Anh",
+        "levelHint": "lớp 10",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 260000,
+          "target": 260000,
+          "currency": null,
+          "unit": "VND",
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "phát âm âm cuối",
+          "phản xạ hội thoại"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q09-2",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:34:38.049831400Z",
+      "messageSha256": "b86cb8d73625c50dc520bc550962ae317c5bd0680460693cf9efb44d02be6d10",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "e7ATa6vNBvK5694P2YDn4Qs",
+      "latencyMs": 4026,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Tiếng Anh",
+        "levelHint": "lớp 10",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "phát âm âm cuối",
+          "phản xạ hội thoại"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q09-3",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:34:49.847673100Z",
+      "messageSha256": "ec6da76a2309d7977b1237835ce1f5afc9b7d8c13d4aa011f27b6d1ac50b98d9",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "hLATa5v7BMTM694P2Yj3qA8",
+      "latencyMs": 6740,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Tiếng Anh",
+        "levelHint": "lớp 10",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "phát âm âm cuối",
+          "phản xạ hội thoại"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q09-4",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:34:59.379904700Z",
+      "messageSha256": "3d5ab30f9d56f9f9d08c1aff6a6ed065df45265bdb11bf0432b037561460de6b",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "kLATa9XoAuzE694PxYXx0AE",
+      "latencyMs": 4387,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Tiếng Anh",
+        "levelHint": "lớp 10",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 350000,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "chuyên sâu",
+        "weakTopics": [
+          "phát âm âm cuối",
+          "phản xạ hội thoại"
+        ],
+        "tutorPreferences": [
+          "ưu tiên học thứ 7 09:00-11:00"
+        ],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q09-5",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:35:11.282116Z",
+      "messageSha256": "72bd2fe17a7c13b626c82c8d05832682c9b476d815550c2ebb9bc44a0d4aeb73",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "mbATa6PiF9XC694P9I_7oAE",
+      "latencyMs": 6808,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Tiếng Anh",
+        "levelHint": "lớp 10",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "phát âm âm cuối",
+          "phản xạ hội thoại"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q13-1",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:35:28.831600500Z",
+      "messageSha256": "ef22132e01c60bb6be1015736fa946c716d8ca53e0129ffa584c8a21dfb85afd",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "q7ATa_rXEf38jNAP9detgA4",
+      "latencyMs": 12448,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Hóa học",
+        "levelHint": "lớp 11",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 260000,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "tính số mol",
+          "nồng độ dung dịch"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q13-2",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:35:41.155249100Z",
+      "messageSha256": "edbdcd49ebbae3e1b4c4cb96b9d16e582f1b51bc260e3fdeb7dd572ac017f3e9",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "trATa9fRNZSK694P3rCF4Qk",
+      "latencyMs": 7247,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Hóa học",
+        "levelHint": "lớp 11",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": "VND",
+          "unit": "SESSION",
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "tính số mol",
+          "nồng độ dung dịch"
+        ],
+        "tutorPreferences": [
+          "ưu tiên"
+        ],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q13-3",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:35:53.122427700Z",
+      "messageSha256": "b18b716068a2aaf6b447309fd776f02781a9913249608691947d3fa86f455d91",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "w7ATa4qSE_Gvg8UP3I_44Ac",
+      "latencyMs": 6877,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Hóa học",
+        "levelHint": "lớp 11",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "tính số mol",
+          "nồng độ dung dịch"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q13-4",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:35:59.236652400Z",
+      "messageSha256": "2b2e969533fa7c83e1f56ab732a23fb495b1f19134b635318908998d5f1a5c35",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "z7ATa7eyFaKJ3LUP4OGDqQM",
+      "latencyMs": 1051,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Hóa học",
+        "levelHint": "lớp 11",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 350000,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": "chuyên sâu",
+        "weakTopics": [
+          "tính số mol và nồng độ dung dịch"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q13-5",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:36:14.822508800Z",
+      "messageSha256": "bc456a0d751c3666189af5d64f540eea4f9405402866a6dd2702b4282db84f77",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "27ATa_SJHY_eg8UPkbCCiQ0",
+      "latencyMs": 10518,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Hóa học",
+        "levelHint": "lớp 11",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 1,
+          "currency": null,
+          "unit": "VND_PER_SESSION",
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "tính số mol",
+          "nồng độ dung dịch"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q17-1",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:36:24.868936200Z",
+      "messageSha256": "395eb266cf5ac9c11960299d74332d760d857870724c74ef6734387fed475fa9",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "5bATa47KCZuy694P6_eXgQE",
+      "latencyMs": 4979,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Java",
+        "levelHint": "trung cấp",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 260000,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "thread safety",
+          "transaction cho REST service"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q17-2",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:36:36.330148400Z",
+      "messageSha256": "1fefd7b37e90538ae195ea68402427c87062d86523dd70de14312dcad83268e5",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "77ATa-CRBJveg8UP4sjQiQ0",
+      "latencyMs": 6328,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Java",
+        "levelHint": "trung cấp",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 260000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "thread safety",
+          "transaction cho REST service"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "SOFT",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q17-3",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:36:46.036438500Z",
+      "messageSha256": "cbc7f1d0fcef6d8fe465b0bc37c8a38d82733f1f39997fb6eb421ee5e4929cad",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "-rATa4D8JZzB694PlqLFkQk",
+      "latencyMs": 4630,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Java",
+        "levelHint": "trung cấp",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 220000,
+          "currency": null,
+          "unit": null,
+          "approximate": true
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 3,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "thread safety",
+          "transaction",
+          "REST service"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "SOFT"
+      }
+    },
+    {
+      "queryId": "P2-Q17-4",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:36:56.493793600Z",
+      "messageSha256": "d8407ce5f3f61c32919462063946a6529ac56ee661ce3f8c634a684a15f50f65",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "BLETa4ilBdKRz7sP0IvUsAw",
+      "latencyMs": 5395,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Java",
+        "levelHint": "trung cấp",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": 350000,
+          "target": 350000,
+          "currency": "VND",
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 7,
+            "startTime": "09:00",
+            "endTime": "11:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "thread safety",
+          "transaction",
+          "REST service"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": null,
+        "budgetConstraintMode": "HARD"
+      }
+    },
+    {
+      "queryId": "P2-Q17-5",
+      "split": "TEST",
+      "capturedAt": "2026-12-05T06:37:06.695780200Z",
+      "messageSha256": "c1a788d91c292ad8f1b93fe2e640fd3e5a6d919de545cf07852dd65e82a5c34a",
+      "promptSha256": "2a63b11ec7dd6b831e2f1cc95234589a2ef0f20ab9ee82ca0c57ca80a4257737",
+      "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+      "configuredModel": "gemini-3.5-flash-lite",
+      "providerModelVersion": "gemini-3.5-flash-lite",
+      "modelVerification": "PROVIDER_REPORTED",
+      "responseId": "DrETa7nBHr6x0r4PjcWfkAw",
+      "latencyMs": 5116,
+      "extraction": {
+        "tutorSearchRelevant": true,
+        "subjectHint": "Java",
+        "levelHint": "trung cấp",
+        "teachingMode": null,
+        "budget": {
+          "min": null,
+          "max": null,
+          "target": 1,
+          "currency": null,
+          "unit": null,
+          "approximate": false
+        },
+        "preferredSchedules": [
+          {
+            "dayOfWeek": 2,
+            "startTime": "19:00",
+            "endTime": "21:00",
+            "timeOfDayHint": null
+          }
+        ],
+        "learningGoal": null,
+        "weakTopics": [
+          "thread safety",
+          "transaction cho REST service"
+        ],
+        "tutorPreferences": [],
+        "locationHint": null,
+        "ambiguousFields": [],
+        "scheduleConstraintMode": "HARD",
+        "budgetConstraintMode": "HARD"
+      }
+    }
+  ]
+}

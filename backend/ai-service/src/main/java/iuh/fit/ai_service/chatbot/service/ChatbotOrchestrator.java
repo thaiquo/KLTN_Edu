@@ -5,6 +5,7 @@ import iuh.fit.ai_service.chatbot.dto.ChatbotDtos.ChatRequest;
 import iuh.fit.ai_service.chatbot.dto.ChatbotDtos.SourceReference;
 import iuh.fit.ai_service.chatbot.model.ChatIntent;
 import iuh.fit.ai_service.chatbot.model.ChatRole;
+import iuh.fit.ai_service.chatbot.dto.ChatbotDtos.ChatMessage;
 import iuh.fit.ai_service.chatbot.service.private_tools.ChatPrivateToolAdapter;
 import iuh.fit.ai_service.chatbot.rag.ChatKnowledgeModels.KnowledgeSearchHit;
 import iuh.fit.ai_service.chatbot.rag.ChatRagRetriever;
@@ -31,6 +32,7 @@ public class ChatbotOrchestrator {
     private final ChatClassMatchingAdapter classMatchingAdapter;
     private final ChatPublicLookupAdapter publicLookupAdapter;
     private final ChatPrivateToolAdapter privateToolAdapter;
+    private static final String KNOWLEDGE_NOT_FOUND = "EDUCONNECT_KNOWLEDGE_NOT_FOUND";
 
     public ChatbotOrchestrator(
             ChatIntentClassifier intentClassifier,
@@ -58,7 +60,7 @@ public class ChatbotOrchestrator {
         String message = request.message().trim();
         ChatIntent intent = intentClassifier.classify(message);
         String matchingMessage = matchingMessage(message, request, intent);
-        intent = continuePendingMatchingIntent(intent, matchingMessage, request);
+        intent = continuePendingMatchingIntent(intent, message, request);
 
         if (intent == ChatIntent.PRIVATE_DATA_REQUEST) {
             return new ChatResponse(
@@ -148,11 +150,12 @@ public class ChatbotOrchestrator {
                         ? toolRegistry.publicNavigationActions(userContext, message)
                         : List.of();
 
-        boolean shouldUseRag = shouldUseRag(intent, message);
+        boolean shouldUseRag = intent == ChatIntent.GENERAL_KNOWLEDGE || intent == ChatIntent.NAVIGATION;
         List<KnowledgeSearchHit> retrievedContext = List.of();
         if (shouldUseRag) {
             try {
-                retrievedContext = ragRetriever.retrieve(message, userContext, null);
+                retrievedContext = relevantContext(ragRetriever.retrieve(
+                        knowledgeQuery(message, request.conversation()), userContext, null));
             } catch (EmbeddingException | SemanticVectorStoreException exception) {
                 return new ChatResponse(
                         "Hiện tôi chưa thể truy cập kho kiến thức EduConnect. Bạn có thể thử lại sau.",
@@ -162,7 +165,7 @@ public class ChatbotOrchestrator {
                         null
                 );
             }
-            if (retrievedContext.isEmpty()) {
+            if (retrievedContext.isEmpty() && intent == ChatIntent.GENERAL_KNOWLEDGE) {
                 return new ChatResponse(
                         "Thông tin hiện có của EduConnect chưa mô tả rõ nội dung này.",
                         intent,
@@ -171,6 +174,7 @@ public class ChatbotOrchestrator {
                         null
                 );
             }
+            shouldUseRag = !retrievedContext.isEmpty();
         }
 
         try {
@@ -181,6 +185,10 @@ public class ChatbotOrchestrator {
                             : promptBuilder.buildPrompt(message, request.conversation(), request.pageContext()),
                     512
             );
+            if (shouldUseRag && answer != null && answer.trim().equals(KNOWLEDGE_NOT_FOUND)) {
+                return new ChatResponse("Thông tin hiện có của EduConnect chưa mô tả rõ nội dung này.",
+                        intent, List.of(), actions, null);
+            }
             return new ChatResponse(answer, intent, shouldUseRag ? sources(retrievedContext) : List.of(), actions, null);
         } catch (GeminiUnavailableException exception) {
             return new ChatResponse(fallbackAnswer(intent, message), intent, List.of(), actions, null);
@@ -204,28 +212,36 @@ public class ChatbotOrchestrator {
         return "Tôi chưa thể phản hồi từ Gemini lúc này. Bạn có thể thử lại sau ít phút.";
     }
 
-    private boolean shouldUseRag(ChatIntent intent, String message) {
-        if (intent == ChatIntent.OUT_OF_SCOPE
-                || intent == ChatIntent.PRIVATE_DATA_REQUEST
-                || intent == ChatIntent.MUTATION_REQUEST
-                || intent == ChatIntent.TUTOR_MATCHING
-                || intent == ChatIntent.CLASS_MATCHING
-                || intent == ChatIntent.PUBLIC_TUTOR_LOOKUP
-                || intent == ChatIntent.PUBLIC_CLASS_LOOKUP
-                || isPrivateReadIntent(intent)) {
-            return false;
+    private String knowledgeQuery(String message, List<ChatMessage> conversation) {
+        if (message.length() > 80 || conversation == null || conversation.isEmpty()) {
+            return message;
         }
         String normalized = normalize(message);
-        List<String> educonnectSpecificHints = List.of(
-                "educonnect", "student", "tutor", "guest", "staff", "admin",
-                "dang ky", "dang nhap", "quen mat khau", "otp", "profile", "vai tro",
-                "gia su", "ho so tutor", "ho so gia su", "xet duyet", "cccd", "cmnd",
-                "ai matching", "matching", "tim lop", "tim gia su", "lop hoc cong khai",
-                "yeu cau tham gia", "hop dong", "ky quy", "usdc", "sepolia", "vi",
-                "thanh toan", "hoan tien", "quyet toan", "khieu nai", "tranh chap",
-                "bai tap", "diem danh", "link phong hoc", "tro ly educonnect"
-        );
-        return educonnectSpecificHints.stream().anyMatch(normalized::contains);
+        boolean followUp = List.of("con ", "vay ", "the ", "no ", "tai lieu do", "noi dung do", "ma do", "ma la gi", "noi ro hon")
+                .stream().anyMatch(normalized::startsWith);
+        if (!followUp) {
+            return message;
+        }
+        for (int index = conversation.size() - 1; index >= Math.max(0, conversation.size() - 6); index--) {
+            ChatMessage previous = conversation.get(index);
+            if (previous != null && previous.role() == ChatRole.USER
+                    && previous.content() != null && !previous.content().isBlank()
+                    && intentClassifier.classify(previous.content()) == ChatIntent.GENERAL_KNOWLEDGE) {
+                return previous.content().trim() + "\n" + message;
+            }
+        }
+        return message;
+    }
+
+    private List<KnowledgeSearchHit> relevantContext(List<KnowledgeSearchHit> hits) {
+        if (hits == null || hits.isEmpty()) {
+            return List.of();
+        }
+        double bestScore = hits.stream().mapToDouble(KnowledgeSearchHit::score).max().orElse(0);
+        return hits.stream()
+                .filter(hit -> hit.score() >= bestScore - 0.08)
+                .limit(3)
+                .toList();
     }
 
     private boolean isPrivateReadIntent(ChatIntent intent) {
@@ -244,7 +260,7 @@ public class ChatbotOrchestrator {
             return intent;
         }
         ChatIntent pending = pendingMatchingIntent(request);
-        if (pending != null && hasCatalogFollowUp(matchingMessage)) {
+        if (pending != null && isMatchingClarificationReply(matchingMessage)) {
             return pending;
         }
         return intent;
@@ -254,11 +270,34 @@ public class ChatbotOrchestrator {
         ChatIntent pending = pendingMatchingIntent(request);
         if ((intent == ChatIntent.GENERAL_KNOWLEDGE || intent == ChatIntent.PRIVATE_DATA_REQUEST)
                 && pending != null
-                && hasCatalogFollowUp(message)) {
+                && isMatchingClarificationReply(message)) {
             String prefix = pending == ChatIntent.TUTOR_MATCHING ? "T\u00ecm gia s\u01b0 " : "T\u00ecm l\u1edbp ";
-            return prefix + message;
+            return (prefix + previousMatchingRequirements(request.conversation(), pending) + message).trim();
         }
         return message;
+    }
+
+    private String previousMatchingRequirements(List<ChatMessage> conversation, ChatIntent target) {
+        if (conversation == null) return "";
+        int start = -1;
+        for (int index = conversation.size() - 1; index >= Math.max(0, conversation.size() - 8); index--) {
+            ChatMessage item = conversation.get(index);
+            if (item != null && item.role() == ChatRole.USER && item.content() != null
+                    && intentClassifier.classify(item.content()) == target) {
+                start = index;
+                break;
+            }
+        }
+        if (start < 0) return "";
+        StringBuilder context = new StringBuilder();
+        for (int index = start; index < conversation.size(); index++) {
+            ChatMessage item = conversation.get(index);
+            if (item != null && item.role() == ChatRole.USER && item.content() != null
+                    && context.length() + item.content().length() < 900) {
+                context.append(item.content().trim()).append(' ');
+            }
+        }
+        return context.toString();
     }
 
     private ChatIntent pendingMatchingIntent(ChatRequest request) {
@@ -272,18 +311,18 @@ public class ChatbotOrchestrator {
                 continue;
             }
             String normalized = normalize(item.content());
-            if (normalized.contains("tim gia su") || normalized.contains("gia su")) {
+            // Only a fresh clarification can keep matching active. A past result is not a pending request.
+            if (!normalized.startsWith("ban muon ") && !normalized.startsWith("ban dang muon ")
+                    && !normalized.startsWith("ban bo sung ")) {
+                return null;
+            }
+            if (normalized.contains("tim gia su")) {
                 return ChatIntent.TUTOR_MATCHING;
             }
-            if (normalized.contains("tim lop") || normalized.contains("lop hoc")) {
+            if (normalized.contains("tim lop") || normalized.contains("hoc lop")) {
                 return ChatIntent.CLASS_MATCHING;
             }
-            if (normalized.contains("mon nao")) {
-                ChatIntent previousTarget = previousUserMatchingTarget(conversation, index);
-                if (previousTarget != null) {
-                    return previousTarget;
-                }
-            }
+            return previousUserMatchingTarget(conversation, index);
         }
         return null;
     }
@@ -297,26 +336,21 @@ public class ChatbotOrchestrator {
             if (item == null || item.content() == null || item.role() != ChatRole.USER) {
                 continue;
             }
-            String normalized = normalize(item.content());
-            if (normalized.contains("gia su") || normalized.contains("tutor")) {
-                return ChatIntent.TUTOR_MATCHING;
-            }
-            if (normalized.contains("lop") || normalized.contains("class")) {
-                return ChatIntent.CLASS_MATCHING;
+            ChatIntent previousIntent = intentClassifier.classify(item.content());
+            if (previousIntent == ChatIntent.TUTOR_MATCHING || previousIntent == ChatIntent.CLASS_MATCHING) {
+                return previousIntent;
             }
         }
         return null;
     }
 
-    private boolean hasCatalogFollowUp(String message) {
+    private boolean isMatchingClarificationReply(String message) {
         String normalized = normalize(message);
-        return normalized.contains("mon ")
-                || normalized.contains("toan")
-                || normalized.contains("ielts")
-                || normalized.contains("vat ly")
-                || normalized.contains("hoa")
-                || normalized.contains("anh")
-                || normalized.contains("lop ");
+        return !normalized.isBlank()
+                && normalized.length() <= 100
+                && !normalized.contains("?")
+                && List.of(" la gi", " tai sao", " nhu the nao", " bao nhieu", " khi nao", " o dau")
+                        .stream().noneMatch(normalized::contains);
     }
 
     private boolean isAmbiguousMatchingRequest(String message, ChatIntent intent) {

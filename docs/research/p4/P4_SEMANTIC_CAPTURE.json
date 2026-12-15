@@ -1,0 +1,1349 @@
+{
+  "schemaVersion": "p4-semantic-capture-v1",
+  "sourceRevision": "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+  "startedAt": "2026-12-05T06:58:00.649Z",
+  "mockedApis": false,
+  "families": [
+    {
+      "intentFamilyId": "P2-F01",
+      "representativeQueryId": "P2-Q01-1",
+      "memberQueryIds": [
+        "P2-Q01-1",
+        "P2-Q01-2",
+        "P2-Q01-3",
+        "P2-Q01-4",
+        "P2-Q01-5"
+      ],
+      "http": 200,
+      "durationMs": 2553,
+      "error": null,
+      "request": {
+        "subjectId": 5,
+        "subjectName": "Toán",
+        "levelId": 9,
+        "levelName": "Lớp 12",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "hình học không gian và khoảng cách đến mặt phẳng"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "d6fe4f18e2591aeace78ae1c6d5f90d621c742abee9a4bc5651f83be334c5568",
+      "qdrantHitCount": 10,
+      "manualHttp": 200,
+      "manualOrder": [
+        "BASE-920003",
+        "P2-03",
+        "BASE-920023",
+        "P2-01",
+        "P2-04",
+        "P2-02",
+        "P2-06"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "P2-01",
+          "tutorId": 920032,
+          "semanticSimilarity": 0.7820785
+        },
+        {
+          "pseudonymousTutorId": "P2-03",
+          "tutorId": 920034,
+          "semanticSimilarity": 0.77999
+        },
+        {
+          "pseudonymousTutorId": "P2-04",
+          "tutorId": 920035,
+          "semanticSimilarity": 0.7715884
+        },
+        {
+          "pseudonymousTutorId": "P2-02",
+          "tutorId": 920033,
+          "semanticSimilarity": 0.75227094
+        },
+        {
+          "pseudonymousTutorId": "BASE-920023",
+          "tutorId": 920023,
+          "semanticSimilarity": 0.72185934
+        },
+        {
+          "pseudonymousTutorId": "BASE-920003",
+          "tutorId": 920003,
+          "semanticSimilarity": 0.71770304
+        },
+        {
+          "pseudonymousTutorId": "P2-06",
+          "tutorId": 920037,
+          "semanticSimilarity": 0.7116857
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F02",
+      "representativeQueryId": "P2-Q02-1",
+      "memberQueryIds": [
+        "P2-Q02-1",
+        "P2-Q02-2",
+        "P2-Q02-3",
+        "P2-Q02-4",
+        "P2-Q02-5"
+      ],
+      "http": 200,
+      "durationMs": 1183,
+      "error": null,
+      "request": {
+        "subjectId": 5,
+        "subjectName": "Toán",
+        "levelId": 9,
+        "levelName": "Lớp 12",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "hàm số, cực trị và mũ logarit"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "d8758fcff673227d7f49a318edc9a9faae6ad3fe54b723d228f1fa56828beabb",
+      "qdrantHitCount": 10,
+      "manualHttp": 200,
+      "manualOrder": [
+        "BASE-920003",
+        "P2-03",
+        "BASE-920023",
+        "P2-01",
+        "P2-04",
+        "P2-02",
+        "P2-06"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "P2-02",
+          "tutorId": 920033,
+          "semanticSimilarity": 0.8121457
+        },
+        {
+          "pseudonymousTutorId": "BASE-920023",
+          "tutorId": 920023,
+          "semanticSimilarity": 0.76926506
+        },
+        {
+          "pseudonymousTutorId": "BASE-920003",
+          "tutorId": 920003,
+          "semanticSimilarity": 0.7642268
+        },
+        {
+          "pseudonymousTutorId": "P2-01",
+          "tutorId": 920032,
+          "semanticSimilarity": 0.7381458
+        },
+        {
+          "pseudonymousTutorId": "P2-03",
+          "tutorId": 920034,
+          "semanticSimilarity": 0.73450434
+        },
+        {
+          "pseudonymousTutorId": "P2-04",
+          "tutorId": 920035,
+          "semanticSimilarity": 0.7160235
+        },
+        {
+          "pseudonymousTutorId": "P2-06",
+          "tutorId": 920037,
+          "semanticSimilarity": 0.7016516
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F03",
+      "representativeQueryId": "P2-Q03-1",
+      "memberQueryIds": [
+        "P2-Q03-1",
+        "P2-Q03-2",
+        "P2-Q03-3",
+        "P2-Q03-4",
+        "P2-Q03-5"
+      ],
+      "http": 200,
+      "durationMs": 1045,
+      "error": null,
+      "request": {
+        "subjectId": 5,
+        "subjectName": "Toán",
+        "levelId": 11,
+        "levelName": "Lớp 10",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "phương trình bậc hai và bất đẳng thức cơ bản"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "0a319d6ea48a0edcad389b3c36c376939d3d3f170f71d918dcbfbd1fe03b9332",
+      "qdrantHitCount": 3,
+      "manualHttp": 200,
+      "manualOrder": [
+        "BASE-920023",
+        "BASE-920004",
+        "BASE-920002"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "BASE-920023",
+          "tutorId": 920023,
+          "semanticSimilarity": 0.76213455
+        },
+        {
+          "pseudonymousTutorId": "BASE-920002",
+          "tutorId": 920002,
+          "semanticSimilarity": 0.7577925
+        },
+        {
+          "pseudonymousTutorId": "BASE-920004",
+          "tutorId": 920004,
+          "semanticSimilarity": 0.7550324
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F04",
+      "representativeQueryId": "P2-Q04-1",
+      "memberQueryIds": [
+        "P2-Q04-1",
+        "P2-Q04-2",
+        "P2-Q04-3",
+        "P2-Q04-4",
+        "P2-Q04-5"
+      ],
+      "http": 200,
+      "durationMs": 1188,
+      "error": null,
+      "request": {
+        "subjectId": 5,
+        "subjectName": "Toán",
+        "levelId": 9,
+        "levelName": "Lớp 12",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "luyện đề thi tốt nghiệp với lời giải hình học"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "eb87004763cc118da81e9a1948a2c757f8fbc0dc9b52aad89bfc617f621e0766",
+      "qdrantHitCount": 10,
+      "manualHttp": 200,
+      "manualOrder": [
+        "BASE-920003",
+        "P2-03",
+        "BASE-920023",
+        "P2-01",
+        "P2-04",
+        "P2-02",
+        "P2-06"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "P2-01",
+          "tutorId": 920032,
+          "semanticSimilarity": 0.7557293
+        },
+        {
+          "pseudonymousTutorId": "P2-04",
+          "tutorId": 920035,
+          "semanticSimilarity": 0.7546247
+        },
+        {
+          "pseudonymousTutorId": "P2-03",
+          "tutorId": 920034,
+          "semanticSimilarity": 0.74099565
+        },
+        {
+          "pseudonymousTutorId": "BASE-920003",
+          "tutorId": 920003,
+          "semanticSimilarity": 0.73304594
+        },
+        {
+          "pseudonymousTutorId": "P2-02",
+          "tutorId": 920033,
+          "semanticSimilarity": 0.73285925
+        },
+        {
+          "pseudonymousTutorId": "BASE-920023",
+          "tutorId": 920023,
+          "semanticSimilarity": 0.72704446
+        },
+        {
+          "pseudonymousTutorId": "P2-06",
+          "tutorId": 920037,
+          "semanticSimilarity": 0.69569147
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F05",
+      "representativeQueryId": "P2-Q05-1",
+      "memberQueryIds": [
+        "P2-Q05-1",
+        "P2-Q05-2",
+        "P2-Q05-3",
+        "P2-Q05-4",
+        "P2-Q05-5"
+      ],
+      "http": 200,
+      "durationMs": 1028,
+      "error": null,
+      "request": {
+        "subjectId": 2,
+        "subjectName": "Ngữ văn",
+        "levelId": 155,
+        "levelName": "Lớp 12",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "phân tích hình tượng nhân vật trong truyện hiện đại"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "7fbb3e127c1eacafb372073836670a386f22b3515b9034e5c8b19bffae6157fb",
+      "qdrantHitCount": 3,
+      "manualHttp": 200,
+      "manualOrder": [
+        "P2-07",
+        "P2-08",
+        "P2-10"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "P2-10",
+          "tutorId": 920041,
+          "semanticSimilarity": 0.8034347
+        },
+        {
+          "pseudonymousTutorId": "P2-07",
+          "tutorId": 920038,
+          "semanticSimilarity": 0.79997504
+        },
+        {
+          "pseudonymousTutorId": "P2-08",
+          "tutorId": 920039,
+          "semanticSimilarity": 0.7471909
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F06",
+      "representativeQueryId": "P2-Q06-1",
+      "memberQueryIds": [
+        "P2-Q06-1",
+        "P2-Q06-2",
+        "P2-Q06-3",
+        "P2-Q06-4",
+        "P2-Q06-5"
+      ],
+      "http": 200,
+      "durationMs": 1055,
+      "error": null,
+      "request": {
+        "subjectId": 2,
+        "subjectName": "Ngữ văn",
+        "levelId": 155,
+        "levelName": "Lớp 12",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "viết đoạn nghị luận xã hội có phản biện"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "1d437ea320bf4926b7c6a0e2c38d34a7648db8bd68d955da4585a17325733270",
+      "qdrantHitCount": 3,
+      "manualHttp": 200,
+      "manualOrder": [
+        "P2-07",
+        "P2-08",
+        "P2-10"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "P2-08",
+          "tutorId": 920039,
+          "semanticSimilarity": 0.84146625
+        },
+        {
+          "pseudonymousTutorId": "P2-07",
+          "tutorId": 920038,
+          "semanticSimilarity": 0.78208673
+        },
+        {
+          "pseudonymousTutorId": "P2-10",
+          "tutorId": 920041,
+          "semanticSimilarity": 0.75670743
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F07",
+      "representativeQueryId": "P2-Q07-1",
+      "memberQueryIds": [
+        "P2-Q07-1",
+        "P2-Q07-2",
+        "P2-Q07-3",
+        "P2-Q07-4",
+        "P2-Q07-5"
+      ],
+      "http": 200,
+      "durationMs": 1031,
+      "error": null,
+      "request": {
+        "subjectId": 1,
+        "subjectName": "Tiếng Anh",
+        "levelId": 139,
+        "levelName": "Lớp 12",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "đọc hiểu văn bản dài và suy luận ngữ cảnh"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "eebade0acfdb999e4eafd4f5b902e743f1f157a785650310cd5a35e89305b43b",
+      "qdrantHitCount": 7,
+      "manualHttp": 200,
+      "manualOrder": [
+        "BASE-920008",
+        "P2-12",
+        "P2-13",
+        "BASE-920010",
+        "BASE-920026",
+        "BASE-920007",
+        "P2-14"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "P2-12",
+          "tutorId": 920043,
+          "semanticSimilarity": 0.8095918
+        },
+        {
+          "pseudonymousTutorId": "BASE-920008",
+          "tutorId": 920008,
+          "semanticSimilarity": 0.7869772
+        },
+        {
+          "pseudonymousTutorId": "P2-14",
+          "tutorId": 920045,
+          "semanticSimilarity": 0.76363397
+        },
+        {
+          "pseudonymousTutorId": "BASE-920010",
+          "tutorId": 920010,
+          "semanticSimilarity": 0.76189256
+        },
+        {
+          "pseudonymousTutorId": "P2-13",
+          "tutorId": 920044,
+          "semanticSimilarity": 0.760508
+        },
+        {
+          "pseudonymousTutorId": "BASE-920026",
+          "tutorId": 920026,
+          "semanticSimilarity": 0.75979316
+        },
+        {
+          "pseudonymousTutorId": "BASE-920007",
+          "tutorId": 920007,
+          "semanticSimilarity": 0.753754
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F08",
+      "representativeQueryId": "P2-Q08-1",
+      "memberQueryIds": [
+        "P2-Q08-1",
+        "P2-Q08-2",
+        "P2-Q08-3",
+        "P2-Q08-4",
+        "P2-Q08-5"
+      ],
+      "http": 200,
+      "durationMs": 1071,
+      "error": null,
+      "request": {
+        "subjectId": 1,
+        "subjectName": "Tiếng Anh",
+        "levelId": 139,
+        "levelName": "Lớp 12",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "sửa bản nháp viết tiếng Anh và lập luận đoạn văn"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "228b94ad31ac68761b5f5506c1b1ad9934f76f8d7482658f34912aa41421c009",
+      "qdrantHitCount": 7,
+      "manualHttp": 200,
+      "manualOrder": [
+        "BASE-920008",
+        "P2-12",
+        "P2-13",
+        "BASE-920010",
+        "BASE-920026",
+        "BASE-920007",
+        "P2-14"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "P2-13",
+          "tutorId": 920044,
+          "semanticSimilarity": 0.79912347
+        },
+        {
+          "pseudonymousTutorId": "BASE-920010",
+          "tutorId": 920010,
+          "semanticSimilarity": 0.7688043
+        },
+        {
+          "pseudonymousTutorId": "P2-14",
+          "tutorId": 920045,
+          "semanticSimilarity": 0.76558214
+        },
+        {
+          "pseudonymousTutorId": "BASE-920026",
+          "tutorId": 920026,
+          "semanticSimilarity": 0.76459503
+        },
+        {
+          "pseudonymousTutorId": "BASE-920008",
+          "tutorId": 920008,
+          "semanticSimilarity": 0.7603351
+        },
+        {
+          "pseudonymousTutorId": "P2-12",
+          "tutorId": 920043,
+          "semanticSimilarity": 0.7586628
+        },
+        {
+          "pseudonymousTutorId": "BASE-920007",
+          "tutorId": 920007,
+          "semanticSimilarity": 0.75499845
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F09",
+      "representativeQueryId": "P2-Q09-1",
+      "memberQueryIds": [
+        "P2-Q09-1",
+        "P2-Q09-2",
+        "P2-Q09-3",
+        "P2-Q09-4",
+        "P2-Q09-5"
+      ],
+      "http": 200,
+      "durationMs": 1368,
+      "error": null,
+      "request": {
+        "subjectId": 1,
+        "subjectName": "Tiếng Anh",
+        "levelId": 1,
+        "levelName": "Lớp 10",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "phát âm âm cuối và phản xạ hội thoại"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "771e7cf3f665b8a0588e7410f8ae58550fc1bdff9af8172fba7f4ac09977d650",
+      "qdrantHitCount": 6,
+      "manualHttp": 200,
+      "manualOrder": [
+        "BASE-920008",
+        "BASE-920012",
+        "BASE-920026",
+        "P2-11",
+        "BASE-920007",
+        "BASE-920029"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "P2-11",
+          "tutorId": 920042,
+          "semanticSimilarity": 0.7863634
+        },
+        {
+          "pseudonymousTutorId": "BASE-920008",
+          "tutorId": 920008,
+          "semanticSimilarity": 0.7713513
+        },
+        {
+          "pseudonymousTutorId": "BASE-920007",
+          "tutorId": 920007,
+          "semanticSimilarity": 0.7702789
+        },
+        {
+          "pseudonymousTutorId": "BASE-920026",
+          "tutorId": 920026,
+          "semanticSimilarity": 0.76782614
+        },
+        {
+          "pseudonymousTutorId": "BASE-920012",
+          "tutorId": 920012,
+          "semanticSimilarity": 0.7614484
+        },
+        {
+          "pseudonymousTutorId": "BASE-920029",
+          "tutorId": 920029,
+          "semanticSimilarity": 0.76029134
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F10",
+      "representativeQueryId": "P2-Q10-1",
+      "memberQueryIds": [
+        "P2-Q10-1",
+        "P2-Q10-2",
+        "P2-Q10-3",
+        "P2-Q10-4",
+        "P2-Q10-5"
+      ],
+      "http": 200,
+      "durationMs": 1004,
+      "error": null,
+      "request": {
+        "subjectId": 4,
+        "subjectName": "Vật lý",
+        "levelId": 6,
+        "levelName": "Lớp 12",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "điện xoay chiều và mạch RLC qua thí nghiệm"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "7047411dd3bda5d0c725d9be24d447ff35983ea77d2bf9b27a9b3ac0187cb7d0",
+      "qdrantHitCount": 5,
+      "manualHttp": 200,
+      "manualOrder": [
+        "P2-16",
+        "P2-15",
+        "BASE-920025",
+        "BASE-920002",
+        "BASE-920005"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "P2-15",
+          "tutorId": 920046,
+          "semanticSimilarity": 0.8148078
+        },
+        {
+          "pseudonymousTutorId": "P2-16",
+          "tutorId": 920047,
+          "semanticSimilarity": 0.7795027
+        },
+        {
+          "pseudonymousTutorId": "BASE-920002",
+          "tutorId": 920002,
+          "semanticSimilarity": 0.76947814
+        },
+        {
+          "pseudonymousTutorId": "BASE-920005",
+          "tutorId": 920005,
+          "semanticSimilarity": 0.758541
+        },
+        {
+          "pseudonymousTutorId": "BASE-920025",
+          "tutorId": 920025,
+          "semanticSimilarity": 0.75597215
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F11",
+      "representativeQueryId": "P2-Q11-1",
+      "memberQueryIds": [
+        "P2-Q11-1",
+        "P2-Q11-2",
+        "P2-Q11-3",
+        "P2-Q11-4",
+        "P2-Q11-5"
+      ],
+      "http": 200,
+      "durationMs": 998,
+      "error": null,
+      "request": {
+        "subjectId": 4,
+        "subjectName": "Vật lý",
+        "levelId": 6,
+        "levelName": "Lớp 12",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "dao động con lắc và bảo toàn năng lượng"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "4ff1eb27ea7e3f645d156fc30cb4e2b70f1894386e6df5f99df2f9765b58b415",
+      "qdrantHitCount": 5,
+      "manualHttp": 200,
+      "manualOrder": [
+        "P2-16",
+        "P2-15",
+        "BASE-920025",
+        "BASE-920002",
+        "BASE-920005"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "P2-16",
+          "tutorId": 920047,
+          "semanticSimilarity": 0.7813682
+        },
+        {
+          "pseudonymousTutorId": "BASE-920002",
+          "tutorId": 920002,
+          "semanticSimilarity": 0.76162845
+        },
+        {
+          "pseudonymousTutorId": "BASE-920005",
+          "tutorId": 920005,
+          "semanticSimilarity": 0.7395077
+        },
+        {
+          "pseudonymousTutorId": "BASE-920025",
+          "tutorId": 920025,
+          "semanticSimilarity": 0.7276943
+        },
+        {
+          "pseudonymousTutorId": "P2-15",
+          "tutorId": 920046,
+          "semanticSimilarity": 0.72297764
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F12",
+      "representativeQueryId": "P2-Q12-1",
+      "memberQueryIds": [
+        "P2-Q12-1",
+        "P2-Q12-2",
+        "P2-Q12-3",
+        "P2-Q12-4",
+        "P2-Q12-5"
+      ],
+      "http": 200,
+      "durationMs": 1306,
+      "error": null,
+      "request": {
+        "subjectId": 3,
+        "subjectName": "Hóa học",
+        "levelId": 3,
+        "levelName": "Lớp 12",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "sơ đồ phản ứng hữu cơ và chuỗi chuyển hóa"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "2e7a0e45df015e28c3666f392a5ffd8a156c6510e1dc47f2ad1b21076a21e601",
+      "qdrantHitCount": 3,
+      "manualHttp": 200,
+      "manualOrder": [
+        "P2-19",
+        "BASE-920006",
+        "P2-18"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "P2-18",
+          "tutorId": 920049,
+          "semanticSimilarity": 0.80483425
+        },
+        {
+          "pseudonymousTutorId": "BASE-920006",
+          "tutorId": 920006,
+          "semanticSimilarity": 0.7423937
+        },
+        {
+          "pseudonymousTutorId": "P2-19",
+          "tutorId": 920050,
+          "semanticSimilarity": 0.72206795
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F13",
+      "representativeQueryId": "P2-Q13-1",
+      "memberQueryIds": [
+        "P2-Q13-1",
+        "P2-Q13-2",
+        "P2-Q13-3",
+        "P2-Q13-4",
+        "P2-Q13-5"
+      ],
+      "http": 200,
+      "durationMs": 1322,
+      "error": null,
+      "request": {
+        "subjectId": 3,
+        "subjectName": "Hóa học",
+        "levelId": 4,
+        "levelName": "Lớp 11",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "tính số mol và nồng độ dung dịch"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "650dd0d47cd29a7c75464bb5f4a3c822779fc16c49492dddffefb1d57afca93b",
+      "qdrantHitCount": 4,
+      "manualHttp": 200,
+      "manualOrder": [
+        "BASE-920024",
+        "BASE-920006",
+        "BASE-920004",
+        "P2-18"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "BASE-920004",
+          "tutorId": 920004,
+          "semanticSimilarity": 0.77387524
+        },
+        {
+          "pseudonymousTutorId": "BASE-920006",
+          "tutorId": 920006,
+          "semanticSimilarity": 0.77266455
+        },
+        {
+          "pseudonymousTutorId": "BASE-920024",
+          "tutorId": 920024,
+          "semanticSimilarity": 0.75112194
+        },
+        {
+          "pseudonymousTutorId": "P2-18",
+          "tutorId": 920049,
+          "semanticSimilarity": 0.73794514
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F14",
+      "representativeQueryId": "P2-Q14-1",
+      "memberQueryIds": [
+        "P2-Q14-1",
+        "P2-Q14-2",
+        "P2-Q14-3",
+        "P2-Q14-4",
+        "P2-Q14-5"
+      ],
+      "http": 200,
+      "durationMs": 1343,
+      "error": null,
+      "request": {
+        "subjectId": 8,
+        "subjectName": "TOEIC",
+        "levelId": 636,
+        "levelName": "TOEIC 650+",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "nghe Part 2 đến Part 4 và nhận diện paraphrase"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "26a55682ca4651335b2e4c42839f9db8fd42073ceaf241b983b4dbc51c359894",
+      "qdrantHitCount": 6,
+      "manualHttp": 200,
+      "manualOrder": [
+        "BASE-920008",
+        "P2-21",
+        "BASE-920027",
+        "BASE-920009",
+        "BASE-920026",
+        "P2-22"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "P2-21",
+          "tutorId": 920052,
+          "semanticSimilarity": 0.8260188
+        },
+        {
+          "pseudonymousTutorId": "BASE-920008",
+          "tutorId": 920008,
+          "semanticSimilarity": 0.79308397
+        },
+        {
+          "pseudonymousTutorId": "BASE-920009",
+          "tutorId": 920009,
+          "semanticSimilarity": 0.7824807
+        },
+        {
+          "pseudonymousTutorId": "BASE-920027",
+          "tutorId": 920027,
+          "semanticSimilarity": 0.78096855
+        },
+        {
+          "pseudonymousTutorId": "BASE-920026",
+          "tutorId": 920026,
+          "semanticSimilarity": 0.76330334
+        },
+        {
+          "pseudonymousTutorId": "P2-22",
+          "tutorId": 920053,
+          "semanticSimilarity": 0.75942314
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F15",
+      "representativeQueryId": "P2-Q15-1",
+      "memberQueryIds": [
+        "P2-Q15-1",
+        "P2-Q15-2",
+        "P2-Q15-3",
+        "P2-Q15-4",
+        "P2-Q15-5"
+      ],
+      "http": 200,
+      "durationMs": 1058,
+      "error": null,
+      "request": {
+        "subjectId": 8,
+        "subjectName": "TOEIC",
+        "levelId": 14,
+        "levelName": "TOEIC 750+",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "đọc email và thông báo Part 7 trong thời gian giới hạn"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "4bf92c27b01ffc55017614531fd200ca8c328269e3a17829b89c6d626b4efed2",
+      "qdrantHitCount": 6,
+      "manualHttp": 200,
+      "manualOrder": [
+        "P2-23",
+        "BASE-920008",
+        "BASE-920027",
+        "BASE-920009",
+        "BASE-920026",
+        "P2-22"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "BASE-920009",
+          "tutorId": 920009,
+          "semanticSimilarity": 0.7959617
+        },
+        {
+          "pseudonymousTutorId": "P2-23",
+          "tutorId": 920054,
+          "semanticSimilarity": 0.7868767
+        },
+        {
+          "pseudonymousTutorId": "P2-22",
+          "tutorId": 920053,
+          "semanticSimilarity": 0.78586864
+        },
+        {
+          "pseudonymousTutorId": "BASE-920008",
+          "tutorId": 920008,
+          "semanticSimilarity": 0.78487605
+        },
+        {
+          "pseudonymousTutorId": "BASE-920026",
+          "tutorId": 920026,
+          "semanticSimilarity": 0.76874876
+        },
+        {
+          "pseudonymousTutorId": "BASE-920027",
+          "tutorId": 920027,
+          "semanticSimilarity": 0.7641853
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F16",
+      "representativeQueryId": "P2-Q16-1",
+      "memberQueryIds": [
+        "P2-Q16-1",
+        "P2-Q16-2",
+        "P2-Q16-3",
+        "P2-Q16-4",
+        "P2-Q16-5"
+      ],
+      "http": 200,
+      "durationMs": 1169,
+      "error": null,
+      "request": {
+        "subjectId": 93,
+        "subjectName": "Java",
+        "levelId": 377,
+        "levelName": "Cơ bản",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "OOP, kế thừa và interface qua mini project"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "82aceaeb38983d6bb7c21f29428f6d909f51f5d4ed3f9e90f0aa474fdf6a2c50",
+      "qdrantHitCount": 6,
+      "manualHttp": 200,
+      "manualOrder": [
+        "P2-26",
+        "BASE-920013",
+        "BASE-920021",
+        "BASE-920030",
+        "P2-24",
+        "BASE-920014"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "P2-24",
+          "tutorId": 920055,
+          "semanticSimilarity": 0.81842566
+        },
+        {
+          "pseudonymousTutorId": "BASE-920013",
+          "tutorId": 920013,
+          "semanticSimilarity": 0.81739056
+        },
+        {
+          "pseudonymousTutorId": "BASE-920021",
+          "tutorId": 920021,
+          "semanticSimilarity": 0.78785247
+        },
+        {
+          "pseudonymousTutorId": "BASE-920014",
+          "tutorId": 920014,
+          "semanticSimilarity": 0.76649916
+        },
+        {
+          "pseudonymousTutorId": "BASE-920030",
+          "tutorId": 920030,
+          "semanticSimilarity": 0.76644707
+        },
+        {
+          "pseudonymousTutorId": "P2-26",
+          "tutorId": 920057,
+          "semanticSimilarity": 0.7604495
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F17",
+      "representativeQueryId": "P2-Q17-1",
+      "memberQueryIds": [
+        "P2-Q17-1",
+        "P2-Q17-2",
+        "P2-Q17-3",
+        "P2-Q17-4",
+        "P2-Q17-5"
+      ],
+      "http": 200,
+      "durationMs": 1158,
+      "error": null,
+      "request": {
+        "subjectId": 93,
+        "subjectName": "Java",
+        "levelId": 414,
+        "levelName": "Trung cấp",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "thread safety và transaction cho REST service"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "a5ada73d8455d6d7e5564ff27805d98eb0dfe2ddbc696d8e3622ad8d61dd8366",
+      "qdrantHitCount": 8,
+      "manualHttp": 200,
+      "manualOrder": [
+        "P2-26",
+        "BASE-920013",
+        "BASE-920015",
+        "BASE-920021",
+        "P2-25",
+        "BASE-920030",
+        "P2-24"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "P2-25",
+          "tutorId": 920056,
+          "semanticSimilarity": 0.79052645
+        },
+        {
+          "pseudonymousTutorId": "BASE-920013",
+          "tutorId": 920013,
+          "semanticSimilarity": 0.728665
+        },
+        {
+          "pseudonymousTutorId": "BASE-920015",
+          "tutorId": 920015,
+          "semanticSimilarity": 0.7242468
+        },
+        {
+          "pseudonymousTutorId": "P2-26",
+          "tutorId": 920057,
+          "semanticSimilarity": 0.7205503
+        },
+        {
+          "pseudonymousTutorId": "P2-24",
+          "tutorId": 920055,
+          "semanticSimilarity": 0.71196187
+        },
+        {
+          "pseudonymousTutorId": "BASE-920021",
+          "tutorId": 920021,
+          "semanticSimilarity": 0.69758964
+        },
+        {
+          "pseudonymousTutorId": "BASE-920030",
+          "tutorId": 920030,
+          "semanticSimilarity": 0.69603515
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F18",
+      "representativeQueryId": "P2-Q18-1",
+      "memberQueryIds": [
+        "P2-Q18-1",
+        "P2-Q18-2",
+        "P2-Q18-3",
+        "P2-Q18-4",
+        "P2-Q18-5"
+      ],
+      "http": 200,
+      "durationMs": 1116,
+      "error": null,
+      "request": {
+        "subjectId": 94,
+        "subjectName": "Python",
+        "levelId": 415,
+        "levelName": "Trung cấp",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "pandas làm sạch dữ liệu và biểu đồ"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "5ada4555b6584f7d2ba9b841defc9d27256f2f0ec394a5aae709a541afea78cd",
+      "qdrantHitCount": 5,
+      "manualHttp": 200,
+      "manualOrder": [
+        "BASE-920030",
+        "BASE-920016",
+        "P2-27",
+        "BASE-920017",
+        "P2-28"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "P2-27",
+          "tutorId": 920058,
+          "semanticSimilarity": 0.81792456
+        },
+        {
+          "pseudonymousTutorId": "P2-28",
+          "tutorId": 920059,
+          "semanticSimilarity": 0.7677423
+        },
+        {
+          "pseudonymousTutorId": "BASE-920017",
+          "tutorId": 920017,
+          "semanticSimilarity": 0.7671677
+        },
+        {
+          "pseudonymousTutorId": "BASE-920016",
+          "tutorId": 920016,
+          "semanticSimilarity": 0.7526628
+        },
+        {
+          "pseudonymousTutorId": "BASE-920030",
+          "tutorId": 920030,
+          "semanticSimilarity": 0.73929876
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F19",
+      "representativeQueryId": "P2-Q19-1",
+      "memberQueryIds": [
+        "P2-Q19-1",
+        "P2-Q19-2",
+        "P2-Q19-3",
+        "P2-Q19-4",
+        "P2-Q19-5"
+      ],
+      "http": 200,
+      "durationMs": 1314,
+      "error": null,
+      "request": {
+        "subjectId": 9,
+        "subjectName": "Spring Boot",
+        "levelId": 509,
+        "levelName": "Hướng dẫn dự án",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "JWT cookie, CSRF và RBAC cho Spring Boot API"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "820d87381ce9a3ab0ce8fe1658a306dea040098a9d2032aeacd2a6f6471e5fa4",
+      "qdrantHitCount": 4,
+      "manualHttp": 200,
+      "manualOrder": [
+        "P2-29",
+        "BASE-920028",
+        "BASE-920015",
+        "BASE-920014"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "P2-29",
+          "tutorId": 920060,
+          "semanticSimilarity": 0.82590395
+        },
+        {
+          "pseudonymousTutorId": "BASE-920015",
+          "tutorId": 920015,
+          "semanticSimilarity": 0.7929558
+        },
+        {
+          "pseudonymousTutorId": "BASE-920014",
+          "tutorId": 920014,
+          "semanticSimilarity": 0.76778007
+        },
+        {
+          "pseudonymousTutorId": "BASE-920028",
+          "tutorId": 920028,
+          "semanticSimilarity": 0.7611952
+        }
+      ]
+    },
+    {
+      "intentFamilyId": "P2-F20",
+      "representativeQueryId": "P2-Q20-1",
+      "memberQueryIds": [
+        "P2-Q20-1",
+        "P2-Q20-2",
+        "P2-Q20-3",
+        "P2-Q20-4",
+        "P2-Q20-5"
+      ],
+      "http": 200,
+      "durationMs": 1829,
+      "error": null,
+      "request": {
+        "subjectId": 54,
+        "subjectName": "Hệ quản trị cơ sở dữ liệu",
+        "levelId": 243,
+        "levelName": "Sinh viên năm 3",
+        "teachingMode": "ONLINE",
+        "learningGoal": null,
+        "weakTopics": [
+          "chuẩn hóa 3NF, khóa ngoại và execution plan SQL"
+        ],
+        "tutorPreferences": [],
+        "topK": 20
+      },
+      "status": "APPLICABLE",
+      "queryHash": "11acbf540d355f6c942e11e2f9f4470fc9094cd0cfae2c4a71458cd2114235d5",
+      "qdrantHitCount": 5,
+      "manualHttp": 200,
+      "manualOrder": [
+        "P2-30",
+        "BASE-920028",
+        "BASE-920015",
+        "BASE-920020",
+        "BASE-920017"
+      ],
+      "candidates": [
+        {
+          "pseudonymousTutorId": "P2-30",
+          "tutorId": 920061,
+          "semanticSimilarity": 0.84464985
+        },
+        {
+          "pseudonymousTutorId": "BASE-920020",
+          "tutorId": 920020,
+          "semanticSimilarity": 0.7945969
+        },
+        {
+          "pseudonymousTutorId": "BASE-920017",
+          "tutorId": 920017,
+          "semanticSimilarity": 0.7710518
+        },
+        {
+          "pseudonymousTutorId": "BASE-920028",
+          "tutorId": 920028,
+          "semanticSimilarity": 0.76437175
+        },
+        {
+          "pseudonymousTutorId": "BASE-920015",
+          "tutorId": 920015,
+          "semanticSimilarity": 0.7587543
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "http": 200,
+    "role": "STAFF"
+  },
+  "completedAt": "2026-12-05T06:59:26.470Z"
+}

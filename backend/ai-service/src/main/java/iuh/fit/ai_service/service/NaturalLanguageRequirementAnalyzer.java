@@ -36,6 +36,20 @@ public class NaturalLanguageRequirementAnalyzer {
     private static final Pattern TOEIC_TARGET_SCORE = Pattern.compile(
             "(?iu)(?:toeic\\s*|(?:mục\\s*tiêu|đạt|band)\\s*)(\\d{3})\\s*\\+?"
     );
+    private static final Pattern EXPLICIT_BUDGET_MAX = Pattern.compile(
+            "(?:ngan sach|hoc phi)\\s*(?:toi da|khong qua|khong vuot qua)\\s*(\\d[\\d.,]*)\\s*(nghin|k|trieu)?"
+    );
+    private static final Pattern EXPLICIT_BUDGET_MIN = Pattern.compile(
+            "(?:ngan sach|hoc phi)\\s*(?:toi thieu|it nhat)\\s*(\\d[\\d.,]*)\\s*(nghin|k|trieu)?"
+    );
+    private static final Pattern ONLINE_INTENT = Pattern.compile("\\b(?:online|truc tuyen|qua mang|hoc tu xa)\\b");
+    private static final Pattern OFFLINE_INTENT = Pattern.compile("\\b(?:offline|truc tiep|tai nha|den nha|gap mat)\\b");
+    private static final Pattern HARD_SCHEDULE = Pattern.compile(
+            "\\b(?:chi hoc duoc|chi ranh|chi co the hoc|bat buoc hoc|bat buoc.*lich|khong the hoc ngay khac)\\b"
+    );
+    private static final Pattern SOFT_SCHEDULE = Pattern.compile(
+            "\\b(?:uu tien hoc|uu tien lich|mong muon hoc|mong muon lich|neu duoc.*hoc|linh hoat.*lich|linh hoat lich hoc)\\b"
+    );
 
     private final RequirementExtractionClient extractionClient;
 
@@ -70,23 +84,33 @@ public class NaturalLanguageRequirementAnalyzer {
         return new ExtractedRequirement(
                 trimToNull(extraction.subjectHint()),
                 normalizeLevelHint(extraction, sourceMessage),
-                extraction.teachingMode(),
-                normalizeBudget(extraction.budget()),
+                normalizeTeachingMode(sourceMessage),
+                normalizeBudget(extraction.budget(), sourceMessage),
                 enrichExplicitTimeRange(normalizeSchedules(extraction.preferredSchedules()), sourceMessage),
                 trimToNull(extraction.learningGoal()),
                 cleanList(extraction.weakTopics()),
                 cleanList(extraction.tutorPreferences()),
                 trimToNull(extraction.locationHint()),
-                normalizeScheduleMode(extraction.scheduleConstraintMode(), sourceMessage),
+                normalizeScheduleMode(sourceMessage),
                 normalizeBudgetMode(extraction.budgetConstraintMode(), sourceMessage)
         );
     }
 
-    private ConstraintMode normalizeScheduleMode(ConstraintMode extracted, String sourceMessage) {
-        if (extracted != null) return extracted;
+    private ConstraintMode normalizeScheduleMode(String sourceMessage) {
         String source = normalizeText(sourceMessage == null ? "" : sourceMessage);
-        if (source.matches(".*(?:chi co the|bat buoc|khong the).*hoc.*")) return ConstraintMode.HARD;
+        boolean hard = HARD_SCHEDULE.matcher(source).find();
+        boolean soft = SOFT_SCHEDULE.matcher(source).find();
+        if (hard && !soft) return ConstraintMode.HARD;
+        if (soft) return ConstraintMode.SOFT;
         return ConstraintMode.SOFT;
+    }
+
+    private TeachingMode normalizeTeachingMode(String sourceMessage) {
+        String source = normalizeText(sourceMessage == null ? "" : sourceMessage).replace('đ', 'd');
+        boolean online = ONLINE_INTENT.matcher(source).find();
+        boolean offline = OFFLINE_INTENT.matcher(source).find();
+        if (online == offline) return null;
+        return online ? TeachingMode.ONLINE : TeachingMode.OFFLINE;
     }
 
     private ConstraintMode normalizeBudgetMode(ConstraintMode extracted, String sourceMessage) {
@@ -124,7 +148,8 @@ public class NaturalLanguageRequirementAnalyzer {
     private String normalizeText(String value) {
         return java.text.Normalizer.normalize(value, java.text.Normalizer.Form.NFD)
                 .replaceAll("\\p{M}+", "")
-                .toLowerCase(java.util.Locale.ROOT);
+                .toLowerCase(java.util.Locale.ROOT)
+                .replace('đ', 'd');
     }
 
     private List<PreferredSchedule> enrichExplicitTimeRange(List<PreferredSchedule> schedules, String sourceMessage) {
@@ -177,14 +202,17 @@ public class NaturalLanguageRequirementAnalyzer {
         }
     }
 
-    private Budget normalizeBudget(Budget budget) {
-        if (budget == null) {
-            return null;
+    private Budget normalizeBudget(Budget budget, String sourceMessage) {
+        BigDecimal min = budget == null ? null : validMoney(budget.min());
+        BigDecimal max = budget == null ? null : validMoney(budget.max());
+        BigDecimal target = budget == null ? null : validMoney(budget.target());
+        String normalizedSource = normalizeText(sourceMessage == null ? "" : sourceMessage).replace('đ', 'd');
+        BigDecimal explicitMin = explicitBudgetBound(EXPLICIT_BUDGET_MIN, normalizedSource);
+        BigDecimal explicitMax = explicitBudgetBound(EXPLICIT_BUDGET_MAX, normalizedSource);
+        if (explicitMin != null || explicitMax != null) {
+            min = explicitMin;
+            max = explicitMax;
         }
-
-        BigDecimal min = validMoney(budget.min());
-        BigDecimal max = validMoney(budget.max());
-        BigDecimal target = validMoney(budget.target());
         if (min != null && max != null && min.compareTo(max) > 0) {
             BigDecimal swappedMin = max;
             max = min;
@@ -200,8 +228,22 @@ public class NaturalLanguageRequirementAnalyzer {
                 target,
                 "VND",
                 "SESSION",
-                Boolean.TRUE.equals(budget.approximate())
+                budget != null && Boolean.TRUE.equals(budget.approximate())
         );
+    }
+
+    private BigDecimal explicitBudgetBound(Pattern pattern, String sourceMessage) {
+        Matcher matcher = pattern.matcher(sourceMessage);
+        if (!matcher.find()) return null;
+        try {
+            BigDecimal amount = new BigDecimal(matcher.group(1).replaceAll("[.,]", ""));
+            String unit = matcher.group(2);
+            if ("k".equals(unit) || "nghin".equals(unit)) amount = amount.multiply(BigDecimal.valueOf(1_000));
+            if ("trieu".equals(unit)) amount = amount.multiply(BigDecimal.valueOf(1_000_000));
+            return validMoney(amount);
+        } catch (NumberFormatException ignored) {
+            return null;
+        }
     }
 
     private BigDecimal validMoney(BigDecimal value) {

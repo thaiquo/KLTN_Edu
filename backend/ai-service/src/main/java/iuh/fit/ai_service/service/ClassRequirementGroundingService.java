@@ -13,6 +13,7 @@ import iuh.fit.ai_service.dto.RequirementGroundingDtos.Clarification;
 import iuh.fit.ai_service.dto.RequirementGroundingDtos.ClarificationField;
 import iuh.fit.ai_service.dto.RequirementGroundingDtos.ClarificationOption;
 import iuh.fit.ai_service.dto.RequirementGroundingDtos.ClarificationReason;
+import iuh.fit.ai_service.dto.RequirementGroundingDtos.GroundedLocation;
 import iuh.fit.ai_service.dto.RequirementGroundingDtos.GroundingStatus;
 import iuh.fit.ai_service.dto.RequirementGroundingDtos.LearningCatalogSnapshot;
 import iuh.fit.ai_service.dto.RequirementGroundingDtos.LearningCategory;
@@ -37,9 +38,12 @@ public class ClassRequirementGroundingService {
     private static final Pattern NON_ALNUM = Pattern.compile("[^\\p{IsAlphabetic}\\p{IsDigit}]+");
 
     private final LearningCatalogClient catalogClient;
+    private final CatalogGroundingService locationGroundingService;
 
-    public ClassRequirementGroundingService(LearningCatalogClient catalogClient) {
+    public ClassRequirementGroundingService(LearningCatalogClient catalogClient,
+                                           CatalogGroundingService locationGroundingService) {
         this.catalogClient = catalogClient;
+        this.locationGroundingService = locationGroundingService;
     }
 
     public GroundClassRequirementResponse ground(GroundClassRequirementRequest request) {
@@ -62,6 +66,17 @@ public class ClassRequirementGroundingService {
         if (input.teachingMode() == null) {
             clarifications.add(teachingModeClarification());
         }
+        CatalogGroundingService.LocationResolution locationResolution =
+                locationGroundingService.resolveLocation(input.teachingMode(), input.locationHint());
+        GroundedLocation groundedLocation = locationResolution.location();
+        if (locationResolution.clarification() != null) {
+            Clarification locationClarification = locationResolution.clarification();
+            boolean blocking = input.teachingMode() == TeachingMode.OFFLINE
+                    && StringUtils.hasText(input.locationHint()) && groundedLocation == null;
+            clarifications.add(new Clarification(locationClarification.field(), locationClarification.reason(),
+                    blocking, locationClarification.question(), locationClarification.options(),
+                    locationClarification.freeTextAllowed()));
+        }
         clarifications.addAll(optionalClarifications(input));
 
         GroundedClassRequirement grounded = new GroundedClassRequirement(
@@ -75,10 +90,14 @@ public class ClassRequirementGroundingService {
                 trimToNull(input.learningGoal()),
                 input.weakTopics() == null ? List.of() : input.weakTopics(),
                 input.classPreferences() == null ? List.of() : input.classPreferences(),
-                input.teachingMode() == TeachingMode.ONLINE ? null : trimToNull(input.locationHint())
+                input.teachingMode() == TeachingMode.ONLINE ? null : trimToNull(input.locationHint()),
+                groundedLocation == null ? null : groundedLocation.provinceCode(),
+                groundedLocation == null ? null : groundedLocation.communeCode()
         );
 
-        boolean coreReady = grounded.subject() != null && grounded.level() != null && grounded.teachingMode() != null;
+        boolean coreReady = grounded.subject() != null && grounded.level() != null && grounded.teachingMode() != null
+                && !(input.teachingMode() == TeachingMode.OFFLINE
+                    && StringUtils.hasText(input.locationHint()) && grounded.provinceCode() == null);
         return new GroundClassRequirementResponse(status(coreReady, clarifications), coreReady, grounded, List.copyOf(clarifications));
     }
 

@@ -1,0 +1,22 @@
+{
+    "capturedAt":  "2026-12-05T06:10:02.2180279Z",
+    "gitHead":  "7fb2628f8cf2f4407d0ec0744263d045cd7ff2d5",
+    "branch":  "community-moderation-fix",
+    "dirtyWorktree":  true,
+    "sourceHashes":  {
+                         "backend/ai-service/src/main/java/iuh/fit/ai_service/service/NaturalLanguageRequirementAnalyzer.java":  "6ed47dbdbd4764d40ef895ad3b8531b9bc171799e348a246e36466f8f35b8e61",
+                         "backend/ai-service/src/main/java/iuh/fit/ai_service/service/CatalogGroundingService.java":  "c338b1b84c2911cc265262cc284bfc3c587b5db4c1fc8ddf3cf9d8dc9b90f0af",
+                         "backend/ai-service/src/main/java/iuh/fit/ai_service/service/TutorMatchingService.java":  "21e2a56c14815d3b0c4e4a04a1106b0b72b958df324e61fbf8c1b43187d7f24a",
+                         "backend/ai-service/src/main/java/iuh/fit/ai_service/service/GeminiService.java":  "8655334e9395e14f7f2b23ec1d997a85a288ab82964f7ca4b7e2c5216635efdc",
+                         "backend/ai-service/src/main/java/iuh/fit/ai_service/service/GeminiResearchCapture.java":  "13ef0b1e6a6f6ff1a613efff3354b06e19501ec2c661afd8c104ac624e48438f"
+                     },
+    "jarPath":  "backend/ai-service/target/ai-service-0.0.1-SNAPSHOT.jar",
+    "jarSha256":  "01efcfafdc79a4b952d7b7496bdfb40130e6af9d18b38202b0b317db1a02ef91",
+    "configuredModel":  "gemini-3.5-flash-lite",
+    "semanticIndexAutoRecovery":  false,
+    "chatbotAutoSync":  false,
+    "fullAiTests":  354,
+    "fullAiFailures":  0,
+    "fullAiErrors":  0,
+    "fullAiSkipped":  4
+}

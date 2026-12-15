@@ -54,7 +54,7 @@ Frontend gọi `signTypedData`; backend tự dựng digest, recover signer và y
 
 ## 5. Artifact DOCX/PDF
 
-- Template: `EDUCONNECT_HOP_DONG_TEMPLATE_V1.docx`.
+- Template runtime duy nhất: `backend/contract-service/src/main/resources/contract-templates/EDUCONNECT_HOP_DONG_TEMPLATE_V1.docx`.
 - Render DOCX: poi-tl.
 - Convert PDF: Gotenberg/LibreOffice.
 - Storage: local hoặc S3; runtime hiện chọn S3.

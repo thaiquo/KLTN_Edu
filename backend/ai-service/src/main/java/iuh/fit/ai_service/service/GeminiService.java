@@ -16,6 +16,7 @@ import iuh.fit.ai_service.dto.RequirementAnalysisDtos.PreferredSchedule;
 import iuh.fit.ai_service.dto.RequirementAnalysisDtos.TimeOfDayHint;
 import iuh.fit.ai_service.dto.TutorMatchingDtos.TeachingMode;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
@@ -81,6 +82,8 @@ public class GeminiService implements RequirementExtractionClient, ClassRequirem
     private final String apiKey;
     private final String configuredModel;
     private final ObjectMapper objectMapper;
+    @Autowired(required = false)
+    private GeminiResearchCapture researchCapture;
 
     public GeminiService(
             @Value("${gemini.api-key:}") String apiKey,
@@ -128,9 +131,14 @@ public class GeminiService implements RequirementExtractionClient, ClassRequirem
                 .build();
 
         String content;
+        String providerModelVersion;
+        String responseId;
+        long started = System.nanoTime();
         try (Client client = Client.builder().apiKey(apiKey).build()) {
             GenerateContentResponse response = client.models.generateContent(configuredModel, message, config);
             content = response.text();
+            providerModelVersion = response.modelVersion().orElse(null);
+            responseId = response.responseId().orElse(null);
         } catch (RuntimeException exception) {
             throw new GeminiUnavailableException("Gemini requirement analysis failed: " + exception.getMessage(), exception);
         }
@@ -140,7 +148,12 @@ public class GeminiService implements RequirementExtractionClient, ClassRequirem
         }
 
         try {
-            return parseExtraction(content);
+            GeminiRequirementExtraction extraction = parseExtraction(content);
+            if (researchCapture != null) {
+                researchCapture.record(message, ANALYSIS_INSTRUCTION, configuredModel, providerModelVersion,
+                        responseId, (System.nanoTime() - started) / 1_000_000, extraction);
+            }
+            return extraction;
         } catch (JsonProcessingException exception) {
             throw new GeminiUnavailableException("Gemini returned malformed analysis JSON.", exception);
         }

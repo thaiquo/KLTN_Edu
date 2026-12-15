@@ -107,6 +107,63 @@ class CatalogGroundingServiceTest {
     }
 
     @Test
+    void gradeTenSelectsHighSchoolSubjectInsteadOfSecondaryEntranceExam() {
+        LearningCategory highSchool = category(6L, "HIGH_SCHOOL_NATURAL");
+        LearningCategory entranceExam = new LearningCategory(15L, "SECONDARY_ENTRANCE_EXAM", "Ôn vào lớp 10",
+                new LearningOption(1L, "ACADEMIC", "Học thuật", null),
+                new LearningOption(2L, "SECONDARY", "THCS", null));
+        catalogClient.snapshot = new LearningCatalogSnapshot(List.of(
+                subject(32L, "GRADE_10_MATH_EXAM", "Toán", entranceExam,
+                        List.of(level(90L, "GRADE_10", "Lớp 10"))),
+                subject(5L, "MATHEMATICS", "Toán", highSchool,
+                        List.of(level(7L, "GRADE_10", "Lớp 10")))
+        ));
+
+        var result = service.ground(request(requirement("Toán", "lớp 10", TeachingMode.ONLINE)));
+
+        assertThat(result.requirement().subject().id()).isEqualTo(5L);
+        assertThat(result.requirement().level().id()).isEqualTo(7L);
+
+        var entrance = service.ground(request(requirement("Toán ôn thi vào lớp 10", "lớp 10", TeachingMode.ONLINE)));
+        assertThat(entrance.requirement().subject().id()).isEqualTo(32L);
+        assertThat(entrance.requirement().level().id()).isEqualTo(90L);
+    }
+
+    @Test
+    void englishGradeTenUsesEducationLevelButKeepsTrulyAmbiguousSubjectsUnresolved() {
+        LearningCategory highSchool = category(4L, "HIGH_SCHOOL_LANGUAGE");
+        LearningCategory secondary = new LearningCategory(2L, "SECONDARY_LANGUAGE", "Ngôn ngữ THCS",
+                new LearningOption(1L, "ACADEMIC", "Học thuật", null),
+                new LearningOption(2L, "SECONDARY", "THCS", null));
+        catalogClient.snapshot = new LearningCatalogSnapshot(List.of(
+                subject(29L, "ENGLISH", "Tiếng Anh", secondary, List.of(level(80L, "GRADE_10", "Lớp 10"))),
+                subject(1L, "ENGLISH", "Tiếng Anh", highSchool, List.of(level(7L, "GRADE_10", "Lớp 10")))
+        ));
+        var resolved = service.ground(request(requirement("Tiếng Anh", "lớp 10", TeachingMode.ONLINE)));
+        assertThat(resolved.requirement().subject().id()).isEqualTo(1L);
+
+        catalogClient.snapshot = new LearningCatalogSnapshot(List.of(
+                subject(1L, "ENGLISH", "Tiếng Anh", highSchool, List.of(level(7L, "GRADE_10", "Lớp 10"))),
+                subject(2L, "ENGLISH", "Tiếng Anh", highSchool, List.of(level(8L, "GRADE_10", "Lớp 10")))
+        ));
+        var ambiguous = service.ground(request(requirement("Tiếng Anh", "lớp 10", TeachingMode.ONLINE)));
+        assertThat(ambiguous.requirement().subject()).isNull();
+        assertThat(ambiguous.clarifications()).anySatisfy(clarification ->
+                assertThat(clarification.field()).isEqualTo(ClarificationField.SUBJECT));
+    }
+
+    @Test
+    void toeicTargetResolvesItsOwnCatalogLevel() {
+        catalogClient.snapshot = new LearningCatalogSnapshot(List.of(
+                subject(45L, "TOEIC", "TOEIC", category(10L, "LANGUAGE_SKILL"),
+                        List.of(level(450L, "TOEIC_650", "650+"), level(451L, "TOEIC_750", "750+")))
+        ));
+        var response = service.ground(request(requirement("TOEIC", "650+", TeachingMode.ONLINE)));
+        assertThat(response.requirement().subject().id()).isEqualTo(45L);
+        assertThat(response.requirement().level().id()).isEqualTo(450L);
+    }
+
+    @Test
     void unicodeAndCaseNormalizationGroundsSubjectAndLevel() {
         var response = service.ground(request(requirement("  tOaN  ", "lop 12", TeachingMode.ONLINE)));
 

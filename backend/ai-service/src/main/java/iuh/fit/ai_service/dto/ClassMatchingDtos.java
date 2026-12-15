@@ -147,7 +147,9 @@ public final class ClassMatchingDtos {
             List<ChapterBrief> chapters,
             List<String> topicChips,
             LocalDateTime createdAt,
-            LocalDateTime updatedAt
+            LocalDateTime updatedAt,
+            String provinceCode,
+            String communeCode
     ) {
     }
 

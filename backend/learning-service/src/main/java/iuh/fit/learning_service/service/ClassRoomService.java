@@ -221,7 +221,20 @@ public class ClassRoomService {
 
         classRoom.setDescription(request.description().trim());
         classRoom.setMeetingLink(request.meetingLink() != null ? request.meetingLink().trim() : null);
-        classRoom.setAddress(request.address() != null ? request.address().trim() : null);
+        String nextAddress = normalizeOptional(request.address());
+        String nextProvince = normalizeOptional(request.provinceCode());
+        String nextCommune = normalizeOptional(request.communeCode());
+        if (classRoom.getLearningMode() == LearningMode.OFFLINE) {
+            if (nextProvince == null && !java.util.Objects.equals(nextAddress, classRoom.getAddress())) {
+                throw new BadRequestException("Chọn tỉnh/thành khi thay đổi địa chỉ lớp học trực tiếp");
+            }
+            classRoom.setProvinceCode(nextProvince == null ? classRoom.getProvinceCode() : nextProvince);
+            classRoom.setCommuneCode(nextProvince == null ? classRoom.getCommuneCode() : nextCommune);
+        } else {
+            classRoom.setProvinceCode(null);
+            classRoom.setCommuneCode(null);
+        }
+        classRoom.setAddress(nextAddress);
         classRoom.setSyllabusMode(request.syllabusMode());
         classRoom.setSyllabusFileUrl(request.syllabusFileUrl() != null ? request.syllabusFileUrl().trim() : null);
 
@@ -374,6 +387,11 @@ public class ClassRoomService {
         classRoom.setLearningMode(request.learningMode());
         classRoom.setMeetingLink(meetingLink);
         classRoom.setAddress(address);
+        if (request.learningMode() == LearningMode.OFFLINE) {
+            String provinceCode = normalizeOptional(request.provinceCode());
+            classRoom.setProvinceCode(provinceCode);
+            classRoom.setCommuneCode(normalizeOptional(request.communeCode()));
+        }
         classRoom.setMaxStudents(request.maxStudents());
 
         // Validate & set maxPendingRequests / bufferPoolRatioPercent
@@ -876,7 +894,8 @@ public class ClassRoomService {
             Long levelId,
             String mode,
             Boolean availableOnly,
-            Integer max
+            Integer max,
+            Long afterId
     ) {
         List<ClassRoom> filtered = filterPublicClasses(
                 null,
@@ -903,6 +922,7 @@ public class ClassRoomService {
         int limit = max == null || max <= 0 ? Integer.MAX_VALUE : Math.min(max, 500);
         List<ClassRoomDtos.PublicClassSemanticSourceItem> content = filtered.stream()
                 .filter(c -> requestedIds.isEmpty() || requestedIds.contains(c.getId()))
+                .filter(c -> afterId == null || c.getId() > afterId)
                 .sorted(Comparator.comparing(ClassRoom::getId))
                 .limit(limit)
                 .map(this::toPublicSemanticSourceItem)
@@ -1483,7 +1503,9 @@ public class ClassRoomService {
                 response.chapters(),
                 topicChips,
                 response.createdAt(),
-                response.updatedAt()
+                response.updatedAt(),
+                response.provinceCode(),
+                response.communeCode()
         );
     }
 
@@ -1600,7 +1622,9 @@ public class ClassRoomService {
                 c.getTerminationCutoffSession(),
                 sessionProgress == null ? null : sessionProgress.generated(),
                 sessionProgress == null ? null : sessionProgress.completed(),
-                sessionProgress == null ? null : sessionProgress.cancelled()
+                sessionProgress == null ? null : sessionProgress.cancelled(),
+                c.getProvinceCode(),
+                c.getCommuneCode()
         );
     }
 

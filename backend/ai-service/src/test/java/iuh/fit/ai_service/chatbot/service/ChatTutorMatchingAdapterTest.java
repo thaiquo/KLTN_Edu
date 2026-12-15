@@ -12,6 +12,7 @@ import iuh.fit.ai_service.dto.RequirementGroundingDtos.ClarificationReason;
 import iuh.fit.ai_service.dto.RequirementGroundingDtos.GroundRequirementRequest;
 import iuh.fit.ai_service.dto.RequirementGroundingDtos.GroundRequirementResponse;
 import iuh.fit.ai_service.dto.RequirementGroundingDtos.GroundedRequirement;
+import iuh.fit.ai_service.dto.RequirementGroundingDtos.GroundedLocation;
 import iuh.fit.ai_service.dto.RequirementGroundingDtos.GroundingStatus;
 import iuh.fit.ai_service.dto.TutorMatchingDtos.MatchedSubject;
 import iuh.fit.ai_service.dto.TutorMatchingDtos.TutorMatchResult;
@@ -94,6 +95,78 @@ class ChatTutorMatchingAdapterTest {
         assertThat(items.getFirst()).containsEntry("displayName", "Gia sư A");
         assertThat(items.getFirst()).containsKeys("scoreBreakdown", "mismatchReasons");
         assertThat(items.getFirst()).doesNotContainKeys("userId", "location");
+    }
+
+    @Test
+    void preservesMaximumOnlyBudgetWhenChatGroundsTutorRequirement() {
+        var budget = new iuh.fit.ai_service.dto.RequirementAnalysisDtos.Budget(
+                null, BigDecimal.valueOf(260_000), BigDecimal.valueOf(260_000), "VND", "SESSION", false);
+        when(analyzer.analyze(any(AnalyzeRequirementRequest.class))).thenReturn(new AnalyzeRequirementResponse(
+                ExtractionStatus.EXTRACTED,
+                new ExtractedRequirement("Toán", "Lớp 12", TeachingMode.ONLINE, budget,
+                        List.of(), null, List.of(), List.of(), null), List.of(), List.of()));
+        when(groundingService.ground(any(GroundRequirementRequest.class))).thenReturn(new GroundRequirementResponse(
+                GroundingStatus.GROUNDED, true,
+                new GroundedRequirement(new CatalogItem(5L, "MATH", "Toán", null),
+                        new CatalogItem(9L, "GRADE_12", "Lớp 12", null), TeachingMode.ONLINE,
+                        budget, List.of(), null, List.of(), List.of(), null, null), List.of()));
+        when(matchingService.match(any())).thenReturn(new TutorMatchingResponse(
+                null, 0, 0, List.of(), List.of()));
+
+        adapter.match("Tìm gia sư Toán lớp 12 online, tối đa 260000 đồng", guest());
+
+        ArgumentCaptor<iuh.fit.ai_service.dto.TutorMatchingDtos.TutorMatchingRequest> captor =
+                ArgumentCaptor.forClass(iuh.fit.ai_service.dto.TutorMatchingDtos.TutorMatchingRequest.class);
+        verify(matchingService).match(captor.capture());
+        assertThat(captor.getValue().budgetMin()).isNull();
+        assertThat(captor.getValue().budgetMax()).isEqualByComparingTo("260000");
+    }
+
+    @Test
+    void preservesMaximumOnlyBudgetInBroadChatMatch() {
+        var budget = new iuh.fit.ai_service.dto.RequirementAnalysisDtos.Budget(
+                null, BigDecimal.valueOf(260_000), BigDecimal.valueOf(260_000), "VND", "SESSION", false);
+        when(analyzer.analyze(any(AnalyzeRequirementRequest.class))).thenReturn(new AnalyzeRequirementResponse(
+                ExtractionStatus.EXTRACTED,
+                new ExtractedRequirement("Toán", null, TeachingMode.ONLINE, budget,
+                        List.of(), null, List.of(), List.of(), null), List.of(), List.of()));
+        when(catalogHintResolver.subjectHint(any())).thenReturn(java.util.Optional.of(
+                new ChatCatalogHintResolver.SubjectHint(5L, "Toán",
+                        List.of(new ChatCatalogHintResolver.LevelHint(9L, "GRADE_12", "Lớp 12")))));
+        when(matchingService.match(any())).thenReturn(new TutorMatchingResponse(
+                null, 0, 0, List.of(), List.of()));
+
+        adapter.match("Tìm gia sư Toán online, tối đa 260000 đồng", guest());
+
+        ArgumentCaptor<iuh.fit.ai_service.dto.TutorMatchingDtos.TutorMatchingRequest> captor =
+                ArgumentCaptor.forClass(iuh.fit.ai_service.dto.TutorMatchingDtos.TutorMatchingRequest.class);
+        verify(matchingService).match(captor.capture());
+        assertThat(captor.getValue().budgetMin()).isNull();
+        assertThat(captor.getValue().budgetMax()).isEqualByComparingTo("260000");
+    }
+
+    @Test
+    void groundsOfflineLocationBeforeMatchingInsteadOfUsingBroadSubjectSearch() {
+        when(analyzer.analyze(any(AnalyzeRequirementRequest.class))).thenReturn(new AnalyzeRequirementResponse(
+                ExtractionStatus.EXTRACTED,
+                new ExtractedRequirement("Toán", "Lớp 12", TeachingMode.OFFLINE, null,
+                        List.of(), null, List.of(), List.of(), "Quận 1, TP Hồ Chí Minh"), List.of(), List.of()));
+        when(groundingService.ground(any(GroundRequirementRequest.class))).thenReturn(new GroundRequirementResponse(
+                GroundingStatus.GROUNDED, true,
+                new GroundedRequirement(new CatalogItem(5L, "MATH", "Toán", null),
+                        new CatalogItem(9L, "GRADE_12", "Lớp 12", null), TeachingMode.OFFLINE,
+                        null, List.of(), null, List.of(), List.of(), "Quận 1, TP Hồ Chí Minh",
+                        new GroundedLocation("79", "TP Hồ Chí Minh", "26734", "Phường Bến Nghé", "Quận 1")), List.of()));
+        when(matchingService.match(any())).thenReturn(new TutorMatchingResponse(null, 0, 0, List.of(), List.of()));
+
+        adapter.match("Tìm gia sư Toán lớp 12 học trực tiếp ở Quận 1, TP Hồ Chí Minh", guest());
+
+        ArgumentCaptor<iuh.fit.ai_service.dto.TutorMatchingDtos.TutorMatchingRequest> captor =
+                ArgumentCaptor.forClass(iuh.fit.ai_service.dto.TutorMatchingDtos.TutorMatchingRequest.class);
+        verify(matchingService).match(captor.capture());
+        assertThat(captor.getValue().provinceCode()).isEqualTo("79");
+        assertThat(captor.getValue().communeCode()).isEqualTo("26734");
+        verifyNoInteractions(catalogHintResolver);
     }
 
     @Test

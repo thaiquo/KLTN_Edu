@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "p5-holdout-snapshot-v1",
+  "createdAt": "2026-12-05T08:09:33.504Z",
+  "queryFileSha256": "50278960214219caaf8039991378ea6952bf0dcc87109fcf032e62195c7de84b",
+  "candidateSnapshotSha256": "9f66d3f2a50f22d3bb1c5dd4128be2336154ccd7b565774f71e1df875bdc104b",
+  "queryCount": 20,
+  "pairCount": 108,
+  "uniqueTutorCount": 45,
+  "accountSearchTotalTutors": 60,
+  "qdrantPointCount": 161,
+  "qdrantPointDocumentDigest": "00a1d2c3ca08af36cf70c252fca387fc9e11207aae4c2a374d2ad6902fbf6a6d",
+  "scopeCounts": {
+    "5|9|ONLINE": 10,
+    "2|155|ONLINE": 3,
+    "1|139|ONLINE": 7,
+    "4|6|ONLINE": 5,
+    "3|3|ONLINE": 3,
+    "8|636|ONLINE": 6,
+    "93|377|ONLINE": 6,
+    "94|415|ONLINE": 5,
+    "9|509|ONLINE": 4,
+    "54|243|ONLINE": 5
+  },
+  "source": "READ_ONLY_ACCOUNT_SEARCH_V2_AND_QDRANT_METADATA",
+  "candidateSelection": "ALL_PUBLIC_TUTORS_IN_SUBJECT_LEVEL_ONLINE_SCOPE_BEFORE_RANKING"
+}

@@ -1,0 +1,53 @@
+\section{Kiểm thử luồng giao diện}
+\subsection{Từ yêu cầu đến điều kiện đã xác nhận}
+Ca minh họa sử dụng câu nhập tiếng Việt của học viên lớp 12 cần học Toán trực tuyến, muốn luyện hình học không gian để chuẩn bị cho kỳ thi. Học viên khai báo lịch thứ Hai, thứ Tư, thứ Sáu từ 19:00 đến 21:00 và ngân sách tối đa 200.000 đồng mỗi buổi. Hình~\ref{fig:input} ghi nhận nội dung trước khi phân tích. Hình~\ref{fig:ui-config} trình bày thông tin đã được chuẩn hóa để học viên kiểm tra. Giao diện cho phép đổi cách hệ thống áp dụng lịch và ngân sách ngay tại bước xác nhận, không cần thay đổi lời mô tả. Các ảnh được cắt để tập trung vào vùng liên quan và che định danh hiển thị ở thẻ kết quả.
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\columnwidth]{figures/input.png}
+\caption{Câu nhập tiếng Việt trước khi phân tích nhu cầu.}
+\label{fig:input}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\begin{minipage}[t]{.46\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/hard-confirm.png}\par\small (a) Lịch và ngân sách đều bắt buộc.
+\end{minipage}\hspace{.035\textwidth}
+\begin{minipage}[t]{.46\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/soft-confirm.png}\par\small (b) Lịch ưu tiên, ngân sách vẫn bắt buộc.
+\end{minipage}
+\caption{Hai cấu hình của cùng yêu cầu Toán 12 trực tuyến.}
+\label{fig:ui-config}
+\end{figure*}
+
+\subsection{Thay đổi một ràng buộc}
+Giữ nguyên môn, cấp độ, mục tiêu, hình thức trực tuyến, các khung giờ và ngân sách. Chỉ chuyển chế độ lịch từ bắt buộc sang ưu tiên. Hình~\ref{fig:ui-results} cho thấy số kết quả tăng từ 2 lên 3. Hai thẻ đầu hiển thị cùng thứ tự và cùng các điểm 95 và 85 trên thang 100. Quan sát này phù hợp với cơ chế cho phép thêm ứng viên không thỏa tiêu chí lịch bắt buộc khi lịch được dùng như tín hiệu chấm điểm. Ảnh không hiển thị thẻ thứ ba, vì vậy không dùng để kết luận hồ sơ đó thiếu chính xác khung giờ nào. Cũng không suy ra rằng chuyển chế độ luôn giữ nguyên điểm của mọi ứng viên.
+
+Thẻ đầu giải thích kết quả bằng bằng chứng chuyên môn liên quan trực tiếp đến hình học không gian, lịch phù hợp và khả năng dạy trực tuyến. Thẻ cũng nêu mức đóng góp của truy xuất ngữ nghĩa. Người đọc cần phân biệt đây là lời giải thích cho điểm xếp hạng của một ca cụ thể, không phải bằng chứng xác suất học viên sẽ ghép nối thành công hay gia sư sẽ được chọn.
+
+\begin{figure*}[!t]
+\centering
+\begin{minipage}[t]{.46\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/hard-results.png}\par\small (a) Lịch bắt buộc: giao diện báo 2 kết quả.
+\end{minipage}\hspace{.035\textwidth}
+\begin{minipage}[t]{.46\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/soft-results.png}\par\small (b) Lịch ưu tiên: giao diện báo 3 kết quả.
+\end{minipage}
+\caption{Đối chiếu số kết quả và hai thẻ đầu khi chỉ thay đổi chế độ lịch.}
+\label{fig:ui-results}
+\end{figure*}
+
+\subsection{Ca không có ứng viên}
+Trong ca kiểm thử riêng, đặt lại lịch bắt buộc và giảm ngân sách tối đa từ 200.000 xuống 50.000 đồng mỗi buổi, vẫn giữ ngân sách bắt buộc. Giao diện trả 0 kết quả và gợi ý mở rộng lịch hoặc ngân sách (Hình~\ref{fig:ui-empty}). Màn hình ghi nhận 3 hồ sơ không bao phủ toàn bộ lịch và 5 hồ sơ không có học phí giao với ngân sách. Hai số đếm mô tả hai lý do lọc, có thể cùng áp dụng cho một hồ sơ nên không được cộng để suy ra tổng số hồ sơ bị loại. Khi không có ứng viên, giao diện không tự chuyển các điều kiện bắt buộc thành ưu tiên. Kết quả này và ca đối chiếu 2--3 ứng viên là bằng chứng chức năng giao diện, không được gộp vào 60 truy vấn benchmark.
+
+\begin{figure*}[!t]
+\centering
+\begin{minipage}[t]{.46\textwidth}\vspace{0pt}\centering
+\includegraphics[width=\linewidth]{figures/empty-confirm.png}\par\small (a) Ngân sách tối đa 50.000 đồng mỗi buổi.
+\end{minipage}\hspace{.035\textwidth}
+\begin{minipage}[t]{.46\textwidth}\vspace{0pt}\centering
+\includegraphics[width=\linewidth]{figures/empty-result.png}\par\small (b) Thông báo không có kết quả và gợi ý điều chỉnh.
+\end{minipage}
+\caption{Ca không có ứng viên khi giữ lịch và ngân sách ở chế độ bắt buộc.}
+\label{fig:ui-empty}
+\end{figure*}

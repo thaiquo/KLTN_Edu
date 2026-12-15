@@ -1,0 +1,67 @@
+\subsection{Kết quả theo nhóm truy vấn}
+Giá trị trung bình chung che khuất hai xu hướng trái chiều. Nhóm dùng đúng từ khóa chuyên môn có NDCG@5 thấp hơn khi thêm tín hiệu ngữ nghĩa, còn nhóm diễn đạt lại có NDCG@5 cao hơn. Bảng~\ref{tab:groups} cho thấy chênh lệch lần lượt là $-0{,}029833$ và $+0{,}032921$ (làm tròn sáu chữ số). Mỗi nhóm chỉ có 10 truy vấn, nên đây là kết quả mô tả theo nhóm, chưa phải bằng chứng về ưu thế tổng quát của Hybrid đối với mọi cách diễn đạt lại. Các nhóm cơ bản, ưu tiên và bắt buộc có cùng giá trị giữa B2 và B4. Giá trị bằng 1 chỉ cho biết thứ tự các mức nhãn đã đạt mức lý tưởng trên tập ứng viên được đánh giá, không chứng minh đã xếp đúng theo người dùng thực.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{NDCG@5 theo nhóm truy vấn và hai đối chứng xếp hạng.}
+\label{tab:groups}
+\begin{tabularx}{\columnwidth}{@{}Xrrr@{}}
+\toprule
+Nhóm & $n$ & B2 & B4 \\
+\midrule
+Cơ bản & 10 & 1,0000 & 1,0000 \\
+Từ khóa chuyên môn & 10 & 0,9962 & 0,9663 \\
+Diễn đạt lại & 10 & 0,9386 & 0,9715 \\
+Điều kiện ưu tiên & 10 & 1,0000 & 1,0000 \\
+Điều kiện bắt buộc & 10 & 1,0000 & 1,0000 \\
+Dự kiến không có ứng viên & 0 & -- & -- \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright $n$ là số truy vấn có NDCG xác định, không phải số truy vấn được chạy.
+\end{table}
+
+Trong 40 truy vấn có ngữ cảnh chuyên môn và có ứng viên hợp lệ, 38 truy vấn thực sự sử dụng tín hiệu ngữ nghĩa. So với B2, B4 đổi ứng viên đứng đầu ở 16/40 và đổi thứ tự ở 22/40. Tỷ lệ trùng giữa hai tập top 5 trung bình là 96,7\% theo runner. Do đó, thay đổi thứ hạng thường diễn ra trong một tập ứng viên tương tự. Mức độ thay đổi thứ tự và mức độ cải thiện NDCG là hai đại lượng khác nhau. Ví dụ, hoán đổi hai ứng viên có cùng nhãn không cải thiện hay làm giảm NDCG. Trong 10 cặp truy vấn diễn đạt lại dùng để kiểm thử tính ổn định, Hybrid giữ cùng kết quả đầu tiên ở 8 cặp. Đây là kiểm tra độ nhất quán khi đổi cách diễn đạt, khác với so sánh NDCG giữa B2 và B4.
+
+\subsection{Ca cải thiện và ca suy giảm}
+Bảng~\ref{tab:casechanges} trình bày hai trường hợp có tác động ngược chiều. Dãy số là \emph{nhãn tham chiếu tại từng hạng}, không phải điểm phù hợp của hệ thống. Với P4-R003, yêu cầu luyện phản xạ hội thoại cho học sinh lớp 11, Hybrid đưa một hồ sơ được gán nhãn 2 lên vị trí đầu. Nhãn 2 của ca này có căn cứ từ nội dung hồ sơ về luyện nghe nói hoặc giao tiếp. Thứ hạng đầu tiên thay đổi dù cả hai phương pháp đều tìm thấy ứng viên phù hợp theo ngưỡng nhị phân. Với P4-R038, yêu cầu hỗ trợ thiết kế phần mềm bằng Java ở cấp trung cấp, B2 đặt hồ sơ duy nhất được gán nhãn 2 ở đầu danh sách, còn B4 chuyển hồ sơ này xuống vị trí thứ hai. Hồ sơ đó có bằng chứng về mẫu thiết kế và nhận xét kiến trúc dịch vụ. Triệu chứng quan sát được là đảo hai mức nhãn ở đầu danh sách. Kết quả không đủ để xác định đặc trưng nào của mô hình vector tạo ra sai khác.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{Nhãn tại năm hạng đầu của hai truy vấn minh họa.}
+\label{tab:casechanges}
+\begin{tabularx}{\columnwidth}{@{}Xlrr@{}}
+\toprule
+Truy vấn & Mã & Nhãn theo hạng & NDCG@5 \\
+\midrule
+P4-R003 & B2 & $1,2,2,2,1$ & 0,8421 \\
+ & B4 & $2,1,2,2,1$ & 0,9445 \\
+P4-R038 & B2 & $2,1,1,1,1$ & 1,0000 \\
+ & B4 & $1,2,1,1,1$ & 0,8508 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Hai ca TOEIC có ràng buộc bắt buộc (P4-R053 và P4-R059) cho thấy cần phân biệt có kết quả truy xuất với việc sử dụng điểm cộng. Mỗi ca có 4 kết quả truy xuất ngữ nghĩa, nhưng sau kiểm tra ràng buộc chỉ còn 1 ứng viên hợp lệ và log ghi không sử dụng điểm cộng. B2 và B4 cho cùng kết quả. Không thể suy ra từ log rằng hệ thống không truy xuất chỉ vì không sử dụng điểm cộng, hoặc kết luận vì sao không có điểm cộng dương cho ứng viên còn lại.
+
+\subsection{Ràng buộc bắt buộc và thời gian phản hồi}
+Trong nhóm ưu tiên, số ứng viên hợp lệ trung bình là 5; trong nhóm bắt buộc là 2. Hai nhóm dùng cùng 10 phạm vi khảo sát nhưng đại diện các loại truy vấn được thiết kế trong benchmark, không phải so sánh trước và sau trên từng yêu cầu giống hệt nhau. Hệ thống không ghi nhận kết quả vi phạm ràng buộc bắt buộc ở hai lượt và trả rỗng đúng 10/10 ca đã thiết kế không có ứng viên. Ngoài các ca này, B4 không trả rỗng. B3 trả rỗng thêm ở 10 truy vấn cơ bản không có ngữ cảnh. So sánh cho thấy vai trò của đường chấm điểm có cấu trúc trong việc vẫn trả kết quả khi không có tín hiệu ngữ nghĩa.
+
+Bảng~\ref{tab:time} báo cáo phân vị theo phương pháp hạng gần nhất, làm tròn đến mili giây. Số liệu lấy từ các trường thời gian do runner ghi cho mỗi truy vấn. Với ngữ nghĩa, chỉ tính 50 phép đo có thời gian dương ở mỗi lượt. Số đo tìm kiếm thường, Hybrid và ngữ nghĩa ứng với các bước khác nhau. Không trừ các cột để ước lượng riêng chi phí Qdrant, cũng không coi đây là thời gian hiển thị giao diện đầu cuối. Hai lượt dùng để mô tả độ biến động; không đo đồng thời nhiều người dùng, và không dùng để đưa cam kết hiệu năng triển khai.
+
+\begin{table}[!ht]
+\centering\footnotesize
+\caption{Thời gian runner ghi nhận, đơn vị mili giây.}
+\label{tab:time}
+\begin{tabularx}{\columnwidth}{@{}Xrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Lượt 1} & \multicolumn{2}{c}{Lượt 2} \\
+Luồng đo & $n$/lượt & P50 & P95 & P50 & P95 \\
+\midrule
+Tìm kiếm thường & 60 & 155 & 409 & 64 & 127 \\
+Hybrid & 60 & 1074 & 1470 & 996 & 1182 \\
+Truy xuất ngữ nghĩa & 50 & 997 & 1217 & 996 & 1282 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Thời gian Hybrid ở trung vị gần một giây ở cả hai lượt. Trong lượt 2, nhóm cơ bản có trung vị khoảng 98 ms, còn nhóm diễn đạt lại khoảng 1.029 ms. Sự khác nhau đi cùng loại truy vấn và việc có ngữ cảnh để truy xuất, nhưng các số đo tổng hợp không đủ để phân bổ phần thời gian tăng thêm cho từng thành phần. Việc hai lượt cho thứ hạng giống nhau không có nghĩa thời gian hai lượt cũng phải giống nhau.

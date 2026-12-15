@@ -24,6 +24,7 @@ public class DevelopmentDataLoader implements ApplicationRunner {
         ResourceDatabasePopulator populator = new ResourceDatabasePopulator();
         populator.addScript(new ClassPathResource("db/dev-data/development_accounts.sql"));
         populator.addScript(new ClassPathResource("db/dev-data/development_users.sql"));
+        populator.addScript(new ClassPathResource("db/dev-data/development_p2_tutors.sql"));
         populator.execute(dataSource);
     }
 }
