@@ -67,7 +67,9 @@ public final class ClassRoomDtos {
             @NotEmpty List<@Valid ScheduleRequest> schedules,
             @NotNull SyllabusMode syllabusMode,
             @Size(max = 1000) String syllabusFileUrl,
-            List<@Valid ChapterRequest> chapters
+            List<@Valid ChapterRequest> chapters,
+            @Size(max = 50) String provinceCode,
+            @Size(max = 50) String communeCode
     ) {}
 
     public record UpdateClassRoomRequest(
@@ -95,7 +97,9 @@ public final class ClassRoomDtos {
             @Size(max = 500) String address,
             @NotNull SyllabusMode syllabusMode,
             @Size(max = 1000) String syllabusFileUrl,
-            List<@Valid ChapterRequest> chapters
+            List<@Valid ChapterRequest> chapters,
+            @Size(max = 50) String provinceCode,
+            @Size(max = 50) String communeCode
     ) {}
 
     public record UpdateVisibilityRequest(
@@ -184,7 +188,9 @@ public final class ClassRoomDtos {
             Integer terminationCutoffSession,
             Long generatedSessionCount,
             Long completedSessionCount,
-            Long cancelledSessionCount
+            Long cancelledSessionCount,
+            String provinceCode,
+            String communeCode
     ) {}
 
     public record PublicClassCardResponse(
@@ -262,7 +268,9 @@ public final class ClassRoomDtos {
             List<ChapterResponse> chapters,
             List<String> topicChips,
             LocalDateTime createdAt,
-            LocalDateTime updatedAt
+            LocalDateTime updatedAt,
+            String provinceCode,
+            String communeCode
     ) {}
 
     public record RejectClassRequest(

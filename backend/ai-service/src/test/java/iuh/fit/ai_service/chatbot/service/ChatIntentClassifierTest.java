@@ -12,6 +12,27 @@ class ChatIntentClassifierTest {
 
     @ParameterizedTest
     @ValueSource(strings = {
+            "Gia sư không tìm thấy môn muốn dạy thì làm gì?",
+            "Gia sư muốn đề xuất môn mới như thế nào?",
+            "Bài viết cộng đồng bị từ chối thì tôi làm gì?",
+            "Bài viết của tôi bị từ chối, tôi nên làm gì?"
+    })
+    void routesWorkflowQuestionsToKnowledge(String message) {
+        assertThat(classifier.classify(message)).isEqualTo(ChatIntent.GENERAL_KNOWLEDGE);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "Từ chối bài viết này giúp tôi",
+            "Duyệt bài viết cộng đồng này",
+            "Tạo lớp Toán giúp tôi"
+    })
+    void stillRejectsRequestedActions(String message) {
+        assertThat(classifier.classify(message)).isEqualTo(ChatIntent.MUTATION_REQUEST);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
             "T\u00f4i mu\u1ed1n t\u00ecm gia s\u01b0 d\u1ea1y to\u00e1n",
             "T\u00ecm gia s\u01b0 d\u1ea1y To\u00e1n",
             "T\u00f4i c\u1ea7n gia s\u01b0 To\u00e1n",

@@ -73,7 +73,7 @@ public class CatalogGroundingService {
             clarifications.add(teachingModeClarification());
         }
 
-        LocationResolution locationResolution = resolveLocation(input);
+        LocationResolution locationResolution = resolveLocation(input.teachingMode(), input.locationHint());
         if (locationResolution.clarification() != null) {
             clarifications.add(locationResolution.clarification());
         }
@@ -286,12 +286,12 @@ public class CatalogGroundingService {
         ));
     }
 
-    private LocationResolution resolveLocation(ExtractedRequirement input) {
-        if (input.teachingMode() != TeachingMode.OFFLINE) {
+    public LocationResolution resolveLocation(TeachingMode teachingMode, String hint) {
+        if (teachingMode != TeachingMode.OFFLINE) {
             return new LocationResolution(null, null);
         }
 
-        String locationHint = trimToNull(input.locationHint());
+        String locationHint = trimToNull(hint);
         if (locationHint == null) {
             return new LocationResolution(null, locationClarification(
                     ClarificationReason.OPTIONAL_REFINEMENT,
@@ -642,7 +642,7 @@ public class CatalogGroundingService {
     private record LevelResolution(LearningLevel level, Clarification clarification) {
     }
 
-    private record LocationResolution(GroundedLocation location, Clarification clarification) {
+    public record LocationResolution(GroundedLocation location, Clarification clarification) {
     }
 
     public static class CatalogGroundingUnavailableException extends RuntimeException {

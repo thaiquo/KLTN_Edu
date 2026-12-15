@@ -65,6 +65,12 @@ public class ClassRoom {
     @Column(length = 500)
     private String address;
 
+    @Column(name = "province_code", length = 50)
+    private String provinceCode;
+
+    @Column(name = "commune_code", length = 50)
+    private String communeCode;
+
     @Column(nullable = false)
     private Integer maxStudents = 20;
 

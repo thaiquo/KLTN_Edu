@@ -147,7 +147,9 @@ public class ChatTutorMatchingAdapter {
     }
 
     private ChatMatchingResult broadSubjectMatch(ExtractedRequirement requirement, String message) {
-        if (requirement == null || !hasText(requirement.subjectHint())) {
+        if (requirement == null || !hasText(requirement.subjectHint())
+                || (hasText(requirement.levelHint()) && requirement.teachingMode() != null)
+                || hasText(requirement.locationHint())) {
             return null;
         }
         Optional<ChatCatalogHintResolver.SubjectHint> subjectHint = catalogHintResolver.subjectHint(

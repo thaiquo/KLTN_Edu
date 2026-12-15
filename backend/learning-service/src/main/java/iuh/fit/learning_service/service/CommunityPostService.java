@@ -1364,7 +1364,9 @@ public class CommunityPostService {
                         "Lộ trình " + className,
                         "Lộ trình khởi tạo từ khảo sát cộng đồng; gia sư có thể cập nhật trước khi lớp được duyệt.",
                         totalSessions,
-                        1))
+                        1)),
+                null,
+                null
         );
 
         ClassRoomDtos.ClassRoomResponse createdClass = classRoomService.createClass(principal.email(), classRequest);

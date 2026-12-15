@@ -2,6 +2,7 @@ package iuh.fit.ai_service.chatbot.controller;
 
 import iuh.fit.ai_service.chatbot.rag.ChatKnowledgeModels.KnowledgeSearchHit;
 import iuh.fit.ai_service.chatbot.rag.ChatKnowledgeIndexService;
+import iuh.fit.ai_service.chatbot.rag.AdminKnowledgeService;
 import iuh.fit.ai_service.chatbot.rag.ChatKnowledgeModels.IndexStatus;
 import iuh.fit.ai_service.chatbot.rag.ChatKnowledgeModels.KnowledgeState;
 import iuh.fit.ai_service.chatbot.rag.ChatRagRetriever;
@@ -53,6 +54,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -86,6 +88,54 @@ class ChatbotControllerTest {
     @MockBean private PrivateLearningClient privateLearningClient;
     @MockBean private PrivateContractClient privateContractClient;
     @MockBean private ChatKnowledgeIndexService chatKnowledgeIndexService;
+    @MockBean private AdminKnowledgeService adminKnowledgeService;
+
+    @Test
+    void knowledgeDocumentWritesRequireActiveAdminAndCsrf() throws Exception {
+        String url = "/api/ai/admin/chatbot-knowledge/documents";
+        String body = "{\"title\":\"Help\",\"content\":\"# Help\\n## FAQ\\nAnswer\"}";
+        mockMvc.perform(post(url).contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(post(url).with(csrf()).contentType(MediaType.APPLICATION_JSON).content(body)
+                        .cookie(accessToken(101L, "student@gmail.com", "STUDENT", List.of("STUDENT"))))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(post(url).with(csrf()).contentType(MediaType.APPLICATION_JSON).content(body)
+                        .cookie(accessToken(202L, "staff@gmail.com", "STAFF", List.of("STAFF"))))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(post(url).with(csrf()).contentType(MediaType.APPLICATION_JSON).content(body)
+                        .cookie(accessToken(303L, "admin@gmail.com", "ADMIN", List.of("ADMIN"))))
+                .andExpect(status().isOk());
+        org.mockito.Mockito.verify(adminKnowledgeService).create(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.eq(303L));
+    }
+
+    @Test
+    void documentSearchRequiresAdminAndReturnsPageMetadata() throws Exception {
+        String url = "/api/ai/admin/chatbot-knowledge/documents/search?query=may&page=0&size=8";
+        when(adminKnowledgeService.search("may", "ALL", "ALL", 0, 8))
+                .thenReturn(new AdminKnowledgeService.DocumentPage(List.of(), 0, 8, 0, 0));
+        mockMvc.perform(get(url)).andExpect(status().isUnauthorized());
+        mockMvc.perform(get(url).cookie(accessToken(202L, "staff@gmail.com", "STAFF", List.of("STAFF"))))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(get(url).cookie(accessToken(303L, "admin@gmail.com", "ADMIN", List.of("ADMIN"))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.items").isArray())
+                .andExpect(jsonPath("$.totalElements").value(0));
+    }
+
+    @Test
+    void permanentKnowledgeDeletionRequiresAdminAndCsrf() throws Exception {
+        String url = "/api/ai/admin/chatbot-knowledge/documents/admin-test";
+        mockMvc.perform(delete(url).with(csrf())).andExpect(status().isUnauthorized());
+        mockMvc.perform(delete(url).cookie(accessToken(303L, "admin@gmail.com", "ADMIN", List.of("ADMIN"))))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(delete(url).with(csrf())
+                        .cookie(accessToken(202L, "staff@gmail.com", "STAFF", List.of("STAFF"))))
+                .andExpect(status().isForbidden());
+        mockMvc.perform(delete(url).with(csrf())
+                        .cookie(accessToken(303L, "admin@gmail.com", "ADMIN", List.of("ADMIN"))))
+                .andExpect(status().isNoContent());
+        org.mockito.Mockito.verify(adminKnowledgeService).delete("admin-test", 303L);
+    }
 
     @Test
     void publicKnowledgeStatusExposesOnlyAvailabilityFields() throws Exception {
@@ -669,9 +719,7 @@ class ChatbotControllerTest {
     }
 
     @Test
-    void genericLearningAdviceDoesNotUseRagOrSources() throws Exception {
-        when(geminiTextClient.generateText(anyString(), anyString(), anyInt()))
-                .thenReturn("Bạn nên đặt mục tiêu rõ, học đều và tự kiểm tra lại kiến thức.");
+    void undocumentedGeneralQuestionDoesNotReceiveInventedAnswerOrSources() throws Exception {
 
         mockMvc.perform(post("/api/ai/chat")
                         .contentType(MediaType.APPLICATION_JSON)
@@ -680,9 +728,206 @@ class ChatbotControllerTest {
                                 """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.intent").value("GENERAL_KNOWLEDGE"))
+                .andExpect(jsonPath("$.sources").isEmpty())
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("chưa mô tả rõ")));
+
+        org.mockito.Mockito.verify(chatRagRetriever).retrieve(anyString(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+        verifyNoInteractions(geminiTextClient);
+    }
+
+    @Test
+    void newlyPublishedTopicNeedsNoHardcodedRoutingKeyword() throws Exception {
+        when(chatRagRetriever.retrieve(anyString(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any()))
+                .thenReturn(List.of(new KnowledgeSearchHit(
+                        "new-point", "admin-new-topic", "Quy trình Sao Mai", "Mã thử nghiệm",
+                        "admin_document", "Mã thử nghiệm Sao Mai là SM-4821.", 0.86
+                ), new KnowledgeSearchHit(
+                        "unrelated-point", "account", "Tài khoản", "Đăng ký",
+                        "account", "Đăng ký tài khoản qua email.", 0.54
+                )));
+        when(geminiTextClient.generateText(anyString(), anyString(), anyInt()))
+                .thenReturn("Mã thử nghiệm Sao Mai là SM-4821.");
+
+        mockMvc.perform(post("/api/ai/chat")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                { "message": "Sao Mai có mã nào?" }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.intent").value("GENERAL_KNOWLEDGE"))
+                .andExpect(jsonPath("$.sources[0].title").value("Quy trình Sao Mai"))
+                .andExpect(jsonPath("$.sources.length()").value(1))
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("SM-4821")));
+    }
+
+    @Test
+    void irrelevantRetrievedContextIsNotPresentedAsEvidence() throws Exception {
+        when(chatRagRetriever.retrieve(anyString(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any()))
+                .thenReturn(List.of(new KnowledgeSearchHit(
+                        "unrelated-point", "account", "Tài khoản", "Đăng ký",
+                        "account", "Đăng ký tài khoản qua email.", 0.43
+                )));
+        when(geminiTextClient.generateText(anyString(), anyString(), anyInt()))
+                .thenReturn("EDUCONNECT_KNOWLEDGE_NOT_FOUND");
+
+        mockMvc.perform(post("/api/ai/chat")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                { "message": "Mã của quy trình Sao Mai là gì?" }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.sources").isEmpty())
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("chưa mô tả rõ")));
+    }
+
+    @Test
+    void knowledgeFollowUpSearchesWithRecentPublicQuestion() throws Exception {
+        when(chatRagRetriever.retrieve(anyString(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any()))
+                .thenReturn(List.of(new KnowledgeSearchHit(
+                        "new-point", "admin-new-topic", "Quy trình Sao Mai", "Mã thử nghiệm",
+                        "admin_document", "Mã thử nghiệm Sao Mai là SM-4821.", 0.86
+                )));
+        when(geminiTextClient.generateText(anyString(), anyString(), anyInt()))
+                .thenReturn("Mã là SM-4821.");
+
+        mockMvc.perform(post("/api/ai/chat")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "message": "Mã đó là gì?",
+                                  "conversation": [
+                                    {"role":"USER","content":"Quy trình Sao Mai dùng mã nào?"},
+                                    {"role":"ASSISTANT","content":"Bạn muốn biết mã của quy trình này?"}
+                                  ]
+                                }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.intent").value("GENERAL_KNOWLEDGE"))
+                .andExpect(jsonPath("$.sources[0].title").value("Quy trình Sao Mai"));
+
+        org.mockito.Mockito.verify(chatRagRetriever).retrieve(
+                org.mockito.ArgumentMatchers.contains("Quy trình Sao Mai dùng mã nào?"),
+                org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any());
+    }
+
+    @Test
+    void publishedKnowledgeQuestionAfterClassSearchUsesRagInsteadOfStaleMatching() throws Exception {
+        when(chatRagRetriever.retrieve(anyString(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any()))
+                .thenReturn(List.of(new KnowledgeSearchHit(
+                        "canh-dieu-point", "admin-canh-dieu", "Quy trình Cánh Diều", "Quy trình Cánh Diều",
+                        "admin_document", "Khẩu hiệu của chương trình Cánh Diều là Học đều mỗi ngày.", 0.9
+                )));
+        when(geminiTextClient.generateText(anyString(), anyString(), anyInt()))
+                .thenReturn("Khẩu hiệu của chương trình Cánh Diều là Học đều mỗi ngày.");
+
+        mockMvc.perform(post("/api/ai/chat")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "message":"Khẩu hiệu Cánh Diều là gì?",
+                                  "conversation":[
+                                    {"role":"USER","content":"Tìm lớp Hệ điều hành"},
+                                    {"role":"ASSISTANT","content":"Bạn muốn tìm lớp môn nào?"},
+                                    {"role":"USER","content":"Hệ điều hành"},
+                                    {"role":"ASSISTANT","content":"Tôi chưa tìm thấy lớp phù hợp với môn Hệ điều hành. Bạn có thể bổ sung trình độ, hình thức học hoặc thử môn khác."}
+                                  ]
+                                }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.intent").value("GENERAL_KNOWLEDGE"))
+                .andExpect(jsonPath("$.sources[0].title").value("Quy trình Cánh Diều"))
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("Học đều mỗi ngày")));
+    }
+
+    @Test
+    void immediateClassClarificationStillAcceptsSubjectReply() throws Exception {
+        mockMvc.perform(post("/api/ai/chat")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "message":"Toán lớp 12 online",
+                                  "conversation":[
+                                    {"role":"USER","content":"Tìm lớp phù hợp"},
+                                    {"role":"ASSISTANT","content":"Bạn muốn tìm lớp môn nào, trình độ nào và học online hay trực tiếp?"}
+                                  ]
+                                }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.intent").value("CLASS_MATCHING"));
+        verifyNoInteractions(chatRagRetriever);
+    }
+
+    @Test
+    void subjectSuggestionHowToQuestionUsesKnowledgeInsteadOfTutorMatching() throws Exception {
+        when(chatRagRetriever.retrieve(anyString(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any()))
+                .thenReturn(List.of(new KnowledgeSearchHit(
+                        "subject-help", "teaching-catalog-and-registration", "Danh mục giảng dạy và đăng ký môn",
+                        "Nếu không tìm thấy môn muốn dạy?", "markdown",
+                        "Gia sư có thể gửi đề xuất môn mới; Admin xem xét trước khi bổ sung danh mục.", 0.88)));
+        when(geminiTextClient.generateText(anyString(), anyString(), anyInt()))
+                .thenReturn("Gia sư có thể gửi đề xuất môn mới để Admin xem xét.");
+
+        mockMvc.perform(post("/api/ai/chat").contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"message":"Gia sư không tìm thấy môn muốn dạy thì làm gì?"}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.intent").value("GENERAL_KNOWLEDGE"))
+                .andExpect(jsonPath("$.sources[0].title").value("Danh mục giảng dạy và đăng ký môn"));
+    }
+
+    @Test
+    void rejectedCommunityPostHowToQuestionUsesKnowledgeInsteadOfMutationDenial() throws Exception {
+        when(chatRagRetriever.retrieve(anyString(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any()))
+                .thenReturn(List.of(new KnowledgeSearchHit(
+                        "community-help", "community-and-interactions", "Cộng đồng EduConnect",
+                        "Khi bài bị từ chối hoặc cần xem xét", "markdown",
+                        "Người đăng có thể xem lý do, sửa bài và dùng gợi ý viết lại khi khả dụng.", 0.88)));
+        when(geminiTextClient.generateText(anyString(), anyString(), anyInt()))
+                .thenReturn("Bạn có thể xem lý do từ chối rồi sửa bài trước khi gửi lại.");
+
+        mockMvc.perform(post("/api/ai/chat").contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"message":"Bài viết cộng đồng bị từ chối thì tôi làm gì?"}
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.intent").value("GENERAL_KNOWLEDGE"))
+                .andExpect(jsonPath("$.sources[0].title").value("Cộng đồng EduConnect"));
+    }
+
+    @Test
+    void shortQuestionAboutPublishedDocumentCodeUsesGroundedKnowledge() throws Exception {
+        when(chatRagRetriever.retrieve(anyString(), org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any()))
+                .thenReturn(List.of(new KnowledgeSearchHit(
+                        "test-point", "admin-document", "Kiểm thử tri thức EduConnect", "Mã xác nhận kiểm thử",
+                        "admin_document", "Mã xác nhận của tài liệu kiểm thử là EDUCONNECT-WEB-9753.", 0.9
+                )));
+        when(geminiTextClient.generateText(anyString(), anyString(), anyInt()))
+                .thenReturn("Mã xác nhận của tài liệu kiểm thử là EDUCONNECT-WEB-9753.");
+
+        mockMvc.perform(post("/api/ai/chat")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                { "message": "mã xác nhận kiểm thử" }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.intent").value("GENERAL_KNOWLEDGE"))
+                .andExpect(jsonPath("$.sources[0].title").value("Kiểm thử tri thức EduConnect"))
+                .andExpect(jsonPath("$.message").value(org.hamcrest.Matchers.containsString("EDUCONNECT-WEB-9753")));
+    }
+
+    @Test
+    void personalOtpQuestionDoesNotSearchPublicKnowledge() throws Exception {
+        mockMvc.perform(post("/api/ai/chat")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                { "message": "Mã OTP của tôi là gì?" }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.intent").value("PRIVATE_DATA_REQUEST"))
                 .andExpect(jsonPath("$.sources").isEmpty());
 
-        verifyNoInteractions(chatRagRetriever);
+        verifyNoInteractions(chatRagRetriever, geminiTextClient);
     }
 
     private Cookie accessToken(Long userId, String email, String activeRole, List<String> roles) {

@@ -33,6 +33,9 @@ public class ChatIntentClassifier {
         if (containsAny(normalized, OUT_OF_SCOPE_HINTS)) {
             return ChatIntent.OUT_OF_SCOPE;
         }
+        if (isProcedureKnowledgeQuestion(normalized)) {
+            return ChatIntent.GENERAL_KNOWLEDGE;
+        }
         if (containsAny(normalized, MUTATION_HINTS)) {
             return ChatIntent.MUTATION_REQUEST;
         }
@@ -128,6 +131,17 @@ public class ChatIntentClassifier {
                 || value.contains("matching la gi")
                 || value.contains("ai matching hoat dong")
                 || value.contains("giai thich ai matching");
+    }
+
+    private boolean isProcedureKnowledgeQuestion(String value) {
+        boolean asksHow = containsAny(value, List.of(
+                "lam gi", "lam the nao", "nhu the nao", "cach nao", "tai sao", "vi sao"
+        ));
+        boolean subjectWorkflow = value.contains("mon")
+                && containsAny(value, List.of("muon day", "khong tim thay", "de xuat", "dang ky"));
+        boolean communityWorkflow = value.contains("bai viet")
+                && containsAny(value, List.of("cong dong", "bi tu choi", "kiem duyet"));
+        return asksHow && (subjectWorkflow || communityWorkflow);
     }
 
     private boolean isAboutEduConnectContractKnowledge(String value) {

@@ -2,6 +2,7 @@ package iuh.fit.ai_service.config;
 
 import iuh.fit.ai_service.config.security.CookieJwtAuthenticationFilter;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -61,6 +62,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/ai/internal/community/moderate").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/ai/internal/community/rewrite").permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/ai/matching/analyze").hasRole("STUDENT")
                         .requestMatchers(HttpMethod.POST, "/api/ai/matching/ground").hasRole("STUDENT")
                         .requestMatchers(HttpMethod.POST, "/api/ai/matching/tutors").hasRole("STUDENT")

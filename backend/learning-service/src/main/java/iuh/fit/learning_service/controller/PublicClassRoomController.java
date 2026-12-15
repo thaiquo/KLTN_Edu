@@ -74,7 +74,8 @@ public class PublicClassRoomController {
             @RequestParam(required = false) String mode,
             @RequestParam(required = false) String teachingMode,
             @RequestParam(required = false) Boolean availableOnly,
-            @RequestParam(required = false) Integer max
+            @RequestParam(required = false) Integer max,
+            @RequestParam(required = false) Long afterId
     ) {
         return service.getPublicClassSemanticSources(
                 ids,
@@ -82,7 +83,8 @@ public class PublicClassRoomController {
                 levelId,
                 teachingMode != null && !teachingMode.isBlank() ? teachingMode : mode,
                 availableOnly,
-                max
+                max,
+                afterId
         );
     }
 

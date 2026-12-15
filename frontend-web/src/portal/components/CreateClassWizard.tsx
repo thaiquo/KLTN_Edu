@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { teachingRegistrationApi } from "../../api/teachingRegistrations";
 import { classApi } from "../../api/classes";
+import { referenceApi } from "../../api/reference";
 import communityApi from "../../api/community";
 import { tutorApplicationApi } from "../../api/tutorApplications";
 import { tutorApi } from "../../api/tutors";
@@ -26,6 +27,8 @@ interface CreateClassWizardProps {
     learningMode?: "ONLINE" | "OFFLINE";
     pricePerSession?: number;
     address?: string;
+    provinceCode?: string;
+    communeCode?: string;
     sessionsPerWeek?: number;
     durationMinutes?: number;
     maxStudents?: number;
@@ -257,6 +260,19 @@ export function CreateClassWizard({ onBack, onSuccess, sourcePostId, initialDraf
   const [learningMode, setLearningMode] = useState<"ONLINE" | "OFFLINE">(initialDraft?.learningMode || "ONLINE");
   const [meetingLink, setMeetingLink] = useState<string>("");
   const [address, setAddress] = useState(initialDraft?.address || "");
+  const [provinceCode, setProvinceCode] = useState(initialDraft?.provinceCode || "");
+  const [communeCode, setCommuneCode] = useState(initialDraft?.communeCode || "");
+  const [provinces, setProvinces] = useState<Array<{code: string; name: string}>>([]);
+  const [communes, setCommunes] = useState<Array<{code: string; name: string}>>([]);
+  useEffect(() => {
+    referenceApi.provinces().then((items: any) => setProvinces(Array.isArray(items) ? items : []))
+      .catch(() => setErrorBanner("Chưa tải được danh sách tỉnh/thành. Vui lòng thử lại trước khi tạo lớp offline."));
+  }, []);
+  useEffect(() => {
+    if (!provinceCode) { setCommunes([]); return; }
+    referenceApi.communes(provinceCode).then((items: any) => setCommunes(Array.isArray(items) ? items : []))
+      .catch(() => setCommunes([]));
+  }, [provinceCode]);
   const [pricePerSession, setPricePerSession] = useState<number | "">(initialDraft?.pricePerSession || "");
 
   // Time and duration states
@@ -749,7 +765,7 @@ export function CreateClassWizard({ onBack, onSuccess, sourcePostId, initialDraf
     const isSubjectLevel = Boolean(selectedRegId && selectedLevelId);
     const isName = Boolean(className.trim().length >= 3);
     const isDesc = Boolean(description.trim().length >= 5);
-    const isMode = learningMode === "ONLINE" ? Boolean(meetingLink.trim()) : Boolean(address.trim());
+    const isMode = learningMode === "ONLINE" ? Boolean(meetingLink.trim()) : Boolean(address.trim() && provinceCode);
     const numPrice = Number(pricePerSession);
     const isPrice = Boolean(
       numPrice > 0 &&
@@ -784,7 +800,7 @@ export function CreateClassWizard({ onBack, onSuccess, sourcePostId, initialDraf
     };
   }, [
     selectedRegId, selectedLevelId, className, description, learningMode, 
-    meetingLink, address, pricePerSession, activeRegistration, scheduleValidation, 
+    meetingLink, address, provinceCode, pricePerSession, activeRegistration, scheduleValidation,
     syllabusMode, chapters, syllabusFileUrl, startDate, minStartDate, firstSessionSummary
   ]);
 
@@ -824,6 +840,8 @@ export function CreateClassWizard({ onBack, onSuccess, sourcePostId, initialDraf
       learningMode,
       meetingLink: learningMode === "ONLINE" ? meetingLink.trim() : null,
       address: learningMode === "OFFLINE" ? address.trim() : null,
+      provinceCode: learningMode === "OFFLINE" ? provinceCode : null,
+      communeCode: learningMode === "OFFLINE" ? (communeCode || null) : null,
       maxStudents: Number(maxStudents),
       bufferPoolRatioPercent: Number(bufferPoolRatioPercent || 150),
       maxPendingRequests: maxPendingRequests ? Number(maxPendingRequests) : Math.ceil(Number(maxStudents) * (Number(bufferPoolRatioPercent || 150) / 100)),
@@ -1158,7 +1176,21 @@ export function CreateClassWizard({ onBack, onSuccess, sourcePostId, initialDraf
                 </p>
               </div>
             ) : (
-              <div>
+              <div className="space-y-3">
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className="block text-xs font-bold text-slate-700">Tỉnh/thành <span className="text-rose-500">*</span>
+                    <select value={provinceCode} onChange={(event) => { setProvinceCode(event.target.value); setCommuneCode(""); }} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs">
+                      <option value="">Chọn tỉnh/thành</option>
+                      {provinces.map((item) => <option key={item.code} value={item.code}>{item.name}</option>)}
+                    </select>
+                  </label>
+                  <label className="block text-xs font-bold text-slate-700">Phường/xã
+                    <select value={communeCode} onChange={(event) => setCommuneCode(event.target.value)} disabled={!provinceCode} className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs disabled:opacity-50">
+                      <option value="">Tất cả phường/xã</option>
+                      {communes.map((item) => <option key={item.code} value={item.code}>{item.name}</option>)}
+                    </select>
+                  </label>
+                </div>
                 <label className="block text-xs font-bold text-slate-700 mb-1.5">
                   Địa chỉ học trực tiếp <span className="text-rose-500">*</span>
                 </label>

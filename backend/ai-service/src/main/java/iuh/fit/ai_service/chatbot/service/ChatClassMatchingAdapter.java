@@ -141,7 +141,8 @@ public class ChatClassMatchingAdapter {
 
     private ChatMatchingResult broadSubjectMatch(ClassExtractedRequirement requirement, String message) {
         if (requirement == null || !hasText(requirement.subjectHint())
-                || (hasText(requirement.levelHint()) && requirement.teachingMode() != null)) {
+                || (hasText(requirement.levelHint()) && requirement.teachingMode() != null)
+                || hasText(requirement.locationHint())) {
             return null;
         }
         java.util.Optional<ChatCatalogHintResolver.SubjectHint> subjectHint = catalogHintResolver.subjectHint(message);
@@ -232,7 +233,9 @@ public class ChatClassMatchingAdapter {
                 requirement.learningGoal(),
                 safeList(requirement.weakTopics()),
                 safeList(requirement.classPreferences()),
-                requirement.locationHint()
+                requirement.locationHint(),
+                null,
+                null
         );
     }
 
